@@ -1,17 +1,19 @@
 using System.Collections;
+using Unity.Netcode;
 using UnityEngine;
 
-public class EraserScript : MonoBehaviour
+public class EraserScript : NetworkBehaviour
 {
     [SerializeField] GameObject black1;
     [SerializeField] GameObject black2;
     [SerializeField] GameObject parent;
+    [SerializeField] Rigidbody2D rb;
 
     float maxHeight = 2.43f;
     float minHeight = -6.72f;
     float forwardDistance = 3f;
-    float verticalMovementDuration = 5f; // Duration to move up or down
-    float forwardMovementDuration = 2f; // Duration to move forward
+    float verticalMovementDuration = 8f; // Duration to move up or down
+    float horizontalMovementDuration = 3f; // Duration to move forward
     float waitDuration = 1f; // Duration to wait between movements
     float speedModifier = 1f;
     bool goingUp = false;
@@ -36,6 +38,11 @@ public class EraserScript : MonoBehaviour
 
     public void StartEraser()
     {
+        if (!IsServer || !IsHost)
+        {
+            //return;
+        }
+
         // Start going down
         if (!started)
         {
@@ -54,7 +61,11 @@ public class EraserScript : MonoBehaviour
         black1.SetActive(true);
         black2.SetActive(false);
 
-        yield return StartCoroutine(MoveVertical(minHeight, verticalMovementDuration / speedModifier));
+        rb.linearVelocityX = 0;
+        rb.linearVelocityY = -speedModifier;
+        yield return new WaitForSeconds(verticalMovementDuration / speedModifier);
+        rb.linearVelocityY = 0;
+        //yield return StartCoroutine(MoveVertical(minHeight, verticalMovementDuration / speedModifier));
 
         yield return new WaitForSeconds(waitDuration / speedModifier);
 
@@ -66,7 +77,11 @@ public class EraserScript : MonoBehaviour
         black1.SetActive(false);
         black2.SetActive(true);
 
-        yield return StartCoroutine(MoveVertical(maxHeight, verticalMovementDuration / speedModifier));
+        rb.linearVelocityX = 0;
+        rb.linearVelocityY = speedModifier;
+        yield return new WaitForSeconds(verticalMovementDuration / speedModifier);
+        rb.linearVelocityY = 0;
+        //yield return StartCoroutine(MoveVertical(maxHeight, verticalMovementDuration / speedModifier));
 
         yield return new WaitForSeconds(waitDuration / speedModifier);
 
@@ -79,7 +94,12 @@ public class EraserScript : MonoBehaviour
         black1.SetActive(false);
         black2.SetActive(false);
 
-        yield return StartCoroutine(MoveForward(forwardDistance, forwardMovementDuration / speedModifier));
+
+        rb.linearVelocityX = speedModifier;
+        rb.linearVelocityY = 0;
+        yield return new WaitForSeconds(horizontalMovementDuration / speedModifier);
+        rb.linearVelocityX = 0;
+        //yield return StartCoroutine(MoveForward(forwardDistance, horizontalMovementDuration / speedModifier));
 
         yield return new WaitForSeconds(waitDuration / speedModifier);
 
@@ -107,7 +127,7 @@ public class EraserScript : MonoBehaviour
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-
+        
         transform.localPosition = new Vector3(transform.localPosition.x, targetHeight, transform.localPosition.z);
     }
 
@@ -123,7 +143,7 @@ public class EraserScript : MonoBehaviour
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-
+        
         transform.localPosition = targetPosition;
     }
 }

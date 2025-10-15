@@ -47,11 +47,11 @@ public class FireControls : MonoBehaviour
         }
     }
 
-    public void Increase()
+    public void Increase(bool hasLogs)
     {
         if (LogStack.Instance.HasLogs())
         {
-            LogStack.Instance.Burn();
+            LogStack.Instance.Burn(hasLogs);
             curAngle -= angleStep;
             TrainEngine.Instance.TryTurnTrainOn(); // maybe check if train is not on already?
             FurnaceScript.Instance.StartAnimation();

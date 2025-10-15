@@ -73,11 +73,11 @@ public class Interactable : NetworkBehaviour
                     if (playerToTheRight)
                     {
                         float range = Random.Range(2f, 4f);
-                        rb.velocity = Vector2.right * -range + Vector2.up * range;
+                        rb.linearVelocity = Vector2.right * -range + Vector2.up * range;
                     }
                     else
                     {
-                        rb.velocity = Vector2.one * Random.Range(2f, 4f);
+                        rb.linearVelocity = Vector2.one * Random.Range(2f, 4f);
                     }
                 }
 
@@ -109,11 +109,11 @@ public class Interactable : NetworkBehaviour
                     if (playerToTheRight)
                     {
                         float range = Random.Range(2f, 4f);
-                        rb.velocity = Vector2.right * -range + Vector2.up * range;
+                        rb.linearVelocity = Vector2.right * -range + Vector2.up * range;
                     }
                     else
                     {
-                        rb.velocity = Vector2.one * Random.Range(2f, 4f);
+                        rb.linearVelocity = Vector2.one * Random.Range(2f, 4f);
                     }
                 }
             }

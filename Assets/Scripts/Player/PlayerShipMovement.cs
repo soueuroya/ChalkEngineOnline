@@ -1,10 +1,11 @@
-using System;
-using UnityEngine;
-using Unity.Netcode;
-using System.Collections.Generic;
-using static InventoryResource;
 using Cinemachine;
+using System;
+using System.Collections.Generic;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 using static Interactable;
+using static InventoryResource;
 
 public class PlayerShipMovement : NetworkBehaviour
 {
@@ -104,6 +105,7 @@ public class PlayerShipMovement : NetworkBehaviour
     private bool onTrain = false;
     private bool onControls = false;
     private bool onFires = false;
+    private bool onLogs = false;
     private bool isGrounded = false;
     private bool isBusy = false;
     private bool isLookingRight = true;
@@ -134,16 +136,13 @@ public class PlayerShipMovement : NetworkBehaviour
 
         camera.transform.SetParent(null);
 
-        Debug.Log("checking owner");
         if (IsOwner || overwriteOwner)
         {
-            Debug.Log("checking owner");
             Inventory.Instance = inventory;
             Inventory.characterType = type;
         }
 
-        Debug.Log("hidding inventory");
-        Inventory.Hide();
+        //Inventory.Hide();
     }
 
     void Update()
@@ -162,7 +161,7 @@ public class PlayerShipMovement : NetworkBehaviour
         }
 
         HandleKeyboardInput();
-        UpdateAnimations(rb.velocity);
+        UpdateAnimations(rb.linearVelocity);
 
         switch (type)
         {
@@ -329,14 +328,14 @@ public class PlayerShipMovement : NetworkBehaviour
         //    isHoldingJump = false;
         //}
 
-        if (isHoldingJump && rb.velocity.y > 0.1f)
+        if (isHoldingJump && rb.linearVelocity.y > 0.1f)
         {
             ApplyAdditionalJumpForce();
         }
 
         if (Input.GetKey(KeyCode.D))
         {
-            rb.velocity = new Vector2(m_run_speed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(m_run_speed, rb.linearVelocity.y);
             //if(IsOwner)
                 //UpdateAnimationsServerRpc(rb.velocity);
             if (!isLookingRight)
@@ -346,7 +345,7 @@ public class PlayerShipMovement : NetworkBehaviour
         }
         else if (Input.GetKey(KeyCode.A))
         {
-            rb.velocity = new Vector2(-m_run_speed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(-m_run_speed, rb.linearVelocity.y);
             //if (IsOwner)
                 //UpdateAnimationsServerRpc(rb.velocity);
             if (isLookingRight)
@@ -354,9 +353,9 @@ public class PlayerShipMovement : NetworkBehaviour
                 Flip();
             }
         }
-        else if (rb.velocity.x != 0 || isHoldingJump)
+        else if (rb.linearVelocity.x != 0 || isHoldingJump)
         {
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             //if (IsOwner)
                 //UpdateAnimationsServerRpc(rb.velocity);
         }
@@ -373,7 +372,7 @@ public class PlayerShipMovement : NetworkBehaviour
         {
             isGrounded = false;
             anim.SetTrigger("jump");
-            rb.velocity = new Vector2(rb.velocity.x, m_jump_speed);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, m_jump_speed);
             if (IsOwner)
                 TryJumpServerRpc();
         }
@@ -398,9 +397,9 @@ public class PlayerShipMovement : NetworkBehaviour
 
     private void GoDown()
     {
-        if (!isGrounded && rb.velocity.y > -m_jump_speed)
+        if (!isGrounded && rb.linearVelocity.y > -m_jump_speed)
         {
-            rb.velocity = new Vector2(rb.velocity.x, -m_jump_speed);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -m_jump_speed);
         }
     }
 
@@ -496,6 +495,24 @@ public class PlayerShipMovement : NetworkBehaviour
         }
     }
 
+    private void ShowLogStackControls()
+    {
+        if (!onLogs)
+        {
+            LogStack.Instance.Show(inventory.HasItem(ResourceType.Log));
+            onLogs = true;
+        }
+    }
+
+    private void HideLogStackControls()
+    {
+        if (onLogs)
+        {
+            LogStack.Instance.Hide();
+            onLogs = false;
+        }
+    }
+
 
     private bool CharacterCanGetType(ResourceType type)
     {
@@ -587,6 +604,13 @@ public class PlayerShipMovement : NetworkBehaviour
                 ShowFireControls();
             }
         }
+        else if (other.tag.Equals("logs"))
+        {
+            if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
+            {
+                ShowLogStackControls();
+            }
+        }
         else if (other.tag.Equals("chest"))
         {
             if (!onChest)
@@ -676,6 +700,10 @@ public class PlayerShipMovement : NetworkBehaviour
                 }
             }
         }
+        else if (other.tag.Equals("eraser"))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
     }
     private void OnTriggerExit2D(Collider2D other)
     {
@@ -683,6 +711,8 @@ public class PlayerShipMovement : NetworkBehaviour
         {
             return;
         }
+
+        Debug.Log(other.tag);
 
         if (other.tag.Equals("controls"))
         {
@@ -696,6 +726,13 @@ public class PlayerShipMovement : NetworkBehaviour
             if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
             {
                 HideFireControls();
+            }
+        }
+        else if (other.tag.Equals("logs"))
+        {
+            if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
+            {
+                HideLogStackControls();
             }
         }
         else if (other.tag.Equals("chest"))
@@ -899,7 +936,7 @@ public class PlayerShipMovement : NetworkBehaviour
             if (!isGrounded)
             {
                 isGrounded = true;
-                if (rb.velocity.y < -1)
+                if (rb.linearVelocity.y < -1)
                 {
                     anim.SetTrigger("contact");
                 }
@@ -923,7 +960,7 @@ public class PlayerShipMovement : NetworkBehaviour
             if (!isGrounded)
             {
                 isGrounded = true;
-                if (rb.velocity.y < -1)
+                if (rb.linearVelocity.y < -1)
                 {
                     anim.SetTrigger("contact");
                 }
@@ -957,7 +994,7 @@ public class PlayerShipMovement : NetworkBehaviour
             if (!isGrounded)
             {
                 isGrounded = true;
-                if (rb.velocity.y < -1)
+                if (rb.linearVelocity.y < -1)
                 {
                     anim.SetTrigger("contact");
                 }
@@ -982,7 +1019,7 @@ public class PlayerShipMovement : NetworkBehaviour
             if (!isGrounded)
             {
                 isGrounded = true;
-                if (rb.velocity.y < -1)
+                if (rb.linearVelocity.y < -1)
                 {
                     anim.SetTrigger("contact");
                 }
@@ -1086,7 +1123,16 @@ public class PlayerShipMovement : NetworkBehaviour
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
             }
-            if (onChest) //////////////////////////////////////////// Q Chest
+            else if (onLogs) //////////////////////////////////////////// Q Logs
+            {
+                if (inventory.HasItem(ResourceType.Log))
+                {
+                    inventory.UseItem(ResourceType.Log);
+                    LogStack.Instance.Add(inventory.HasItem(ResourceType.Log));
+                    IncreaseLogStackServerRpc();
+                }
+            }
+            else if (onChest) //////////////////////////////////////////// Q Chest
             {
                 if (Inventory.HasItem(currChest.WhatType()))
                 {
@@ -1104,10 +1150,10 @@ public class PlayerShipMovement : NetworkBehaviour
             }
             else if (onFires)
             {
-                FireControls.Instance.Increase();
+                FireControls.Instance.Increase(inventory.HasItem(ResourceType.Log));
                 IncreaseFireControlsServerRpc();
-            }////////////////////////////////////////////// E Chests
-            else if (onChest)
+            }
+            else if (onChest) ////////////////////////////////////////////// E Chests
             {
                 if (currChest.CanGet())
                 {
@@ -1174,7 +1220,16 @@ public class PlayerShipMovement : NetworkBehaviour
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
             }
-            if (onChest) //////////////////////////////////////////// Q Chest
+            else if (onFires) //////////////////////////////////////////// Q Fires
+            {
+                if (inventory.HasItem(ResourceType.Log))
+                {
+                    inventory.UseItem(ResourceType.Log);
+                    LogStack.Instance.Add(inventory.HasItem(ResourceType.Log));
+                    IncreaseLogStackServerRpc();
+                }
+            }
+            else if (onChest) //////////////////////////////////////////// Q Chest
             {
                 if (Inventory.HasItem(currChest.WhatType()))
                 {
@@ -1192,7 +1247,7 @@ public class PlayerShipMovement : NetworkBehaviour
             }
             else if (onFires)
             {
-                FireControls.Instance.Increase();
+                FireControls.Instance.Increase(inventory.HasItem(ResourceType.Log));
                 IncreaseFireControlsServerRpc();
             }////////////////////////////////////////////// E Chests
             else if (onChest)
@@ -1262,7 +1317,7 @@ public class PlayerShipMovement : NetworkBehaviour
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
             }
-            if (onChest) //////////////////////////////////////////// Q Chest
+            else if (onChest) //////////////////////////////////////////// Q Chest
             {
                 if (Inventory.HasItem(currChest.WhatType()))
                 {
@@ -1280,7 +1335,7 @@ public class PlayerShipMovement : NetworkBehaviour
             }
             else if (onFires)
             {
-                FireControls.Instance.Increase();
+                FireControls.Instance.Increase(inventory.HasItem(ResourceType.Log));
                 IncreaseFireControlsServerRpc();
             }////////////////////////////////////////////// E Chests
             else if (onChest)
@@ -1350,7 +1405,16 @@ public class PlayerShipMovement : NetworkBehaviour
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
             }
-            if (onChest) //////////////////////////////////////////// Q Chest
+            else if (onFires) //////////////////////////////////////////// Q Fires
+            {
+                if (inventory.HasItem(ResourceType.Log))
+                {
+                    inventory.UseItem(ResourceType.Log);
+                    LogStack.Instance.Add(inventory.HasItem(ResourceType.Log));
+                    IncreaseLogStackServerRpc();
+                }
+            }
+            else if (onChest) //////////////////////////////////////////// Q Chest
             {
                 if (Inventory.HasItem(currChest.WhatType()))
                 {
@@ -1368,7 +1432,7 @@ public class PlayerShipMovement : NetworkBehaviour
             }
             else if (onFires)
             {
-                FireControls.Instance.Increase();
+                FireControls.Instance.Increase(inventory.HasItem(ResourceType.Log));
                 IncreaseFireControlsServerRpc();
             }////////////////////////////////////////////// E Chests
             else if (onChest)
@@ -1456,7 +1520,7 @@ public class PlayerShipMovement : NetworkBehaviour
             }
             else if (onFires)
             {
-                FireControls.Instance.Increase();
+                FireControls.Instance.Increase(inventory.HasItem(ResourceType.Log));
                 IncreaseFireControlsServerRpc();
             }////////////////////////////////////////////// E Chests
             else if (onChest)
@@ -1551,7 +1615,7 @@ public class PlayerShipMovement : NetworkBehaviour
         {
             return;
         }
-        FireControls.Instance.Increase();
+        FireControls.Instance.Increase(inventory.HasItem(ResourceType.Log));
     }
 
     [ServerRpc(RequireOwnership = true)]
@@ -1559,6 +1623,7 @@ public class PlayerShipMovement : NetworkBehaviour
     {
         IncreaseTrainControlsClientRpc();
     }
+
     [ClientRpc]
     private void IncreaseTrainControlsClientRpc()
     {
@@ -1567,6 +1632,22 @@ public class PlayerShipMovement : NetworkBehaviour
             return;
         }
         TrainControls.Instance.Increase();
+    }
+
+    [ServerRpc(RequireOwnership = true)]
+    private void IncreaseLogStackServerRpc()
+    {
+        IncreaseLogStackClientRpc();
+    }
+
+    [ClientRpc]
+    private void IncreaseLogStackClientRpc()
+    {
+        if (IsOwner || overwriteOwner)
+        {
+            return;
+        }
+        LogStack.Instance.Add(inventory.HasItem(ResourceType.Log));
     }
 
     [ServerRpc(RequireOwnership = true)]
