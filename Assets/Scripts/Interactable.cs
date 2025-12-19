@@ -1,10 +1,11 @@
-using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using static InventoryResource;
 
 public class Interactable : NetworkBehaviour
 {
+    [SerializeField] ResourceType resourceType;
     public enum InteractableType
     {
         Boulder,
@@ -19,29 +20,30 @@ public class Interactable : NetworkBehaviour
     }
 
     [SerializeField]
-    Animator anim;
+    protected Animator anim;
 
     [SerializeField]
     public InteractableType interactableType = InteractableType.Boulder;
 
     [SerializeField]
-    GameObject canvas;
+    protected GameObject canvas;
 
     [SerializeField]
-    bool shouldDestroy;
+    protected bool shouldDestroy;
 
     [SerializeField]
-    List<GameObject> drops;
+    protected List<GameObject> drops;
 
     [SerializeField]
-    List<GameObject> toTurnOff;
+    protected List<GameObject> toTurnOff;
 
     [SerializeField]
-    Transform spawnLocation;
+    protected Transform spawnLocation;
 
-    bool active = true;
+    protected bool active = true;
+    protected bool broken = false;
 
-    public void ShowCanvas()
+    public virtual void ShowCanvas(bool hasItem = true)
     {
         if (active)
         {
@@ -49,82 +51,165 @@ public class Interactable : NetworkBehaviour
         }
     }
 
-    public void HideCanvas()
+    public virtual void Hide()
     {
         canvas.SetActive(false);
     }
 
-    public void Hit(bool playerToTheRight)
+    public virtual void Hit(bool playerToTheRight, bool forceDestroy = false)
     {
-        if (active && drops.Count > 0)
+        if (drops.Count == 0)
+            return;
+
+        broken = forceDestroy;
+
+        if (NetworkManager.Singleton != null)
+        {
+            HitServerRpc(playerToTheRight, forceDestroy);
+        }
+        else
+        {
+            ExecuteHit(playerToTheRight, forceDestroy, isNetworked: false);
+        }
+    }
+
+    public bool CanAdd()
+    {
+        return !toTurnOff[0].activeSelf;
+    }
+
+    public virtual void Add()
+    {
+        if (active)
         {
             if (NetworkManager.Singleton != null)
             {
-                HitServerRpc(playerToTheRight);
+                AddServerRpc();
             }
             else
             {
-                GameObject instantiated = Instantiate(drops[0]);
-                instantiated.transform.position = spawnLocation.position;
-
-                if (interactableType != InteractableType.Kitchen)
+                if (interactableType == InteractableType.Kitchen)
                 {
-                    Rigidbody2D rb = instantiated.GetComponent<Rigidbody2D>();
-                    if (playerToTheRight)
+                    //anim.SetTrigger("hit");
+
+                    if (toTurnOff.Count > 0)
                     {
-                        float range = Random.Range(2f, 4f);
-                        rb.velocity = Vector2.right * -range + Vector2.up * range;
-                    }
-                    else
-                    {
-                        rb.velocity = Vector2.one * Random.Range(2f, 4f);
+                        toTurnOff[0].SetActive(true);
                     }
                 }
-
-                drops.Remove(drops[0]);
-                anim.SetTrigger("hit");
-
-                if (toTurnOff.Count > 0)
+                else
                 {
-                    toTurnOff[0].SetActive(false);
-                    toTurnOff.Remove(toTurnOff[0]);
+
+                    drops.Remove(drops[0]);
+                    anim.SetTrigger("hit");
+
+                    if (toTurnOff.Count > 0)
+                    {
+                        toTurnOff[0].SetActive(false);
+                        toTurnOff.Remove(toTurnOff[0]);
+                    }
                 }
             }
         }
     }
 
     [ServerRpc(RequireOwnership = false)]
-    private void HitServerRpc(bool playerToTheRight)
+    protected virtual void HitServerRpc(bool playerToTheRight, bool forceDestroy = false)
     {
-        if (active && drops.Count > 0)
+        ExecuteHit(playerToTheRight, forceDestroy, isNetworked: true);
+    }
+
+    protected void ExecuteHit(
+    bool playerToTheRight,
+    bool forceDestroy,
+    bool isNetworked
+)
+    {
+        if (drops.Count == 0)
+            return;
+
+        int dropCount = forceDestroy ? drops.Count : 1;
+
+        for (int i = 0; i < dropCount; i++)
         {
-            GameObject instantiated = NetworkObjectSpawner.SpawnNewNetworkObject(drops[0]);
+            GameObject dropPrefab = drops[i];
+            GameObject instantiated;
+
+            if (isNetworked)
+            {
+                instantiated = NetworkObjectSpawner.SpawnNewNetworkObject(dropPrefab);
+            }
+            else
+            {
+                instantiated = Instantiate(dropPrefab);
+            }
+
             instantiated.transform.position = spawnLocation.position;
 
             if (interactableType != InteractableType.Kitchen)
             {
-                if (IsOwner)
+                Rigidbody2D rb = instantiated.GetComponent<Rigidbody2D>();
+                if (rb != null)
                 {
-                    Rigidbody2D rb = instantiated.GetComponent<Rigidbody2D>();
+                    float range = Random.Range(2f, 4f);
+
                     if (playerToTheRight)
                     {
-                        float range = Random.Range(2f, 4f);
-                        rb.velocity = Vector2.right * -range + Vector2.up * range;
+                        rb.velocity = Vector2.left * Random.Range(0.5f, 4f) + Vector2.up * range;
                     }
                     else
                     {
-                        rb.velocity = Vector2.one * Random.Range(2f, 4f);
+                        rb.velocity = Vector2.one * range;
                     }
                 }
+
+                anim.SetTrigger("hit");
             }
 
-            drops.Remove(drops[0]);
-            anim.SetTrigger("hit");
+            if (toTurnOff.Count > i)
+            {
+                toTurnOff[i].SetActive(false);
+            }
+        }
+
+        // Cleanup state
+        if (forceDestroy)
+        {
+            drops.Clear();
+            toTurnOff.Clear();
+        }
+        else
+        {
+            drops.RemoveAt(0);
 
             if (toTurnOff.Count > 0)
+                toTurnOff.RemoveAt(0);
+        }
+    }
+
+
+    [ServerRpc(RequireOwnership = false)]
+    protected virtual void AddServerRpc()
+    {
+        if (active)
+        {
+            if (interactableType != InteractableType.Kitchen)
             {
-                toTurnOff[0].SetActive(false);
-                toTurnOff.Remove(toTurnOff[0]);
+                //anim.SetTrigger("hit");
+
+                if (toTurnOff.Count > 0)
+                {
+                    toTurnOff[0].SetActive(true);
+                }
+            }
+            else
+            {
+                //anim.SetTrigger("hit");
+
+                if (toTurnOff.Count > 0)
+                {
+                    toTurnOff[0].SetActive(true);
+                }
             }
         }
     }
@@ -147,6 +232,10 @@ public class Interactable : NetworkBehaviour
         }
     }
 
+    public ResourceType WhatType()
+    {
+        return resourceType;
+    }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (interactableType != InteractableType.Kitchen)
@@ -166,7 +255,7 @@ public class Interactable : NetworkBehaviour
             {
                 if (collision.tag.Equals("train"))
                 {
-                    active = true;
+                    active = false;
                 }
             }
         }
@@ -181,5 +270,10 @@ public class Interactable : NetworkBehaviour
                 active = true;
             }
         }
+    }
+
+    public bool isBroken()
+    {
+        return broken;
     }
 }

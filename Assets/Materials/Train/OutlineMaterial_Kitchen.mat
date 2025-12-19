@@ -84,7 +84,7 @@ Material:
     - _Outline: 1
     - _OutlineSize: 1
     - _Parallax: 0.02
-    - _Perturbation: 90
+    - _Perturbation: 108.67
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1

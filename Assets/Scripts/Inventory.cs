@@ -78,6 +78,8 @@ public class Inventory : MonoBehaviour
 
     public void Hide()
     {
+        Debug.Log("hidding inventory");
+
         if (active)
         {
             gameObject.SetActive(false);

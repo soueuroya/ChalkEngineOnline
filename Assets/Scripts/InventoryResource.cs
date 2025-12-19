@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.Netcode;
 using UnityEngine;
 
 public class InventoryResource : MonoBehaviour
@@ -8,15 +5,12 @@ public class InventoryResource : MonoBehaviour
     public enum ResourceType
     {
         None = -1,
-        Stone,
-        Log,
-        Berry,
-        Fish,
-        Iron,
-        Coal,
-        Gold
+        Log = 0,
+        Iron = 1,
+        Berry = 2,
+        Gold = 3
     }
     
     [SerializeField]
-    public ResourceType resourceType = ResourceType.Stone;
+    public ResourceType resourceType = ResourceType.None;
 }

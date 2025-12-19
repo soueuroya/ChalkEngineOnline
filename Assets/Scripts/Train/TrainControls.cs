@@ -11,7 +11,8 @@ public class TrainControls : MonoBehaviour
     [SerializeField] float range;
     [SerializeField] float steps;
     [SerializeField] float angleStep;
-    [SerializeField] GameObject content;
+    [SerializeField] CanvasGroup canvasE;
+    [SerializeField] CanvasGroup canvasQ;
 
     public bool isLocked = false;
     private void Awake()
@@ -27,6 +28,11 @@ public class TrainControls : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        TurnOff();
+    }
+
     private void OnValidate()
     {
         range = maxAngle - minAngle;
@@ -36,37 +42,53 @@ public class TrainControls : MonoBehaviour
     public void Decrease()
     {
         curAngle += angleStep;
-        if (curAngle > maxAngle)
-        {
-            curAngle = maxAngle;
-        }
+        
         UpdateSpeedAndAngle();
     }
 
     public void Increase()
     {
         curAngle -= angleStep;
-        if (curAngle < minAngle)
-        {
-            curAngle = minAngle;
-        }
+        
         UpdateSpeedAndAngle();
     }
 
     private void UpdateSpeedAndAngle()
     {
+        if (curAngle >= maxAngle)
+        {
+            canvasQ.alpha = 0.2f;
+            curAngle = maxAngle;
+        }
+        else
+        {
+            canvasQ.alpha = 1f;
+        }
+
+        if (curAngle <= minAngle)
+        {
+            canvasE.alpha = 0.2f;
+            curAngle = minAngle;
+        }
+        else
+        {
+            canvasE.alpha = 1f;
+        }
+
         transform.rotation = Quaternion.AngleAxis(curAngle, Vector3.forward);
         TrainEngine.Instance.SetTargetSpeed((int)(((maxAngle - curAngle) / maxAngle) * 2));
     }
 
     public void Show()
     {
-        content.SetActive(true);
+        canvasE.gameObject.SetActive(true);
+        canvasQ.gameObject.SetActive(true);
     }
 
     public void Hide()
     {
-        content.SetActive(false);
+        canvasE.gameObject.SetActive(false);
+        canvasQ.gameObject.SetActive(false);
     }
 
     public bool IsOn()

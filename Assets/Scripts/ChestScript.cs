@@ -7,19 +7,39 @@ using static PlayerShipMovement;
 public class ChestScript : MonoBehaviour
 {
 
-    [SerializeField] GameObject canvas;
+    [SerializeField] CanvasGroup canvasQ;
+    [SerializeField] CanvasGroup canvasE;
     //[SerializeField] int quantity;
     [SerializeField] ResourceType resourceT;
-    [SerializeField] bool canAddItem = true;
 
-    public void ShowCanvas()
+    public void ShowCanvas(bool playerHasIt)
     {
-        canvas.SetActive(true);
+        canvasQ.gameObject.SetActive(true);
+        canvasE.gameObject.SetActive(true);
+
+        if (playerHasIt)
+        {
+            canvasQ.alpha = 1f;
+        }
+        else
+        {
+            canvasQ.alpha = 0.2f;
+        }
+
+        if (CanGet())
+        {
+            canvasE.alpha = 1f;
+        }
+        else
+        {
+            canvasE.alpha = 0.2f;
+        }
     }
 
     public void HideCanvas()
     {
-        canvas.SetActive(false);
+        canvasQ.gameObject.SetActive(false);
+        canvasE.gameObject.SetActive(false);
     }
 
     public ResourceType WhatType()
@@ -72,11 +92,6 @@ public class ChestScript : MonoBehaviour
         //    return resourceT;
         //}
 
-    }
-
-    public bool CanAddItem()
-    {
-        return canAddItem;
     }
 
     public void AddItem()

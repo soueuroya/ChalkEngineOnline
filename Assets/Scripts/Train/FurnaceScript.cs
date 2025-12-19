@@ -7,7 +7,7 @@ public class FurnaceScript : MonoBehaviour
     public static FurnaceScript Instance;
     [SerializeField] GameObject fire1;
     [SerializeField] GameObject fire2;
-
+    
     public bool first = true;
     public bool started = false;
     private void Awake()

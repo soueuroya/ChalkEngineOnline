@@ -2,9 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TrainEngine : MonoBehaviour
 {
+    public static TrainEngine Instance;
+
     public Vector2 lastTrainPosition;
     public Vector2 currentTrainPosition;
     private Transform cachedTR;
@@ -14,8 +17,7 @@ public class TrainEngine : MonoBehaviour
     [SerializeField] ParticleSystem smoke;
     [SerializeField] Rigidbody2D rb;
     public bool IsOwner;
-
-    public static TrainEngine Instance;
+    public Interactable currentInteractable;
 
     private void Awake()
     {
@@ -44,7 +46,7 @@ public class TrainEngine : MonoBehaviour
         lastTrainPosition = currentTrainPosition;
         currentTrainPosition = cachedTR.position;
         if (EraserScript.Instance.Started)
-        EraserScript.Instance.SetSpeedModifier((currentTrainPosition.x - lastTrainPosition.x));
+            EraserScript.Instance.SetSpeedModifier((currentTrainPosition.x - lastTrainPosition.x));
     }
 
     public void SetTargetSpeed(int speed)
@@ -59,6 +61,12 @@ public class TrainEngine : MonoBehaviour
         {
             SetSpeed(targetSpeed);
         }
+    }
+
+    public int GetTargetSpeed()
+    {
+        int index = speeds.IndexOf(targetSpeed);
+        return index >= 0 ? index : 0;
     }
 
     private void SetSpeed(float _targetSpeed)
@@ -112,6 +120,18 @@ public class TrainEngine : MonoBehaviour
         {
             Destroy(collider.gameObject);
             TrainControls.Instance.TurnOff();
+        }
+        else if (collider.tag.Equals("eraser"))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+        else if (collider.tag.Equals("interact"))
+        {
+            Interactable interact = collider.GetComponent<Interactable>();
+            if (interact == null || interact.isBroken()) return;
+            TrainControls.Instance.TurnOff();
+            interact.Hit(false, true);
+            FixControls.Instance?.TryTakeDamage();
         }
     }
 }

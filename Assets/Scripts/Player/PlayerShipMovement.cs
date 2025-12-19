@@ -1,10 +1,11 @@
-using System;
-using UnityEngine;
-using Unity.Netcode;
-using System.Collections.Generic;
-using static InventoryResource;
 using Cinemachine;
+using System.Collections.Generic;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using static Interactable;
+using static InventoryResource;
 
 public class PlayerShipMovement : NetworkBehaviour
 {
@@ -16,13 +17,23 @@ public class PlayerShipMovement : NetworkBehaviour
         Hunter,
         All
     }
+
     public LayerMask trainLayer;
     public LayerMask resourceLayer;
 
     [SerializeField]
-    CharacterType characterType = CharacterType.Manager;
+    CharacterType characterType = CharacterType.All;
+
+    [SerializeField]
+    PlayerHealth playerHealth;
 
     [Header("ShipSprites")]
+    [SerializeField]
+    Image canvasAvatar;
+
+    [SerializeField]
+    Sprite[] avatars;
+
     [SerializeField]
     SpriteRenderer m_shipRenderer;
 
@@ -48,7 +59,13 @@ public class PlayerShipMovement : NetworkBehaviour
     GameObject camera;
 
     [SerializeField]
-    CinemachineVirtualCamera vcamera;
+    CinemachineVirtualCamera vcamera0;
+
+    [SerializeField]
+    CinemachineVirtualCamera vcamera1;
+
+    [SerializeField]
+    CinemachineVirtualCamera vcamera2;
 
     [SerializeField]
     CinemachineVirtualCamera normalvcamera;
@@ -104,6 +121,8 @@ public class PlayerShipMovement : NetworkBehaviour
     private bool onTrain = false;
     private bool onControls = false;
     private bool onFires = false;
+    private bool onLogs = false;
+    private bool onFix = false;
     private bool isGrounded = false;
     private bool isBusy = false;
     private bool isLookingRight = true;
@@ -122,6 +141,7 @@ public class PlayerShipMovement : NetworkBehaviour
 
     public Inventory Inventory { get => inventory; set => inventory = value; }
     public CharacterType type { get => characterType; set => characterType = value; }
+    public PlayerHealth health { get => playerHealth; set => playerHealth = value; }
 
     void Start()
     {
@@ -142,8 +162,8 @@ public class PlayerShipMovement : NetworkBehaviour
             Inventory.characterType = type;
         }
 
-        Debug.Log("hidding inventory");
-        Inventory.Hide();
+        
+        //Inventory.Hide();
     }
 
     void Update()
@@ -228,6 +248,19 @@ public class PlayerShipMovement : NetworkBehaviour
         }
     }
 
+    private void HideAllCanvas()
+    {
+        TrainControls.Instance.Hide();
+        onControls = false;
+        LogStack.Instance.Hide();
+        onLogs = false;
+        FireControls.Instance.Hide();
+        onFires = false;
+        Kitchen.Instance?.Hide();
+        onFix = false;
+        FixControls.Instance?.Hide();
+    }
+
     private void UpdateAnimations(Vector2 velocity)
     {
         anim.SetFloat("xspeed", Mathf.Abs(velocity.x));
@@ -269,46 +302,60 @@ public class PlayerShipMovement : NetworkBehaviour
         {
             type = CharacterType.Manager;
             TurnnAllObjectsOff();
+            HideAllCanvas();
             foreach (var item in managerObjects)
             {
                 item.SetActive(true);
             }
+            canvasAvatar.sprite = avatars[0];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             type = CharacterType.Miner;
             TurnnAllObjectsOff();
+            HideAllCanvas();
             foreach (var item in minerObjects)
             {
                 item.SetActive(true);
             }
+            canvasAvatar.sprite = avatars[1];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha3))
         {
             type = CharacterType.Lumberjack;
             TurnnAllObjectsOff();
+            HideAllCanvas();
             foreach (var item in lumberObjects)
             {
                 item.SetActive(true);
             }
+            canvasAvatar.sprite = avatars[2];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha4))
         {
             type = CharacterType.Hunter;
             TurnnAllObjectsOff();
+            HideAllCanvas();
             foreach (var item in hunterObjects)
             {
                 item.SetActive(true);
             }
+            canvasAvatar.sprite = avatars[3];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha5))
         {
             type = CharacterType.All;
             TurnnAllObjectsOff();
+            HideAllCanvas();
+            canvasAvatar.sprite = avatars[4];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha6))
         {
             // Gravedigger
+            type = CharacterType.All;
+            TurnnAllObjectsOff();
+            HideAllCanvas();
+            canvasAvatar.sprite = avatars[4];
         }
 
         if (Input.GetKeyDown(KeyCode.Tab))
@@ -442,6 +489,8 @@ public class PlayerShipMovement : NetworkBehaviour
         //onBlockage = false;
         onInteract = false;
         onFires = false;
+        onFix = false;
+        onLogs = false;
         onControls = false;
     }
 
@@ -460,22 +509,54 @@ public class PlayerShipMovement : NetworkBehaviour
     {
         if (!onControls)
         {
-            normalvcamera.gameObject.SetActive(false);
-            vcamera.gameObject.SetActive(true);
             TrainControls.Instance.Show();
             onControls = true;
+        }
+
+        UpdateTrainCamera();
+    }
+
+    private void UpdateTrainCamera()
+    {
+        if (!FireControls.Instance.IsOn())
+        {
+            return;
+        }
+
+        if (TrainEngine.Instance.GetTargetSpeed() > 1)
+        {
+            normalvcamera.gameObject.SetActive(false);
+            vcamera2.gameObject.SetActive(true);
+            vcamera1.gameObject.SetActive(false);
+            vcamera0.gameObject.SetActive(false);
+        }
+        else if (TrainEngine.Instance.GetTargetSpeed() > 0)
+        {
+            normalvcamera.gameObject.SetActive(false);
+            vcamera2.gameObject.SetActive(false);
+            vcamera1.gameObject.SetActive(true);
+            vcamera0.gameObject.SetActive(false);
+        }
+        else
+        {
+            normalvcamera.gameObject.SetActive(false);
+            vcamera2.gameObject.SetActive(false);
+            vcamera1.gameObject.SetActive(false);
+            vcamera0.gameObject.SetActive(true);
         }
     }
 
     private void HideTrainControls()
     {
-        if (onControls)
-        {
+        //if (onControls)
+        //{
             normalvcamera.gameObject.SetActive(true);
-            vcamera.gameObject.SetActive(false);
+            vcamera0.gameObject.SetActive(false);
+            vcamera1.gameObject.SetActive(false);
+            vcamera2.gameObject.SetActive(false);
             TrainControls.Instance.Hide();
             onControls = false;
-        }
+        //}
     }
 
     private void ShowFireControls()
@@ -489,11 +570,48 @@ public class PlayerShipMovement : NetworkBehaviour
 
     private void HideFireControls()
     {
-        if (onFires)
-        {
+        //if (onFires)
+        //{
             FireControls.Instance.Hide();
             onFires = false;
+        //}
+    }
+
+    private void ShowFixControls()
+    {
+        if (!onFix)
+        {
+            FixControls.Instance.Show(Inventory.Instance.HasItem(ResourceType.Iron));
+            onFix = true;
         }
+    }
+
+    private void HideFixControls()
+    {
+        //if (!onFix)
+        //{
+            FixControls.Instance.Hide();
+            onFix = false;
+        //}
+    }
+
+    private void ShowLogControls()
+    {
+        if (!onLogs)
+        {
+            bool hasLogs = Inventory.Instance.HasItem(ResourceType.Log);
+            LogStack.Instance.Show(hasLogs);
+            onLogs = true;
+        }
+    }
+
+    private void HideLogControls()
+    {
+        //if (onLogs)
+        //{
+            LogStack.Instance.Hide();
+            onLogs = false;
+        //}
     }
 
 
@@ -510,20 +628,11 @@ public class PlayerShipMovement : NetworkBehaviour
             case ResourceType.Berry:
                 return true;
 
-            case ResourceType.Stone:
+            case ResourceType.Iron:
                 return (this.type == CharacterType.All || this.type == CharacterType.Miner);
 
             case ResourceType.Log:
                 return (this.type == CharacterType.All || this.type == CharacterType.Lumberjack);
-
-            case ResourceType.Fish:
-                return (this.type == CharacterType.All || this.type == CharacterType.Hunter);
-
-            case ResourceType.Iron:
-                return (this.type == CharacterType.All || this.type == CharacterType.Miner);
-
-            case ResourceType.Coal:
-                return (this.type == CharacterType.All || this.type == CharacterType.Miner);
 
             case ResourceType.Gold:
                 return (this.type == CharacterType.All || this.type == CharacterType.Miner || this.type == CharacterType.Manager);
@@ -559,7 +668,7 @@ public class PlayerShipMovement : NetworkBehaviour
                 return (this.type == CharacterType.All || this.type == CharacterType.Miner);
 
             case InteractableType.Kitchen:
-                return (this.type == CharacterType.All || this.type == CharacterType.Hunter);
+                return true; //return (this.type == CharacterType.All || this.type == CharacterType.Hunter);
 
             default:
                 return false;
@@ -580,11 +689,25 @@ public class PlayerShipMovement : NetworkBehaviour
                 ShowTrainControls();
             }
         }
+        else if (other.tag.Equals("logs"))
+        {
+            if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
+            {
+                ShowLogControls();
+            }
+        }
         else if (other.tag.Equals("fires"))
         {
             if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
             {
                 ShowFireControls();
+            }
+        }
+        else if (other.tag.Equals("fix"))
+        {
+            if (type == CharacterType.Miner || type == CharacterType.All)
+            {
+                ShowFixControls();
             }
         }
         else if (other.tag.Equals("chest"))
@@ -603,7 +726,7 @@ public class PlayerShipMovement : NetworkBehaviour
 
                         onChest = true;
                         currChest = chest;
-                        currChest.ShowCanvas();
+                        currChest.ShowCanvas(Inventory.Instance.HasItem(chest.WhatType()));
                     }
                 }
             }
@@ -623,7 +746,7 @@ public class PlayerShipMovement : NetworkBehaviour
                             { // if previous interactable is closer
                                 return;
                             }
-                            currInteractable.HideCanvas();
+                            currInteractable.Hide();
                             currInteractable = null;
                             ResetInteracts();
                         }
@@ -663,20 +786,25 @@ public class PlayerShipMovement : NetworkBehaviour
                         }
                         if (currInteractable != null)
                         {
-                            currInteractable.HideCanvas();
+                            currInteractable.Hide();
                         }
 
                         if (CharacterCanInteract(interact.interactableType))
                         {
                             currInteractable = interact;
-                            currInteractable.ShowCanvas();
+                            currInteractable.ShowCanvas(Inventory.HasItem(currInteractable.WhatType()));
                             onInteract = true;
                         }
                     }
                 }
             }
         }
+        else if (other.tag.Equals("eraser"))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
     }
+        
     private void OnTriggerExit2D(Collider2D other)
     {
         if (!IsOwner && !overwriteOwner)
@@ -686,17 +814,31 @@ public class PlayerShipMovement : NetworkBehaviour
 
         if (other.tag.Equals("controls"))
         {
-            if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
-            {
+            //if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
+            //{
                 HideTrainControls();
-            }
+            //}
+        }
+        else if (other.tag.Equals("logs"))
+        {
+            //if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
+            //{
+                HideLogControls();
+            //}
         }
         else if (other.tag.Equals("fires"))
         {
-            if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
-            {
+            //if (type == CharacterType.Lumberjack || type == CharacterType.Manager || type == CharacterType.All)
+            //{
                 HideFireControls();
-            }
+            //}
+        }
+        else if (other.tag.Equals("fix"))
+        {
+            //if (type == CharacterType.Miner || type == CharacterType.All)
+            //{
+                HideFixControls();
+            //}
         }
         else if (other.tag.Equals("chest"))
         {
@@ -716,61 +858,6 @@ public class PlayerShipMovement : NetworkBehaviour
             Resource resource = other.GetComponentInChildren<Resource>();
             if (resource != null)
             {
-                //switch (resource.resourceType)
-                //{
-                //    case ResourceType.Stone:
-                //        if (onStone)
-                //        {
-                //            onStone = false;
-                //            resource.HideCanvas();
-                //        }
-                //        break;
-                //    case ResourceType.Log:
-                //        if (onLog)
-                //        {
-                //            onLog = false;
-                //            resource.HideCanvas();
-                //        }
-                //        break;
-                //    case ResourceType.Berry:
-                //        if (onBerry)
-                //        {
-                //            onBerry = false;
-                //            resource.HideCanvas();
-                //        }
-                //        break;
-                //    case ResourceType.Fish:
-                //        if (onFish)
-                //        {
-                //            onFish = false;
-                //            resource.HideCanvas();
-                //        }
-                //        break;
-                //    case ResourceType.Iron:
-                //        if (onIron)
-                //        {
-                //            onIron = false;
-                //            resource.HideCanvas();
-                //        }
-                //        break;
-                //    case ResourceType.Coal:
-                //        if (onCoal)
-                //        {
-                //            onCoal = false;
-                //            resource.HideCanvas();
-                //        }
-                //        break;
-                //    case ResourceType.Gold:
-                //        if (onGold)
-                //        {
-                //            onGold = false;
-                //            resource.HideCanvas();
-                //        }
-                //        break;
-                //    default:
-                //        break;
-                //}
-
                 if (currResource == resource)
                 {
                     resource.HideCanvas();
@@ -786,90 +873,10 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 if (currInteractable == interact)
                 {
-                    currInteractable.HideCanvas();
+                    currInteractable.Hide();
                     currInteractable = null;
                     onInteract = false;
                 }
-
-                //switch (interact.interactableType)
-                //{
-                //    case Interactable.InteractableType.Boulder:
-                //        if (characterType == CharacterType.Miner || characterType == CharacterType.All)
-                //        {
-                //            if (onBoulder)
-                //            {
-                //                onBoulder = false;
-                //                interact.HideCanvas();
-                //            }
-                //        }
-                //        break;
-                //    case Interactable.InteractableType.Rock:
-                //        if (characterType == CharacterType.Miner || characterType == CharacterType.All)
-                //        {
-                //            if (onRock)
-                //            {
-                //                onRock = false;
-                //                interact.HideCanvas();
-                //            }
-                //        }
-                //        break;
-                //    case Interactable.InteractableType.Tree:
-                //        if (characterType == CharacterType.Lumberjack || characterType == CharacterType.All)
-                //        {
-                //            if (onTree)
-                //            {
-                //                onTree = false;
-                //                interact.HideCanvas();
-                //            }
-                //        }
-                //        break;
-                //    case Interactable.InteractableType.Blockage:
-                //        if (characterType == CharacterType.Lumberjack || characterType == CharacterType.All)
-                //        {
-                //            if (onBlockage)
-                //            {
-                //                onBlockage = false;
-                //                interact.HideCanvas();
-                //            }
-                //        }
-                //        break;
-                //    case Interactable.InteractableType.Bush:
-                //        onBush = false;
-                //        interact.HideCanvas();
-                //        break;
-                //    case Interactable.InteractableType.Pond:
-                //        if (characterType == CharacterType.Hunter || characterType == CharacterType.All)
-                //        {
-                //            if (onPond)
-                //            {
-                //                onPond = false;
-                //                interact.HideCanvas();
-                //            }
-                //        }
-                //        break;
-                //    case Interactable.InteractableType.Quest:
-                //        if (characterType == CharacterType.Manager || characterType == CharacterType.All)
-                //        {
-                //            if (onQuest)
-                //            {
-                //                onQuest = false;
-                //                interact.HideCanvas();
-                //            }
-                //        }
-                //        break;
-                //    case Interactable.InteractableType.TrainDamage:
-                //        if (characterType == CharacterType.Miner || characterType == CharacterType.Lumberjack || characterType == CharacterType.All)
-                //        {
-                //            if (onTrainDamage)
-                //            {
-                //                onTrainDamage = false;
-                //                interact.HideCanvas();
-                //            }
-                //        }
-                //        break;
-                //    default:
-                //        break;
-                //}
             }
         }
     }
@@ -1075,6 +1082,17 @@ public class PlayerShipMovement : NetworkBehaviour
     private void InteractableHit()
     {
         currInteractable.Hit(transform.position.x > currInteractable.transform.position.x);
+        currInteractable.ShowCanvas(Inventory.Instance.HasItem(currInteractable.WhatType()));
+    }
+
+    private void InteractableAdd()
+    {
+        if (Inventory.HasItem(ResourceType.Berry) && currInteractable.CanAdd())
+        {
+            Inventory.UseItem(ResourceType.Berry);
+            currInteractable.Add();
+            currInteractable.ShowCanvas();
+        }
     }
 
     private void ResolveAll()
@@ -1085,6 +1103,32 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
+                ShowTrainControls();
+            }
+            else if (onLogs)
+            {
+                if (Inventory.HasItem(ResourceType.Log) && LogStack.Instance.CanAdd())
+                {
+                    Inventory.UseItem(ResourceType.Log);
+                    LogStack.Instance.Add();
+                    LogStack.Instance.Show(Inventory.Instance.HasItem(ResourceType.Log));
+                    IncreaseLogsControlsServerRpc();
+
+                    if (onFires)
+                    {
+                        FireControls.Instance.Show();
+                    }
+                }
+            }
+            else if (onFix)
+            {
+                if (Inventory.HasItem(ResourceType.Iron) && !FixControls.Instance.HasFullHealth())
+                {
+                    Inventory.UseItem(ResourceType.Iron);
+                    FixControls.Instance.TryFixTrain();
+                    FixControls.Instance.Show(Inventory.Instance.HasItem(ResourceType.Iron));
+                    FixControlsServerRpc();
+                }
             }
             if (onChest) //////////////////////////////////////////// Q Chest
             {
@@ -1092,7 +1136,12 @@ public class PlayerShipMovement : NetworkBehaviour
                 {
                     currChest.AddItem();
                     Inventory.UseItem(currChest.WhatType());
+                    currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                 }
+            }
+            else if (onInteract)
+            {
+                InteractableAdd();
             }
         }
         else if (Input.GetKeyDown(KeyCode.E))
@@ -1101,13 +1150,18 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Increase();
                 IncreaseTrainControlsServerRpc();
+                ShowTrainControls();
             }
             else if (onFires)
             {
                 FireControls.Instance.Increase();
                 IncreaseFireControlsServerRpc();
-            }////////////////////////////////////////////// E Chests
-            else if (onChest)
+                if (onLogs)
+                {
+                    LogStack.Instance.Show(Inventory.Instance.HasItem(ResourceType.Log));
+                }
+            }
+            else if (onChest)////////////////////////////////////////////// E Chests
             {
                 if (currChest.CanGet())
                 {
@@ -1115,6 +1169,7 @@ public class PlayerShipMovement : NetworkBehaviour
                     {
                         //Inventory.Instance.GetItem(currChest.WhatType());
                         currChest.GetItem(characterType);
+                        currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                     }
                 }
             }
@@ -1127,42 +1182,6 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 InteractableHit();
             }
-            //if (onRock)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onTree)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onBush)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onPond)
-            //{
-            //    InteractableHit();
-            //}//////////////////////////////////////////// E Resources
-            //else if (onFish)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onLog)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onStone)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onIron)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onBerry)
-            //{
-            //    PickupResource();
-            //}
         }
     }
     private void ResolveManager()
@@ -1173,6 +1192,17 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
+                ShowTrainControls();
+            }
+            else if (onLogs)
+            {
+                if (Inventory.HasItem(ResourceType.Log) && LogStack.Instance.CanAdd())
+                {
+                    Inventory.UseItem(ResourceType.Log);
+                    LogStack.Instance.Add();
+                    LogStack.Instance.Show(Inventory.Instance.HasItem(ResourceType.Log));
+                    IncreaseLogsControlsServerRpc();
+                }
             }
             if (onChest) //////////////////////////////////////////// Q Chest
             {
@@ -1180,7 +1210,12 @@ public class PlayerShipMovement : NetworkBehaviour
                 {
                     currChest.AddItem();
                     Inventory.UseItem(currChest.WhatType());
+                    currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                 }
+            }
+            else if (onInteract)
+            {
+                InteractableAdd();
             }
         }
         else if (Input.GetKeyDown(KeyCode.E))
@@ -1189,13 +1224,18 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Increase();
                 IncreaseTrainControlsServerRpc();
+                ShowTrainControls();
             }
             else if (onFires)
             {
                 FireControls.Instance.Increase();
                 IncreaseFireControlsServerRpc();
-            }////////////////////////////////////////////// E Chests
-            else if (onChest)
+                if (onLogs)
+                {
+                    LogStack.Instance.Show(Inventory.Instance.HasItem(ResourceType.Log));
+                }
+            }
+            else if (onChest)////////////////////////////////////////////// E Chests
             {
                 if (currChest.CanGet())
                 {
@@ -1203,6 +1243,7 @@ public class PlayerShipMovement : NetworkBehaviour
                     {
                         //Inventory.Instance.GetItem(currChest.WhatType());
                         currChest.GetItem(characterType);
+                        currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                     }
                 }
             }
@@ -1215,42 +1256,6 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 InteractableHit();
             }
-            //if (onRock)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onTree)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onBush)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onPond)
-            //{
-            //    InteractableHit();
-            //}//////////////////////////////////////////// E Resources
-            //else if (onFish)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onLog)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onStone)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onIron)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onBerry)
-            //{
-            //    PickupResource();
-            //}
         }
     }
     private void ResolveMiner()
@@ -1261,6 +1266,7 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
+                ShowTrainControls();
             }
             if (onChest) //////////////////////////////////////////// Q Chest
             {
@@ -1268,7 +1274,22 @@ public class PlayerShipMovement : NetworkBehaviour
                 {
                     currChest.AddItem();
                     Inventory.UseItem(currChest.WhatType());
+                    currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                 }
+            }
+            else if (onFix)
+            {
+                if (Inventory.HasItem(ResourceType.Iron) && !FixControls.Instance.HasFullHealth())
+                {
+                    Inventory.UseItem(ResourceType.Iron);
+                    FixControls.Instance.TryFixTrain();
+                    FixControls.Instance.Show(Inventory.Instance.HasItem(ResourceType.Iron));
+                    FixControlsServerRpc();
+                }
+            }
+            else if (onInteract)
+            {
+                InteractableAdd();
             }
         }
         else if (Input.GetKeyDown(KeyCode.E))
@@ -1277,13 +1298,18 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Increase();
                 IncreaseTrainControlsServerRpc();
+                ShowTrainControls();
             }
             else if (onFires)
             {
                 FireControls.Instance.Increase();
                 IncreaseFireControlsServerRpc();
-            }////////////////////////////////////////////// E Chests
-            else if (onChest)
+                if (onLogs)
+                {
+                    LogStack.Instance.Show(Inventory.Instance.HasItem(ResourceType.Log));
+                }
+            }
+            else if (onChest)////////////////////////////////////////////// E Chests
             {
                 if (currChest.CanGet())
                 {
@@ -1291,6 +1317,7 @@ public class PlayerShipMovement : NetworkBehaviour
                     {
                         //Inventory.Instance.GetItem(currChest.WhatType());
                         currChest.GetItem(characterType);
+                        currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                     }
                 }
             }
@@ -1303,42 +1330,6 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 InteractableHit();
             }
-            //if (onRock)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onTree)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onBush)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onPond)
-            //{
-            //    InteractableHit();
-            //}//////////////////////////////////////////// E Resources
-            //else if (onFish)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onLog)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onStone)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onIron)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onBerry)
-            //{
-            //    PickupResource();
-            //}
         }
     }
     private void ResolveLumber()
@@ -1349,6 +1340,17 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
+                ShowTrainControls();
+            }
+            else if (onLogs)
+            {
+                if (Inventory.HasItem(ResourceType.Log) && LogStack.Instance.CanAdd())
+                {
+                    Inventory.UseItem(ResourceType.Log);
+                    LogStack.Instance.Add();
+                    LogStack.Instance.Show(Inventory.Instance.HasItem(ResourceType.Log));
+                    IncreaseLogsControlsServerRpc();
+                }
             }
             if (onChest) //////////////////////////////////////////// Q Chest
             {
@@ -1356,7 +1358,12 @@ public class PlayerShipMovement : NetworkBehaviour
                 {
                     currChest.AddItem();
                     Inventory.UseItem(currChest.WhatType());
+                    currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                 }
+            }
+            else if (onInteract)
+            {
+                InteractableAdd();
             }
         }
         else if (Input.GetKeyDown(KeyCode.E))
@@ -1365,13 +1372,18 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Increase();
                 IncreaseTrainControlsServerRpc();
+                ShowTrainControls();
             }
             else if (onFires)
             {
                 FireControls.Instance.Increase();
                 IncreaseFireControlsServerRpc();
-            }////////////////////////////////////////////// E Chests
-            else if (onChest)
+                if (onLogs)
+                {
+                    LogStack.Instance.Show(Inventory.Instance.HasItem(ResourceType.Log));
+                }
+            }
+            else if (onChest)////////////////////////////////////////////// E Chests
             {
                 if (currChest.CanGet())
                 {
@@ -1379,6 +1391,7 @@ public class PlayerShipMovement : NetworkBehaviour
                     {
                         //Inventory.Instance.GetItem(currChest.WhatType());
                         currChest.GetItem(characterType);
+                        currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                     }
                 }
             }
@@ -1391,42 +1404,6 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 InteractableHit();
             }
-            //if (onRock)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onTree)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onBush)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onPond)
-            //{
-            //    InteractableHit();
-            //}//////////////////////////////////////////// E Resources
-            //else if (onFish)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onLog)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onStone)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onIron)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onBerry)
-            //{
-            //    PickupResource();
-            //}
         }
     }
     private void ResolveHunter()
@@ -1437,6 +1414,7 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Decrease();
                 DecreaseTrainControlsServerRpc();
+                ShowTrainControls();
             }
             if (onChest) //////////////////////////////////////////// Q Chest
             {
@@ -1444,7 +1422,12 @@ public class PlayerShipMovement : NetworkBehaviour
                 {
                     currChest.AddItem();
                     Inventory.UseItem(currChest.WhatType());
+                    currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                 }
+            }
+            else if (onInteract)
+            {
+                InteractableAdd();
             }
         }
         else if (Input.GetKeyDown(KeyCode.E))
@@ -1453,13 +1436,18 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 TrainControls.Instance.Increase();
                 IncreaseTrainControlsServerRpc();
+                ShowTrainControls();
             }
             else if (onFires)
             {
                 FireControls.Instance.Increase();
                 IncreaseFireControlsServerRpc();
-            }////////////////////////////////////////////// E Chests
-            else if (onChest)
+                if (onLogs)
+                {
+                    LogStack.Instance.Show(Inventory.Instance.HasItem(ResourceType.Log));
+                }
+            }
+            else if (onChest)////////////////////////////////////////////// E Chests
             {
                 if (currChest.CanGet())
                 {
@@ -1467,6 +1455,7 @@ public class PlayerShipMovement : NetworkBehaviour
                     {
                         //Inventory.Instance.GetItem(currChest.WhatType());
                         currChest.GetItem(characterType);
+                        currChest.ShowCanvas(Inventory.Instance.HasItem(currChest.WhatType()));
                     }
                 }
             }
@@ -1479,42 +1468,6 @@ public class PlayerShipMovement : NetworkBehaviour
             {
                 InteractableHit();
             }
-            //if (onRock)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onTree)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onBush)
-            //{
-            //    InteractableHit();
-            //}
-            //else if (onPond)
-            //{
-            //    InteractableHit();
-            //}//////////////////////////////////////////// E Resources
-            //else if (onFish)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onLog)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onStone)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onIron)
-            //{
-            //    PickupResource();
-            //}
-            //else if (onBerry)
-            //{
-            //    PickupResource();
-            //}
         }
     }
 
@@ -1538,6 +1491,20 @@ public class PlayerShipMovement : NetworkBehaviour
     //    }
     //    currInteractable.Hit();
     //}
+    [ServerRpc(RequireOwnership = true)]
+    private void FixControlsServerRpc()
+    {
+        FixControlsClientRpc();
+    }
+    [ClientRpc]
+    private void FixControlsClientRpc()
+    {
+        if (IsOwner || overwriteOwner)
+        {
+            return;
+        }
+        FixControls.Instance.TryFixTrain();
+    }
 
     [ServerRpc(RequireOwnership = true)]
     private void IncreaseFireControlsServerRpc()
@@ -1567,6 +1534,21 @@ public class PlayerShipMovement : NetworkBehaviour
             return;
         }
         TrainControls.Instance.Increase();
+    }
+
+    [ServerRpc(RequireOwnership = true)]
+    private void IncreaseLogsControlsServerRpc()
+    {
+        IncreaseLogsControlsClientRpc();
+    }
+    [ClientRpc]
+    private void IncreaseLogsControlsClientRpc()
+    {
+        if (IsOwner || overwriteOwner)
+        {
+            return;
+        }
+        LogStack.Instance.Add();
     }
 
     [ServerRpc(RequireOwnership = true)]

@@ -10,9 +10,8 @@ public class Resource : NetworkBehaviour
     [SerializeField]
     GameObject canvas;
 
-
     [SerializeField]
-    public ResourceType resourceType = ResourceType.Stone;
+    public ResourceType resourceType = ResourceType.None;
 
     private void Awake()
     {
