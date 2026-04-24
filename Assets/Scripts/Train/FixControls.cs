@@ -117,7 +117,7 @@ public class FixControls : MonoBehaviour
     public void Show(bool hasIron)
     {
         content.gameObject.SetActive(true);
-        content.alpha = hasIron ? 1f : 0.2f;
+        content.alpha = (hasIron && !HasFullHealth()) ? 1f : 0.2f;
     }
 
     public void Hide()
