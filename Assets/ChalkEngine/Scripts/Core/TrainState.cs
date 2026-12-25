@@ -57,10 +57,10 @@ namespace ChalkEngine.Core
 
         public void AddFuel(float amount) => Fuel = Math.Min(balance.fuelCapacity, Fuel + amount);
 
-        public bool Repair()
+        public bool Repair(int amount = 1)
         {
             if (Health >= MaxHealth) return false;
-            Health++;
+            Health = Math.Min(MaxHealth, Health + amount);
             return true;
         }
 

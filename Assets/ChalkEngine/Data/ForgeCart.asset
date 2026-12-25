@@ -29,16 +29,11 @@ MonoBehaviour:
   recipes:
   - inputs:
     - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
-      amount: 1
-    - resource: {fileID: 11400000, guid: 0732cd38d57d5c34881c9aa9ae79c3e8, type: 2}
-      amount: 1
-    output:
-      resource: {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
-      amount: 1
-  - inputs:
-    - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
       amount: 2
     output:
       resource: {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
       amount: 1
+  keepsOutput: 0
   extraStorage: 0
+  stores: []
+  displays: []

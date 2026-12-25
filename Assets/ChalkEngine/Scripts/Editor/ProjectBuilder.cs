@@ -29,7 +29,7 @@ namespace ChalkEngine.EditorTools
         private const int GroundLayer = 6, TrainLayer = 7, PickupLayer = 8, PlayerLayer = 9, SecretLayer = 10;
 
         // Heights of the two storeys, as drawn in Tools/ChalkArt/props.py.
-        private const float LowerFloor = 0.92f, UpperFloor = 3.02f, CartRoof = 3.2f;
+        private const float LowerFloor = RunSession.LowerDeck, UpperFloor = RunSession.UpperDeck, CartRoof = RunSession.CartRoof;
         private const float HalfPlayer = 0.75f;
         /// <summary>Things rest on the chalk line of the rail rather than on its middle.</summary>
         private const float LineThickness = 0.05f;
@@ -113,39 +113,38 @@ namespace ChalkEngine.EditorTools
         private sealed class GameData
         {
             public readonly ResourceDefinition Log, Stone, Iron, Gold, Berry, Meat, Roast;
-            public readonly ResourceDefinition Coal, Plank, Steel, Mushroom, Fruit, Stew;
+            public readonly ResourceDefinition Plank, Steel, Mushroom, Fruit, Stew;
             public readonly GameBalance Balance;
             public readonly JourneyDefinition Journey;
             public readonly CharacterClassDefinition[] Classes;
 
-            private const string ManagerText = "Trades well at stations and picks\nbushes clean. Fights with a cane.";
-            private const string MinerText = "Empties a rock with one swing.\nMines and repairs for free.";
+            private const string ManagerText = "Trades well at stations and picks\nbushes clean. Deals cost no energy.";
+            private const string MinerText = "Empties a rock with one swing.\nMends twice as fast, and for free.";
 
             private CreatureDefinition rabbit, bird, deer, wolf;
 
             public GameData()
             {
                 Log = Resource("Log", 2, r => r.fuelValue = 12f);
-                Stone = Resource("Stone", 2);
-                Iron = Resource("Iron", 4);
-                Gold = Resource("Gold", 0, r => r.maxStack = 99);
-                Coal = Resource("Coal", 4, r => r.fuelValue = 25f);
+                Stone = Resource("Stone", 2, r => r.maxStack = 10);
+                Iron = Resource("Iron", 4, r => r.maxStack = 10);
+                Gold = Resource("Gold", 0, r => r.maxStack = 0);
                 Plank = Resource("Plank", 3);
                 Steel = Resource("Steel", 9);
                 Berry = Food("Berry", "Berry", 2, 1);
                 Mushroom = Food("Mushroom", "Mushroom", 2, 1);
                 Fruit = Food("Fruit", "Cactus fruit", 2, 1);
-                Stew = Food("Stew", "Stew", 8, 5);
+                Stew = Food("Stew", "Stew", 8, 5, r => r.maxStack = 3);
                 Roast = Food("Roast", "Cooked meat", 5, 3);
                 Meat = Food("Meat", "Raw meat", 3, 2, r => r.cooksInto = Roast);
 
-                var tree = Node("Tree", "Tree", "chop", ActionKind.Chop, 1.45f, 4.6f, Berry, 0.15f, 1, new ResourceAmount(Log, 2));
+                var tree = Node("Tree", "Tree", "chop", ActionKind.Chop, 1.45f, 4.6f, null, 0f, 1, new ResourceAmount(Log, 2));
                 var rock = Rock("Rock", "Rock", Gold, 0.15f, 3, new ResourceAmount(Stone, 1), new ResourceAmount(Iron, 1));
                 var bush = Bush("Bush", "Bush", "pick berries", Berry);
 
                 Balance = Data<GameBalance>("GameBalance", b =>
                 {
-                    b.trainRepairCost = new[] { new ResourceAmount(Log, 1), new ResourceAmount(Iron, 1) };
+                    b.trainRepairCost = new[] { new ResourceAmount(Iron, 2) };
                     b.trackRepairCost = new[] { new ResourceAmount(Log, 1), new ResourceAmount(Stone, 1) };
                     Upgrades(b);
                 });
@@ -177,8 +176,12 @@ namespace ChalkEngine.EditorTools
                     {
                         c.seesAheadWhenDriving = true;
                         Promote(c);
-                    }),
-                    Class("Miner", MinerText, new Color(1f, 0.85f, 0.42f), c => c.takesAll = new[] { ActionKind.Mine },
+                    }, ActionKind.Trade),
+                    Class("Miner", MinerText, new Color(1f, 0.85f, 0.42f), c =>
+                        {
+                            c.takesAll = new[] { ActionKind.Mine };
+                            c.repairSpeed = 2f;
+                        },
                         ActionKind.Mine, ActionKind.RepairTrain, ActionKind.RepairTrack),
                     Class("Hunter", HunterText, new Color(0.62f, 0.92f, 0.66f),
                         c =>
@@ -191,7 +194,126 @@ namespace ChalkEngine.EditorTools
                 Journey = Data<JourneyDefinition>("Journey", j => Plan(j, forest, rock, bush));
                 if (!File.Exists(Root + "Data/GiantTree.asset")) AddSecretsAndJobs();
                 if (forest.backdrops.Length == 0) Rebalance();
+                if (!File.Exists(Root + "Data/MineralCart.asset")) SortTheGoods(tree, rock);
+                if (Journey.staple == null) SimplifyPrices();
             }
+
+            /// <summary>Runs once, on a project from before every shop had logs and the cowcatcher was mended with iron alone.</summary>
+            private void SimplifyPrices()
+            {
+                Journey.staple = Log;
+                Balance.trainRepairCost = new[] { new ResourceAmount(Iron, 2) };
+                EditorUtility.SetDirty(Journey);
+                EditorUtility.SetDirty(Balance);
+            }
+
+            /// <summary>
+            /// Runs once, on a project from before there was a storage cart for each kind of goods. Coal leaves the game with it;
+            /// its assets stay where they are, for the day it comes back.
+            /// </summary>
+            private void SortTheGoods(GatherNodeDefinition tree, GatherNodeDefinition rock)
+            {
+                Stone.maxStack = Iron.maxStack = 10;
+                Gold.maxStack = 0;
+                Stew.maxStack = 3;
+                var willow = AssetDatabase.LoadAssetAtPath<GatherNodeDefinition>(Root + "Data/Willow.asset");
+                foreach (var wood in new[] { tree, willow })
+                {
+                    wood.rareDrop = null;
+                    wood.rareChance = 0f;
+                    EditorUtility.SetDirty(wood);
+                }
+                foreach (var crew in Classes)
+                {
+                    if (crew.name == "Manager")
+                    {
+                        crew.specialties = crew.specialties.Union(new[] { ActionKind.Trade }).ToArray();
+                        crew.description = ManagerText;
+                    }
+                    if (crew.name == "Miner")
+                    {
+                        crew.repairSpeed = 2f;
+                        crew.description = MinerText;
+                    }
+                    EditorUtility.SetDirty(crew);
+                }
+
+                var carts = Journey.carts.ToDictionary(cart => cart.name);
+                Journey.carts = new[] { LogCart(), MineralCart(), FoodCart(), carts["KitchenCart"], carts["WorkshopCart"], carts["ForgeCart"] };
+                KeepPlanks(carts["WorkshopCart"]);
+                carts["ForgeCart"].recipes = new[] { Makes(Steel, 1, new ResourceAmount(Iron, 2)) };
+                foreach (var cart in Journey.carts) EditorUtility.SetDirty(cart);
+                AssetDatabase.DeleteAsset(Root + "Data/StorageCart.asset");
+
+                foreach (var shop in Journey.shops) shop.goods = shop.goods.Where(good => good.name != "Coal").ToArray();
+                foreach (var biome in Journey.biomes)
+                {
+                    // Rock takes the place of the seams, so that there are as many trees as before.
+                    for (int i = 0; i < biome.nodes.Length; i++)
+                        if (biome.nodes[i].node.name == "CoalSeam") biome.nodes[i].node = rock;
+                    if (biome.name == "RockyMountains") biome.arrival = RockyText;
+                    if (biome.name == "IceMountains") biome.arrival = IceText;
+                    EditorUtility.SetDirty(biome);
+                    if (biome.secret == null) continue;
+                    foreach (var chest in biome.secret.chests)
+                        for (int i = 0; i < chest.extras.Length; i++)
+                            if (chest.extras[i].resource.name == "Coal") chest.extras[i].resource = Stone;
+                    EditorUtility.SetDirty(biome.secret);
+                }
+                foreach (var changed in new Object[] { Stone, Iron, Gold, Stew, Journey }) EditorUtility.SetDirty(changed);
+            }
+
+            private const string RockyText = "iron in every vein, but loose track", IceText = "frozen rocks, and hungry wolves";
+
+            private CartDefinition LogCart() => Storage("LogCart", "Log cart", "stores logs and planks", c =>
+            {
+                c.stores = new[] { Log, Plank };
+                c.displays = new[]
+                {
+                    // A pile six logs wide, and planks behind the post.
+                    Shows(Log, 1, 1f, ChalkArt.Frames("LogEnd"), Enumerable.Range(0, 5).SelectMany(row => Enumerable.Range(0, 6 - row)
+                        .Select(i => new Vector2(0.46f + 0.2f * row + 0.4f * i, LowerFloor + 0.2f + row * 0.345f))).ToArray()),
+                    Shows(Plank, 4, 1f, ChalkArt.Frames("LeaningPlank"), Row(5, 2.98f, 0.26f, LowerFloor))
+                };
+            }, new ResourceAmount(Log, 3));
+
+            private CartDefinition MineralCart() => Storage("MineralCart", "Mineral cart", "stores stone, iron, gold and steel", c =>
+            {
+                c.stores = new[] { Stone, Iron, Gold, Steel };
+                c.displays = c.stores.Select((resource, i) => Shows(resource, 4, 0.62f, new[] { resource.icon },
+                    Row(3, 0.33f + i * 1.115f, 0.33f, LowerFloor + 0.22f).Concat(Row(2, 0.5f + i * 1.115f, 0.33f, LowerFloor + 0.5f)).ToArray())).ToArray();
+            }, new ResourceAmount(Log, 2), new ResourceAmount(Stone, 2));
+
+            private CartDefinition FoodCart() => Storage("FoodCart", "Food cart", "stores everything to eat", c =>
+            {
+                c.stores = new[] { Berry, Mushroom, Fruit, Meat, Roast, Stew };
+                c.displays = c.stores.Select((resource, i) => Shows(resource, 7, 0.68f, new[] { resource.icon },
+                    Row(3, 0.45f + i % 3 * 1.487f, 0.41f, LowerFloor + (i < 3 ? 1.14f : 0.24f)))).ToArray();
+            }, new ResourceAmount(Log, 3));
+
+            private static CartDefinition Storage(string asset, string name, string description, Action<CartDefinition> setup,
+                params ResourceAmount[] materials) => Cart(asset, name, description, 8, materials, c =>
+            {
+                c.hasRoof = false;
+                c.workplace = name.ToLowerInvariant();
+                c.workplaceX = 2.4f;
+                c.motion = CharacterMotion.Gather;
+                c.extraStorage = 20;
+                setup(c);
+            });
+
+            /// <summary>Planks lean against the wall of the workshop until somebody needs them.</summary>
+            private void KeepPlanks(CartDefinition workshop)
+            {
+                workshop.keepsOutput = true;
+                workshop.displays = new[] { Shows(Plank, 1, 1f, ChalkArt.Frames("LeaningPlank"), Row(10, 0.3f, 0.19f, LowerFloor)) };
+            }
+
+            private static GoodsDisplay Shows(ResourceDefinition resource, int each, float scale, Sprite[] sprites, Vector2[] spots) =>
+                new GoodsDisplay { resource = resource, each = each, scale = scale, sprites = sprites, spots = spots };
+
+            private static Vector2[] Row(int count, float x, float step, float y) =>
+                Enumerable.Range(0, count).Select(i => new Vector2(x + i * step, y)).ToArray();
 
             /// <summary>
             /// Runs once, on a project from before the layered backdrops: everybody needs a set number of hits, whatever
@@ -295,7 +417,7 @@ namespace ChalkEngine.EditorTools
                     };
                     s.chests = new[]
                     {
-                        Chest(-3.8f, -4.2f, 4, 7, new ResourceAmount(Coal, 2)),
+                        Chest(-3.8f, -4.2f, 4, 7, new ResourceAmount(Stone, 2)),
                         Chest(0.6f, -7.4f, 5, 9, new ResourceAmount(Iron, 2)),
                         new SecretDefinition.Chest { x = -4.3f, y = -7.4f, relic = true, extras = Array.Empty<ResourceAmount>() }
                     };
@@ -363,6 +485,7 @@ namespace ChalkEngine.EditorTools
 
             private static void Promote(CharacterClassDefinition manager)
             {
+                manager.specialties = manager.specialties.Union(new[] { ActionKind.Trade }).ToArray();
                 manager.takesAll = new[] { ActionKind.Forage };
                 manager.haggles = true;
                 manager.attackMotion = CharacterMotion.Cane;
@@ -406,13 +529,11 @@ namespace ChalkEngine.EditorTools
             {
                 var stone = new ResourceAmount(Stone, 1);
                 var iron = new ResourceAmount(Iron, 1);
-                var coal = new ResourceAmount(Coal, 1);
                 var sandstone = Rock("Sandstone", "Sandstone", Gold, 0.35f, 3, stone, iron);
                 var vein = Rock("IronVein", "Iron vein", Gold, 0.15f, 3, stone, new ResourceAmount(Iron, 2));
-                var seam = Rock("CoalSeam", "Coal seam", null, 0f, 1, stone, coal);
                 var frozen = Rock("IceRock", "Frozen rock", Gold, 0.15f, 3, stone, iron);
                 var deadTree = Node("DeadTree", "Dead tree", "chop", ActionKind.Chop, 1.4f, 3.4f, null, 0f, 1, new ResourceAmount(Log, 1));
-                var willow = Node("Willow", "Willow", "chop", ActionKind.Chop, 1.45f, 4.5f, Mushroom, 0.25f, 1, new ResourceAmount(Log, 2));
+                var willow = Node("Willow", "Willow", "chop", ActionKind.Chop, 1.45f, 4.5f, null, 0f, 1, new ResourceAmount(Log, 2));
                 var pine = Node("Pine", "Pine", "chop", ActionKind.Chop, 1.45f, 4.6f, null, 0f, 1, new ResourceAmount(Log, 2));
                 var snowPine = Node("SnowPine", "Snowy pine", "chop", ActionKind.Chop, 1.45f, 4.6f, null, 0f, 1, new ResourceAmount(Log, 2));
                 var cactus = Bush("Cactus", "Cactus", "pick fruit", Fruit);
@@ -427,30 +548,24 @@ namespace ChalkEngine.EditorTools
                     Biome("Swamp", 4, 0.5f, "mushrooms, and tracks that rot away",
                         new[] { Spawn(willow, 3.5f, 1), Spawn(rock, 1.5f, 0), Spawn(mushrooms, 3f, 1) },
                         Lives(bird, 0.4f, 2, 0), Lives(deer, 0.2f, 1, 0), Lives(wolf, 0.3f, 1, 0)),
-                    Biome("RockyMountains", 6, 0.45f, "iron and coal, but loose track",
-                        new[] { Spawn(pine, 2f, 1), Spawn(vein, 3f, 1), Spawn(seam, 2.5f, 0), Spawn(bush, 1f, 1) },
+                    Biome("RockyMountains", 6, 0.45f, RockyText,
+                        new[] { Spawn(pine, 2f, 1), Spawn(vein, 3f, 1), Spawn(rock, 2.5f, 0), Spawn(bush, 1f, 1) },
                         Lives(rabbit, 0.25f, 1, 0), Lives(bird, 0.25f, 1, 0), Lives(deer, 0.15f, 1, 0), Lives(wolf, 0.35f, 1, 0)),
-                    Biome("IceMountains", 8, 0.4f, "coal for the fire, and hungry wolves",
-                        new[] { Spawn(snowPine, 2.5f, 1), Spawn(frozen, 2f, 0), Spawn(seam, 2.5f, 0), Spawn(bush, 0.7f, 1) },
+                    Biome("IceMountains", 8, 0.4f, IceText,
+                        new[] { Spawn(snowPine, 2.5f, 1), Spawn(frozen, 2f, 0), Spawn(rock, 2.5f, 0), Spawn(bush, 0.7f, 1) },
                         Lives(rabbit, 0.25f, 1, 0), Lives(deer, 0.3f, 1, 0), Lives(wolf, 0.4f, 1, 0))
                 };
                 journey.currency = Gold;
+                journey.staple = Log;
                 journey.shops = new[]
                 {
-                    Shop("Lumber yard", Log, Plank, Coal), Shop("Quarry", Stone, Iron, Coal),
+                    Shop("Lumber yard", Log, Plank), Shop("Quarry", Stone, Iron),
                     Shop("Food stall", Berry, Mushroom, Fruit, Roast, Stew), Shop("Smithy", Iron, Steel, Stone)
                 };
                 journey.carts = new[]
                 {
-                    Cart("StorageCart", "Storage cart", "room for everything", 10, new ResourceAmount(Log, 4), c =>
-                    {
-                        c.hasRoof = false;
-                        c.workplace = "storage";
-                        c.workplaceX = 2.4f;
-                        c.motion = CharacterMotion.Gather;
-                        c.extraStorage = 20;
-                    }),
-                    Cart("KitchenCart", "Kitchen cart", "cooks filling stews", 18, new ResourceAmount(Iron, 2), c =>
+                    LogCart(), MineralCart(), FoodCart(),
+                    Cart("KitchenCart", "Kitchen cart", "cooks filling stews", 18, new[] { new ResourceAmount(Iron, 2) }, c =>
                     {
                         c.workplace = "stove";
                         c.verb = "cook stew";
@@ -463,20 +578,21 @@ namespace ChalkEngine.EditorTools
                             Makes(Stew, 1, new ResourceAmount(Meat, 1), new ResourceAmount(Fruit, 1))
                         };
                     }),
-                    Cart("WorkshopCart", "Workshop cart", "saws logs into planks", 18, new ResourceAmount(Iron, 2), c =>
+                    Cart("WorkshopCart", "Workshop cart", "saws logs into planks", 18, new[] { new ResourceAmount(Iron, 2) }, c =>
                     {
                         c.workplace = "saw";
                         c.verb = "saw planks";
                         c.action = ActionKind.Chop;
                         c.recipes = new[] { Makes(Plank, 2, new ResourceAmount(Log, 1)) };
+                        KeepPlanks(c);
                     }),
-                    Cart("ForgeCart", "Forge cart", "turns iron into steel", 24, new ResourceAmount(Stone, 4), c =>
+                    Cart("ForgeCart", "Forge cart", "turns iron into steel", 24, new[] { new ResourceAmount(Stone, 4) }, c =>
                     {
                         c.workplace = "anvil";
                         c.workplaceX = 2.2f;
                         c.verb = "forge steel";
                         c.action = ActionKind.Mine;
-                        c.recipes = new[] { Makes(Steel, 1, iron, coal), Makes(Steel, 1, new ResourceAmount(Iron, 2)) };
+                        c.recipes = new[] { Makes(Steel, 1, new ResourceAmount(Iron, 2)) };
                     })
                 };
             }
@@ -487,14 +603,14 @@ namespace ChalkEngine.EditorTools
             private static JourneyDefinition.Shop Shop(string name, params ResourceDefinition[] goods) =>
                 new JourneyDefinition.Shop { displayName = name, goods = goods };
 
-            private static CartDefinition Cart(string asset, string name, string description, int gold, ResourceAmount material,
+            private static CartDefinition Cart(string asset, string name, string description, int gold, ResourceAmount[] materials,
                 Action<CartDefinition> setup) => Data<CartDefinition>(asset, c =>
             {
                 c.displayName = name;
                 c.description = description;
                 c.sprite = ChalkArt.Get(asset);
                 c.gold = gold;
-                c.materials = new[] { material };
+                c.materials = materials;
                 setup(c);
             });
 
@@ -927,7 +1043,7 @@ namespace ChalkEngine.EditorTools
             const float length = 4.8f;
             var root = new GameObject("Cart");
             var t = root.transform;
-            var art = Sprite("Art", t, ChalkArt.Get("StorageCart"), 20);
+            var art = Sprite("Art", t, ChalkArt.Get("LogCart"), 20);
             var wheels = new Object[]
             {
                 Sprite("Wheel", t, ChalkArt.Get("Wheel"), 17, 1f, 0.55f).transform,
@@ -986,6 +1102,9 @@ namespace ChalkEngine.EditorTools
                     Sprite("Picture", stand.transform, ChalkArt.Get("Log"), 9, 0f, pictureY + LineThickness - HalfPlayer);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             SetReach(stand, 1.1f, promptHeight);
+            // On the front of the barrel, and between the legs of the easel.
+            if (kind == StationStand.Kind.Goods || kind == StationStand.Kind.Cart)
+                HudBuilder.PriceTag(stand, font, (kind == StationStand.Kind.Goods ? 0.44f : 0.32f) - HalfPlayer);
             return stand;
         }
 
@@ -1162,7 +1281,7 @@ namespace ChalkEngine.EditorTools
             HudBuilder.Build(run, coop, camera, font, data.Classes,
                 new Object[] { data.Log }, new Object[] { data.Stone }, new Object[] { data.Iron },
                 new Object[] { data.Berry, data.Mushroom, data.Fruit }, new Object[] { data.Meat, data.Roast, data.Stew },
-                new Object[] { data.Gold }, new Object[] { data.Plank }, new Object[] { data.Steel }, new Object[] { data.Coal });
+                new Object[] { data.Gold }, new Object[] { data.Plank }, new Object[] { data.Steel });
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             EditorSceneManager.SaveScene(scene, ScenePath);
         }

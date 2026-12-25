@@ -51,4 +51,7 @@ MonoBehaviour:
     output:
       resource: {fileID: 11400000, guid: 84068c82d9b374a4b88af0ce56a9d62c, type: 2}
       amount: 1
+  keepsOutput: 0
   extraStorage: 0
+  stores: []
+  displays: []

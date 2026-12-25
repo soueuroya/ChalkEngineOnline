@@ -781,18 +781,6 @@
    "tiled": false
   },
   {
-   "name": "StorageCart",
-   "width": 780,
-   "height": 592,
-   "columns": 1,
-   "count": 1,
-   "pixelsPerUnit": 150,
-   "pivotX": 0.038461538461538464,
-   "pivotY": -0.0633445945945946,
-   "border": 0,
-   "tiled": false
-  },
-  {
    "name": "Coal",
    "width": 192,
    "height": 192,
@@ -1139,6 +1127,78 @@
    "pivotY": 0.0,
    "border": 0,
    "tiled": true
+  },
+  {
+   "name": "LogCart",
+   "width": 780,
+   "height": 592,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.038461538461538464,
+   "pivotY": -0.0633445945945946,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "MineralCart",
+   "width": 780,
+   "height": 592,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.038461538461538464,
+   "pivotY": -0.0633445945945946,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "FoodCart",
+   "width": 780,
+   "height": 592,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.038461538461538464,
+   "pivotY": -0.0633445945945946,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "LeaningPlank",
+   "width": 60,
+   "height": 264,
+   "columns": 3,
+   "count": 3,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.1,
+   "pivotY": 0.017045454545454544,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "Marker",
+   "width": 180,
+   "height": 180,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "Pointer",
+   "width": 72,
+   "height": 72,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "tiled": false
   }
  ],
  "clips": [

@@ -192,11 +192,14 @@ namespace ChalkEngine.Tests
         }
 
         [Test]
-        public void NodesBehindTheTrainCannotBeGathered()
+        public void OnlyTheEngineIsInTheWay()
         {
+            session = new RunSession(balance, Load<JourneyDefinition>("Journey"), 1234);
             var player = session.AddPlayer(miner);
-            var covered = new NodeState(new NodePlacement(0, tree, (session.Train.RearX + session.Train.FrontX) * 0.5f));
-            var behind = new NodeState(new NodePlacement(1, tree, session.Train.RearX - 1f));
+            session.ApplyCart(0);
+            Assert.Less(session.Train.RearX, session.Train.EngineRearX - 4f);
+            var covered = new NodeState(new NodePlacement(0, tree, (session.Train.EngineRearX + session.Train.FrontX) * 0.5f));
+            var behind = new NodeState(new NodePlacement(1, tree, session.Train.EngineRearX - 2f));
             Assert.IsFalse(session.TryGather(player, covered).Success);
             Assert.IsTrue(session.TryGather(player, behind).Success);
             Assert.IsTrue(session.TryGather(player, Node(tree)).Success);
@@ -277,6 +280,71 @@ namespace ChalkEngine.Tests
         }
 
         [Test]
+        public void StacksJoinWheneverThatFreesASlot()
+        {
+            var player = session.AddPlayer(miner);
+            var bag = player.Inventory;
+            int Slots() => Enumerable.Range(0, bag.SlotCount).Count(i => !bag[i].IsEmpty);
+            // As reported: a stack of 5 and one of 1. Eating from the first leaves one stack of 5, in the same slot.
+            bag.Add(stone, 1);
+            bag.Add(berry, 6);
+            player.SpendEnergy(3);
+            Assert.AreEqual((5, 1), (bag[1].Amount, bag[2].Amount));
+            Assert.IsTrue(session.TryEat(player, 1).Success);
+            Assert.AreEqual((5, true, 1), (bag[1].Amount, bag[2].IsEmpty, bag[0].Amount));
+
+            // Eating from the small one pulls the others to it. Nothing moves when no slot comes free.
+            bag.Clear();
+            bag.Add(berry, 7);
+            bag.RemoveAt(1, 1);
+            Assert.AreEqual((5, 1), (bag[0].Amount, bag[1].Amount));
+            bag.RemoveAt(0, 1);
+            Assert.AreEqual((5, 1), (bag[0].Amount, Slots()));
+            bag.Clear();
+            bag.Add(berry, 15);
+            bag.RemoveAt(0, 2);
+            bag.RemoveAt(1, 2);
+            Assert.AreEqual((3, 3, 5), (bag[0].Amount, bag[1].Amount, bag[2].Amount));
+            bag.RemoveAt(1, 1);
+            Assert.AreEqual((10, 2), (bag.Count(berry), Slots()));
+            Assert.AreEqual(5, bag[1].Amount, "The one that was used stays");
+            bag.Remove(berry, 6);
+            Assert.AreEqual((4, 1), (bag.Count(berry), Slots()));
+        }
+
+        [Test]
+        public void WhatIsPutDownOnTheTrainStaysOnIt()
+        {
+            var player = session.AddPlayer(miner);
+            player.Inventory.Add(stone, 3);
+            player.Inventory.Add(iron, 2);
+            var drop = new RunCommand(CommandKind.Drop, 0, session.Train.EngineRearX + 4f, 3.8f);
+            player.MoveTo(session.Train.EngineRearX + 4f, 3.8f, true);
+            session.Tick(Step);
+            Assert.IsTrue(session.Execute(player, drop).Success);
+            var pile = session.Items.Single();
+            Assert.AreEqual((true, true, 3, RunSession.UpperDeck), (pile.Aboard, pile.Dropped, pile.Amount, pile.Y));
+            Assert.AreEqual(0, session.Available(player, stone), "It has to be picked up before it can be used");
+
+            // The same goods make one pile, and it rides along.
+            player.Inventory.Add(stone, 2);
+            Assert.IsTrue(session.Execute(player, drop).Success);
+            Assert.AreEqual((1, 5), (session.Items.Count, pile.Amount));
+            session.Train.AddFuel(20f);
+            session.Train.SetNotch(1);
+            Run(5f);
+            Assert.Greater(session.Train.FrontX, 4f);
+            Assert.AreEqual(session.Train.EngineRearX + 4f, session.PositionOf(pile), 0.01f);
+            Assert.IsTrue(session.Execute(player, new RunCommand(CommandKind.PickUp, pile.Id)).Success);
+            Assert.AreEqual((5, 0), (player.Inventory.Count(stone), session.Items.Count));
+
+            player.MoveTo(session.Train.FrontX + 5f, 0.8f, false);
+            session.Tick(Step);
+            Assert.IsTrue(session.Execute(player, new RunCommand(CommandKind.Drop, 0, session.Train.FrontX + 5f, 0.8f)).Success);
+            Assert.IsFalse(session.Items.Single().Aboard);
+        }
+
+        [Test]
         public void TrainMovesOnlyWithFuelAndStopsWhenEmpty()
         {
             var player = session.AddPlayer(lumberjack);
@@ -298,11 +366,11 @@ namespace ChalkEngine.Tests
         {
             var player = session.AddPlayer(miner);
             Assert.IsFalse(session.TryRepairTrain(player).Success);
-            player.Inventory.Add(log, 1);
+            player.Inventory.Add(iron, 1);
+            Assert.AreEqual("Needs 2 Iron", session.TryRepairTrain(player).Message);
             session.Storage.Add(iron, 1);
             Assert.IsTrue(session.TryRepairTrain(player).Success);
             Assert.AreEqual(2, session.Train.Health);
-            Assert.AreEqual(0, session.Available(player, log));
             Assert.AreEqual(0, session.Available(player, iron));
             Assert.AreEqual(5, player.Energy);
         }
@@ -428,10 +496,10 @@ namespace ChalkEngine.Tests
         }
 
         [Test]
-        public void StartingAreaCoversFullRepairAndFuel()
+        public void StartingAreaCoversARepairAndFuel()
         {
             var plan = new WorldGenerator(forest, 7).Generate(0);
-            Assert.GreaterOrEqual(plan.Nodes.Count(n => n.Definition == rock), balance.trainMaxHealth - balance.trainStartHealth);
+            Assert.GreaterOrEqual(plan.Nodes.Count(n => n.Definition == rock), balance.trainRepairCost.Single().amount);
             Assert.GreaterOrEqual(plan.Nodes.Count(n => n.Definition == tree), 3);
             Assert.GreaterOrEqual(plan.Nodes.Count(n => n.Definition == bush), 1);
         }

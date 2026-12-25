@@ -190,7 +190,7 @@ namespace ChalkEngine.Tests
         }
 
         [Test]
-        public void JumpingOrBoardingSavesYouFromAWolf()
+        public void JumpingSavesYouFromAWolf()
         {
             var wolf = Place(Wolf, 9f);
             var player = Stand(miner, 6f);
@@ -198,10 +198,82 @@ namespace ChalkEngine.Tests
             player.MoveTo(6f, Ground + 1.5f, false);
             Run(1f, () => wolf.Mood == CreatureMood.Rest);
             Assert.AreEqual(player.MaxHealth, player.Health, "Jumped over it");
-            player.MoveTo(6f, Aboard, true);
-            Run(20f);
-            Assert.AreEqual(player.MaxHealth, player.Health, "It cannot climb");
-            Assert.That(wolf.Mood, Is.EqualTo(CreatureMood.Calm).Or.EqualTo(CreatureMood.Stroll));
+        }
+
+        [Test]
+        public void WolvesFollowOnToTheTrainAndDownAgain()
+        {
+            float x = session.Train.EngineRearX + 3f, lower = RunSession.LowerDeck + 0.75f, upper = RunSession.UpperDeck + 0.75f;
+            var player = Stand(miner, x, lower, true);
+            var wolf = Place(Wolf, x + 8f);
+            Run(10f, () => wolf.Deck == 1);
+            Assert.AreEqual(1, wolf.Deck, "Jumps aboard");
+            Assert.AreEqual(RunSession.LowerDeck, wolf.Y, 0.01f);
+            Assert.AreEqual(player.MaxHealth, player.Health, "The jump itself does not bite");
+            Run(6f, () => player.Health < player.MaxHealth);
+            Assert.AreEqual(player.MaxHealth - 1, player.Health);
+
+            player.MoveTo(x, upper, true);
+            Run(8f, () => wolf.Deck == 2);
+            Assert.AreEqual(RunSession.UpperDeck, wolf.Y, 0.01f, "Up to the cab");
+            int health = player.Health;
+            Run(6f, () => player.Health < health);
+            Assert.AreEqual(health - 1, player.Health);
+
+            player.MoveTo(x + 9f, Ground, false);
+            Run(8f, () => wolf.Deck == 0 && wolf.Mood != CreatureMood.Leap);
+            Assert.AreEqual((0, 0f), (wolf.Deck, wolf.Y), "And after them when they leave");
+        }
+
+        [Test]
+        public void AWolfAboardRidesAlongAndLeavesItsMeat()
+        {
+            float x = session.Train.EngineRearX + 3f;
+            var player = Stand(manager, x, RunSession.LowerDeck + 0.75f, true);
+            var wolf = Place(Wolf, x + 5f);
+            Run(10f, () => wolf.Deck == 1 && wolf.Mood == CreatureMood.Crouch);
+            Assert.AreEqual(CreatureMood.Crouch, wolf.Mood);
+            session.Train.Repair();
+            session.Train.AddFuel(60f);
+            session.Train.SetNotch(2);
+            float before = session.Train.FrontX;
+            for (int i = 0; i < 400; i++)
+            {
+                session.Tick(Step);
+                player.MoveTo(session.Train.EngineRearX + 3f, RunSession.LowerDeck + 0.75f, true);
+                Assert.That(wolf.X, Is.InRange(session.Train.RearX, session.Train.FrontX));
+            }
+            Assert.Greater(session.Train.FrontX, before + 3f);
+            Assert.AreEqual(1, wolf.Deck);
+            int items = session.Items.Count;
+            session.Hurt(wolf, 99, 0f);
+            Assert.AreEqual((items, true), (session.Items.Count, player.Inventory.Count(meat) > 0), "Straight into the bag");
+        }
+
+        [Test]
+        public void ACopySeesAWolfComeAboard()
+        {
+            session.Train.Repair();
+            session.Train.AddFuel(60f);
+            session.Train.SetNotch(1);
+            var guest = RunSession.Follow(balance, forest, 1234, session.Capture());
+            foreach (int id in session.GoneCreatures) guest.ApplyCreatureGone(id);
+            session.CreatureChanged += c => guest.ApplyCreature(c.Capture());
+            session.CreatureHurt += c => guest.ApplyCreature(c.Capture());
+            var player = Stand(miner, session.Train.EngineRearX + 3f, RunSession.LowerDeck + 0.75f, true);
+            var wolf = Place(Wolf, player.X + 6f);
+            bool boarded = false;
+            for (float t = 0; t < 14f; t += Step)
+            {
+                session.Tick(Step);
+                guest.Apply(session.Capture());
+                guest.Tick(Step);
+                player.MoveTo(session.Train.EngineRearX + 3f, RunSession.LowerDeck + 0.75f, true);
+                boarded |= wolf.Deck == 1;
+                Assert.AreEqual(wolf.X, guest.FindCreature(wolf.Id).X, 0.5f, wolf.Mood.ToString());
+                Assert.AreEqual(wolf.Y, guest.FindCreature(wolf.Id).Y, 0.3f, wolf.Mood.ToString());
+            }
+            Assert.IsTrue(boarded);
         }
 
         [Test]

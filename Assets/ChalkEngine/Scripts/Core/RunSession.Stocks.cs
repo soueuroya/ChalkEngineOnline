@@ -18,15 +18,12 @@ namespace ChalkEngine.Core
         /// <summary>What lies in this cart: goods in a storage cart, or what is waiting to be worked on in any other.</summary>
         public TrainStorage StockOf(CartDefinition cart) => StockAt(StockIndex(cart));
 
-        /// <summary>The cart that holds anything, or null if the train has none.</summary>
-        public CartDefinition StorageCart
+        /// <summary>The cart of the train that is meant for this, or null.</summary>
+        public CartDefinition StorageFor(ResourceDefinition resource)
         {
-            get
-            {
-                foreach (var cart in Train.Carts)
-                    if (cart.extraStorage > 0) return cart;
-                return null;
-            }
+            foreach (var cart in Train.Carts)
+                if (cart.Stores(resource)) return cart;
+            return null;
         }
 
         /// <summary>Everything of it that is free to use. What waits in a kitchen, workshop or forge is meant for there.</summary>
@@ -34,16 +31,25 @@ namespace ChalkEngine.Core
         {
             int total = Storage.Count(resource);
             foreach (var cart in Train.Carts)
-                if (cart.extraStorage > 0) total += StockOf(cart).Count(resource);
+                if (cart.Offers(resource)) total += StockOf(cart).Count(resource);
             return total;
         }
 
-        /// <summary>The engine and a storage cart take anything; the others only what they can work with.</summary>
+        /// <summary>The engine takes anything, a storage cart its own kind of goods, and the others only what they can work with.</summary>
         public bool Accepts(int stock, ResourceDefinition resource)
         {
             if (stock == 0) return true;
             var cart = CartKind(stock - 1);
-            return cart != null && Train.HasCart(cart) && (cart.extraStorage > 0 || cart.Uses(resource));
+            return cart != null && Train.HasCart(cart) && (cart.Stores(resource) || cart.Uses(resource));
+        }
+
+        /// <summary>How much somebody can put into a store: what they carry of it, or else, for work to be done,
+        /// one at a time out of the stores of the train.</summary>
+        private int Supply(PlayerState player, ResourceDefinition resource, int stock)
+        {
+            int carried = player.Inventory.Count(resource);
+            if (carried > 0 || player.IsOnTheirOwn || CartKind(stock - 1) is not { IsStorage: false }) return carried;
+            return Math.Min(1, Stored(resource));
         }
 
         private TrainStorage[] NewStocks()
@@ -51,14 +57,14 @@ namespace ChalkEngine.Core
             var result = new TrainStorage[journey.carts.Length + 1];
             result[0] = Storage;
             for (int i = 0; i < journey.carts.Length; i++)
-                result[i + 1] = new TrainStorage(journey.carts[i].extraStorage > 0 ? journey.carts[i].extraStorage : Balance.cartStock);
+                result[i + 1] = new TrainStorage(journey.carts[i].IsStorage ? journey.carts[i].extraStorage : Balance.cartStock);
             return result;
         }
 
         /// <summary>Puts something on the train wherever there is room. Returns how much of it fitted.</summary>
         private int Stow(ResourceDefinition resource, int amount)
         {
-            var cart = StorageCart;
+            var cart = StorageFor(resource);
             int stowed = cart != null && !resource.IsFuel ? StockOf(cart).Add(resource, amount) : 0;
             stowed += Storage.Add(resource, amount - stowed);
             if (cart != null) stowed += StockOf(cart).Add(resource, amount - stowed);
@@ -68,9 +74,9 @@ namespace ChalkEngine.Core
         /// <summary>The engine only shows logs, so the rest moves to where it can be taken out again.</summary>
         private void MoveInto(CartDefinition cart)
         {
-            if (IsReplica || cart.extraStorage <= 0) return;
+            if (IsReplica) return;
             foreach (var resource in resources)
-                if (!resource.IsFuel) Storage.Remove(resource, StockOf(cart).Add(resource, Storage.Count(resource)));
+                if (cart.Stores(resource) && !resource.IsFuel) Storage.Remove(resource, StockOf(cart).Add(resource, Storage.Count(resource)));
         }
     }
 }

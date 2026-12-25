@@ -18,6 +18,9 @@ namespace ChalkEngine.Core
         [Tooltip("Every run starts in the first one, which also sets the segment size for the whole run.")]
         public BiomeDefinition[] biomes = Array.Empty<BiomeDefinition>();
 
+        [Tooltip("The share of rocks, bushes and animals that is really there. Trees and the very first segment are left alone.")]
+        [Range(0, 1)] public float abundance = 0.85f;
+
         [Header("Stretches, counted in segments. The last segment of each is a station")]
         [Min(2)] public int firstStretch = 7;
         [Min(2)] public int minStretch = 6;
@@ -27,6 +30,8 @@ namespace ChalkEngine.Core
         public ResourceDefinition currency;
         public Shop[] shops = Array.Empty<Shop>();
         [Range(1, 3)] public int goodsPerShop = 3;
+        [Tooltip("Every shop has this, whatever else it sells.")]
+        public ResourceDefinition staple;
         public CartDefinition[] carts = Array.Empty<CartDefinition>();
         [Range(1, 2)] public int cartsPerStation = 2;
 
@@ -40,13 +45,18 @@ namespace ChalkEngine.Core
         [Header("Prices, as a share of what a resource is worth")]
         [Tooltip("Lowest and highest asking price.")]
         public Vector2 buyRate = new Vector2(1f, 1.5f);
-        [Tooltip("Lowest and highest offer for what the crew brings.")]
-        public Vector2 sellRate = new Vector2(0.45f, 0.8f);
+        [Tooltip("The same for what every shop has.")]
+        public Vector2 stapleRate = new Vector2(0.75f, 2f);
         [Tooltip("Cart prices vary by this much either way.")]
         [Range(0, 0.9f)] public float cartPriceSpread = 0.15f;
-        [Tooltip("What a class that haggles pays and gets.")]
+        [Tooltip("What a class that haggles pays for goods and gets for jobs.")]
         [Min(0)] public float haggledBuying = 0.75f;
         [Min(1)] public float haggledSelling = 1.35f;
+
+        [Header("Gold for anything the crew brings")]
+        [Min(1)] public int sellGold = 2;
+        [Tooltip("At a shop that sells the same.")]
+        [Min(1)] public int sellGoldWhereSold = 1;
 
         public bool HasStations => shops.Length > 0;
 

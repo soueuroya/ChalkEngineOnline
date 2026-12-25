@@ -144,7 +144,11 @@ namespace ChalkEngine.Core
             }
             Train.Tick(deltaTime, NextBreak()?.X ?? float.PositiveInfinity);
             Eraser.Tick(deltaTime, Train);
-            foreach (var player in players) player.Tick(deltaTime, Balance);
+            foreach (var player in players)
+            {
+                player.Tick(deltaTime, Balance);
+                FindDeck(player, deltaTime);
+            }
             TickWildlife(deltaTime);
 
             if (Train.Health <= 0) End(RunEndReason.TrainDestroyed);
@@ -159,8 +163,8 @@ namespace ChalkEngine.Core
             return null;
         }
 
-        /// <summary>The engine stands in front of this spot, so nobody can get at it.</summary>
-        public bool IsBehindTrain(float x) => x > Train.RearX - 0.2f && x < Train.FrontX + 0.1f;
+        /// <summary>The engine stands in front of this spot, so nobody can get at it. Carts are never in the way.</summary>
+        public bool IsBehindEngine(float x) => x > Train.EngineRearX - 0.2f && x < Train.FrontX + 0.1f;
 
         public int EnergyCost(PlayerState player, ActionKind action)
         {
@@ -170,6 +174,7 @@ namespace ChalkEngine.Core
         }
 
         public float WorkSpeed(PlayerState player, ActionKind action) =>
+            action == ActionKind.RepairTrain || action == ActionKind.RepairTrack ? player.Class.repairSpeed :
             player.Class.IsSpecialty(action) ? player.Class.specialtySpeed : 1f;
 
         public ActionResult CanWork(PlayerState player, ActionKind action)
@@ -183,7 +188,7 @@ namespace ChalkEngine.Core
         /// <summary>A node is paid for once, by the first tap on it.</summary>
         public ActionResult CanGather(PlayerState player, NodeState node)
         {
-            if (IsOver || player.IsErased || node.IsDepleted || IsBehindTrain(node.X)) return ActionResult.Fail(null);
+            if (IsOver || player.IsErased || node.IsDepleted || IsBehindEngine(node.X)) return ActionResult.Fail(null);
             return node.Taken > 0 ? ActionResult.Ok() : CanWork(player, node.Definition.action);
         }
 
@@ -205,7 +210,7 @@ namespace ChalkEngine.Core
             return ActionResult.Ok();
         }
 
-        /// <summary>What the crew member can work with: their bag, the engine's store and the storage cart.</summary>
+        /// <summary>What the crew member can work with: their bag, and what is stored on the train.</summary>
         public int Available(PlayerState player, ResourceDefinition resource) =>
             player.Inventory.Count(resource) + Stored(resource);
 
@@ -233,21 +238,23 @@ namespace ChalkEngine.Core
             return ActionResult.Ok($"+{fuel.fuelValue:0} fuel");
         }
 
-        /// <summary>The first thing the player carries that the fire can cook.</summary>
+        /// <summary>The first thing the player carries that the fire can cook, or else what is stored on the train.</summary>
         public ResourceDefinition FindCookable(PlayerState player)
         {
             for (int i = 0; i < player.Inventory.SlotCount; i++)
                 if (!player.Inventory[i].IsEmpty && player.Inventory[i].Resource.cooksInto != null) return player.Inventory[i].Resource;
+            foreach (var resource in resources)
+                if (resource.cooksInto != null && Stored(resource) > 0) return resource;
             return null;
         }
 
         public ActionResult CanCook(PlayerState player, ResourceDefinition raw)
         {
-            if (raw == null || raw.cooksInto == null || player.Inventory.Count(raw) == 0) return ActionResult.Fail(null);
+            if (raw == null || raw.cooksInto == null || Available(player, raw) == 0) return ActionResult.Fail(null);
             var allowed = CanWork(player, ActionKind.Cook);
             if (!allowed.Success) return allowed;
             if (Train.Fuel <= 0f) return ActionResult.Fail("Light the fire first");
-            return player.Inventory.CanExchange(raw, raw.cooksInto) ? ActionResult.Ok() : ActionResult.Fail("Inventory full");
+            return player.Inventory.CanTrade(raw.cooksInto, 1, new ResourceAmount(raw, 1)) ? ActionResult.Ok() : ActionResult.Fail("Inventory full");
         }
 
         /// <summary>One piece at a time over the engine's fire. A kitchen cart makes more of it.</summary>
@@ -256,37 +263,56 @@ namespace ChalkEngine.Core
             var allowed = CanCook(player, raw);
             if (!allowed.Success) return allowed;
             player.SpendEnergy(EnergyCost(player, ActionKind.Cook));
-            player.Inventory.Remove(raw, 1);
+            Take(player, raw, 1);
             player.Inventory.Add(raw.cooksInto, 1);
             return ActionResult.Ok($"+1 {raw.cooksInto.displayName}");
         }
 
-        /// <summary>What the next cowcatcher bar would be made of.</summary>
-        public ResourceAmount[] TrainRepairPrice(PlayerState player) => Better(player, Balance.trainRepairUpgrade, Balance.trainRepairCost);
-        public ResourceAmount[] TrackRepairPrice(PlayerState player) => Better(player, Balance.trackRepairUpgrade, Balance.trackRepairCost);
+        /// <summary>What the next cowcatcher bar would be made of. The better material mends more, so it is kept for when that much is
+        /// broken, unless there is nothing else.</summary>
+        public ResourceAmount[] TrainRepairPrice(PlayerState player)
+        {
+            var upgrade = Balance.trainRepairUpgrade;
+            if (upgrade.Length == 0 || !CanAfford(player, upgrade)) return Balance.trainRepairCost;
+            bool wasted = Train.MaxHealth - Train.Health < Balance.trainUpgradeHealth;
+            return wasted && CanAfford(player, Balance.trainRepairCost) ? Balance.trainRepairCost : upgrade;
+        }
 
-        private ResourceAmount[] Better(PlayerState player, ResourceAmount[] upgrade, ResourceAmount[] usual) =>
-            upgrade.Length > 0 && CanAfford(player, upgrade) ? upgrade : usual;
+        /// <summary>How much health that brings back.</summary>
+        public int TrainRepairHealth(PlayerState player) =>
+            Math.Min(Train.MaxHealth - Train.Health, TrainRepairPrice(player) == Balance.trainRepairUpgrade ? Balance.trainUpgradeHealth : 1);
+
+        /// <summary>Track is mended out on the line, so only what somebody carries counts.</summary>
+        public ResourceAmount[] TrackRepairPrice(PlayerState player) =>
+            Balance.trackRepairUpgrade.Length > 0 && Carries(player, Balance.trackRepairUpgrade) ? Balance.trackRepairUpgrade : Balance.trackRepairCost;
 
         public ActionResult CanRepairTrain(PlayerState player)
         {
             if (Train.Health >= Train.MaxHealth) return ActionResult.Fail("The train is in good shape");
-            return CanPay(player, ActionKind.RepairTrain, TrainRepairPrice(player));
+            var allowed = CanWork(player, ActionKind.RepairTrain);
+            if (!allowed.Success) return allowed;
+            var price = TrainRepairPrice(player);
+            return CanAfford(player, price) ? ActionResult.Ok() : ActionResult.Fail("Needs " + Describe(price));
         }
 
         public ActionResult TryRepairTrain(PlayerState player)
         {
             var allowed = CanRepairTrain(player);
             if (!allowed.Success) return allowed;
+            int health = TrainRepairHealth(player);
             Pay(player, ActionKind.RepairTrain, TrainRepairPrice(player));
-            Train.Repair();
-            return ActionResult.Ok("Train repaired!");
+            Train.Repair(health);
+            return ActionResult.Ok(health > 1 ? $"Train repaired!   +{health} bars" : "Train repaired!");
         }
 
-        public ActionResult CanRepairTrack(PlayerState player, TrackBreak trackBreak) =>
-            trackBreak.IsRepaired
-                ? ActionResult.Fail(null)
-                : CanPay(player, ActionKind.RepairTrack, TrackRepairPrice(player));
+        public ActionResult CanRepairTrack(PlayerState player, TrackBreak trackBreak)
+        {
+            if (trackBreak.IsRepaired) return ActionResult.Fail(null);
+            var allowed = CanWork(player, ActionKind.RepairTrack);
+            if (!allowed.Success) return allowed;
+            var price = TrackRepairPrice(player);
+            return Carries(player, price) ? ActionResult.Ok() : ActionResult.Fail($"Carry {Describe(price)} to fix it");
+        }
 
         public ActionResult TryRepairTrack(PlayerState player, TrackBreak trackBreak)
         {
@@ -322,17 +348,17 @@ namespace ChalkEngine.Core
         /// <param name="stock">Which store on the train, see <see cref="StockAt"/>. 0 is the engine's.</param>
         public ActionResult CanStore(PlayerState player, ResourceDefinition resource, int stock = 0)
         {
-            if (IsOver || player.IsErased || player.Inventory.Count(resource) == 0 || !Accepts(stock, resource)) return ActionResult.Fail(null);
+            if (IsOver || player.IsErased || !Accepts(stock, resource) || Supply(player, resource, stock) == 0) return ActionResult.Fail(null);
             return StockAt(stock).Room(resource) > 0 ? ActionResult.Ok() : ActionResult.Fail("No room left");
         }
 
-        /// <summary>Puts as much as fits of one carried resource into a store on the train.</summary>
+        /// <summary>Puts as much as fits of one resource into a store on the train.</summary>
         public ActionResult TryStore(PlayerState player, ResourceDefinition resource, int stock = 0)
         {
             var allowed = CanStore(player, resource, stock);
             if (!allowed.Success) return allowed;
-            int moved = StockAt(stock).Add(resource, player.Inventory.Count(resource));
-            player.Inventory.Remove(resource, moved);
+            int moved = StockAt(stock).Add(resource, Supply(player, resource, stock));
+            Take(player, resource, moved);
             return ActionResult.Ok($"Stored {moved}");
         }
 
@@ -368,12 +394,9 @@ namespace ChalkEngine.Core
             return allowed;
         }
 
-        private ActionResult CanPay(PlayerState player, ActionKind action, ResourceAmount[] cost)
-        {
-            var allowed = CanWork(player, action);
-            if (!allowed.Success) return allowed;
-            return CanAfford(player, cost) ? ActionResult.Ok() : ActionResult.Fail("Needs " + Describe(cost));
-        }
+        /// <summary>Whether it is all in the bag, whatever lies on the train.</summary>
+        public static bool Carries(PlayerState player, ResourceAmount[] cost) =>
+            Array.TrueForAll(cost, item => player.Inventory.Count(item.resource) >= item.amount);
 
         public bool CanAfford(PlayerState player, ResourceAmount[] cost)
         {
@@ -393,7 +416,7 @@ namespace ChalkEngine.Core
             amount -= player.Inventory.Remove(resource, amount);
             amount -= Storage.Remove(resource, amount);
             foreach (var cart in Train.Carts)
-                if (cart.extraStorage > 0) amount -= StockOf(cart).Remove(resource, amount);
+                if (cart.Offers(resource)) amount -= StockOf(cart).Remove(resource, amount);
         }
 
         public static string Describe(ResourceAmount[] cost)

@@ -12,6 +12,8 @@ namespace ChalkEngine.Game
         private const float CoyoteTime = 0.1f;
         private const float DropThroughSeconds = 0.3f;
         private const float TapBuffer = 0.35f;
+        /// <summary>Between the first and the second time, and between all others, for a held key without a motion of its own.</summary>
+        private const float FirstRepeat = 0.5f, NextRepeat = 0.25f;
         private const float ArrowSpeed = 13f;
         private const float HalfBody = 0.75f;
         /// <summary>Turning around below this share of full speed is just a step.</summary>
@@ -61,6 +63,12 @@ namespace ChalkEngine.Game
         private float hold;
         private float tapTimer;
         private float attackTimer;
+        /// <summary>The key has been held since it was pressed.</summary>
+        private bool attacking, working;
+        /// <summary>What the held key has been used on so far.</summary>
+        private Interactable workedOn, secondOn;
+        private CharacterMotion workedMotion;
+        private float nextTap, nextSecond, nextBite;
         private float readyAt;
         private float erasedAskedAt = float.NegativeInfinity;
 
@@ -358,15 +366,47 @@ namespace ChalkEngine.Game
                 hold = 0f;
             }
             tapTimer = Controls.InteractPressed ? TapBuffer : tapTimer - Time.deltaTime;
+            working = Controls.InteractPressed || working && Controls.InteractHeld;
+            if (Controls.InteractPressed)
+            {
+                workedOn = null;
+                workedMotion = CharacterMotion.None;
+            }
             HoldProgress = 0f;
             attackTimer = Controls.AttackPressed ? TapBuffer : attackTimer - Time.deltaTime;
-            if (attackTimer > 0f && CanStartWork) Attack();
+            attacking = attackTimer == TapBuffer || attacking && Controls.AttackHeld;
+            if ((attackTimer > 0f || attacking) && CanStartWork) Attack();
             if (Target == null) return;
 
-            if (Controls.SecondaryPressed) Report(Target.InteractSecondary(State));
+            UseSecondary();
+            if (Target == null) return;
             float seconds = Target.HoldSeconds(State);
             if (seconds > 0f) HoldToWork(seconds);
-            else if (tapTimer > 0f && CanStartWork) StartWork();
+            else if (CanStartWork && (tapTimer > 0f || working && GoesOnWith(Target))) StartWork();
+        }
+
+        /// <summary>A held key goes on with the same thing, and with others of the kind if it takes a tool: the next tree, but never the next purchase.</summary>
+        private bool GoesOnWith(Interactable next)
+        {
+            if (Time.time < nextTap || !next.Repeats) return false;
+            bool same = next == workedOn || next.Motion != CharacterMotion.None && (workedOn == null || next.Motion == workedMotion);
+            return same && next.CanInteract(State).Success;
+        }
+
+        private void UseSecondary()
+        {
+            if (Controls.SecondaryPressed)
+            {
+                secondOn = Target;
+                nextSecond = Time.time + FirstRepeat;
+                Report(Target.InteractSecondary(State));
+            }
+            else if (Controls.SecondaryHeld && secondOn == Target && Target.Repeats && Time.time >= nextSecond)
+            {
+                nextSecond = Time.time + NextRepeat;
+                var result = Target.InteractSecondary(State);
+                if (result.Success) Report(result);
+            }
         }
 
         /// <summary>Every blow, shot and tap of work needs a moment before the next. Walking and jumping never wait.</summary>
@@ -375,14 +415,18 @@ namespace ChalkEngine.Game
         /// <summary>Works from wherever the player stands. The resource comes out when the blow lands.</summary>
         private void StartWork()
         {
+            nextTap = Time.time + (tapTimer > 0f ? FirstRepeat : NextRepeat);
             tapTimer = 0f;
             var aim = Target;
+            workedOn = aim;
+            workedMotion = aim.Motion;
             var allowed = aim.CanInteract(State);
             if (!allowed.Success || aim.Motion == CharacterMotion.None)
             {
                 Report(allowed.Success ? aim.Interact(State) : allowed);
                 return;
             }
+            nextTap = 0f; // The motion takes its time.
             readyAt = Time.time + run.Session.Balance.workDelay / aim.MotionSpeed(State);
             view.Act(aim.Motion, aim.MotionSpeed(State), () =>
             {
@@ -474,6 +518,13 @@ namespace ChalkEngine.Game
                 view.Act(CharacterMotion.Eat, 1f, () => run.World.Dust(transform.position + new Vector3(facing * 0.25f, 0.4f, 0f), 3));
         }
 
+        /// <summary>One of something out of a store on the train.</summary>
+        public void TakeOut(ResourceDefinition resource, int stock)
+        {
+            if (run.IsMenuOpen || State.IsErased) return;
+            Report(run.Request(State, new RunCommand(CommandKind.Take, run.Session.IndexOf(resource), stock)));
+        }
+
         /// <summary>Takes a slot of the inventory in hand.</summary>
         public void SelectSlot(int slot)
         {
@@ -494,7 +545,11 @@ namespace ChalkEngine.Game
             SelectSlot(Controls.SlotPressed);
             if (Controls.SlotScroll != 0) SelectedSlot = (SelectedSlot + Controls.SlotScroll + slotCount) % slotCount;
 
-            if (Controls.EatPressed) Eat();
+            if (Controls.EatPressed || Controls.EatHeld && Time.time >= nextBite && run.Session.CanEat(State, SelectedSlot).Success)
+            {
+                nextBite = Time.time + FirstRepeat;
+                Eat();
+            }
             if (Controls.DropPressed)
                 run.Request(State, new RunCommand(CommandKind.Drop, SelectedSlot, Position.x, Position.y, facing * 2.5f, 2f));
         }
@@ -503,6 +558,7 @@ namespace ChalkEngine.Game
         {
             Target = null;
             hold = tapTimer = attackTimer = 0f;
+            working = attacking = false;
             view.Cancel();
             run.World.Dust(transform.position, 14);
             run.Audio.Play(Sound.Erased, transform.position);

@@ -9,6 +9,8 @@ namespace ChalkEngine.Game
     {
         private const float CollectDelay = 0.35f;
         private const float CollectRadius = 0.9f;
+        /// <summary>From the floor of the train to its middle, and how far it falls there.</summary>
+        private const float RestHeight = 0.24f, FallHeight = 0.7f;
 
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Rigidbody2D body;
@@ -18,6 +20,7 @@ namespace ChalkEngine.Game
 
         private float age;
         private float askedAt = float.NegativeInfinity;
+        private Transform home;
 
         public LooseItem Item { get; private set; }
         public ResourceDefinition Resource => Item.Resource;
@@ -29,14 +32,22 @@ namespace ChalkEngine.Game
             Item = item;
             age = 0f;
             askedAt = float.NegativeInfinity;
+            home ??= transform.parent;
+            transform.SetParent(item.Aboard ? run.Train.transform : home);
+            body.simulated = !item.Aboard;
+            if (item.Aboard) Ride();
             hull.excludeLayers = item.Y < RunSession.Underground ? throughBelow : throughAbove;
             body.position = transform.position;
             body.rotation = 0f;
             name = Resource.displayName;
             spriteRenderer.sprite = Resource.icon;
             spriteRenderer.color = Resource.tint;
-            body.linearVelocity = new Vector2(item.VelocityX, item.VelocityY);
+            if (!item.Aboard) body.linearVelocity = new Vector2(item.VelocityX, item.VelocityY);
         }
+
+        /// <summary>Lies on the train and goes where it goes.</summary>
+        private void Ride() => transform.localPosition =
+            new Vector3(Item.X, Item.Y + RestHeight + Mathf.Max(0f, FallHeight - 0.5f * 9.81f * age * age), 0f);
 
         public override bool IsAvailable => Item != null && Amount > 0 && age > CollectDelay;
 
@@ -53,6 +64,7 @@ namespace ChalkEngine.Game
         {
             age += Time.deltaTime;
             if (Item == null) return;
+            if (Item.Aboard) Ride();
             if (!Run.Session.IsReplica && transform.position.x < Run.Session.Eraser.X) Run.Session.RemoveItem(Item);
             if (Amount <= 0 || transform.position.x < Run.Session.Eraser.X)
             {

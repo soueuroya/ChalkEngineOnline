@@ -27,6 +27,9 @@ namespace ChalkEngine.Game
         /// <summary>Seconds interact must be held. 0 acts on every tap.</summary>
         public virtual float HoldSeconds(PlayerState player) => 0f;
 
+        /// <summary>Whether it is done again and again while the key is held.</summary>
+        public virtual bool Repeats => true;
+
         /// <summary>The motion a crew member goes through. The interaction happens when its blow lands.</summary>
         public virtual CharacterMotion Motion => CharacterMotion.None;
         public virtual float MotionSpeed(PlayerState player) => 1f;

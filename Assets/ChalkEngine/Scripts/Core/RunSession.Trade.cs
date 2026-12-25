@@ -38,17 +38,16 @@ namespace ChalkEngine.Core
             return Math.Max(1, (int)Math.Ceiling(price - 0.01f));
         }
 
-        /// <summary>Gold for one of it here. 0 if this station has no use for it, which includes everything it sells
-        /// and everything a cart could make from that alone. Otherwise gold could be made without going anywhere.</summary>
+        /// <summary>Gold for one of it here. Every station takes everything, for less if it sells the same itself. That goes
+        /// for whatever a cart makes from its goods alone too, or gold could be made without going anywhere.</summary>
         public int SellPrice(PlayerState player, StationPlan station, ResourceDefinition resource)
         {
-            if (resource == null || resource.goldValue <= 0 || resource == Currency || station.Sells(resource)) return 0;
+            if (resource == null || resource == Currency) return 0;
+            if (station.Sells(resource)) return journey.sellGoldWhereSold;
             foreach (var cart in journey.carts)
                 foreach (var recipe in cart.recipes)
-                    if (recipe.output.resource == resource && Array.TrueForAll(recipe.inputs, input => station.Sells(input.resource))) return 0;
-            float price = resource.goldValue * generator.SellRate(station.Number, IndexOf(resource));
-            if (player.Class.haggles) price *= journey.haggledSelling;
-            return Math.Max(1, (int)Math.Floor(price));
+                    if (recipe.output.resource == resource && Array.TrueForAll(recipe.inputs, input => station.Sells(input.resource))) return journey.sellGoldWhereSold;
+            return journey.sellGold;
         }
 
         /// <summary>What the crew member would sell here out of this slot, or null. Other slots are never touched.</summary>
@@ -68,6 +67,8 @@ namespace ChalkEngine.Core
         public ActionResult CanBuy(PlayerState player, StationPlan station, int offer)
         {
             if (IsOver || player.IsErased || station == null || offer < 0 || offer >= station.Goods.Length) return ActionResult.Fail(null);
+            var allowed = CanWork(player, ActionKind.Trade);
+            if (!allowed.Success) return allowed;
             var good = station.Goods[offer];
             int price = BuyPrice(player, good);
             if (Available(player, Currency) < price) return ActionResult.Fail($"Costs {price} gold");
@@ -79,6 +80,7 @@ namespace ChalkEngine.Core
         {
             var good = station.Goods[offer];
             int price = BuyPrice(player, good);
+            player.SpendEnergy(EnergyCost(player, ActionKind.Trade));
             Take(player, Currency, price);
             player.Inventory.Add(good.Resource, 1);
             return ActionResult.Ok($"+1 {good.Resource.displayName}   -{price} gold");
@@ -94,6 +96,8 @@ namespace ChalkEngine.Core
             amount = Math.Min(amount, slot < 0 ? player.Inventory.Count(resource)
                 : IsSlot(player, slot) && player.Inventory[slot].Resource == resource ? player.Inventory[slot].Amount : 0);
             if (price <= 0 || amount <= 0) return ActionResult.Fail(null);
+            var allowed = CanWork(player, ActionKind.Trade);
+            if (!allowed.Success) return allowed;
             return player.Inventory.CanTrade(Currency, price * amount, new ResourceAmount(resource, amount))
                 ? ActionResult.Ok() : ActionResult.Fail("No room for the gold");
         }
@@ -101,6 +105,7 @@ namespace ChalkEngine.Core
         private ActionResult TrySell(PlayerState player, StationPlan station, ResourceDefinition resource, int amount, int slot)
         {
             int price = SellPrice(player, station, resource);
+            player.SpendEnergy(EnergyCost(player, ActionKind.Trade));
             if (slot < 0) amount = player.Inventory.Remove(resource, amount);
             else player.Inventory.RemoveAt(slot, amount = Math.Min(amount, player.Inventory[slot].Amount));
             player.Inventory.Add(Currency, price * amount);
@@ -122,6 +127,8 @@ namespace ChalkEngine.Core
             if (IsOver || player.IsErased || station == null || offer < 0 || offer >= station.Carts.Length) return ActionResult.Fail(null);
             var wanted = station.Carts[offer];
             if (Train.HasCart(wanted.Cart)) return ActionResult.Fail("Already behind your train");
+            var allowed = CanWork(player, ActionKind.Trade);
+            if (!allowed.Success) return allowed;
             var price = CartPrice(wanted);
             if (!CanAfford(player, price)) return ActionResult.Fail("Needs " + Describe(price));
             return EraserGap < wanted.Cart.length + CouplingGap
@@ -132,7 +139,7 @@ namespace ChalkEngine.Core
         private ActionResult TryBuyCart(PlayerState player, StationPlan station, int offer)
         {
             var bought = station.Carts[offer];
-            foreach (var item in CartPrice(bought)) Take(player, item.resource, item.amount);
+            Pay(player, ActionKind.Trade, CartPrice(bought));
             Couple(bought.Cart);
             return ActionResult.Ok($"{bought.Cart.displayName} added to the train!");
         }
@@ -172,6 +179,8 @@ namespace ChalkEngine.Core
             if (recipe < 0 || recipe >= cart.recipes.Length || !CanSupply(player, cart, cart.recipes[recipe]))
                 return ActionResult.Fail(cart.recipes.Length == 0 ? null : "Needs " + DescribeInputs(cart));
             var made = cart.recipes[recipe];
+            if (cart.keepsOutput)
+                return StockOf(cart).Room(made.output.resource) >= made.output.amount ? ActionResult.Ok() : ActionResult.Fail("No room left in the cart");
             return player.Inventory.CanTrade(made.output.resource, made.output.amount, Missing(cart, made))
                 ? ActionResult.Ok() : ActionResult.Fail("Inventory full");
         }
@@ -182,7 +191,8 @@ namespace ChalkEngine.Core
             var missing = Missing(cart, made);
             foreach (var input in made.inputs) StockOf(cart).Remove(input.resource, input.amount);
             Pay(player, cart.action, missing);
-            player.Inventory.Add(made.output.resource, made.output.amount);
+            if (cart.keepsOutput) StockOf(cart).Add(made.output.resource, made.output.amount);
+            else player.Inventory.Add(made.output.resource, made.output.amount);
             return ActionResult.Ok($"+{made.output.amount} {made.output.resource.displayName}");
         }
 

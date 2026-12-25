@@ -33,16 +33,7 @@ namespace ChalkEngine.Core
         public bool HasRoomFor(ResourceDefinition resource)
         {
             foreach (var slot in slots)
-                if (slot.IsEmpty || (slot.Resource == resource && slot.Amount < resource.maxStack)) return true;
-            return false;
-        }
-
-        /// <summary>Whether one unit would fit once a unit of something else has been taken out.</summary>
-        public bool CanExchange(ResourceDefinition given, ResourceDefinition received)
-        {
-            if (HasRoomFor(received)) return true;
-            for (int i = slots.Length - 1; i >= 0; i--)
-                if (!slots[i].IsEmpty && slots[i].Resource == given) return slots[i].Amount == 1;
+                if (slot.IsEmpty || (slot.Resource == resource && slot.Amount < resource.StackLimit)) return true;
             return false;
         }
 
@@ -81,6 +72,7 @@ namespace ChalkEngine.Core
                 TakeFrom(i, taken);
                 left -= taken;
             }
+            Consolidate(resource, 0);
             if (left != amount) Changed?.Invoke();
             return amount - left;
         }
@@ -88,7 +80,9 @@ namespace ChalkEngine.Core
         public bool RemoveAt(int index, int amount)
         {
             if (slots[index].IsEmpty || slots[index].Amount < amount) return false;
+            var resource = slots[index].Resource;
             TakeFrom(index, amount);
+            Consolidate(resource, index);
             Changed?.Invoke();
             return true;
         }
@@ -106,10 +100,34 @@ namespace ChalkEngine.Core
             Changed?.Invoke();
         }
 
+        /// <summary>
+        /// Moves the smallest stack onto the others whenever that frees its slot. Otherwise nothing moves.
+        /// The stack that was just used stays where it is, so that it can be used again.
+        /// </summary>
+        private void Consolidate(ResourceDefinition resource, int used)
+        {
+            while (true)
+            {
+                int stacks = 0, smallest = -1;
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    if (slots[i].IsEmpty || slots[i].Resource != resource) continue;
+                    stacks++;
+                    if (i != used && (smallest < 0 || slots[i].Amount <= slots[smallest].Amount)) smallest = i;
+                }
+                if (stacks < 2 || Count(resource) > (long)resource.StackLimit * (stacks - 1)) return;
+                int left = slots[smallest].Amount;
+                slots[smallest] = default;
+                if (!slots[used].IsEmpty && slots[used].Resource == resource) left -= Fill(used, resource, left);
+                for (int i = 0; i < slots.Length && left > 0; i++)
+                    if (!slots[i].IsEmpty && slots[i].Resource == resource) left -= Fill(i, resource, left);
+            }
+        }
+
         private int Fill(int index, ResourceDefinition resource, int amount)
         {
             int current = slots[index].IsEmpty ? 0 : slots[index].Amount;
-            int added = Math.Min(amount, resource.maxStack - current);
+            int added = Math.Min(amount, resource.StackLimit - current);
             slots[index] = new InventorySlot { Resource = resource, Amount = current + added };
             return added;
         }
@@ -131,7 +149,7 @@ namespace ChalkEngine.Core
         public TrainStorage(int capacity) => Capacity = capacity;
 
         public int Count(ResourceDefinition resource) => contents.TryGetValue(resource, out int n) ? n : 0;
-        public int Room(ResourceDefinition resource) => Math.Max(0, Capacity - Count(resource));
+        public int Room(ResourceDefinition resource) => Math.Max(0, (resource.maxStack > 0 ? Capacity : int.MaxValue) - Count(resource));
 
         /// <summary>Adds as much as fits and returns the amount actually added.</summary>
         public int Add(ResourceDefinition resource, int amount)

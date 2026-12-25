@@ -95,7 +95,7 @@ namespace ChalkEngine.Tests
         private ushort port;
         private Seat Host => seats[0];
         private Seat Guest => seats[1];
-        private ResourceDefinition Log => Host.Session.Balance.trainRepairCost[0].resource;
+        private ResourceDefinition Log => Host.Session.Balance.trackRepairCost[0].resource;
 
         private IEnumerator Open(int count)
         {
@@ -171,7 +171,7 @@ namespace ChalkEngine.Tests
                 Guest.Session.Nodes.Select(n => (n.Id, n.X)).OrderBy(n => n.Id), "Same world for everybody");
 
             // The guest chops: the host decides what comes out, and only the guest gets it.
-            var tree = Guest.Session.Nodes.First(n => n.Definition.displayName == "Tree" && !Guest.Session.IsBehindTrain(n.X));
+            var tree = Guest.Session.Nodes.First(n => n.Definition.displayName == "Tree" && !Guest.Session.IsBehindEngine(n.X));
             Guest.Player.PlaceAt(new Vector2(tree.X - 1f, 0.8f));
             yield return new WaitForSeconds(0.4f);
             Assert.AreEqual(Guest.Player.Position.x, Host.Other.Position.x, 0.1f, "The host sees where the guest is");
@@ -219,6 +219,14 @@ namespace ChalkEngine.Tests
             yield return WaitUntil(() => Host.Session.Train.Fuel > 5f && Guest.Session.Train.Fuel > 5f, 2f, "burning");
             Assert.AreEqual(logs - 1, Host.Session.Storage.Count(Log));
 
+            // The guest puts something down on the train, and it rides along for everybody.
+            Host.Other.State.Inventory.Add(Log, 2);
+            yield return WaitUntil(() => Guest.State.Inventory.Count(Log) == 2, 2f, "two more logs");
+            Guest.Player.PlaceAt(new Vector2(Guest.Session.Train.EngineRearX + 4.5f, 3.9f));
+            yield return new WaitForSeconds(0.6f);
+            Guest.Bot.Drop = true;
+            yield return WaitUntil(() => Host.Session.Items.Any(i => i.Aboard) && Guest.Session.Items.Any(i => i.Aboard), 2f, "put down aboard");
+
             // The guest drives.
             Host.Session.Train.AddFuel(60f);
             Host.Player.PlaceAt(At(Host, TrainStation.Kind.Furnace));
@@ -234,6 +242,12 @@ namespace ChalkEngine.Tests
                 Assert.AreEqual(seenOnDeck, Host.Other.Position.x - Host.Run.Train.transform.position.x, 0.15f, "and is seen riding along");
             }
             Assert.AreEqual(Host.Session.Eraser.X, Guest.Session.Eraser.X, 0.35f);
+            foreach (var seat in new[] { Host, Guest })
+            {
+                var pile = Pickups(seat).Single(p => p.Item.Aboard);
+                Assert.AreEqual(4.5f, pile.transform.position.x - seat.Run.Train.transform.position.x, 0.8f, "On the engine");
+                Assert.AreEqual(Pickups(Host).Single(p => p.Item.Aboard).Item.X, pile.Item.X, 0.001f);
+            }
             Capture(Host, "coop_2_host");
             Capture(Guest, "coop_2_guest");
         }
@@ -254,7 +268,7 @@ namespace ChalkEngine.Tests
 
             // Work that is not your trade costs the same for a guest.
             int before = Guest.State.Energy;
-            var rock = Guest.Session.Nodes.First(n => n.Definition.displayName == "Rock" && !Guest.Session.IsBehindTrain(n.X));
+            var rock = Guest.Session.Nodes.First(n => n.Definition.displayName == "Rock" && !Guest.Session.IsBehindEngine(n.X));
             Guest.Player.PlaceAt(new Vector2(rock.X - 1f, 0.8f));
             yield return new WaitForSeconds(0.3f);
             yield return Tap(Guest);
@@ -466,7 +480,7 @@ namespace ChalkEngine.Tests
             Assert.AreEqual(Guest.Player.Position.x, Host.Other.Position.x, 0.1f);
             Capture(Host, "coop_8_host_cart");
             yield return Tap(Guest);
-            yield return WaitUntil(() => Guest.State.Inventory.Count(workshop.recipes[0].output.resource) == 2, 3f, "planks");
+            yield return WaitUntil(() => Guest.Session.StockOf(workshop).Count(workshop.recipes[0].output.resource) == 2, 3f, "planks");
 
             // Whoever comes later finds the same train.
             yield return JoinHost(seats[2], "Lumberjack");
@@ -612,7 +626,7 @@ namespace ChalkEngine.Tests
             yield return JoinHost(Guest, "Lumberjack", line.Port);
             yield return new WaitForSeconds(0.7f);
 
-            var tree = Guest.Session.Nodes.First(n => n.Definition.displayName == "Tree" && !Guest.Session.IsBehindTrain(n.X));
+            var tree = Guest.Session.Nodes.First(n => n.Definition.displayName == "Tree" && !Guest.Session.IsBehindEngine(n.X));
             Guest.Player.PlaceAt(new Vector2(tree.X - 1f, 0.8f));
             yield return new WaitForSeconds(0.4f);
             // An impatient player taps far more often than there are logs.

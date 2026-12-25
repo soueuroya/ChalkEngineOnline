@@ -48,7 +48,7 @@ namespace ChalkEngine.Game
         public void Retire() => state = null;
 
         public override bool IsAvailable =>
-            state != null && !state.IsDepleted && reveal >= 1f && !Run.Session.IsBehindTrain(transform.position.x);
+            state != null && !state.IsDepleted && reveal >= 1f && !Run.Session.IsBehindEngine(transform.position.x);
         public override string Title => definition.displayName.ToLowerInvariant();
         public override string Prompt(PlayerState player) => Key("E", definition.verb, CanInteract(player));
         public override string Details(PlayerState player) => state.Taken > 0 ? "" : EnergyNote(player, definition.action);

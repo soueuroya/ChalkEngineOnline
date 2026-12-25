@@ -21,7 +21,7 @@ namespace ChalkEngine.Online
         {
             public int Id, Resource, Amount;
             public float X, Y, VelocityX, VelocityY;
-            public bool Dropped;
+            public bool Dropped, Aboard;
             public bool Equals(Item other) => Id == other.Id && Amount == other.Amount;
         }
 
@@ -194,7 +194,8 @@ namespace ChalkEngine.Online
             Y = item.Y,
             VelocityX = item.VelocityX,
             VelocityY = item.VelocityY,
-            Dropped = item.Dropped
+            Dropped = item.Dropped,
+            Aboard = item.Aboard
         });
 
         private void OnItemChanged(LooseItem item)
@@ -271,7 +272,7 @@ namespace ChalkEngine.Online
         };
 
         private void Apply(Item item, int amount) => session?.ApplyItem(new LooseItem(item.Id, session.FindResource(item.Resource),
-            amount, item.X, item.Y, item.VelocityX, item.VelocityY, item.Dropped));
+            amount, item.X, item.Y, item.VelocityX, item.VelocityY, item.Dropped, item.Aboard));
 
         private void Apply(Beast beast)
         {

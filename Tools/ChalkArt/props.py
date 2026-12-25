@@ -184,6 +184,29 @@ def broken_track():
     return c.image()
 
 
+def marker():
+    """Tells where the next broken track is, as long as it is outside the picture."""
+    c = Canvas(-0.60, -0.60, 0.60, 0.60, seed=5)
+    ring = ellipse(0, 0, 0.52)
+    c.fill(ring, np.array([0.062, 0.082, 0.076]), 0.92).line(ring, 0.05, RED, closed=True)
+    left = curve([(-0.40, -0.06), (-0.27, -0.05), (-0.17, 0.02), (-0.09, 0.17)])
+    right = curve([(0.40, -0.06), (0.28, -0.07), (0.19, -0.13), (0.12, -0.27)])
+    c.line(left, 0.062, RED, taper=0.1).line(right, 0.062, RED, taper=0.1)
+    for x in (-0.31, 0.31):
+        c.line([(x, -0.12), (x, -0.23)], 0.05, strength=0.8)
+    for a, b in (((0.01, 0.04), (0.05, 0.17)), ((0.11, 0.0), (0.21, 0.09)), ((-0.03, -0.12), (0.01, -0.03))):
+        c.line([a, b], 0.04, RED, 0.9)
+    return c.image()
+
+
+def pointer():
+    """Turns around its own middle, so it can point anywhere."""
+    c = Canvas(-0.24, -0.24, 0.24, 0.24, seed=6)
+    head = rounded([(-0.12, 0.17), (0.18, 0), (-0.12, -0.17)], 0.03)
+    c.fill(head, np.array([0.062, 0.082, 0.076]), 0.92).shade(head, 0.8, RED, 40).line(head, 0.045, RED, closed=True)
+    return c.image()
+
+
 def warning():
     c = Canvas(-0.42, -0.06, 0.42, 0.74, seed=4)
     c.shape(rounded([(-0.34, 0.02), (0.34, 0.02), (0, 0.62)], 0.06), L, RED)

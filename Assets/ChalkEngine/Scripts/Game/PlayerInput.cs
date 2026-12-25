@@ -17,9 +17,12 @@ namespace ChalkEngine.Game
         bool InteractPressed { get; }
         bool InteractHeld { get; }
         bool SecondaryPressed { get; }
+        bool SecondaryHeld { get; }
         bool EatPressed { get; }
+        bool EatHeld { get; }
         bool DropPressed { get; }
         bool AttackPressed { get; }
+        bool AttackHeld { get; }
         /// <summary>Take over the next crew member, when travelling with hired hands.</summary>
         bool SwitchPressed { get; }
         /// <summary>Slot chosen directly this frame, or -1.</summary>
@@ -39,9 +42,12 @@ namespace ChalkEngine.Game
         public bool InteractPressed => false;
         public bool InteractHeld => false;
         public bool SecondaryPressed => false;
+        public bool SecondaryHeld => false;
         public bool EatPressed => false;
+        public bool EatHeld => false;
         public bool DropPressed => false;
         public bool AttackPressed => false;
+        public bool AttackHeld => false;
         public bool SwitchPressed => false;
         public int SlotPressed => -1;
         public int SlotScroll => 0;
@@ -88,11 +94,14 @@ namespace ChalkEngine.Game
         public bool InteractPressed => interact.WasPressedThisFrame();
         public bool InteractHeld => interact.IsPressed();
         public bool SecondaryPressed => secondary.WasPressedThisFrame();
+        public bool SecondaryHeld => secondary.IsPressed();
         public bool EatPressed => eat.WasPressedThisFrame();
+        public bool EatHeld => eat.IsPressed();
         public bool DropPressed => drop.WasPressedThisFrame();
         /// <summary>A click on the inventory or a button is not a blow.</summary>
         public bool AttackPressed => attack.WasPressedThisFrame()
             && !(attack.activeControl?.device is Mouse && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
+        public bool AttackHeld => attack.IsPressed();
 
         public int SlotPressed
         {

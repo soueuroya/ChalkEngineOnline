@@ -57,8 +57,8 @@ namespace ChalkEngine.Core
     {
         public const int CreaturesPerSegment = 16;
         private const int BreakStream = 1 << 24, WildStream = 2 << 24, RouteStream = 3 << 24, StationStream = 4 << 24;
-        private const int CartStream = 5 << 24, ShopStream = 6 << 24, SaleStream = 7 << 24;
-        private const int SecretStream = 8 << 24, QuestStream = 9 << 24, HandStream = 10 << 24;
+        private const int CartStream = 5 << 24, ShopStream = 6 << 24;
+        private const int SecretStream = 8 << 24, QuestStream = 9 << 24, HandStream = 10 << 24, ThinStream = 11 << 24;
         /// <summary>How far into an endless land its secret may lie, in segments.</summary>
         private const int SecretWithin = 12;
         private const float BreakMargin = 2f;
@@ -173,9 +173,25 @@ namespace ChalkEngine.Core
             }
 
             Place(plan, picks, ref random);
+            Thin(plan, complete);
             Settle(plan);
             Hide(plan);
             return plan;
+        }
+
+        /// <summary>Takes some of the rocks and bushes away again. Has its own dice, so every tree stays where it was.</summary>
+        private void Thin(SegmentPlan plan, bool complete)
+        {
+            if (plan.Index == 0) return;
+            var random = new DeterministicRandom(seed, ThinStream + plan.Index);
+            for (int i = plan.Nodes.Count - 1; i >= 0; i--)
+            {
+                var kind = plan.Nodes[i].Definition;
+                bool stays = random.Value() < journey.abundance || kind.action == ActionKind.Chop;
+                // The first of each kind lies where a train that stops at a break does not cover it.
+                if (stays || complete && kind.action == ActionKind.Mine && plan.Nodes.FindIndex(node => node.Definition == kind) == i) continue;
+                plan.Nodes.RemoveAt(i);
+            }
         }
 
         private StationPlan PlanStation(int number, SegmentPlan segment)
@@ -185,11 +201,16 @@ namespace ChalkEngine.Core
             var shop = journey.shops[Deal(ShopStream, number / journey.shops.Length, journey.shops.Length)[number % journey.shops.Length]];
             var station = new StationPlan { Number = number, StartX = segment.StartX, EndX = segment.EndX, Shop = shop };
 
-            var goods = shop.goods.ToList();
-            while (goods.Count > journey.goodsPerShop) goods.RemoveAt(random.Index(goods.Count));
+            var staple = journey.staple;
+            var goods = shop.goods.Where(good => good != staple).ToList();
+            while (goods.Count > journey.goodsPerShop - (staple != null ? 1 : 0)) goods.RemoveAt(random.Index(goods.Count));
+            if (staple != null) goods.Insert(0, staple);
             station.Goods = new StationPlan.Good[goods.Count];
             for (int i = 0; i < goods.Count; i++)
-                station.Goods[i] = new StationPlan.Good(goods[i], random.Range(journey.buyRate.x, journey.buyRate.y));
+            {
+                var rate = goods[i] == staple ? journey.stapleRate : journey.buyRate;
+                station.Goods[i] = new StationPlan.Good(goods[i], random.Range(rate.x, rate.y));
+            }
 
             int carts = journey.carts.Length, each = Math.Min(journey.cartsPerStation, carts);
             station.Carts = new StationPlan.CartOffer[each];
@@ -308,20 +329,17 @@ namespace ChalkEngine.Core
             return Shuffled(count, ref random);
         }
 
-        /// <summary>What a station offers for a resource, as a share of what it is worth.</summary>
-        public float SellRate(int station, int resource) =>
-            new DeterministicRandom(seed, SaleStream + station * 256 + resource).Range(journey.sellRate.x, journey.sellRate.y);
-
         /// <summary>Has its own dice, so that changing the wildlife leaves the trees and rocks of a seed alone.</summary>
         private void Settle(SegmentPlan plan)
         {
             var random = new DeterministicRandom(seed, WildStream + plan.Index);
+            float share = plan.Index == 0 ? 1f : journey.abundance;
             foreach (var spawn in plan.Biome.creatures)
             {
                 for (int i = 0; i < spawn.upTo; i++)
                 {
                     float roll = random.Value(), place = random.Range(0.08f, 0.92f);
-                    if (plan.Index < spawn.firstSegment || roll >= spawn.chance || plan.Creatures.Count >= CreaturesPerSegment) continue;
+                    if (plan.Index < spawn.firstSegment || roll >= spawn.chance * share || plan.Creatures.Count >= CreaturesPerSegment) continue;
                     plan.Creatures.Add(new CreaturePlacement(plan.Index * CreaturesPerSegment + plan.Creatures.Count,
                         creatures.IndexOf(spawn.creature), plan.StartX + place * SegmentLength));
                 }

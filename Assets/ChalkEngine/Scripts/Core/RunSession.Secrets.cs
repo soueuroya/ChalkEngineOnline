@@ -22,7 +22,7 @@ namespace ChalkEngine.Core
 
         public ActionResult CanOpenDoor(PlayerState player, SecretState secret)
         {
-            if (IsOver || player.IsErased || secret == null || secret.IsOpen || IsBehindTrain(secret.X)) return ActionResult.Fail(null);
+            if (IsOver || player.IsErased || secret == null || secret.IsOpen || IsBehindEngine(secret.X)) return ActionResult.Fail(null);
             return CanWork(player, secret.Definition.doorAction);
         }
 

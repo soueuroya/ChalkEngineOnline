@@ -28,7 +28,7 @@ MonoBehaviour:
     guaranteedEarly: 0
     guaranteedLate: 0
     startingCount: 0
-  - node: {fileID: 11400000, guid: 379c2c7cc16430f45b5be5388e0bac30, type: 2}
+  - node: {fileID: 11400000, guid: 69dfb455e2d051046bf48987c1f06648, type: 2}
     weight: 2.5
     guaranteedEarly: 0
     guaranteedLate: 0
@@ -64,4 +64,4 @@ MonoBehaviour:
   decor:
   - {fileID: 8256346033249159134, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
   - {fileID: 8594767893849879177, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
-  arrival: coal for the fire, and hungry wolves
+  arrival: frozen rocks, and hungry wolves

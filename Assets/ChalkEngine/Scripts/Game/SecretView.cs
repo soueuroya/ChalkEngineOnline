@@ -60,9 +60,9 @@ namespace ChalkEngine.Game
                 found = new Ladder { X = transform.position.x + ladder.x, Bottom = ladder.bottom, Top = ladder.top };
                 if (Mathf.Abs(feet.x - found.X) > LadderWidth || feet.y < found.Bottom - 0.4f || feet.y > found.Top + 0.4f) continue;
                 if (direction > 0f ? feet.y > found.Top - 0.1f : feet.y < found.Bottom + 0.1f) continue;
-                // Nobody gets in while the train stands in front, but whoever is inside can always get out.
+                // Nobody gets in while the engine stands in front, but whoever is inside can always get out.
                 bool entering = Mathf.Abs(feet.y) < 0.3f;
-                if (!entering || !run.Session.IsBehindTrain(found.X)) return true;
+                if (!entering || !run.Session.IsBehindEngine(found.X)) return true;
             }
             return false;
         }

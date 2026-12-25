@@ -15,10 +15,11 @@ MonoBehaviour:
   displayName: Manager
   description: 'Trades well at stations and picks
 
-    bushes clean. Fights with
-    a cane.'
-  specialties: 
+    bushes clean. Deals cost no
+    energy.'
+  specialties: 06000000
   specialtySpeed: 1.5
+  repairSpeed: 1
   extraSight: 0
   seesAheadWhenDriving: 1
   canShoot: 0

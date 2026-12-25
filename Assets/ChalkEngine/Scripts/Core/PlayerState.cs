@@ -23,6 +23,9 @@ namespace ChalkEngine.Core
         public float Y { get; private set; }
         public bool IsAboard { get; private set; }
         public bool IsPlaced { get; private set; }
+        /// <summary>0 on the ground, 1 on the lower floor of the train, 2 on top of it. A jump does not count.</summary>
+        public int Deck { get; internal set; }
+        internal float DeckFor;
         /// <summary>A hired hand whom nobody is playing at the moment.</summary>
         public bool IsOnTheirOwn { get; set; }
         /// <summary>What the person who plays them has on screen, as last reported by the game.</summary>

@@ -15,9 +15,11 @@ MonoBehaviour:
   displayName: Miner
   description: 'Empties a rock with one swing.
 
-    Mines and repairs for free.'
+    Mends twice as fast, and for
+    free.'
   specialties: 020000000300000004000000
   specialtySpeed: 1.5
+  repairSpeed: 2
   extraSight: 0
   seesAheadWhenDriving: 0
   canShoot: 0

@@ -18,6 +18,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 463415c2a3553704bb03a9718a6a126d, type: 2}
   - {fileID: 11400000, guid: 761bf20f644b9b44ca16dc3488ed70ec, type: 2}
   - {fileID: 11400000, guid: dc2f27ee5c345dc4cb0c6d75b0b1844d, type: 2}
+  abundance: 0.85
   firstStretch: 7
   minStretch: 6
   maxStretch: 9
@@ -27,12 +28,10 @@ MonoBehaviour:
     goods:
     - {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
     - {fileID: 11400000, guid: 344c91850049dc34abee771b07d4e9ed, type: 2}
-    - {fileID: 11400000, guid: 0732cd38d57d5c34881c9aa9ae79c3e8, type: 2}
   - displayName: Quarry
     goods:
     - {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
     - {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
-    - {fileID: 11400000, guid: 0732cd38d57d5c34881c9aa9ae79c3e8, type: 2}
   - displayName: Food stall
     goods:
     - {fileID: 11400000, guid: abea7516599193d46b1506eab63a3c22, type: 2}
@@ -47,7 +46,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
   goodsPerShop: 3
   carts:
-  - {fileID: 11400000, guid: 380a28995a5f29943829a9a6bfca3f71, type: 2}
+  - {fileID: 11400000, guid: 69e4d20cdc5b4004daba4a08d3bfa7eb, type: 2}
+  - {fileID: 11400000, guid: 4b02cfee15711284296019408c1199a4, type: 2}
+  - {fileID: 11400000, guid: 2a382d89f9434b74d999d024115b8a3e, type: 2}
   - {fileID: 11400000, guid: b42942a8680d6e94a9c1160294d2a7aa, type: 2}
   - {fileID: 11400000, guid: 3c86c35ae2ea28347b393cc66e1bcee2, type: 2}
   - {fileID: 11400000, guid: 5278b840c48d03a42b2faff97a3882dc, type: 2}

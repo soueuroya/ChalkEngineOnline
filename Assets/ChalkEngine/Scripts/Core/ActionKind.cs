@@ -8,6 +8,8 @@ namespace ChalkEngine.Core
         Mine,
         RepairTrain,
         RepairTrack,
-        Cook
+        Cook,
+        /// <summary>Buying, selling, and taking on and handing in jobs.</summary>
+        Trade
     }
 }

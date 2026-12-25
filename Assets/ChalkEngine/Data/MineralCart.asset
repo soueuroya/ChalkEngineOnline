@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edf31f8a171e35f43bc94e4ca7fc24d3, type: 3}
+  m_Name: MineralCart
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CartDefinition
+  displayName: Mineral cart
+  description: stores stone, iron, gold and steel
+  sprite: {fileID: 21300000, guid: bcb0d1ed81d29384ba0ef95dd34b3587, type: 3}
+  length: 4.8
+  hasRoof: 0
+  gold: 8
+  materials:
+  - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+    amount: 2
+  - resource: {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
+    amount: 2
+  workplace: mineral cart
+  verb: make
+  workplaceX: 2.4
+  action: 0
+  motion: 8
+  recipes: []
+  keepsOutput: 0
+  extraStorage: 20
+  stores:
+  - {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
+  - {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+  - {fileID: 11400000, guid: dd1e4f1a1f37a074f8ff0ea7532677f5, type: 2}
+  - {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
+  displays:
+  - resource: {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: f791f46f863634b40b1cb38c3889ee8c, type: 3}
+    spots:
+    - {x: 0.33, y: 1.14}
+    - {x: 0.66, y: 1.14}
+    - {x: 0.99, y: 1.14}
+    - {x: 0.5, y: 1.4200001}
+    - {x: 0.83000004, y: 1.4200001}
+    each: 4
+    scale: 0.62
+  - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: 3255b05a40a9d954ea95c0e841732891, type: 3}
+    spots:
+    - {x: 1.445, y: 1.14}
+    - {x: 1.7750001, y: 1.14}
+    - {x: 2.105, y: 1.14}
+    - {x: 1.615, y: 1.4200001}
+    - {x: 1.945, y: 1.4200001}
+    each: 4
+    scale: 0.62
+  - resource: {fileID: 11400000, guid: dd1e4f1a1f37a074f8ff0ea7532677f5, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: b001df9828447e040bb9ffbf93c2a440, type: 3}
+    spots:
+    - {x: 2.56, y: 1.14}
+    - {x: 2.8899999, y: 1.14}
+    - {x: 3.22, y: 1.14}
+    - {x: 2.73, y: 1.4200001}
+    - {x: 3.06, y: 1.4200001}
+    each: 4
+    scale: 0.62
+  - resource: {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: 8f18f3997528dff45a5ebfa093507ee4, type: 3}
+    spots:
+    - {x: 3.675, y: 1.14}
+    - {x: 4.005, y: 1.14}
+    - {x: 4.335, y: 1.14}
+    - {x: 3.845, y: 1.4200001}
+    - {x: 4.175, y: 1.4200001}
+    each: 4
+    scale: 0.62

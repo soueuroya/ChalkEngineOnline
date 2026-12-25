@@ -6,24 +6,37 @@ namespace ChalkEngine.Game
 {
     /// <summary>
     /// Plays a hired hand through the same controls a person has. Everybody sticks to their trade:
-    /// the Miner mines, mends and forges; the Lumberjack chops, saws and keeps the fire going; the Manager forages and
-    /// stops the train in time; the Hunter hunts, fights and cooks. Goods go into the storage cart, and what lies in a
-    /// kitchen, workshop or forge is worked on there. They are always back before the train leaves.
+    /// the Miner mines, mends and forges; the Lumberjack chops, saws and keeps the fire going; the Manager drives, and forages
+    /// when the train stands; the Hunter hunts, fights, forages and cooks. They get out whenever the train stands, whatever stopped it.
+    /// Goods go into the storage cart meant for them, or on a pile on the engine if there is no room. What lies in a
+    /// kitchen, workshop or forge is worked on there.
     /// </summary>
     public sealed class HandBrain : IPlayerInput
     {
         /// <summary>How far from the train it goes.</summary>
         private const float Range = 15f;
         private const float EraserMargin = 9f;
-        private const float LowFuel = 0.35f;
+        private const float LowFuel = 0.5f;
         private const float Patience = 7f;
+        /// <summary>Animals have to be walked up to, along the whole train if need be.</summary>
+        private const float HuntingPatience = 16f;
+        /// <summary>From here an arrow finds its mark.</summary>
+        private const float ShootingDistance = 7.5f;
         private const float HalfBody = 0.75f;
-        /// <summary>Carried of one kind when there is no storage cart to bring it to.</summary>
+        /// <summary>Carried of one kind at a time when there is no storage cart to bring it to.</summary>
         private const int Handful = 5;
         /// <summary>Between two floors of the engine.</summary>
         private const float UpperDeck = 2.6f;
         /// <summary>The Manager stops the train this far before broken track.</summary>
         private const float SafeDistance = 2f;
+        /// <summary>Where goods are put down: on the upper floor of the engine, in front of the lever.</summary>
+        private const float FirstPile = 3.7f, NextPile = 0.45f;
+        private const int Piles = 6;
+
+        /// <summary>Creatures are numbered from here among the jobs.</summary>
+        private const int Prey = 1 << 28;
+        /// <summary>Getting together what a repair takes.</summary>
+        private const int Kit = 1 << 29;
 
         private readonly RunController run;
         private readonly PlayerAgent agent;
@@ -32,7 +45,14 @@ namespace ChalkEngine.Game
         private int job = -1;
         private float jobSince;
         private float nextPull;
-        private TrackBreak announced;
+        /// <summary>What stopped the train, until it is on its way again.</summary>
+        private TrackBreak heldBy;
+        /// <summary>The notch to go back to, and the one the Manager is moving the lever to, or -1.</summary>
+        private int cruise = 1, wanted = -1;
+        private bool hurrying;
+        private bool toldOfStop, toldOfHurry;
+        /// <summary>The train stands, and there is time to get out.</summary>
+        private bool isHalted;
 
         public HandBrain(RunController run, PlayerAgent agent)
         {
@@ -48,6 +68,9 @@ namespace ChalkEngine.Game
         public bool InteractPressed { get; private set; }
         public bool InteractHeld { get; private set; }
         public bool SecondaryPressed => false;
+        public bool SecondaryHeld => false;
+        public bool EatHeld => false;
+        public bool AttackHeld => false;
         public bool EatPressed { get; private set; }
         public bool DropPressed => false;
         public bool AttackPressed { get; private set; }
@@ -73,18 +96,19 @@ namespace ChalkEngine.Game
             if (Defend()) return;
             Eat();
 
+            // It stands because of the lever, because the fire is out, or because of broken track.
             var train = Session.Train;
-            bool leaving = train.Speed > 0.05f || train.Notch > 0 || X < Session.Eraser.X + EraserMargin;
-            if (!leaving && (Mend() || Refine() || Collect() || Hunt() || Gather())) return;
-            if (IsManager && train.Notch > 0 && agent.IsOnTrain)
-            {
-                WatchTheLine();
-                return;
-            }
+            bool stands = train.Speed <= 0.05f && (train.Notch == 0 || train.Fuel <= 0f || train.IsBlocked);
+            isHalted = stands && X > Session.Eraser.X + EraserMargin;
+            if (IsManager && Drive(stands)) return;
+            if (isHalted && (StokeFire() || Mend() || Earn() || Gather())) return;
             // Once aboard, the carts are as safe as the engine.
-            if (agent.IsOnTrain && (StokeFire() || Refine() || Unload())) return;
+            if (agent.IsOnTrain && (StokeFire() || Prepare() || Refine() || Tidy() || Unload())) return;
             if (Board()) Rest();
         }
+
+        /// <summary>Animals come before anything else for the Hunter, and work on the carts for everybody else.</summary>
+        private bool Earn() => IsHunter ? Collect() || Hunt() || Refine() : Refine() || Collect();
 
         // ---------------------------------------------------------------- jobs
 
@@ -102,15 +126,20 @@ namespace ChalkEngine.Game
             return true;
         }
 
-        /// <summary>Only the Hunter fights. The others run for the train.</summary>
+        /// <summary>Only the Hunter fights. The others run for the train, and on the train they get out of the way.</summary>
         private bool Defend()
         {
-            if (agent.IsOnTrain) return false;
             foreach (var creature in Session.Creatures)
             {
                 if (!creature.Definition.IsHostile || Mathf.Abs(creature.Y - agent.Position.y + HalfBody) > 1.5f) continue;
                 float away = creature.X - X;
-                if (Mathf.Abs(away) > (IsHunter ? 8f : 5f)) continue;
+                if (Mathf.Abs(away) > (IsHunter ? 8f : agent.IsOnTrain ? 3f : 5f)) continue;
+                if (!IsHunter && agent.IsOnTrain)
+                {
+                    if (creature.Deck == 0) continue;
+                    Dodge(creature, away);
+                    return true;
+                }
                 if (!IsHunter)
                 {
                     Board();
@@ -121,6 +150,14 @@ namespace ChalkEngine.Game
                 return true;
             }
             return false;
+        }
+
+        /// <summary>Backs away as far as the train goes, and jumps over a leap.</summary>
+        private void Dodge(Creature creature, float away)
+        {
+            float direction = away > 0f ? -1f : 1f, goal = X + direction;
+            if (goal > Session.Train.RearX + 0.5f && goal < Session.Train.EngineRearX + 5.8f) Move = direction;
+            if (creature.Mood == CreatureMood.Leap && agent.IsGrounded) JumpPressed = true;
         }
 
         private void Eat()
@@ -140,12 +177,89 @@ namespace ChalkEngine.Game
         {
             if (!IsMiner) return false;
             var gap = Session.NextBreak();
-            if (gap != null && gap.X < Session.FrontierX && gap.X - Session.Train.FrontX < Range && Session.CanRepairTrack(agent.State, gap).Success)
-                return Hold(gap.X + 1.9f, gap.X + 0.6f, target => target is BrokenTrack);
+            if (gap != null && gap.X < Session.FrontierX && gap.X - Session.Train.FrontX < Range)
+            {
+                if (Session.CanRepairTrack(agent.State, gap).Success)
+                    return Hold(gap.X + 1.9f, gap.X + 0.6f, target => target is BrokenTrack);
+                if (Prepare()) return true;
+            }
             var train = Session.Train;
-            if (!Session.CanRepairTrain(agent.State).Success) return false;
+            if (train.Health >= train.MaxHealth) return false;
+            if (!Session.CanRepairTrain(agent.State).Success)
+                return Equip(Session.Balance.trainRepairCost, true) || Equip(Session.Balance.trainRepairUpgrade, true);
             float front = run.Train.Station(TrainStation.Kind.Repair).transform.position.x;
             return Hold(front + 0.5f, front, target => target is TrainStation { StationKind: TrainStation.Kind.Repair });
+        }
+
+        /// <summary>Track is mended out of the bag, so the Miner has what it takes on them when a break comes up.</summary>
+        private bool Prepare() => IsMiner && IsBreakNear && !RunSession.Carries(agent.State, Session.TrackRepairPrice(agent.State))
+            && (Equip(Session.Balance.trackRepairCost, false) || Equip(Session.Balance.trackRepairUpgrade, false));
+
+        private bool IsBreakNear => Session.NextBreak() is { } gap && gap.X < Session.FrontierX;
+
+        /// <summary>Fetches what is missing for a repair. False if it cannot be had, or if nothing is missing.</summary>
+        /// <param name="storesCount">What is stored on the train can be used from there.</param>
+        private bool Equip(ResourceAmount[] cost, bool storesCount)
+        {
+            if (IsAvoided(Kit)) return false;
+            ResourceDefinition next = null;
+            foreach (var item in cost)
+            {
+                int missing = item.amount - (storesCount ? Session.Available(agent.State, item.resource) : agent.State.Inventory.Count(item.resource));
+                if (missing <= 0) continue;
+                int found = storesCount ? 0 : Session.Stored(item.resource);
+                foreach (var loose in Session.Items)
+                    if (loose.Resource == item.resource && CanFetch(loose)) found += loose.Amount;
+                if (found < missing) return false;
+                next ??= item.resource;
+            }
+            if (next == null || !Begin(Kit, HuntingPatience)) return false;
+            return !storesCount && TakeOut(next) || FindLoose(next) is { } pile && Fetch(pile);
+        }
+
+        /// <summary>One piece out of a store on the train.</summary>
+        private bool TakeOut(ResourceDefinition resource)
+        {
+            for (int stock = 0; stock < Session.StockCount; stock++)
+            {
+                var cart = stock == 0 ? null : Session.CartKinds[stock - 1];
+                if (cart != null && !(Session.Train.HasCart(cart) && cart.Offers(resource))) continue;
+                if (!Session.CanTake(agent.State, resource, stock).Success) continue;
+                var place = cart == null ? run.Train.Station(TrainStation.Kind.LogPile).transform : run.Train.Find(cart).Station.transform;
+                if (GoAboard(place.position.x, 0.4f) && Ready())
+                    run.Request(agent.State, new RunCommand(CommandKind.Take, Session.IndexOf(resource), stock));
+                return true;
+            }
+            return false;
+        }
+
+        private bool CanFetch(LooseItem item) => Session.CanPickUp(agent.State, item).Success
+            && (item.Aboard || isHalted && item.Y > RunSession.Underground && item.Y < 3f && IsNearTrain(item.X));
+
+        /// <summary>The nearest pile of it, wherever somebody has put it down.</summary>
+        private LooseItem FindLoose(ResourceDefinition resource)
+        {
+            LooseItem best = null;
+            float nearest = float.PositiveInfinity;
+            foreach (var item in Session.Items)
+            {
+                float away = Mathf.Abs(Session.PositionOf(item) - X);
+                if (item.Resource != resource || away >= nearest || !CanFetch(item)) continue;
+                nearest = away;
+                best = item;
+            }
+            return best;
+        }
+
+        private bool Fetch(LooseItem item)
+        {
+            if (item.Aboard)
+            {
+                if (!GoAboard(Session.PositionOf(item), 0.4f, item.Y > 2f)) return true;
+            }
+            else if (!StepDown() || !Walk(item.X + Mathf.Sin(Time.time * 3f) * 0.8f, 0.6f)) return true;
+            if (Ready()) run.Request(agent.State, new RunCommand(CommandKind.PickUp, item.Id));
+            return true;
         }
 
         private bool Hold(float stand, float work, System.Predicate<Interactable> right)
@@ -202,20 +316,22 @@ namespace ChalkEngine.Game
             return true;
         }
 
+        /// <summary>Goes out to whatever can be hunted along the train, up to where the shot is a sure one.</summary>
         private bool Hunt()
         {
             if (!IsHunter) return false;
             Creature best = null;
-            float nearest = 10f;
+            float nearest = float.PositiveInfinity;
             foreach (var creature in Session.Creatures)
             {
                 float away = Mathf.Abs(creature.X - X);
-                if (away >= nearest || creature.Y < 0f || creature.Y > 2f || !IsNearTrain(creature.X) || !Session.CanBeHit(creature)) continue;
+                if (away >= nearest || creature.Y < 0f || creature.Y > 2f || !IsNearTrain(creature.X)
+                    || IsAvoided(Prey + creature.Id) || !Session.CanBeHit(creature)) continue;
                 nearest = away;
                 best = creature;
             }
-            if (best == null) return false;
-            if (!StepDown()) return true;
+            if (best == null || !Begin(Prey + best.Id, HuntingPatience)) return false;
+            if (!StepDown() || !Walk(best.X, ShootingDistance)) return true;
             Face(best.X - X);
             AttackPressed = true;
             return true;
@@ -228,10 +344,10 @@ namespace ChalkEngine.Game
             foreach (var node in Session.Nodes)
             {
                 var kind = node.Definition;
-                bool wanted = kind.action == ActionKind.Forage ? agent.State.Class.TakesAll(ActionKind.Forage)
+                bool wanted = kind.action == ActionKind.Forage ? IsManager || IsHunter
                     : agent.State.Class.IsSpecialty(kind.action);
                 if (!wanted || node.IsDepleted || node.X > Session.FrontierX - 1f || !IsNearTrain(node.X) || IsAvoided(node.Id)) continue;
-                if (Session.IsBehindTrain(node.X) || !HasUseFor(kind.drops[0].resource)) continue;
+                if (Session.IsBehindEngine(node.X) || !HasUseFor(kind.drops[0].resource)) continue;
                 float away = Mathf.Abs(node.X - X);
                 if (away >= nearest) continue;
                 nearest = away;
@@ -252,7 +368,7 @@ namespace ChalkEngine.Game
         private bool HasUseFor(ResourceDefinition resource)
         {
             var bag = agent.State.Inventory;
-            var cart = Session.StorageCart;
+            var cart = Session.StorageFor(resource);
             return bag.HasRoomFor(resource)
                 && bag.Count(resource) < (cart == null ? Handful : Mathf.Max(Handful, Session.StockOf(cart).Room(resource)));
         }
@@ -261,21 +377,40 @@ namespace ChalkEngine.Game
 
         private bool StokeFire()
         {
-            if (!IsLumberjack || Session.Train.FuelFraction > LowFuel || Session.FindFuel(agent.State) == null) return false;
-            return Tap(TrainStation.Kind.Furnace);
+            if (!IsLumberjack || Session.Train.FuelFraction > LowFuel) return false;
+            if (Session.FindFuel(agent.State) != null) return Tap(TrainStation.Kind.Furnace);
+            foreach (var resource in Session.Resources)
+                if (resource.IsFuel && FindLoose(resource) is { } pile) return Fetch(pile);
+            return false;
         }
 
-        /// <summary>Everything goes into the storage cart, never onto the engine. Lumberjack and Miner keep a bite to eat.</summary>
+        /// <summary>Goods that were put down on the train move into a storage cart once there is one with room.</summary>
+        private bool Tidy()
+        {
+            foreach (var item in Session.Items)
+            {
+                if (!item.Aboard || !IsMine(item.Resource) || IsKept(item.Resource) || !Session.CanPickUp(agent.State, item).Success) continue;
+                var cart = Session.StorageFor(item.Resource);
+                if (cart != null && Session.StockOf(cart).Room(item.Resource) >= Mathf.Min(item.Amount, Handful)) return Fetch(item);
+            }
+            return false;
+        }
+
+        /// <summary>Lumberjack and Miner keep a bite to eat, and the Miner holds on to what the next repair takes.</summary>
+        private bool IsKept(ResourceDefinition resource) =>
+            resource.IsFood && !IsHunter && !IsManager
+            || IsMiner && IsBreakNear && System.Array.Exists(Session.TrackRepairPrice(agent.State), item => item.resource == resource);
+
+        /// <summary>Everything goes into the storage cart meant for it, or else on a pile on the engine. Never into the engine's own store.</summary>
         private bool Unload()
         {
-            var cart = Session.StorageCart;
-            if (cart == null) return false;
-            int stock = Session.StockIndex(cart);
             var bag = agent.State.Inventory;
             for (int i = 0; i < bag.SlotCount; i++)
             {
-                if (bag[i].IsEmpty || bag[i].Resource.IsFood && !IsHunter && !IsManager
-                    || !Session.CanStore(agent.State, bag[i].Resource, stock).Success) continue;
+                if (bag[i].IsEmpty || IsKept(bag[i].Resource)) continue;
+                var cart = Session.StorageFor(bag[i].Resource);
+                int stock = cart == null ? 0 : Session.StockIndex(cart);
+                if (cart == null || !Session.CanStore(agent.State, bag[i].Resource, stock).Success) return PutDown(i);
                 if (GoAboard(run.Train.Find(cart).Station.transform.position.x, 0.4f) && Ready())
                     run.Request(agent.State, new RunCommand(CommandKind.Store, Session.IndexOf(bag[i].Resource), stock));
                 return true;
@@ -283,21 +418,103 @@ namespace ChalkEngine.Game
             return false;
         }
 
-        /// <summary>Stands at the lever while the train rolls, and pulls it back before broken track.</summary>
-        private void WatchTheLine()
+        /// <summary>Where the rest of it lies already, or else on a free spot.</summary>
+        private bool PutDown(int slot)
         {
+            var resource = agent.State.Inventory[slot].Resource;
+            float spot = -1f;
+            foreach (var item in Session.Items)
+                if (item.Aboard && item.Resource == resource && item.Y > 2f && item.X >= FirstPile - 0.3f) spot = item.X;
+            for (int i = 0; i < Piles && spot < 0f; i++)
+            {
+                float free = FirstPile + i * NextPile;
+                foreach (var item in Session.Items)
+                    if (item.Aboard && item.Y > 2f && Mathf.Abs(item.X - free) < NextPile * 0.6f) free = -1f;
+                spot = free;
+            }
+            if (spot < 0f) spot = FirstPile + Session.IndexOf(resource) % Piles * NextPile;
+            if (GoAboard(Session.Train.EngineRearX + spot, 0.12f, true) && Ready())
+                run.Request(agent.State, new RunCommand(CommandKind.Drop, slot, X, agent.Position.y));
+            return true;
+        }
+
+        /// <summary>
+        /// Stands at the lever while the train rolls. Stops it before broken track and gets it going again once that is mended,
+        /// and hurries when the eraser comes close. When somebody else has stopped the train, only the eraser is a reason to go.
+        /// </summary>
+        private bool Drive(bool stands)
+        {
+            int step = PlanAhead();
+            if (stands && step <= 0) return false;
+            if (!agent.IsOnTrain)
+            {
+                Board();
+                return true;
+            }
+            if (step == 0 && !IsBreakNear && !IsEraserClose && Unload()) return true;
             var lever = run.Train.Station(TrainStation.Kind.Lever);
             if (Walk(lever.transform.position.x + 0.5f, 0.3f) && agent.Position.y < UpperDeck && agent.IsGrounded && Ready()) JumpPressed = true;
-            if (Vector2.Distance(agent.Position, lever.transform.position) > 1.6f || Time.time < nextPull) return;
+            if (step == 0 || Vector2.Distance(agent.Position, lever.transform.position) > 1.6f || Time.time < nextPull) return true;
+            nextPull = Time.time + 0.15f;
+            run.Request(agent.State, new RunCommand(CommandKind.Shift, step));
+            Explain(step);
+            return true;
+        }
+
+        private bool IsEraserClose => Session.Eraser.IsActive && Session.EraserGap < Session.Balance.eraserWarningGap;
+
+        /// <summary>One notch up or down, or 0 to leave the lever alone.</summary>
+        private int PlanAhead()
+        {
             var train = Session.Train;
             var gap = Session.NextBreak();
+            float ahead = gap == null ? float.PositiveInfinity : gap.X - train.FrontX;
+            if (train.IsBlocked && gap != null) heldBy = gap;
             float braking = train.Speed * train.Speed / (2f * Session.Balance.trainAcceleration);
-            if (gap == null || gap.X - train.FrontX > braking + train.Speed * 0.4f + SafeDistance) return;
-            nextPull = Time.time + 0.15f;
-            run.Request(agent.State, new RunCommand(CommandKind.Shift, -1));
-            if (announced == gap) return;
-            announced = gap;
-            run.Notify("The Manager stops the train: broken track ahead");
+            if (ahead <= braking + train.Speed * 0.4f + SafeDistance)
+            {
+                wanted = -1;
+                if (train.Notch == 0) return 0;
+                if (heldBy != gap && !hurrying) cruise = train.Notch;
+                heldBy = gap;
+                return -1;
+            }
+
+            // Not worth it for the last few steps up to broken track.
+            if (IsEraserClose && ahead > SafeDistance + 3f)
+            {
+                if (!hurrying && train.Notch > 0) cruise = train.Notch;
+                hurrying = true;
+                wanted = train.MaxNotch;
+            }
+            else if (hurrying && Session.EraserGap > Session.Balance.eraserWarningGap * 2f)
+            {
+                hurrying = false;
+                if (train.Notch > cruise) wanted = cruise;
+            }
+            if (heldBy != null && heldBy.IsRepaired && !IsEraserClose)
+            {
+                // Not without the person who plays. The rest of the crew keeps an eye on the train and runs back.
+                if (train.Notch == 0 && run.LocalPlayer != null && run.LocalPlayer.IsOnTrain) wanted = cruise;
+                if (train.Notch > 0 || wanted > 0) heldBy = null;
+            }
+            int step = wanted < 0 ? 0 : System.Math.Sign(wanted - train.Notch);
+            if (step != 0 && Session.CanShift(step).Success) return step;
+            wanted = -1;
+            return 0;
+        }
+
+        /// <summary>Said once, so that nobody wonders who touched the lever.</summary>
+        private void Explain(int step)
+        {
+            if (step < 0 && heldBy != null && !toldOfStop)
+            {
+                toldOfStop = true;
+                run.Notify("The Manager stops the train: broken track ahead");
+            }
+            if (step < 0 || !hurrying || toldOfHurry) return;
+            toldOfHurry = true;
+            run.Notify("The Manager speeds up: the eraser is close");
         }
 
         private bool Tap(TrainStation.Kind kind)
@@ -325,20 +542,24 @@ namespace ChalkEngine.Game
             return false;
         }
 
-        /// <summary>To a spot on the lower floor of the engine or a cart, from the ground if need be. True once it is there.</summary>
-        private bool GoAboard(float x, float near)
+        /// <summary>To a spot on a floor of the engine or a cart, from the ground if need be. True once it is there.</summary>
+        private bool GoAboard(float x, float near, bool upper = false)
         {
             if (!agent.IsOnTrain)
             {
                 if (Walk(x, near) && agent.IsGrounded && Ready()) JumpPressed = true;
                 return false;
             }
-            if (agent.Position.y > UpperDeck)
+            bool isUp = agent.Position.y > UpperDeck;
+            if (isUp && !upper)
             {
                 if (agent.IsGrounded && Ready()) DownPressed = true;
                 return false;
             }
-            return Walk(x, near) && agent.IsGrounded;
+            if (!Walk(x, near) || !agent.IsGrounded) return false;
+            if (isUp || !upper) return true;
+            if (Ready()) JumpPressed = true;
+            return false;
         }
 
         /// <summary>True once it stands on the ground.</summary>
@@ -373,14 +594,14 @@ namespace ChalkEngine.Game
         }
 
         /// <summary>False if it has tried this for too long; then it leaves it alone for a while.</summary>
-        private bool Begin(int id)
+        private bool Begin(int id, float patience = Patience)
         {
             if (job != id)
             {
                 job = id;
                 jobSince = Time.time;
             }
-            if (Time.time - jobSince < Patience) return true;
+            if (Time.time - jobSince < patience) return true;
             avoid[id] = Time.time + 30f;
             job = 0;
             return false;

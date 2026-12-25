@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ChalkEngine.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +23,14 @@ namespace ChalkEngine.Game
             public Image frame;
             public Image icon;
             public Text amount;
+        }
+
+        [Serializable]
+        public struct MarkerWidget
+        {
+            public RectTransform root;
+            public RectTransform pointer;
+            public Text distance;
         }
 
         private const float ToastSeconds = 2.2f, ToastSecondsPerLetter = 0.055f;
@@ -61,6 +70,20 @@ namespace ChalkEngine.Game
         [SerializeField] private GameObject holdBar;
         [SerializeField] private Image holdFill;
 
+        [Header("What lies in the cart somebody stands on")]
+        [SerializeField] private RectTransform shelf;
+        [SerializeField] private SlotWidget[] shelfSlots;
+        [SerializeField] private Text shelfTitle;
+        [Tooltip("Above the prompt of the cart.")]
+        [SerializeField] private float shelfOffset = 128f;
+
+        [Header("Broken track ahead")]
+        [SerializeField] private MarkerWidget[] markers;
+        [Tooltip("From the right edge of the screen to the middle of a marker, and from one marker to the next.")]
+        [SerializeField] private float markerInset = 100f, markerStep = 170f;
+        [Tooltip("Height above the rails, once the break itself is on screen.")]
+        [SerializeField] private float markerHeight = 2.7f;
+
         [Header("Messages")]
         [SerializeField] private Text objective;
         [SerializeField] private Text toast;
@@ -69,6 +92,10 @@ namespace ChalkEngine.Game
         [SerializeField] private Text jobs;
 
         private float toastUntil;
+        private readonly List<ResourceDefinition> onShelf = new List<ResourceDefinition>();
+        private int shelfStock;
+        private RunSession known;
+        private TrackBreak firstBreak;
 
         private void Awake()
         {
@@ -78,6 +105,14 @@ namespace ChalkEngine.Game
                 slots[i].frame.GetComponent<SlotButton>().Pressed += () =>
                 {
                     if (run.LocalPlayer != null) run.LocalPlayer.SelectSlot(slot);
+                };
+            }
+            for (int i = 0; i < shelfSlots.Length; i++)
+            {
+                int place = i;
+                shelfSlots[i].frame.GetComponent<SlotButton>().Pressed += () =>
+                {
+                    if (run.LocalPlayer != null && place < onShelf.Count) run.LocalPlayer.TakeOut(onShelf[place], shelfStock);
                 };
             }
         }
@@ -103,6 +138,7 @@ namespace ChalkEngine.Game
             Set(jobs, player != null && !session.IsOver ? Jobs(session, player.State) : "");
             if (player != null) UpdatePlayer(player);
             UpdateBanner(session, player);
+            UpdateMarkers(session, player);
         }
 
         private static string Jobs(RunSession session, PlayerState player)
@@ -172,6 +208,7 @@ namespace ChalkEngine.Game
 
             Set(itemHint, ItemHint(player));
             UpdatePrompt(player);
+            UpdateShelf(player);
         }
 
         private void UpdatePrompt(PlayerAgent player)
@@ -195,6 +232,44 @@ namespace ChalkEngine.Game
             SetFill(holdFill, player.HoldProgress);
         }
 
+        /// <summary>Everything in the cart below the player's feet. A click takes one of it.</summary>
+        private void UpdateShelf(PlayerAgent player)
+        {
+            var session = run.Session;
+            var cart = player.IsOnTrain && !player.State.IsErased ? run.Train.CartAt(player.Position.x) : null;
+            onShelf.Clear();
+            if (cart != null)
+            {
+                shelfStock = session.StockIndex(cart.Cart);
+                foreach (var resource in session.Resources)
+                    if (session.StockAt(shelfStock).Count(resource) > 0 && onShelf.Count < shelfSlots.Length) onShelf.Add(resource);
+            }
+            bool visible = onShelf.Count > 0;
+            if (shelf.gameObject.activeSelf != visible) shelf.gameObject.SetActive(visible);
+            if (!visible) return;
+
+            var area = ((RectTransform)shelf.parent).rect;
+            var middle = cart.transform.position + new Vector3(cart.Cart.length * 0.5f, 0f, 0f);
+            middle.y = cart.Station.PromptPosition.y;
+            Vector2 point = view.WorldToViewportPoint(middle);
+            shelf.anchoredPosition = new Vector2(point.x * area.width, point.y * area.height + shelfOffset);
+            Set(shelfTitle, $"{cart.Cart.displayName.ToLowerInvariant()} - click to take");
+            var next = cart.Station.NextOut(player.State);
+            for (int i = 0; i < shelfSlots.Length; i++)
+            {
+                var slot = shelfSlots[i];
+                bool used = i < onShelf.Count;
+                if (slot.frame.gameObject.activeSelf != used) slot.frame.gameObject.SetActive(used);
+                if (!used) continue;
+                var place = slot.frame.rectTransform;
+                place.anchoredPosition = new Vector2((i - (onShelf.Count - 1) * 0.5f) * (place.rect.width + 6f), 0f);
+                slot.frame.color = onShelf[i] == next ? Selected : Color.white;
+                slot.icon.sprite = onShelf[i].icon;
+                slot.icon.color = onShelf[i].tint;
+                Set(slot.amount, session.StockAt(shelfStock).Count(onShelf[i]).ToString());
+            }
+        }
+
         private string ItemHint(PlayerAgent player)
         {
             var item = player.State.Inventory[player.SelectedSlot];
@@ -213,14 +288,55 @@ namespace ChalkEngine.Game
                 var station = session.NextStation();
                 if (player.State.IsErased)
                     text = $"ERASED - redrawn in {Mathf.CeilToInt(player.State.RespawnRemaining)}";
-                else if (trackBreak != null && trackBreak.X < session.FrontierX)
+                else if (IsFirst(session, trackBreak) && trackBreak.X < session.FrontierX)
                     text = session.Train.IsBlocked
                         ? "TRACK BROKEN - repair it to move on"
                         : $"BROKEN TRACK in {Mathf.CeilToInt(trackBreak.X - session.Train.FrontX)} m - stop before it!";
                 else if (station != null && station.StartX < session.FrontierX)
-                    text = $"<color=#FFD96B>{station.Shop.displayName.ToUpperInvariant()} in {Mathf.CeilToInt(station.StartX - session.Train.FrontX)} m - stop before it to trade</color>";
+                    text = $"<color=#FFD96B>{station.Shop.displayName.ToUpperInvariant()} in {Mathf.CeilToInt(station.StartX - session.Train.FrontX)} m</color>";
             }
             Set(banner, text);
+        }
+
+        /// <summary>Broken track is only explained once a run. After that, the markers will do.</summary>
+        private bool IsFirst(RunSession session, TrackBreak trackBreak)
+        {
+            if (known != session) firstBreak = null;
+            known = session;
+            firstBreak ??= trackBreak;
+            return trackBreak != null && trackBreak == firstBreak;
+        }
+
+        /// <summary>One for every break ahead: at the right edge as long as it is further than that, and above it from then on.</summary>
+        private void UpdateMarkers(RunSession session, PlayerAgent player)
+        {
+            int used = 0, waiting = 0;
+            if (player != null && !session.IsOver)
+                foreach (var trackBreak in session.Breaks)
+                {
+                    if (trackBreak.IsRepaired || trackBreak.X >= session.FrontierX || used == markers.Length) continue;
+                    // The prompt says it all to whoever is about to fix it.
+                    if (player.Target is BrokenTrack target && target.State == trackBreak) continue;
+                    Show(markers[used++], trackBreak.X, Mathf.Max(0f, trackBreak.X - session.Train.FrontX), ref waiting);
+                }
+            for (int i = 0; i < markers.Length; i++)
+                if (markers[i].root.gameObject.activeSelf != i < used) markers[i].root.gameObject.SetActive(i < used);
+        }
+
+        private void Show(MarkerWidget marker, float x, float distance, ref int waiting)
+        {
+            var area = ((RectTransform)marker.root.parent).rect;
+            Vector2 point = view.WorldToViewportPoint(new Vector3(x, markerHeight, 0f));
+            point = new Vector2(point.x * area.width, point.y * area.height);
+            float edge = area.width - markerInset;
+            bool isOutside = point.x > edge;
+            if (isOutside) point = new Vector2(edge, area.height * 0.5f + waiting++ * markerStep);
+            marker.root.anchoredPosition = point;
+            marker.pointer.anchoredPosition = isOutside ? new Vector2(74f, 0f) : new Vector2(0f, -74f);
+            marker.pointer.localRotation = Quaternion.Euler(0f, 0f, isOutside ? 0f : -90f);
+            // Below the circle, or above it when the pointer is there.
+            marker.distance.rectTransform.anchoredPosition = new Vector2(0f, isOutside ? -76f : 76f);
+            Set(marker.distance, $"{Mathf.CeilToInt(distance)} m");
         }
 
         private static void Set(Text label, string value)

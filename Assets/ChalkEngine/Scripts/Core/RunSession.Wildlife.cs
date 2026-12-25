@@ -13,13 +13,22 @@ namespace ChalkEngine.Core
         private const float GoneHeight = 9f;
         /// <summary>From the ground to the middle of a crew member.</summary>
         private const float HalfPlayer = 0.75f;
-        /// <summary>Feet above this are out of reach: aboard the train, or in the middle of a jump.</summary>
+        /// <summary>Feet this much higher or lower are out of reach: on another floor, or in the middle of a jump.</summary>
         private const float BiteHeight = 0.6f;
         private const float StaggerSeconds = 0.7f;
         /// <summary>Something that runs off is gone once it is this far outside the picture.</summary>
         private const float OffScreen = 1f;
         /// <summary>Somebody this much higher or lower is on another floor. More than anybody can jump.</summary>
         private const float OtherFloor = 3f;
+
+        /// <summary>Heights of the floors of the train, as drawn. The upper one of the engine is a little lower than the roof of a cart.</summary>
+        public const float LowerDeck = 0.92f, UpperDeck = 3.02f, CartRoof = 3.2f;
+        /// <summary>From the rear of the engine to the end of its floors.</summary>
+        private const float EngineFloor = 6.2f;
+        /// <summary>An enemy that has just jumped aboard gives everybody a moment to see it.</summary>
+        private const float LandingSeconds = 0.5f;
+        /// <summary>Longer than anybody stays in the air.</summary>
+        private const float JumpSeconds = 0.8f;
 
         private struct Arrow
         {
@@ -54,7 +63,7 @@ namespace ChalkEngine.Core
 
         /// <summary>Drawn already, and not hidden behind the engine.</summary>
         public bool CanBeHit(Creature creature) =>
-            creature.X < FrontierX && (creature.Definition.IsHostile || !IsBehindTrain(creature.X));
+            creature.X < FrontierX && (creature.Definition.IsHostile || !IsBehindEngine(creature.X));
 
         public Creature CreatureAt(float x, float y)
         {
@@ -132,7 +141,9 @@ namespace ChalkEngine.Core
                 var drop = creature.Definition.drop;
                 Remove(creature);
                 CountKill(creature.Definition);
-                for (int i = 0; drop.resource != null && i < drop.amount; i++)
+                // On the train it would fall between the wheels, so whoever is closest picks it up at once.
+                int kept = creature.Deck > 0 && drop.resource != null ? NearestAboard(creature.X)?.Inventory.Add(drop.resource, drop.amount) ?? 0 : 0;
+                for (int i = kept; drop.resource != null && i < drop.amount; i++)
                     Toss(new ResourceAmount(drop.resource, 1), creature.X, creature.Y + 0.5f,
                         wildRandom.Range(-0.9f, 0.9f), wildRandom.Range(2.6f, 3.4f), false);
                 return;
@@ -145,7 +156,7 @@ namespace ChalkEngine.Core
             }
             creature.IsAngry = true;
             // The first hit throws it back. After that it strikes back, and further hits hurt but do not stop it.
-            if (creature.IsBraced) return;
+            if (creature.IsBraced || creature.IsHopping) return;
             creature.IsBraced = true;
             creature.RestFor = StaggerSeconds;
             Become(creature, CreatureMood.Rest, away * 2.5f, 0f, -away);
@@ -191,8 +202,9 @@ namespace ChalkEngine.Core
             foreach (var creature in herd)
             {
                 creature.Age += deltaTime;
-                creature.X = Math.Max(creature.MinX, Math.Min(creature.MaxX, creature.X + creature.VelocityX * deltaTime));
+                creature.X = Math.Max(creature.MinX, Math.Min(creature.MaxX, creature.X + (creature.VelocityX + Carried(creature)) * deltaTime));
                 creature.Y += creature.VelocityY * deltaTime;
+                if (creature.Deck > 0) StayAboard(creature);
                 if (creature.X < Eraser.X || creature.Y > GoneHeight || HasLeft(creature)) Remove(creature);
                 else if (creature.Definition.IsHostile) Hunt(creature);
                 else Graze(creature);
@@ -236,7 +248,7 @@ namespace ChalkEngine.Core
             var kind = creature.Definition;
             bool fleeing = creature.Mood == CreatureMood.Flee;
             if (fleeing && kind.Flies) return;
-            var threat = NearestOnFoot(creature, fleeing ? kind.noticeRange + 4f : kind.noticeRange, true);
+            var threat = NearestOnFoot(creature, fleeing ? kind.noticeRange + 4f : kind.noticeRange);
             if (threat != null) Flee(creature, creature.X < threat.X ? -1 : 1);
             else if (!fleeing) Wander(creature);
             else if (creature.Age > 1.2f)
@@ -262,6 +274,11 @@ namespace ChalkEngine.Core
                 case CreatureMood.Leap:
                     Bite(creature);
                     if (creature.Age < kind.leapSeconds) return;
+                    if (creature.IsHopping)
+                    {
+                        Land(creature);
+                        return;
+                    }
                     creature.IsBraced = false;
                     creature.RestFor = kind.restSeconds;
                     Become(creature, CreatureMood.Rest, 0f, 0f, creature.Facing);
@@ -273,21 +290,131 @@ namespace ChalkEngine.Core
             }
 
             bool roused = creature.IsAngry || creature.Mood == CreatureMood.Chase || creature.Mood == CreatureMood.Rest;
-            var prey = creature.X < FrontierX ? NearestOnFoot(creature, roused ? kind.giveUpRange : kind.noticeRange) : null;
+            var prey = creature.X < FrontierX ? NearestPrey(creature, roused ? kind.giveUpRange : kind.noticeRange) : null;
             if (prey == null)
             {
                 creature.IsAngry = creature.IsBraced = false;
+                if (creature.Deck > 0)
+                {
+                    Hop(creature, creature.Deck - 1, creature.X + creature.Facing * 0.8f);
+                    return;
+                }
                 if (creature.Mood == CreatureMood.Calm || creature.Mood == CreatureMood.Stroll) Wander(creature);
                 else Become(creature, CreatureMood.Calm, 0f, 0f, creature.Facing);
                 return;
             }
             int towards = prey.X < creature.X ? -1 : 1;
-            if (Math.Abs(prey.X - creature.X) <= kind.leapRange)
+            if (prey.Deck != creature.Deck)
+            {
+                if (ChangeFloor(creature, prey, towards)) return;
+            }
+            else if (Math.Abs(prey.X - creature.X) <= kind.leapRange)
             {
                 creature.IsQuick = !creature.IsBraced && wildRandom.Value() < kind.firstStrikeChance;
                 Become(creature, CreatureMood.Crouch, 0f, 0f, towards);
+                return;
             }
-            else Become(creature, CreatureMood.Chase, towards * kind.runSpeed, 0f, towards);
+            Become(creature, CreatureMood.Chase, towards * kind.runSpeed, 0f, towards);
+        }
+
+        // ---------------------------------------------------------------- enemies on the train
+
+        /// <summary>Follows somebody up or down, one floor at a time. False if it has to get closer first.</summary>
+        private bool ChangeFloor(Creature creature, PlayerState prey, int towards)
+        {
+            float away = Math.Abs(prey.X - creature.X), beside = prey.X - towards * Math.Min(away, 0.7f);
+            if (prey.Deck < creature.Deck)
+            {
+                Hop(creature, creature.Deck - 1, creature.X + towards * Math.Min(away, 1.2f));
+                return true;
+            }
+            if (away > creature.Definition.leapRange) return false;
+            Hop(creature, creature.Deck + 1, creature.Deck == 0 || RoofAt(beside) != null ? beside : prey.X);
+            return true;
+        }
+
+        /// <param name="x">Where on the train, or beside it, it wants to land.</param>
+        private void Hop(Creature creature, int deck, float x)
+        {
+            float seconds = creature.Definition.leapSeconds, height = deck == 0 ? 0f : DeckHeight(deck, x);
+            // On its way from or to the ground nothing carries it along.
+            bool carried = deck > 0 && creature.Deck > 0;
+            float speed = (x - creature.X) / seconds + (carried ? 0f : Train.Velocity);
+            creature.Deck = Math.Min(creature.Deck, deck);
+            creature.GoalDeck = deck;
+            creature.IsHopping = creature.HasBitten = true;
+            Become(creature, CreatureMood.Leap, speed, (height - creature.Y) / seconds, x < creature.X ? -1 : 1);
+        }
+
+        private void Land(Creature creature)
+        {
+            creature.IsHopping = false;
+            creature.Deck = creature.GoalDeck;
+            creature.Y = creature.Deck == 0 ? 0f : DeckHeight(creature.Deck, creature.X);
+            creature.Home = creature.X;
+            creature.RestFor = LandingSeconds;
+            Become(creature, CreatureMood.Rest, 0f, 0f, creature.Facing);
+        }
+
+        private float Carried(Creature creature) => creature.Deck > 0 ? Train.Velocity : 0f;
+
+        /// <summary>Keeps it from running off the ends of the train. Where the roof stops, it drops to the lower floor.</summary>
+        private void StayAboard(Creature creature)
+        {
+            creature.X = Math.Max(Train.RearX + 0.2f, Math.Min(Train.EngineRearX + EngineFloor, creature.X));
+            if (creature.Deck < 2 || creature.IsHopping || RoofAt(creature.X) != null) return;
+            creature.Deck = 1;
+            creature.Y = LowerDeck;
+            CreatureChanged?.Invoke(creature);
+        }
+
+        /// <summary>Height of the upper floor or roof here, or null if there is none.</summary>
+        private float? RoofAt(float x)
+        {
+            float rear = Train.EngineRearX;
+            if (x >= rear) return x <= rear + EngineFloor ? UpperDeck : (float?)null;
+            foreach (var cart in Train.Carts)
+            {
+                rear -= cart.length;
+                if (x >= rear) return cart.hasRoof ? CartRoof : (float?)null;
+            }
+            return null;
+        }
+
+        private float DeckHeight(int deck, float x) => deck == 2 ? RoofAt(x) ?? LowerDeck : LowerDeck;
+
+        /// <summary>Somebody who jumps on the lower floor is not on the roof yet.</summary>
+        private static void FindDeck(PlayerState player, float deltaTime)
+        {
+            int deck = !player.IsAboard || !player.IsPlaced ? 0 : player.Y - HalfPlayer > UpperDeck - 0.6f ? 2 : 1;
+            player.DeckFor = deck == player.Deck ? 0f : player.DeckFor + deltaTime;
+            if (deck == 0 || player.Deck == 0 && deck == 1 || player.DeckFor > JumpSeconds) player.Deck = deck;
+        }
+
+        private PlayerState NearestAboard(float x)
+        {
+            PlayerState nearest = null;
+            foreach (var player in players)
+                if (!player.IsErased && player.IsAboard && (nearest == null || Math.Abs(player.X - x) < Math.Abs(nearest.X - x))) nearest = player;
+            return nearest;
+        }
+
+        /// <summary>The closest crew member an enemy can get at. The guards of a secret never leave it.</summary>
+        private PlayerState NearestPrey(Creature creature, float range)
+        {
+            bool roams = float.IsInfinity(creature.MinX);
+            float floor = creature.Deck > 0 ? 0f : creature.Y;
+            PlayerState nearest = null;
+            foreach (var player in players)
+            {
+                if (player.IsErased || !player.IsPlaced) continue;
+                if (player.Deck > 0 ? !roams : player.IsAboard || Math.Abs(player.Y - HalfPlayer - floor) > OtherFloor) continue;
+                float distance = Math.Abs(player.X - creature.X);
+                if (distance > range) continue;
+                range = distance;
+                nearest = player;
+            }
+            return nearest;
         }
 
         private void Bite(Creature creature)
@@ -322,14 +449,13 @@ namespace ChalkEngine.Core
             Become(creature, CreatureMood.Stroll, direction * creature.Definition.walkSpeed, 0f, direction);
         }
 
-        /// <summary>The closest crew member who is not aboard the train, nor on another floor.</summary>
-        /// <param name="onlyPlayed">Leaves out hired hands. Shy animals are used to them.</param>
-        private PlayerState NearestOnFoot(Creature creature, float range, bool onlyPlayed = false)
+        /// <summary>The closest crew member who scares a shy animal: not aboard the train, nor on another floor, nor a hired hand.</summary>
+        private PlayerState NearestOnFoot(Creature creature, float range)
         {
             PlayerState nearest = null;
             foreach (var player in players)
             {
-                if (player.IsErased || !player.IsPlaced || player.IsAboard || onlyPlayed && player.IsOnTheirOwn) continue;
+                if (player.IsErased || !player.IsPlaced || player.IsAboard || player.IsOnTheirOwn) continue;
                 if (Math.Abs(player.Y - HalfPlayer - creature.Y) > OtherFloor) continue;
                 float distance = Math.Abs(player.X - creature.X);
                 if (distance > range) continue;
@@ -377,6 +503,7 @@ namespace ChalkEngine.Core
             creature.Health = host.Health;
             creature.Mood = host.Mood;
             creature.Facing = host.Facing;
+            creature.Deck = host.Deck;
             creature.VelocityX = host.VelocityX;
             creature.VelocityY = host.VelocityY;
             creature.HostX = creature.Goal = host.X;
@@ -401,10 +528,11 @@ namespace ChalkEngine.Core
             foreach (var creature in herd)
             {
                 creature.Age += deltaTime;
-                creature.HostX += creature.VelocityX * deltaTime;
+                float speed = creature.VelocityX + Carried(creature);
+                creature.HostX += speed * deltaTime;
                 creature.HostY += creature.VelocityY * deltaTime;
                 float pull = 1f - (float)Math.Exp(-10f * deltaTime);
-                creature.X += creature.VelocityX * deltaTime;
+                creature.X += speed * deltaTime;
                 creature.Y += creature.VelocityY * deltaTime;
                 creature.X += (creature.HostX - creature.X) * pull;
                 creature.Y += (creature.HostY - creature.Y) * pull;

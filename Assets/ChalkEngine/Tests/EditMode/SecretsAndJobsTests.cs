@@ -161,7 +161,7 @@ namespace ChalkEngine.Tests
                         {
                             Assert.IsTrue(ahead.nodes.Any(n => n.node.drops.Any(d => d.resource == quest.Resource)), quest.Text);
                             Assert.That(quest.Amount, Is.InRange(2, 8));
-                            Assert.Greater(quest.Gold, quest.Amount * quest.Resource.goldValue * journey.sellRate.y, "Better than just selling");
+                            Assert.Greater(quest.Gold, quest.Amount * journey.sellGold, "Better than just selling");
                         }
                         if (quest.Kind == QuestKind.Hunt) Assert.IsTrue(ahead.creatures.Any(c => c.creature == quest.Creature), quest.Text);
                     }

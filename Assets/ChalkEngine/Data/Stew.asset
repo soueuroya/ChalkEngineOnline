@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Stew
   icon: {fileID: 21300000, guid: a9987e44c50a30a428b625b39dd81eac, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  maxStack: 5
+  maxStack: 3
   fuelValue: 0
   energyRestored: 5
   healthRestored: 5

@@ -10,6 +10,7 @@
 - [x] **5 - Biomes:** five biomes with their own resources, animals, art and transitions, pooled world objects, giant tree and cave secrets
 - [x] **6 - Quests, NPC crew, polish:** jobs on the notice board, hired hands and switching, music, pause menu with volume and comfort settings
 - [x] **7 - Feedback round (2026-12-25):** trades for hired hands, retaliating wolves, jump height, skid, audio mixer, clickable slots, layered backgrounds, one of each class, one job
+- [x] **8 - Second feedback round (2026-12-25):** log, mineral and food carts, goods to click, held keys, enemies aboard, visible prices, planks in the workshop, trading costs energy
 - [ ] **Next
 
 ## Known gaps after Milestone 6

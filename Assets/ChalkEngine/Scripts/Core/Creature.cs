@@ -23,10 +23,11 @@ namespace ChalkEngine.Core
         public byte Kind, Health;
         public CreatureMood Mood;
         public sbyte Facing;
+        public byte Deck;
         public float X, Y, VelocityX, VelocityY;
 
         public bool Equals(CreatureSnapshot other) => Id == other.Id && Kind == other.Kind && Health == other.Health && Mood == other.Mood
-            && Facing == other.Facing && X == other.X && Y == other.Y && VelocityX == other.VelocityX && VelocityY == other.VelocityY;
+            && Facing == other.Facing && Deck == other.Deck && X == other.X && Y == other.Y && VelocityX == other.VelocityX && VelocityY == other.VelocityY;
         public override bool Equals(object other) => other is CreatureSnapshot snapshot && Equals(snapshot);
         public override int GetHashCode() => (Id, Health, Mood, X).GetHashCode();
     }
@@ -46,6 +47,8 @@ namespace ChalkEngine.Core
         public int Health { get; internal set; }
         public int Facing { get; internal set; }
         public CreatureMood Mood { get; internal set; }
+        /// <summary>0 on the ground. On the train it is carried along: 1 on the lower floor, 2 on top.</summary>
+        public int Deck { get; internal set; }
         /// <summary>Seconds in this mood.</summary>
         public float Age { get; internal set; }
 
@@ -53,6 +56,9 @@ namespace ChalkEngine.Core
         internal float MinX = float.NegativeInfinity, MaxX = float.PositiveInfinity;
         internal float Home, Goal, Patience, RestFor, HostX, HostY;
         internal bool HasBitten, IsAngry, IsQuick;
+        /// <summary>On its way to another floor. It does not bite on the way.</summary>
+        internal bool IsHopping;
+        internal int GoalDeck;
         /// <summary>It has been hit since its last leap: now it strikes back, and nothing stops it until it has.</summary>
         internal bool IsBraced;
         /// <summary>Somebody has had it on screen.</summary>
@@ -71,7 +77,7 @@ namespace ChalkEngine.Core
 
         public CreatureSnapshot Capture() => new CreatureSnapshot
         {
-            Id = Id, Kind = (byte)Kind, Health = (byte)Math.Max(0, Health), Mood = Mood, Facing = (sbyte)Facing,
+            Id = Id, Kind = (byte)Kind, Health = (byte)Math.Max(0, Health), Mood = Mood, Facing = (sbyte)Facing, Deck = (byte)Deck,
             X = X, Y = Y, VelocityX = VelocityX, VelocityY = VelocityY
         };
     }

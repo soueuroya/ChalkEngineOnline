@@ -18,6 +18,13 @@ Numbers live in `Assets/ChalkEngine/Data` and can be changed without code.
 - **Animals leave (2026-12-25):** an animal that somebody has seen is gone once it is out of everybody's picture.
 - **One of each (2026-12-25):** a crew never has the same class twice, so it is 4 at most. **One job** at a time.
 - **Hired hands (2026-12-25):** each sticks to their own trade, see below. Shy animals are not scared by them.
+- **Storage (2026-12-25):** a cart each for logs, minerals and food. Whatever is done on the train uses the bag first, then what is stored.
+- **Trading (2026-12-25):** only the Manager trades, takes and hands in jobs without spending energy.
+- **Miner (2026-12-25):** mends the train and broken track twice as fast as anybody else.
+- **Held keys (2026-12-25):** a held key goes on with the same work, with the usual delay in between.
+- **Enemies come aboard (2026-12-25).**
+- **Prices (2026-12-25)** hang below everything for sale, for all to see.
+- **No food from trees, no coal for now (2026-12-25).** The coal assets are kept but not used.
 - **Fuel** is spent only while the train moves.
 - **Control stays with the player:** no automatic walking or turning. Work happens on the spot, as long as the player faces the target within reach.
 - **Prompts:** nothing to do, no prompt. Possible but blocked right now, greyed out with the reason.
@@ -36,7 +43,7 @@ GDD section 18 numbers in brackets.
 | Respawn penalty [4] | Instant, carried items lost, back with 3 health and 2 energy |
 | Revive [5] | None |
 | Train repair [6] | One bar at a time: 1 log + 1 iron. The run starts with 1 of 4 bars. |
-| Stacks [7] | 5 per slot (gold 99) |
+| Stacks [7] | 5 per slot. Stone and iron 10, stew 3, gold without limit. |
 | Berry [8] | 1 health **and** 1 energy |
 | Energy [10] | 1 per node, charged on the first tap; 1 per repair |
 | Specialists [11] | Free, and swings are 1.5x faster; no tool durability |
@@ -48,14 +55,14 @@ GDD section 18 numbers in brackets.
 | Track repair | 1 log + 1 stone. The segment with the break always has a tree and a rock that a train stopped at the break does not cover. |
 | After a crash | The lever falls back to stop, and the track must be fixed before the train can move again |
 | Repairs | Hold, not tap |
-| Rare drops | Tree berry and rock gold (15%, 3 pieces) still come with the last resource, as in the GDD |
+| Rare drops | Gold in rocks (15%, 3 pieces) comes with the last resource |
 | One tap empties it | Rocks for the Miner, bushes and other food plants for the Manager |
 | Pace of work | 0.75 s between taps, 0.5 s for a specialist. Walking and jumping never wait. |
-| How much there is | A quarter less than in Milestone 3, for resources and animals alike. The very first segment is unchanged, because it must hold enough to rebuild the cowcatcher. |
-| Engineer | The Miner also repairs train and track for free |
+| How much there is | Rocks, bushes and animals: 15% less than before 2026-12-25 (`abundance` in `Data/Journey`). Trees are unchanged, and so are the first segment and the stone that broken track needs. |
+| Engineer | The Miner repairs train and track for free, in 0.75 s instead of 1.5 s |
+| Held keys | E, Q, F and the attack repeat. With a tool in hand a held E also goes on to the next tree or rock in reach. Jobs, hiring and carts always need a new press. |
 | Log pile | Logs only, holds 10. Repairs, carts and the fire use the bag first, then the train. |
 | Better repairs | 2 planks mend the track, 1 steel mends the train. Used before the raw materials if the crew has them. |
-| Coal | Burns twice as long as a log. The fire takes logs first. |
 
 ### Food, combat and wildlife
 | Rule | Current value |
@@ -70,7 +77,8 @@ GDD section 18 numbers in brackets.
 | Shy animals | Rabbit, bird and deer run from any player on foot, faster than the crew, but ignore people on the train and hired hands. |
 | Wolf | First enemy, from the fourth segment on. It crouches and growls for 0.9 s, then leaps and bites for 1 health. |
 | A quick wolf | A wolf that was not hit leaps after 0.25 s instead of 0.9 s, 25% of the time. A hit in time stops that too. |
-| Escaping a wolf | Hit it once and back off, jump over the leap, outrun it, or climb aboard. Wolves never board or damage the train. |
+| Escaping a wolf | Hit it once and back off, jump over the leap, or outrun it |
+| Enemies aboard | They jump on to the train after the crew, one floor at a time, and down again. The jump does not bite, and they wait half a second after it. They ride along, never damage the train, and what they drop goes to whoever is closest. Guards of a secret stay there. |
 | Being hurt | A red flash and a sound, 1 s without further harm. Never takes the controls away. |
 | At 0 health | The same as being erased |
 
@@ -88,8 +96,8 @@ GDD section 18 numbers in brackets.
 | Forest (start) | Tree, rock, bush | Rabbit, birds, deer, wolf | 35% |
 | Desert | Dead tree (1 log), sandstone (gold 35%), cactus fruit | Rabbit, bird, wolf | 35% |
 | Swamp | Willow, rock, mushrooms | Birds, deer, wolf | 50% |
-| Rocky mountains | Pine, iron vein (2 iron), coal seam, bush | Rabbit, bird, deer, wolf | 45% |
-| Ice mountains | Snowy pine, frozen rock, coal seam, bush | Rabbit, deer, more wolves | 40% |
+| Rocky mountains | Pine, iron vein (2 iron), rock, bush | Rabbit, bird, deer, wolf | 45% |
+| Ice mountains | Snowy pine, frozen rock, rock, bush | Rabbit, deer, more wolves | 40% |
 
 The biome changes behind every station, never to the same one twice in a row. Every segment outside stations has wood, and wherever track breaks there is wood and stone.
 
@@ -100,7 +108,7 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Getting in | The Lumberjack cuts the vines of the giant tree, the Miner breaks the boulder of the cave, each with one free blow. Anybody else needs 3 blows and 1 energy for each. |
 | Climbing | Hold up or down at a ladder. A step to the side or a jump lets go. |
 | Giant tree | Two floors, a chest with gold, berries and logs, and the golden acorn |
-| Cave | Two rooms, two spiders, chests with gold, coal and iron, and the crystal heart |
+| Cave | Two rooms, two spiders, chests with gold, stone and iron, and the crystal heart |
 | Spider | Takes as many hits as a wolf and strikes back like one, bites for 1 health, hisses before it leaps, drops 2 gold. It stays on its floor. |
 | Treasure | Belongs to the whole crew and takes no slot. Any station pays: 16 gold for the acorn, 24 for the heart. |
 | The eraser | Does not wait for anybody in a tree or cave |
@@ -121,11 +129,11 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Who | One at each station, never a class the crew already has. Only when playing alone, up to a crew of 4. |
 | Price | 9 to 14 gold, once |
 | Tab | Switches between them. The others look after themselves. |
-| Everybody, on their own | Works within 15 m of the train while it stands, eats, and boards as soon as the train moves. Keeps goods in the storage cart; without one, up to 5 of a kind in the bag. Never uses the log pile on the engine for storage. |
+| Everybody, on their own | Works within 15 m of the train while it stands, eats, and boards as soon as the train moves. Keeps goods in the storage cart for them; without that one, up to 5 of a kind in the bag. Never uses the log pile on the engine for storage. Backs away from an enemy on the train. |
 | Lumberjack | Cuts trees, feeds a low fire, saws the logs that lie in the workshop cart. Never fights. |
 | Miner | Mines rocks, mends the train and track, makes steel from the iron in the forge cart. Never feeds the fire or fights. |
 | Manager | Forages, stores gold, and stops the train before broken track. Never fights. |
-| Hunter | Hunts animals and enemies, cooks what lies in the kitchen cart. |
+| Hunter | Walks up to animals and enemies along the train and shoots them, cooks what lies in the kitchen cart. |
 | Friends join | Hired hands leave when a run is opened for co-op. What they carried stays on the train. |
 
 ### Comfort
@@ -143,11 +151,15 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Shops | Lumber yard, quarry, food stall, smithy. All four turn up before one repeats. |
 | Prices | Goods cost 100-150% of their worth, the keeper pays 45-80%. A shop does not buy what it sells, nor what a cart could make from that alone. |
 | Manager | Pays a quarter less and gets a third more |
-| Cart choice | Two of the four at each station, all four within two stations. One of each kind. |
-| Storage cart | About 10 gold + 4 logs. Has a store of its own for anything, 20 of each. |
+| Cart choice | Two of the six at each station, all six within three stations. One of each kind. |
+| Energy | 1 for each purchase, sale, cart, and job taken or handed in. A whole stack sold is one sale. Hiring is free, and so is everything for the Manager. |
+| Log cart | About 8 gold + 3 logs. Logs and planks, 20 of each. |
+| Mineral cart | About 8 gold + 2 logs + 2 stone. Stone, iron and steel, 20 of each, and any amount of gold. |
+| Food cart | About 8 gold + 3 logs. Everything to eat, 20 of each. |
+| Goods in a cart | Are drawn in it, and shown with their number above it to whoever stands there. A click or Q takes one, E stores all of the selected slot. |
 | Kitchen cart | About 18 gold + 2 iron. Raw meat + berry, mushroom or fruit = stew. |
-| Workshop cart | About 18 gold + 2 iron. 1 log = 2 planks. |
-| Forge cart | About 24 gold + 4 stone. Iron + coal, or 2 iron = steel. |
+| Workshop cart | About 18 gold + 2 iron. 1 log = 2 planks, which stay in the cart (up to 10) and can be used from there. |
+| Forge cart | About 24 gold + 4 stone. 2 iron = steel. |
 | Work on carts | 1 energy. Free: Hunter cooks, Lumberjack saws, Miner forges. E works, Q puts ingredients into the cart, up to 10 of each. Hired hands use only those. |
 | Selling | Out of the selected slot only. Q sells the whole stack in that slot, E sells one. Other slots are never touched. |
 | A longer train | Each cart burns 8% more fuel and brings the tail closer to the eraser |

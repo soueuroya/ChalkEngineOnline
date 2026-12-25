@@ -18,8 +18,8 @@ MonoBehaviour:
   drops:
   - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
     amount: 2
-  rareDrop: {fileID: 11400000, guid: 510a22c7fae68c347a5953d8c0dfb9c6, type: 2}
-  rareChance: 0.25
+  rareDrop: {fileID: 0}
+  rareChance: 0
   rareAmount: 1
   stages:
   - idle:

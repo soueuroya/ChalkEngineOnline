@@ -10,6 +10,8 @@ namespace ChalkEngine.Core
         private readonly Dictionary<int, LooseItem> items = new Dictionary<int, LooseItem>();
         private readonly List<ResourceDefinition> resources = new List<ResourceDefinition>();
         private int nextItem;
+        /// <summary>How far in front of the feet something lands on the train, and how close it has to be to join a pile.</summary>
+        private const float DropDistance = 0.5f, PileWidth = 1.2f;
 
         /// <summary>Every resource this run can contain, in the same order on every machine.</summary>
         public IReadOnlyList<ResourceDefinition> Resources => resources;
@@ -105,7 +107,7 @@ namespace ChalkEngine.Core
                 case CommandKind.Craft: return TryCraft(player, CartKind(target / Block), target % Block);
                 case CommandKind.OpenDoor: return TryOpenDoor(player, FindSecret(target));
                 case CommandKind.OpenChest: return TryOpenChest(FindSecret(target / Block), target % Block);
-                case CommandKind.AcceptQuest: return TryAccept(FindStation(target / Block), target % Block);
+                case CommandKind.AcceptQuest: return TryAccept(player, FindStation(target / Block), target % Block);
                 case CommandKind.FinishQuest: return TryFinish(player, FindQuest(target));
                 case CommandKind.Hire: return TryHire(player, FindStation(target));
                 case CommandKind.Erase: player.Erase(Balance); return allowed;
@@ -141,7 +143,7 @@ namespace ChalkEngine.Core
                 var slot = player.Inventory[i];
                 if (slot.IsEmpty) continue;
                 int left = slot.Amount - Stow(slot.Resource, slot.Amount);
-                if (left > 0) Toss(new ResourceAmount(slot.Resource, left), x, y, 0f, 2f, true);
+                if (left > 0) PutDown(player, new ResourceAmount(slot.Resource, left), x, y, 0f, 2f);
             }
             player.Inventory.Clear();
         }
@@ -155,8 +157,31 @@ namespace ChalkEngine.Core
         {
             var slot = player.Inventory[command.Target];
             player.Inventory.RemoveAt(command.Target, slot.Amount);
-            Toss(new ResourceAmount(slot.Resource, slot.Amount), command.X, command.Y, command.VelocityX, command.VelocityY, true);
+            PutDown(player, new ResourceAmount(slot.Resource, slot.Amount), command.X, command.Y, command.VelocityX, command.VelocityY);
             return ActionResult.Ok();
+        }
+
+        /// <summary>Where it lies now. Something on the ground may have rolled on a little.</summary>
+        public float PositionOf(LooseItem item) => item.Aboard ? Train.EngineRearX + item.X : item.X;
+
+        /// <summary>On the ground, or on the floor of the train below whoever stands on it. There, the same goods make one pile.</summary>
+        private void PutDown(PlayerState player, ResourceAmount content, float x, float y, float velocityX, float velocityY)
+        {
+            if (!player.IsAboard || !player.IsPlaced)
+            {
+                Toss(content, x, y, velocityX, velocityY, true);
+                return;
+            }
+            float place = x - Train.EngineRearX + Math.Sign(velocityX) * DropDistance;
+            place = Math.Max(Train.RearX - Train.EngineRearX + 0.3f, Math.Min(EngineFloor - 0.2f, place));
+            float floor = DeckHeight(Math.Max(1, player.Deck), Train.EngineRearX + place);
+            foreach (var item in items.Values)
+            {
+                if (!item.Aboard || item.Resource != content.resource || Math.Abs(item.Y - floor) > 0.5f || Math.Abs(item.X - place) > PileWidth) continue;
+                SetAmount(item, item.Amount + content.amount);
+                return;
+            }
+            Appear(new LooseItem(nextItem, content.resource, content.amount, place, floor, 0f, 0f, true, true));
         }
 
         private LooseItem Appear(LooseItem item)
@@ -206,6 +231,7 @@ namespace ChalkEngine.Core
             AddAll(Balance.trainRepairUpgrade);
             AddAll(Balance.trackRepairUpgrade);
             Add(journey.currency);
+            Add(journey.staple);
             foreach (var shop in journey.shops)
                 foreach (var good in shop.goods) Add(good);
             foreach (var cart in journey.carts)

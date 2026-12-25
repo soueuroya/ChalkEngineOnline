@@ -210,7 +210,7 @@ namespace ChalkEngine.Game
 
         private void OnItemAppeared(LooseItem item)
         {
-            if (item.X > run.Session.Eraser.X)
+            if (item.Aboard || item.X > run.Session.Eraser.X)
                 pickups.Take(new Vector3(item.X, item.Y, 0f)).Setup(run, item);
         }
 
@@ -239,7 +239,7 @@ namespace ChalkEngine.Game
         public void Warn(CreatureDefinition kind, Vector2 position)
         {
             var player = run.LocalPlayer;
-            if (warned.Contains(kind) || player == null || player.IsOnTrain || Vector2.Distance(player.Position, position) > 12f) return;
+            if (warned.Contains(kind) || player == null || Vector2.Distance(player.Position, position) > 12f) return;
             warned.Add(kind);
             run.Notify($"A {kind.displayName.ToLowerInvariant()}! Hit it with [left mouse], or jump over its leap");
         }

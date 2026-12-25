@@ -8,9 +8,12 @@ namespace ChalkEngine.Core
         public readonly float X, Y, VelocityX, VelocityY;
         /// <summary>Put down on purpose, so picking it up takes a deliberate press.</summary>
         public readonly bool Dropped;
+        /// <summary>It lies on a floor of the train and rides along. X then counts from the rear of the engine, and Y is the floor.</summary>
+        public readonly bool Aboard;
         public int Amount { get; internal set; }
 
-        public LooseItem(int id, ResourceDefinition resource, int amount, float x, float y, float velocityX, float velocityY, bool dropped)
+        public LooseItem(int id, ResourceDefinition resource, int amount, float x, float y, float velocityX, float velocityY, bool dropped,
+            bool aboard = false)
         {
             Id = id;
             Resource = resource;
@@ -20,6 +23,7 @@ namespace ChalkEngine.Core
             VelocityX = velocityX;
             VelocityY = velocityY;
             Dropped = dropped;
+            Aboard = aboard;
         }
     }
 }

@@ -12,6 +12,8 @@ namespace ChalkEngine.Core
         public ActionKind[] specialties = Array.Empty<ActionKind>();
         [Tooltip("Work speed multiplier on specialty actions.")]
         [Min(0.1f)] public float specialtySpeed = 1.5f;
+        [Tooltip("How fast this class mends the train and broken track, compared with everybody else.")]
+        [Min(0.1f)] public float repairSpeed = 1f;
         [Tooltip("Extra camera size: how much farther this class can see.")]
         [Min(0)] public float extraSight;
         [Tooltip("At the lever the camera zooms out and pans ahead to show what is coming.")]

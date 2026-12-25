@@ -8,6 +8,9 @@ namespace ChalkEngine.Tests
         public float Move { get; set; }
         public float Climb { get; set; }
         public bool InteractHeld { get; set; }
+        public bool SecondaryHeld { get; set; }
+        public bool EatHeld { get; set; }
+        public bool AttackHeld { get; set; }
         public bool Jump, Interact, Secondary, Eat, Down, Drop, Attack, Switch;
         /// <summary>Holds the key unless a test wants a short tap.</summary>
         public bool JumpHeld { get; set; } = true;

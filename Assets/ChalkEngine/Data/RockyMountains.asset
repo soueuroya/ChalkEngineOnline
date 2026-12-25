@@ -28,7 +28,7 @@ MonoBehaviour:
     guaranteedEarly: 1
     guaranteedLate: 1
     startingCount: 1
-  - node: {fileID: 11400000, guid: 379c2c7cc16430f45b5be5388e0bac30, type: 2}
+  - node: {fileID: 11400000, guid: 69dfb455e2d051046bf48987c1f06648, type: 2}
     weight: 2.5
     guaranteedEarly: 0
     guaranteedLate: 0
@@ -68,4 +68,4 @@ MonoBehaviour:
   decor:
   - {fileID: -3785966335139398167, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
   - {fileID: 4279685826142473886, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
-  arrival: iron and coal, but loose track
+  arrival: iron in every vein, but loose track

@@ -52,6 +52,8 @@ def jobs():
         single("Erased", "erased", (), (0, -3, 10, 12), 100, tiled=True),
         single("BrokenTrack", "broken_track", (), (-1.0, -0.42, 1.0, 0.85)),
         single("Warning", "warning", (), (-0.42, -0.06, 0.42, 0.74)),
+        single("Marker", "marker", (), (-0.60, -0.60, 0.60, 0.60)),
+        single("Pointer", "pointer", (), (-0.24, -0.24, 0.24, 0.24)),
         single("Engine", "engine", (), (-0.25, 0.25, 6.75, 5.55)),
         single("Wheel", "wheel", (), (-0.55, -0.55, 0.55, 0.55)),
         single("Rod", "rod", (), (-1.75, -0.12, 1.75, 0.12)),
@@ -98,7 +100,8 @@ def jobs():
         single("Stand", "stand", (), STAND_BOX),
         single("Easel", "easel", (), EASEL_BOX),
         single("Notice", "notice", (), BOARD_BOX),
-        *[single(kind + "Cart", "cart", (kind,), CART_BOX) for kind in ("Kitchen", "Workshop", "Forge", "Storage")],
+        *[single(kind + "Cart", "cart", (kind,), CART_BOX) for kind in ("Kitchen", "Workshop", "Forge", "Log", "Mineral", "Food")],
+        sheet("LeaningPlank", [("leaning_plank", (i,)) for i in range(3)], PLANK_BOX),
     ]
     out += [single(name, "icon", (name,), (-0.32, -0.32, 0.32, 0.32), ICON) for name in (*ICONS, *ICONS2)]
     for name, (box, motions) in SHEETS.items():

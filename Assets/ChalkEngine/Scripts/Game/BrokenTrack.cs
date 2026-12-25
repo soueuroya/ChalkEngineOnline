@@ -11,6 +11,8 @@ namespace ChalkEngine.Game
         private TrackBreak state;
         private float warningHeight;
 
+        public TrackBreak State => state;
+
         public void Setup(RunController run, TrackBreak trackBreak)
         {
             Bind(run);

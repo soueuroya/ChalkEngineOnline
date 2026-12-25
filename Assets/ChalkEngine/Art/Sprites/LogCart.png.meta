@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a5c5d1c35fc14814a8d274a62eb348f2
+guid: 94252f9f718acfe47827fbf281e4ca48
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5635486732530990794
-    second: StorageCart_0
+      213: 3086790208195383888
+    second: LogCart_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: StorageCart_0
+      name: LogCart_0
       rect:
         serializedVersion: 2
         x: 25
         y: 63
         width: 752
-        height: 246
+        height: 297
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: acebfec3355453e40800000000000000
-      internalID: 5635486732530990794
+      spriteID: 052d3aff65b76da20800000000000000
+      internalID: 3086790208195383888
       vertices: []
       indices: 
       edges: []
@@ -148,9 +148,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      StorageCart_0: 5635486732530990794
+      LogCart_0: 3086790208195383888
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: '{"name":"StorageCart","width":780,"height":592,"columns":1,"count":1,"border":0,"pixelsPerUnit":150.0,"pivotX":0.03846153989434242,"pivotY":-0.06334459781646729,"tiled":false}'
+  userData: '{"name":"LogCart","width":780,"height":592,"columns":1,"count":1,"border":0,"pixelsPerUnit":150.0,"pivotX":0.03846153989434242,"pivotY":-0.06334459781646729,"tiled":false}'
   assetBundleName: 
   assetBundleVariant: 

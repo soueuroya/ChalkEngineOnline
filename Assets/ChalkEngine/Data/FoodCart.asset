@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edf31f8a171e35f43bc94e4ca7fc24d3, type: 3}
+  m_Name: FoodCart
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CartDefinition
+  displayName: Food cart
+  description: stores everything to eat
+  sprite: {fileID: 21300000, guid: fc332f45e8778324ab498070c6ed5b38, type: 3}
+  length: 4.8
+  hasRoof: 0
+  gold: 8
+  materials:
+  - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+    amount: 3
+  workplace: food cart
+  verb: make
+  workplaceX: 2.4
+  action: 0
+  motion: 8
+  recipes: []
+  keepsOutput: 0
+  extraStorage: 20
+  stores:
+  - {fileID: 11400000, guid: abea7516599193d46b1506eab63a3c22, type: 2}
+  - {fileID: 11400000, guid: 510a22c7fae68c347a5953d8c0dfb9c6, type: 2}
+  - {fileID: 11400000, guid: 5a9cf66c5bb64534980aedecafe800a1, type: 2}
+  - {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
+  - {fileID: 11400000, guid: 8adc1f8513e318c41836bf4913ca4c11, type: 2}
+  - {fileID: 11400000, guid: 84068c82d9b374a4b88af0ce56a9d62c, type: 2}
+  displays:
+  - resource: {fileID: 11400000, guid: abea7516599193d46b1506eab63a3c22, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: 6f97d9a61a4c932459b33def4d650f07, type: 3}
+    spots:
+    - {x: 0.45, y: 2.06}
+    - {x: 0.86, y: 2.06}
+    - {x: 1.27, y: 2.06}
+    each: 7
+    scale: 0.68
+  - resource: {fileID: 11400000, guid: 510a22c7fae68c347a5953d8c0dfb9c6, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: 812b62f304ea15345b7924d883a109c9, type: 3}
+    spots:
+    - {x: 1.937, y: 2.06}
+    - {x: 2.3470001, y: 2.06}
+    - {x: 2.757, y: 2.06}
+    each: 7
+    scale: 0.68
+  - resource: {fileID: 11400000, guid: 5a9cf66c5bb64534980aedecafe800a1, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: 62aac9f1377766e4f80f973f372e4459, type: 3}
+    spots:
+    - {x: 3.424, y: 2.06}
+    - {x: 3.834, y: 2.06}
+    - {x: 4.244, y: 2.06}
+    each: 7
+    scale: 0.68
+  - resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: 992004f4c4fc4874285f38aa33afb3a5, type: 3}
+    spots:
+    - {x: 0.45, y: 1.16}
+    - {x: 0.86, y: 1.16}
+    - {x: 1.27, y: 1.16}
+    each: 7
+    scale: 0.68
+  - resource: {fileID: 11400000, guid: 8adc1f8513e318c41836bf4913ca4c11, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: 0d8eaae253cb0ff4c9688d41ffaa1008, type: 3}
+    spots:
+    - {x: 1.937, y: 1.16}
+    - {x: 2.3470001, y: 1.16}
+    - {x: 2.757, y: 1.16}
+    each: 7
+    scale: 0.68
+  - resource: {fileID: 11400000, guid: 84068c82d9b374a4b88af0ce56a9d62c, type: 2}
+    sprites:
+    - {fileID: 21300000, guid: a9987e44c50a30a428b625b39dd81eac, type: 3}
+    spots:
+    - {x: 3.424, y: 1.16}
+    - {x: 3.834, y: 1.16}
+    - {x: 4.244, y: 1.16}
+    each: 7
+    scale: 0.68

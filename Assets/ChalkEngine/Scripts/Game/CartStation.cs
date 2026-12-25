@@ -13,7 +13,10 @@ namespace ChalkEngine.Game
             cart = definition;
         }
 
-        private bool IsStore => cart.extraStorage > 0;
+        private bool IsStore => cart.IsStorage;
+
+        /// <summary>Goods are handed in and out from anywhere on a storage cart.</summary>
+        protected override float Reach => IsStore ? cart.length * 0.5f : base.Reach;
 
         public override CharacterMotion Motion => cart.motion;
         public override float MotionSpeed(PlayerState player) => IsStore ? 1.5f : Run.Session.WorkSpeed(player, cart.action);
@@ -28,17 +31,18 @@ namespace ChalkEngine.Game
 
         public override string Prompt(PlayerState player)
         {
-            var held = Held(player);
             if (!IsStore)
             {
                 var ingredient = Ingredient(player);
                 return Keys(ingredient == null ? "" : Key("Q", $"put in {ingredient.displayName.ToLowerInvariant()}",
                     Run.Session.CanStore(player, ingredient, Stock)), Key("E", cart.verb, CanInteract(player)));
             }
+            var held = Fitting(player);
             var stored = Stored(player);
             return Keys(
                 stored == null ? "" : Key("Q", $"take {stored.displayName.ToLowerInvariant()}", Run.Session.CanTake(player, stored, Stock)),
-                held == null ? "" : Key("E", $"store {held.displayName.ToLowerInvariant()}", Run.Session.CanStore(player, held, Stock)));
+                held != null ? Key("E", $"store {held.displayName.ToLowerInvariant()}", Run.Session.CanStore(player, held, Stock))
+                    : stored == null ? Key("E", "store", CanInteract(player)) : "");
         }
 
         public override string Details(PlayerState player)
@@ -46,7 +50,7 @@ namespace ChalkEngine.Game
             var session = Run.Session;
             if (IsStore)
             {
-                var shown = Held(player) ?? Stored(player);
+                var shown = Fitting(player) ?? Stored(player);
                 return shown == null ? "" : $"{session.StockOf(cart).Count(shown)} / {session.StockOf(cart).Capacity} {shown.displayName.ToLowerInvariant()}";
             }
             int recipe = session.FindRecipe(player, cart);
@@ -69,8 +73,9 @@ namespace ChalkEngine.Game
         {
             var session = Run.Session;
             if (!IsStore) return session.CanCraft(player, cart, session.FindRecipe(player, cart));
-            var held = Held(player);
-            return held == null ? ActionResult.Fail(null) : session.CanStore(player, held, Stock);
+            var held = Fitting(player);
+            if (held != null) return session.CanStore(player, held, Stock);
+            return ActionResult.Fail(Stored(player) == null ? "Select " + Names() : null);
         }
 
         public override ActionResult Interact(PlayerState player)
@@ -78,8 +83,8 @@ namespace ChalkEngine.Game
             var session = Run.Session;
             if (IsStore)
             {
-                var held = Held(player);
-                return held == null ? ActionResult.Fail(null) : Run.Request(player, new RunCommand(CommandKind.Store, session.IndexOf(held), Stock));
+                var held = Fitting(player);
+                return held == null ? CanInteract(player) : Run.Request(player, new RunCommand(CommandKind.Store, session.IndexOf(held), Stock));
             }
             int recipe = session.FindRecipe(player, cart);
             return recipe < 0 ? CanInteract(player)
@@ -95,14 +100,29 @@ namespace ChalkEngine.Game
 
         private int Stock => Run.Session.StockIndex(cart);
 
-        /// <summary>What the crew member would put in: what they hold, or else the first thing that can be worked on here.</summary>
+        /// <summary>What the crew member would put in: what they hold, or else the first thing that can be worked on here,
+        /// be it from the bag or from the stores of the train.</summary>
         private ResourceDefinition Ingredient(PlayerState player)
         {
             var held = Held(player);
             if (held != null && cart.Uses(held)) return held;
             for (int i = 0; i < player.Inventory.SlotCount; i++)
                 if (!player.Inventory[i].IsEmpty && cart.Uses(player.Inventory[i].Resource)) return player.Inventory[i].Resource;
+            foreach (var resource in Run.Session.Resources)
+                if (cart.Uses(resource) && Run.Session.CanStore(player, resource, Stock).Success) return resource;
             return null;
+        }
+
+        /// <summary>What the crew member has in hand, if it belongs in here.</summary>
+        private ResourceDefinition Fitting(PlayerState player) => Held(player) is { } held && cart.Stores(held) ? held : null;
+
+        /// <summary>"stone, iron or gold"</summary>
+        private string Names()
+        {
+            string text = "";
+            for (int i = 0; i < cart.stores.Length; i++)
+                text += (i == 0 ? "" : i < cart.stores.Length - 1 ? ", " : " or ") + cart.stores[i].displayName.ToLowerInvariant();
+            return text;
         }
 
         private ResourceDefinition Held(PlayerState player)
@@ -110,6 +130,9 @@ namespace ChalkEngine.Game
             var slot = player.Inventory[Run.SlotOf(player)];
             return slot.IsEmpty ? null : slot.Resource;
         }
+
+        /// <summary>What Q takes out of a storage cart, or null.</summary>
+        public ResourceDefinition NextOut(PlayerState player) => IsStore ? Stored(player) : null;
 
         /// <summary>What would be handed out: more of what is in hand, or else whatever there is most of.</summary>
         private ResourceDefinition Stored(PlayerState player)

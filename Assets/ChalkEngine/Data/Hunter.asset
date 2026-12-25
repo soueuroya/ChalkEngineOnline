@@ -18,6 +18,7 @@ MonoBehaviour:
     Cooks meat for free.'
   specialties: 05000000
   specialtySpeed: 1.5
+  repairSpeed: 1
   extraSight: 0
   seesAheadWhenDriving: 0
   canShoot: 1

@@ -23,12 +23,14 @@ namespace ChalkEngine.Core
         [Tooltip("How much of each ingredient can wait in a kitchen, workshop or forge cart.")]
         [Min(1)] public int cartStock = 10;
         public ResourceAmount[] trainRepairCost = Array.Empty<ResourceAmount>();
-        [Tooltip("Better material from the carts. Used first when there is enough of it.")]
+        [Tooltip("Better material from the carts. Used first when there is enough of it and enough to mend.")]
         public ResourceAmount[] trainRepairUpgrade = Array.Empty<ResourceAmount>();
+        [Tooltip("Health that the better material brings back.")]
+        [Min(1)] public int trainUpgradeHealth = 2;
         [Tooltip("Extra fuel burned for every cart, as a share.")]
         [Min(0)] public float cartBurn = 0.08f;
 
-        [Header("Broken track")]
+        [Header("Broken track. Whoever mends it has to carry this")]
         public ResourceAmount[] trackRepairCost = Array.Empty<ResourceAmount>();
         public ResourceAmount[] trackRepairUpgrade = Array.Empty<ResourceAmount>();
         [Tooltip("Health lost by driving into a break. Stopping short of it and repairing costs nothing.")]

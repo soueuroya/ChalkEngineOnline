@@ -57,7 +57,7 @@ namespace ChalkEngine.Game
                 Kind.LogPile => $"{session.Storage.Count(fuel)} / {session.Storage.Capacity} stored",
                 Kind.Furnace => FurnaceDetails(player),
                 Kind.Lever => SpeedName(session.Train.Notch),
-                _ => $"{RunSession.Describe(session.TrainRepairPrice(player))}  {EnergyNote(player, ActionKind.RepairTrain)}".TrimEnd()
+                _ => $"{RunSession.Describe(session.TrainRepairPrice(player))} = +{session.TrainRepairHealth(player)}  {EnergyNote(player, ActionKind.RepairTrain)}".TrimEnd()
             };
         }
 
@@ -107,7 +107,7 @@ namespace ChalkEngine.Game
             if (raw == null) return left > 0 ? ready + " ready" : "";
             var cooking = CanCook(player);
             string meat = cooking.Success
-                ? $"{player.Inventory.Count(raw)} {raw.displayName.ToLowerInvariant()}  {EnergyNote(player, ActionKind.Cook)}".TrimEnd()
+                ? $"{session.Available(player, raw)} {raw.displayName.ToLowerInvariant()}  {EnergyNote(player, ActionKind.Cook)}".TrimEnd()
                 : cooking.Message;
             return left > 0 ? $"{ready}   {meat}" : meat;
         }

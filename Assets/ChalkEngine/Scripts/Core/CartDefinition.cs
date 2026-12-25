@@ -10,6 +10,20 @@ namespace ChalkEngine.Core
         public ResourceAmount output;
     }
 
+    /// <summary>How the goods in a cart are drawn: one picture for every few of them.</summary>
+    [Serializable]
+    public struct GoodsDisplay
+    {
+        public ResourceDefinition resource;
+        [Tooltip("Used in turn.")]
+        public Sprite[] sprites;
+        [Tooltip("Filled in this order. From the rear of the cart, at ground level.")]
+        public Vector2[] spots;
+        [Tooltip("How many of them one picture stands for.")]
+        [Min(1)] public int each;
+        [Min(0)] public float scale;
+    }
+
     /// <summary>A cart that can be bought at a station and hangs behind the engine for the rest of the run.</summary>
     [CreateAssetMenu(menuName = "Chalk Engine/Cart")]
     public sealed class CartDefinition : ScriptableObject
@@ -38,8 +52,23 @@ namespace ChalkEngine.Core
         public CharacterMotion motion = CharacterMotion.Hammer;
         [Tooltip("The first one the crew has everything for is made.")]
         public Recipe[] recipes = Array.Empty<Recipe>();
-        [Tooltip("Its room for every resource. A cart with extra room stores and hands out anything.")]
+        [Tooltip("What is made stays in the cart until somebody takes it, instead of going into the bag of whoever made it.")]
+        public bool keepsOutput;
+
+        [Header("Storage")]
+        [Tooltip("Room for each of the resources it stores. 0 for a cart that is not for storage.")]
         [Min(0)] public int extraStorage;
+        public ResourceDefinition[] stores = Array.Empty<ResourceDefinition>();
+
+        [Header("Look")]
+        public GoodsDisplay[] displays = Array.Empty<GoodsDisplay>();
+
+        public bool IsStorage => extraStorage > 0;
+        public bool Stores(ResourceDefinition resource) => IsStorage && Array.IndexOf(stores, resource) >= 0;
+
+        /// <summary>What lies in here is free to use anywhere, as opposed to waiting to be worked on.</summary>
+        public bool Offers(ResourceDefinition resource) =>
+            Stores(resource) || keepsOutput && Array.Exists(recipes, recipe => recipe.output.resource == resource);
 
         /// <summary>Whether it is part of anything made here.</summary>
         public bool Uses(ResourceDefinition resource) =>

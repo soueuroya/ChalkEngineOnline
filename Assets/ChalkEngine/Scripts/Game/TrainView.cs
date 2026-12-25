@@ -82,6 +82,9 @@ namespace ChalkEngine.Game
 
         public CartView Find(CartDefinition cart) => carts.Find(view => view.Cart == cart);
 
+        /// <summary>The cart above or below this spot, or null.</summary>
+        public CartView CartAt(float x) => carts.Find(view => x >= view.transform.position.x && x < view.transform.position.x + view.Cart.length);
+
         private void OnCartAdded(CartDefinition cart)
         {
             var view = HangOn(cart);

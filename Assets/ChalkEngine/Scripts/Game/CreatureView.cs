@@ -54,7 +54,11 @@ namespace ChalkEngine.Game
             run.World.Release(this);
         }
 
-        private Vector3 Wanted => new Vector3(creature.X, creature.Y + groundHeight, 0f);
+        private Vector3 Wanted => new Vector3(creature.X, creature.Y + groundHeight + Arc, 0f);
+
+        /// <summary>A leap to another floor goes over its edge, not through it.</summary>
+        private float Arc => creature.Mood != CreatureMood.Leap || creature.VelocityY == 0f ? 0f
+            : Mathf.Sin(Mathf.Clamp01(creature.Age / creature.Definition.leapSeconds) * Mathf.PI) * 0.5f;
 
         private void Update()
         {
@@ -102,7 +106,7 @@ namespace ChalkEngine.Game
                     break;
                 case CreatureMood.Leap:
                     Play(kind.leap, false);
-                    run.Audio.Play(Sound.Bite, Middle);
+                    run.Audio.Play(creature.VelocityY == 0f ? Sound.Bite : Sound.Jump, Middle);
                     break;
                 case CreatureMood.Rest when before == CreatureMood.Leap:
                     break; // Lands first.

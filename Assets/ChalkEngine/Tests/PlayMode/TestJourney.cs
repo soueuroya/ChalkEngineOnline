@@ -23,6 +23,15 @@ namespace ChalkEngine.Tests
             run.Restart();
         }
 
+        /// <summary>Room for a train of any length. To be called while a journey is set up.</summary>
+        public static void KeepEraserAway(RunController run)
+        {
+            var field = typeof(RunController).GetField("balance", BindingFlags.NonPublic | BindingFlags.Instance);
+            var balance = Object.Instantiate((GameBalance)field.GetValue(run));
+            balance.eraserStartGap = 80f;
+            field.SetValue(run, balance);
+        }
+
         /// <summary>No wolf strikes first until this is called with null.</summary>
         public static void CalmWolves(RunController run)
         {

@@ -25,7 +25,22 @@ namespace ChalkEngine.Game
         [Tooltip("Room for the picture.")]
         [SerializeField] private Vector2 pictureSize;
 
+        [Header("What it costs, for everybody to see")]
+        [SerializeField] private Canvas priceTag;
+        [SerializeField] private Price[] prices;
+
+        [System.Serializable]
+        private struct Price
+        {
+            public RectTransform frame;
+            public UnityEngine.UI.Image icon;
+            public UnityEngine.UI.Text amount;
+        }
+
+        private static readonly Color TooDear = new Color(1f, 0.55f, 0.5f);
+
         private StationPlan station;
+        private float nextLook;
         private Vector3? pictureRest;
         private int page;
         private readonly System.Collections.Generic.List<Paper> papers = new System.Collections.Generic.List<Paper>();
@@ -50,6 +65,8 @@ namespace ChalkEngine.Game
             Bind(run);
             station = plan;
             page = 0;
+            nextLook = 0f;
+            if (priceTag != null) priceTag.enabled = false;
             if (picture == null || kind == Kind.Hand) return;
             pictureRest ??= picture.transform.localPosition;
             picture.sprite = kind == Kind.Cart ? plan.Carts[offer].Cart.sprite : plan.Goods[offer].Resource.icon;
@@ -60,7 +77,10 @@ namespace ChalkEngine.Game
         }
 
         public override bool IsAvailable => base.IsAvailable && transform.position.x < Run.Session.FrontierX
-            && !Run.Session.IsBehindTrain(transform.position.x) && (kind != Kind.Hand || Hand != null);
+            && !Run.Session.IsBehindEngine(transform.position.x) && (kind != Kind.Hand || Hand != null);
+
+        /// <summary>A held key sells or buys on, but never takes on a job or a cart by accident.</summary>
+        public override bool Repeats => kind == Kind.Goods || kind == Kind.Keeper;
 
         public override string Title => kind switch
         {
@@ -91,7 +111,10 @@ namespace ChalkEngine.Game
             }
         }
 
-        public override string Details(PlayerState player)
+        public override string Details(PlayerState player) => kind == Kind.Hand ? Terms(player)
+            : $"{Terms(player)}   {(Terms(player).Length > 0 ? EnergyNote(player, ActionKind.Trade) : "")}".Trim();
+
+        private string Terms(PlayerState player)
         {
             var session = Run.Session;
             switch (kind)
@@ -173,12 +196,38 @@ namespace ChalkEngine.Game
 
         private void Update()
         {
-            if (kind != Kind.Hand || station == null) return;
+            if (station == null) return;
+            if (priceTag != null) ShowPrice();
+            if (kind != Kind.Hand) return;
             var hand = Hand;
             picture.enabled = hand != null;
             if (hand == null) return;
             var idle = hand.animations.Find(CharacterMotion.Idle);
             picture.sprite = idle.frames[(int)(Time.time * idle.framesPerSecond) % idle.frames.Length];
+        }
+
+        /// <summary>Icons and amounts below the goods. Red is what the crew is short of.</summary>
+        private void ShowPrice()
+        {
+            if (Time.time < nextLook) return;
+            nextLook = Time.time + 0.2f;
+            var player = Run.LocalPlayer?.State;
+            bool sold = kind == Kind.Cart && Run.Session.Train.HasCart(Cart.Cart);
+            priceTag.enabled = player != null && !sold && transform.position.x < Run.Session.FrontierX;
+            if (!priceTag.enabled) return;
+            var cost = kind == Kind.Cart ? Run.Session.CartPrice(Cart)
+                : new[] { new ResourceAmount(Run.Session.Currency, Run.Session.BuyPrice(player, Good)) };
+            for (int i = 0; i < prices.Length; i++)
+            {
+                prices[i].frame.gameObject.SetActive(i < cost.Length);
+                if (i >= cost.Length) continue;
+                var place = prices[i].frame.anchoredPosition;
+                prices[i].frame.anchoredPosition = new Vector2((i - (cost.Length - 1) * 0.5f) * (prices[i].frame.rect.width + 4f), place.y);
+                prices[i].icon.sprite = cost[i].resource.icon;
+                prices[i].icon.color = cost[i].resource.tint;
+                prices[i].amount.text = cost[i].amount.ToString();
+                prices[i].amount.color = Run.Session.Available(player, cost[i].resource) < cost[i].amount ? TooDear : Color.white;
+            }
         }
 
         private StationPlan.Good Good => station.Goods[offer];

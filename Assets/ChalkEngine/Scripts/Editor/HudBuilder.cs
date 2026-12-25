@@ -103,7 +103,7 @@ namespace ChalkEngine.EditorTools
                     new Vector2(1, 0), new Vector2(-13, 9), new Vector2(50, 30));
             }
             Set(so, "itemHint", Label("Item Hint", player, "", 20, TextAnchor.MiddleCenter, Bottom, new Vector2(190, 134), new Vector2(660, 30), Soft));
-            Label("Controls", player, "[A][D] move   [W] jump   [W][S] climb\n[E] use   [LMB] attack   [Esc] menu", 18, TextAnchor.LowerRight,
+            Label("Controls", player, "[A][D] move   [W] jump   [W][S] climb\n[E] use (hold)   [LMB] attack   [Esc] menu", 18, TextAnchor.LowerRight,
                 new Vector2(1, 0), new Vector2(-24, 20), new Vector2(480, 60), Soft);
 
             // Prompt that floats over whatever can be used.
@@ -117,6 +117,41 @@ namespace ChalkEngine.EditorTools
             var holdFill = Bar("Hold", prompt, Bottom, new Vector2(0, -26), new Vector2(200, 24), Yellow);
             Set(so, "holdFill", holdFill);
             Set(so, "holdBar", holdFill.transform.parent.parent.gameObject);
+            // The goods of a storage cart, above it.
+            var shelf = Rect("Shelf", player, BottomLeft, BottomLeft, Bottom);
+            shelf.sizeDelta = new Vector2(600, 120);
+            Set(so, "shelf", shelf);
+            Set(so, "shelfTitle", Outlined(Label("Title", shelf, "", 20, TextAnchor.LowerCenter, Bottom, new Vector2(0, 88), new Vector2(600, 26), Soft)));
+            var goods = ProjectBuilder.Property(so, "shelfSlots");
+            goods.arraySize = 6;
+            for (int i = 0; i < goods.arraySize; i++)
+            {
+                var slot = Panel("Goods " + (i + 1), shelf, Bottom, Vector2.zero, new Vector2(84, 84));
+                slot.gameObject.AddComponent<SlotButton>();
+                Shade(Stretch("Back", slot, 6f), 0.75f);
+                var element = goods.GetArrayElementAtIndex(i);
+                element.FindPropertyRelative("frame").objectReferenceValue = slot.GetComponent<Image>();
+                element.FindPropertyRelative("icon").objectReferenceValue = Picture("Icon", slot, null, Color.white, Middle, Vector2.zero, new Vector2(62, 62));
+                element.FindPropertyRelative("amount").objectReferenceValue = Outlined(Label("Amount", slot, "", 22, TextAnchor.LowerRight,
+                    new Vector2(1, 0), new Vector2(-10, 7), new Vector2(50, 30)));
+            }
+            shelf.gameObject.SetActive(false);
+            // Broken track ahead, at the right edge.
+            var markers = ProjectBuilder.Property(so, "markers");
+            markers.arraySize = 3;
+            for (int i = 0; i < markers.arraySize; i++)
+            {
+                var marker = Rect("Broken Track Marker " + (i + 1), root, BottomLeft, BottomLeft, Middle);
+                marker.sizeDelta = new Vector2(116, 116);
+                Picture("Circle", marker, ChalkArt.Get("Marker"), Color.white, Middle, Vector2.zero, new Vector2(116, 116));
+                var element = markers.GetArrayElementAtIndex(i);
+                element.FindPropertyRelative("root").objectReferenceValue = marker;
+                element.FindPropertyRelative("pointer").objectReferenceValue =
+                    Picture("Pointer", marker, ChalkArt.Get("Pointer"), Color.white, Middle, new Vector2(74, 0), new Vector2(46, 46)).rectTransform;
+                element.FindPropertyRelative("distance").objectReferenceValue =
+                    Outlined(Label("Distance", marker, "", 28, TextAnchor.MiddleCenter, Middle, new Vector2(0, -76), new Vector2(140, 36)));
+                marker.gameObject.SetActive(false);
+            }
             // What the crew has promised, out of the way on the right.
             Set(so, "jobs", Outlined(Label("Jobs", root, "", 21, TextAnchor.UpperRight, TopRight, new Vector2(-24, -198), new Vector2(600, 120), Soft)));
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -124,6 +159,45 @@ namespace ChalkEngine.EditorTools
             BuildCrewStrip(run, root);
             BuildMenus(run, coop, root, classes);
             BuildPauseMenu(run, root);
+        }
+
+        /// <summary>Small boxes with an icon and an amount, in the world below something that is for sale.</summary>
+        public static void PriceTag(StationStand stand, Font uiFont, float y)
+        {
+            font = uiFont;
+            const int most = 3;
+            var canvas = new GameObject("Price", typeof(Canvas)).GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.sortingOrder = 10;
+            var root = (RectTransform)canvas.transform;
+            root.SetParent(stand.transform, false);
+            root.localPosition = new Vector3(0f, y, 0f);
+            root.localScale = Vector3.one * 0.01f;
+            root.sizeDelta = new Vector2(220, 60);
+            var so = new SerializedObject(stand);
+            Set(so, "priceTag", canvas);
+            var prices = ProjectBuilder.Property(so, "prices");
+            prices.arraySize = most;
+            for (int i = 0; i < most; i++)
+            {
+                var frame = Panel("Price " + (i + 1), root, Middle, Vector2.zero, new Vector2(66, 54));
+                frame.GetComponent<Image>().raycastTarget = false;
+                Shade(Stretch("Back", frame, 4f), 0.92f);
+                var element = prices.GetArrayElementAtIndex(i);
+                element.FindPropertyRelative("frame").objectReferenceValue = frame;
+                element.FindPropertyRelative("icon").objectReferenceValue = Picture("Icon", frame, null, Color.white, Middle, new Vector2(-8, 5), new Vector2(40, 40));
+                element.FindPropertyRelative("amount").objectReferenceValue = Outlined(Label("Amount", frame, "", 22, TextAnchor.LowerRight,
+                    new Vector2(1, 0), new Vector2(-7, 4), new Vector2(46, 26)));
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static RectTransform Stretch(string name, Transform parent, float inset)
+        {
+            var rect = Rect(name, parent, Vector2.zero, Vector2.one, Middle);
+            rect.offsetMin = Vector2.one * inset;
+            rect.offsetMax = Vector2.one * -inset;
+            return rect;
         }
 
         /// <summary>Who travels along. Only shows with hired hands.</summary>
@@ -170,8 +244,8 @@ namespace ChalkEngine.EditorTools
             Set(so, "resume", TextButton("Resume", panel, "Back to the train", Middle, new Vector2(0, -222), new Vector2(340, 80)));
             Set(so, "restart", TextButton("New Run", panel, "New run", Middle, new Vector2(-130, -310), new Vector2(240, 70)));
             Set(so, "quit", TextButton("Quit", panel, "Quit game", Middle, new Vector2(130, -310), new Vector2(240, 70)));
-            Label("Keys", panel, "[A][D] move   [W] jump, climb up   [S] step down, climb down   [E] use   [Q] other   [F] eat   [G] drop\n"
-                + "[LMB] attack   [1-6], wheel or click: slot   [Tab] switch crew member   [Esc] close", 22, TextAnchor.MiddleCenter, Middle,
+            Label("Keys", panel, "[A][D] move   [W] jump, climb up   [S] step down, climb down   [E] use   [Q] other   [F] eat   [G] drop   hold a key to go on\n"
+                + "[LMB] attack   [1-6], wheel or click: slot   click goods above a cart: take   [Tab] switch crew member   [Esc] close", 22, TextAnchor.MiddleCenter, Middle,
                 new Vector2(0, -400), new Vector2(1500, 70), Soft);
             so.ApplyModifiedPropertiesWithoutUndo();
             panel.gameObject.SetActive(false);

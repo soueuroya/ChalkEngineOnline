@@ -393,7 +393,7 @@ FLOOR = 0.92
 def cart(kind, seed=80):
     c = Canvas(*CART_BOX, seed=seed)
     left, right, top = 0.12, CART - 0.22, 3.02
-    if kind != "Storage":
+    if kind not in ("Log", "Mineral", "Food"):
         c.shape(rounded([(left, FLOOR), (right, FLOOR), (right, top), (left, top)], 0.03), L * 1.1)
         c.shade([(left + 0.05, top - 0.05), (right - 0.05, top - 0.05), (right - 0.05, top - 0.3), (left + 0.05, top - 0.3)], 0.30, angle=1, fade=((1, top), (1, top - 0.32)))
         roof = np.vstack([[(left - 0.16, top)], curve([(left - 0.16, top + 0.08), (1.4, top + 0.24), (2.4, top + 0.27), (3.4, top + 0.24), (right + 0.16, top + 0.08)]), [(right + 0.16, top)]])
@@ -419,8 +419,6 @@ def cart(kind, seed=80):
         saw = [(3.45 + (0.50 if k % 2 else 0.42) * np.cos(np.radians(a)), 1.74 + (0.50 if k % 2 else 0.42) * np.sin(np.radians(a))) for k, a in enumerate(angles)]
         c.shape(np.vstack([saw, saw[:1]]), L * 0.85).line(ellipse(3.45, 1.76, 0.12, start=0, end=180), D * 1.5)
         c.shape(box(2.35, 1.74, 3.10, 1.86, 0.01), L * 0.8).line([(2.45, 1.80), (2.98, 1.80)], D, strength=0.6)
-        for k, x in enumerate((0.42, 0.62, 0.82)):  # planks against the wall
-            c.shape([(x, FLOOR + 0.02), (x + 0.17, FLOOR + 0.02), (x + 0.30, 2.55 - 0.13 * k), (x + 0.13, 2.58 - 0.13 * k), (x, FLOOR + 0.02)], L * 0.85)
         c.line([(1.55, 2.5), (1.55, 2.1)], D * 1.8, taper=0).shape([(1.42, 2.1), (1.68, 2.1), (1.68, 1.98), (1.42, 1.98), (1.42, 2.1)], L * 0.8)
     elif kind == "Forge":
         chimney(c, 3.7, top + 0.18)
@@ -440,17 +438,42 @@ def cart(kind, seed=80):
         for x in (0.68, 1.0, 1.32):  # tongs and hammers on the wall
             c.line([(x, 2.55), (x, 2.0)], D * 1.8, taper=0)
         c.shape(box(0.57, 1.88, 0.79, 2.02, 0.02), L * 0.75).shape(box(1.20, 1.90, 1.44, 2.02, 0.02), L * 0.75).line(ellipse(1.0, 1.93, 0.07), D * 1.5, closed=True)
-    else:  # Storage: an open wagon full of crates
-        for x, y, w, h, tilt in ((0.95, FLOOR, 0.62, 0.78, 0), (2.35, FLOOR, 0.70, 0.62, 0), (3.72, FLOOR, 0.60, 0.88, 0), (1.55, FLOOR + 0.70, 0.52, 0.58, 0), (3.55, FLOOR + 0.88, 0.40, 0.46, 3)):
-            t = lambda p: transform(p, tilt, 1, (x, y))
-            c.shape(t(box(-w, 0, w, h, 0.02)), L).line(t(box(-w + 0.09, 0.09, w - 0.09, h - 0.09, 0.01)), D * 1.2, strength=0.8, closed=True)
-            c.line(t([(-w + 0.09, 0.09), (w - 0.09, h - 0.09)]), D * 1.3, strength=0.8)
-            c.shade(t([(w * 0.3, 0.02), (w - 0.02, 0.02), (w - 0.02, h - 0.02), (w * 0.3, h - 0.02)]), 0.35, angle=86)
-        for x in (left, right):
-            c.shape(box(x - 0.04, FLOOR, x + 0.04, 2.2, 0.01), L * 0.9)
-        c.shape(box(left, FLOOR + 0.02, right, FLOOR + 0.42, 0.02), L).line([(left + 0.05, FLOOR + 0.22), (right - 0.05, FLOOR + 0.22)], D, strength=0.6)
+    elif kind == "Log":  # Stakes hold the pile on the left, planks lean on the right
+        for y in (1.45, 2.05):
+            c.line([(left, y), (right, y)], D * 1.4, strength=0.6, taper=0)
+        for x in (left, 2.86, right):
+            c.shape(box(x - 0.05, FLOOR, x + 0.05, 2.62, 0.01), L * 0.9)
+    elif kind == "Mineral":  # Four bins, one for each kind
+        edges = np.linspace(left, right, 5)
+        for a, b in zip(edges, edges[1:]):
+            c.shape(box(a, FLOOR, b, FLOOR + 1.05, 0.02), L * 0.95).line([(a + 0.05, FLOOR + 0.92), (b - 0.05, FLOOR + 0.92)], D, strength=0.6)
+            c.shade([(a + 0.05, FLOOR + 0.94), (b - 0.05, FLOOR + 0.94), (b - 0.05, FLOOR + 1.02), (a + 0.05, FLOOR + 1.02)], 0.45, angle=80)
+        for x in edges:
+            c.shape(box(x - 0.045, FLOOR, x + 0.045, FLOOR + 1.22, 0.01), L * 0.85)
+    elif kind == "Food":  # Two shelves with three places each
+        edges = np.linspace(left, right, 4)
+        for y in (FLOOR + 0.92, FLOOR + 1.80):
+            c.shape(box(left, y - 0.08, right, y, 0.02), L * 0.9)
+        for x in edges:
+            c.shape(box(x - 0.05, FLOOR, x + 0.05, FLOOR + 1.90, 0.01), L * 0.9)
+        for a, b in zip(edges, edges[1:]):
+            c.line([(a + 0.08, FLOOR + 0.62), (b - 0.08, FLOOR + 0.62)], D, strength=0.35)
+    else:
+        raise ValueError(kind)
     c.shape(box(0.0, FLOOR - 0.20, CART - 0.12, FLOOR, 0.05), L * 1.05)
     c.line([(CART - 0.14, FLOOR - 0.10), (CART + 0.14, FLOOR - 0.10)], 0.06, taper=0)  # coupling
+    return c.image()
+
+
+PLANK_BOX = (-0.04, -0.03, 0.36, 1.72)
+
+
+def leaning_plank(k):
+    """One of the planks that the crew has made. They lean against a wall, each a little different."""
+    c = Canvas(*PLANK_BOX, seed=60 + k)
+    h = (1.62, 1.50, 1.56)[k]
+    c.shape([(0.0, 0.02), (0.17, 0.02), (0.30, h - 0.03), (0.13, h), (0.0, 0.02)], L * 0.85)
+    c.line([(0.09, 0.2), (0.18, h - 0.35 - 0.2 * k)], D, strength=0.6)
     return c.image()
 
 
@@ -517,7 +540,7 @@ if __name__ == "__main__":
     shots = [(pine, (0.1, 0)), (pine, (0.1, 1)), (pine, (0.4, 0, True)), (dry_tree, (0.2,)), (willow, (0.2, 0)), (willow, (0.6, 1)),
              (cactus, (0, 0, 2)), (cactus, (0.4, 1, 1)), (mushrooms, (0, 0, 2)), (mushrooms, (0.4, 1, 1))]
     shots += [(boulder, (k, s)) for k in ROCKS for s in (0, 1)] + [(house, ()), (stall, ()), (stand, ()), (easel, ()), (notice, ())]
-    shots += [(cart, (k,)) for k in ("Kitchen", "Workshop", "Forge", "Storage")] + [(decor, (i,)) for i in range(10)]
+    shots += [(cart, (k,)) for k in ("Kitchen", "Workshop", "Forge", "Log", "Mineral", "Food")] + [(decor, (i,)) for i in range(10)]
     with ProcessPoolExecutor(10) as pool:
         futures = [pool.submit(f, *a) for f, a in shots]
         back = [pool.submit(backdrop, k) for k in ("Dunes", "Marsh", "Peaks", "IcePeaks")]

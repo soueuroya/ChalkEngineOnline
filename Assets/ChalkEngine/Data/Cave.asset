@@ -91,7 +91,7 @@ MonoBehaviour:
     minGold: 4
     maxGold: 7
     extras:
-    - resource: {fileID: 11400000, guid: 0732cd38d57d5c34881c9aa9ae79c3e8, type: 2}
+    - resource: {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
       amount: 2
     relic: 0
   - x: 0.6

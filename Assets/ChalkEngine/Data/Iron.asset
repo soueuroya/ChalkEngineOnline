@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Iron
   icon: {fileID: 21300000, guid: 3255b05a40a9d954ea95c0e841732891, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  maxStack: 5
+  maxStack: 10
   fuelValue: 0
   energyRestored: 0
   healthRestored: 0

@@ -39,11 +39,12 @@ namespace ChalkEngine.Core
             var plan = station.Quests[offer];
             if (FindQuest(plan.Id) != null) return ActionResult.Fail(null);
             int jobs = quests.FindAll(quest => quest.Status == QuestStatus.Active && quest.Plan.Kind != QuestKind.Relic).Count;
-            return jobs < MaxJobs ? ActionResult.Ok() : ActionResult.Fail("Finish the job you have first");
+            return jobs < MaxJobs ? CanWork(player, ActionKind.Trade) : ActionResult.Fail("Finish the job you have first");
         }
 
-        private ActionResult TryAccept(StationPlan station, int offer)
+        private ActionResult TryAccept(PlayerState player, StationPlan station, int offer)
         {
+            player.SpendEnergy(EnergyCost(player, ActionKind.Trade));
             Begin(station.Quests[offer]);
             return ActionResult.Ok("Job taken: " + station.Quests[offer].Text);
         }
@@ -60,6 +61,8 @@ namespace ChalkEngine.Core
             var price = new ResourceAmount(plan.Resource, plan.Amount);
             if (plan.Kind == QuestKind.Bring && Available(player, plan.Resource) < plan.Amount)
                 return ActionResult.Fail($"Needs {plan.Amount} {plan.Resource.displayName}");
+            var allowed = CanWork(player, ActionKind.Trade);
+            if (!allowed.Success) return allowed;
             int gold = Reward(player, plan);
             bool fits = plan.Kind == QuestKind.Bring
                 ? player.Inventory.CanTrade(Currency, gold, price) : player.Inventory.CanTrade(Currency, gold);
@@ -69,6 +72,7 @@ namespace ChalkEngine.Core
         private ActionResult TryFinish(PlayerState player, QuestState quest)
         {
             var plan = quest.Plan;
+            player.SpendEnergy(EnergyCost(player, ActionKind.Trade));
             if (plan.Kind == QuestKind.Bring) Take(player, plan.Resource, plan.Amount);
             int gold = Reward(player, plan);
             player.Inventory.Add(Currency, gold);
