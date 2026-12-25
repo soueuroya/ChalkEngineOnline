@@ -14,7 +14,7 @@ Then run `Chalk Engine > Rebuild Prefabs and Scene` in Unity if sizes or frame c
 | `props.py` | Nodes, engine, track, icons |
 | `backdrops.py` | Clouds and the three layers behind every biome |
 | `scenery.py` | Biome nodes, station, carts, trade goods |
-| `secrets_art.py` | Giant tree, cave, their doors, chest and spider |
+| `secrets_art.py` | Giant trees, caves, their doors, chest, treasures and spider |
 | `creatures.py` | Deer, rabbit, bird and wolf, and their animation timing |
 | `export.py` | Sheets and `manifest.json` (sizes, pivots, timing) |
 | `review.py` | Contact sheets; `python character.py` writes one per motion to `out/` |

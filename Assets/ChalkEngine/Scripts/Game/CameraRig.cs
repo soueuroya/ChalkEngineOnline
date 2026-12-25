@@ -21,6 +21,10 @@ namespace ChalkEngine.Game
         [SerializeField] private float drivingSize = 3f;
         [SerializeField] private float drivingLead = 9f;
         [SerializeField] private float leadSmoothTime = 0.55f;
+        [Tooltip("This close to a giant tree, the view goes all the way up to the treasure.")]
+        [SerializeField] private float treasureRange = 5.5f;
+        [Tooltip("Share of the screen that the bar at the top covers.")]
+        [SerializeField] private float barFraction = 0.09f;
         [Header("Framing")]
         [SerializeField] private float groundFraction = 0.27f;
         [SerializeField] private float smoothTime = 0.18f;
@@ -83,6 +87,10 @@ namespace ChalkEngine.Game
                     float middle = view.orthographicSize * (1f - 2f * groundFraction), height = player.Position.y;
                     wantedLift = height > 0.5f ? Mathf.Max(0f, height - middle + 1f) : Mathf.Min(0f, height - middle + 1f);
                 }
+                // Whoever stands before a giant tree gets to see what is at the top.
+                if (!erased && !player.IsOnTrain && run.World.SecretAt(player.transform.position.x) is { } secret
+                    && Mathf.Abs(secret.transform.position.x - player.transform.position.x) < treasureRange && secret.TreasureHeight > 0f)
+                    size = Mathf.Max(size, (secret.TreasureHeight + 1.4f) / (2f * (1f - groundFraction - barFraction)));
                 if (player.Target is TrainStation station && station.StationKind == TrainStation.Kind.Lever)
                 {
                     bool seesAhead = player.State.Class.seesAheadWhenDriving;

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ChalkEngine.Core;
@@ -118,7 +119,7 @@ namespace ChalkEngine.EditorTools
             public readonly JourneyDefinition Journey;
             public readonly CharacterClassDefinition[] Classes;
 
-            private const string ManagerText = "Trades well at stations and picks\nbushes clean. Deals cost no energy.";
+            private const string ManagerText = "Earns more with jobs and picks\nbushes clean. Deals cost no energy.";
             private const string MinerText = "Empties a rock with one swing.\nMends twice as fast, and for free.";
 
             private CreatureDefinition rabbit, bird, deer, wolf;
@@ -145,17 +146,17 @@ namespace ChalkEngine.EditorTools
                 Balance = Data<GameBalance>("GameBalance", b =>
                 {
                     b.trainRepairCost = new[] { new ResourceAmount(Iron, 2) };
-                    b.trackRepairCost = new[] { new ResourceAmount(Log, 1), new ResourceAmount(Stone, 1) };
+                    b.trackRepairCost = new[] { new ResourceAmount(Iron, 2), new ResourceAmount(Stone, 3) };
                     Upgrades(b);
                 });
                 TameAnimals();
                 var forest = Data<BiomeDefinition>("Forest", b =>
                 {
                     b.displayName = "Forest";
-                    // The first stretch holds enough to rebuild the whole cowcatcher and still light the fire.
+                    // The first stretch holds enough iron for two bars of the cowcatcher and enough wood to light the fire.
                     b.nodes = new[]
                     {
-                        Spawn(tree, 4f, 2, 1, 4), Spawn(rock, 2.5f, 1, 0, 3), Spawn(bush, 2f, 1, 1, 1)
+                        Spawn(tree, 4f, 2, 1, 3), Spawn(rock, 2.5f, 1, 0, 4), Spawn(bush, 2f, 1, 1, 1)
                     };
                     b.creatures = new[]
                     {
@@ -196,6 +197,24 @@ namespace ChalkEngine.EditorTools
                 if (forest.backdrops.Length == 0) Rebalance();
                 if (!File.Exists(Root + "Data/MineralCart.asset")) SortTheGoods(tree, rock);
                 if (Journey.staple == null) SimplifyPrices();
+                if (Array.Exists(Balance.trackRepairCost, cost => cost.resource == Log)) HardenTheTrack(forest, tree, rock);
+                if (!File.Exists(Root + "Data/TreeHouse.asset")) AddMoreSecrets();
+            }
+
+            /// <summary>Runs once, on a project from before broken track took iron. Fuel lasts a fifth longer since then.</summary>
+            private void HardenTheTrack(BiomeDefinition forest, GatherNodeDefinition tree, GatherNodeDefinition rock)
+            {
+                Balance.trackRepairCost = new[] { new ResourceAmount(Iron, 2), new ResourceAmount(Stone, 3) };
+                for (int i = 0; i < Balance.notchBurn.Length; i++) Balance.notchBurn[i] = Mathf.Round(Balance.notchBurn[i] / 1.2f * 10000f) / 10000f;
+                // Only so much fits into the first stretch, so one tree makes room for the rock.
+                for (int i = 0; i < forest.nodes.Length; i++)
+                {
+                    if (forest.nodes[i].node == tree && forest.nodes[i].startingCount == 4) forest.nodes[i].startingCount = 3;
+                    if (forest.nodes[i].node == rock && forest.nodes[i].startingCount == 3) forest.nodes[i].startingCount = 4;
+                }
+                var manager = Array.Find(Classes, crew => crew.name == "Manager");
+                if (manager.description.StartsWith("Trades well")) manager.description = ManagerText;
+                foreach (var changed in new Object[] { Balance, forest, manager }) EditorUtility.SetDirty(changed);
             }
 
             /// <summary>Runs once, on a project from before every shop had logs and the cowcatcher was mended with iron alone.</summary>
@@ -254,11 +273,14 @@ namespace ChalkEngine.EditorTools
                     if (biome.name == "RockyMountains") biome.arrival = RockyText;
                     if (biome.name == "IceMountains") biome.arrival = IceText;
                     EditorUtility.SetDirty(biome);
-                    if (biome.secret == null) continue;
-                    foreach (var chest in biome.secret.chests)
+                }
+                foreach (string name in new[] { "GiantTree", "Cave" })
+                {
+                    var secret = AssetDatabase.LoadAssetAtPath<SecretDefinition>(Root + $"Data/{name}.asset");
+                    foreach (var chest in secret.chests)
                         for (int i = 0; i < chest.extras.Length; i++)
                             if (chest.extras[i].resource.name == "Coal") chest.extras[i].resource = Stone;
-                    EditorUtility.SetDirty(biome.secret);
+                    EditorUtility.SetDirty(secret);
                 }
                 foreach (var changed in new Object[] { Stone, Iron, Gold, Stew, Journey }) EditorUtility.SetDirty(changed);
             }
@@ -372,36 +394,17 @@ namespace ChalkEngine.EditorTools
                     c.leap = Frames("Spider", 27, 6, 14f);
                 });
                 // Positions as drawn in Tools/ChalkArt.
-                var giantTree = Data<SecretDefinition>("GiantTree", s =>
+                Tree("GiantTree", "That giant tree... are those vines hiding a way in?", 0, "golden acorn", 16, s =>
                 {
-                    s.displayName = "Giant Tree";
-                    s.art = ChalkArt.Get("GiantTree");
-                    s.clue = "That giant tree... are those vines hiding a way in?";
-                    s.doorName = "thick vines";
-                    s.doorVerb = "cut";
-                    s.doorAction = ActionKind.Chop;
-                    s.doorStages = ChalkArt.Frames("Vines");
-                    s.opened = "The way into the tree is free. Climb with [W]";
                     s.floors = new[] { Floor(-3.6f, 3.4f, 6.4f), Floor(-4f, 0.9f, 9.6f) };
                     s.ladders = new[] { Ladder(0f, 0f, 6.4f), Ladder(-2.6f, 6.4f, 9.6f) };
                     s.chests = new[]
                     {
-                        Chest(2.3f, 6.4f, 3, 6, new ResourceAmount(Berry, 2), new ResourceAmount(Log, 2)),
-                        new SecretDefinition.Chest { x = -0.7f, y = 9.6f, relic = true, extras = Array.Empty<ResourceAmount>() }
+                        Chest(2.3f, 6.4f, 3, 6, new ResourceAmount(Berry, 2), new ResourceAmount(Log, 2)), Treasure(-0.7f, 9.6f)
                     };
-                    s.relicName = "golden acorn";
-                    s.relicGold = 16;
                 });
-                var cave = Data<SecretDefinition>("Cave", s =>
+                Hollow("Cave", "A boulder blocks a cave. Something glitters behind it...", 3, "crystal heart", 24, s =>
                 {
-                    s.displayName = "Cave";
-                    s.art = ChalkArt.Get("Cave");
-                    s.clue = "A boulder blocks a cave. Something glitters behind it...";
-                    s.doorName = "boulder";
-                    s.doorVerb = "break";
-                    s.doorAction = ActionKind.Mine;
-                    s.doorStages = ChalkArt.Frames("Plug");
-                    s.opened = "The cave is open. Climb down with [S]";
                     s.floors = new[] { Floor(-4.8f, 4.8f, -4.2f), Floor(-5.4f, 5f, -7.4f) };
                     s.ladders = new[] { Ladder(0f, -4.2f, 0f), Ladder(4f, -7.4f, -4.2f) };
                     s.walls = new[]
@@ -418,23 +421,10 @@ namespace ChalkEngine.EditorTools
                     s.chests = new[]
                     {
                         Chest(-3.8f, -4.2f, 4, 7, new ResourceAmount(Stone, 2)),
-                        Chest(0.6f, -7.4f, 5, 9, new ResourceAmount(Iron, 2)),
-                        new SecretDefinition.Chest { x = -4.3f, y = -7.4f, relic = true, extras = Array.Empty<ResourceAmount>() }
+                        Chest(0.6f, -7.4f, 5, 9, new ResourceAmount(Iron, 2)), Treasure(-4.3f, -7.4f)
                     };
-                    s.guards = new[]
-                    {
-                        new SecretDefinition.Guard { creature = spider, x = -3f, y = -4.2f, left = -4.2f, right = 4.2f },
-                        new SecretDefinition.Guard { creature = spider, x = -2.2f, y = -7.4f, left = -4.8f, right = 4.4f }
-                    };
-                    s.relicName = "crystal heart";
-                    s.relicGold = 24;
+                    s.guards = new[] { Guard(spider, -3f, -4.2f, -4.2f, 4.2f), Guard(spider, -2.2f, -7.4f, -4.8f, 4.4f) };
                 });
-                foreach (var biome in Journey.biomes)
-                {
-                    if (biome.secret != null || biome.name != "Forest" && biome.name != "RockyMountains") continue;
-                    biome.secret = biome.name == "Forest" ? giantTree : cave;
-                    EditorUtility.SetDirty(biome);
-                }
 
                 if (Journey.quests.Length == 0)
                     Journey.quests = new[]
@@ -458,6 +448,138 @@ namespace ChalkEngine.EditorTools
                     EditorUtility.SetDirty(crew.animations);
                 }
             }
+
+            /// <summary>Runs once, also on a project from before a land had more than one secret and before treasures lay in the open.</summary>
+            private void AddMoreSecrets()
+            {
+                var spider = AssetDatabase.LoadAssetAtPath<CreatureDefinition>(Root + "Data/Spider.asset");
+                var giantTree = AssetDatabase.LoadAssetAtPath<SecretDefinition>(Root + "Data/GiantTree.asset");
+                var cave = AssetDatabase.LoadAssetAtPath<SecretDefinition>(Root + "Data/Cave.asset");
+                giantTree.relicArt = ChalkArt.Frames("Relic")[0];
+                cave.relicArt = ChalkArt.Frames("Relic")[3];
+                // Positions as drawn in Tools/ChalkArt.
+                var treeHouse = Tree("TreeHouse", "Somebody lives up in that tree... or used to. Vines cover the way in", 1, "golden egg", 16, s =>
+                {
+                    s.floors = new[] { Floor(-3.4f, 4.2f, 5f), Floor(-2.6f, 4.3f, 8.4f) };
+                    s.ladders = new[] { Ladder(0f, 0f, 5f), Ladder(-1.8f, 5f, 8.4f) };
+                    s.chests = new[]
+                    {
+                        Chest(2.6f, 5f, 4, 7, new ResourceAmount(Plank, 2)), Chest(-2.9f, 5f, 0, 2, new ResourceAmount(Berry, 3)), Treasure(2.3f, 8.5f)
+                    };
+                });
+                var twinTrees = Tree("TwinTrees", "Two giant trees, and a bridge between them. Vines cover the way up", 2, "drop of amber", 18, s =>
+                {
+                    s.floors = new[] { Floor(-3f, 6.6f, 5.8f), Floor(1.9f, 7.4f, 9f) };
+                    s.ladders = new[] { Ladder(0f, 0f, 5.8f), Ladder(4.6f, 5.8f, 9f) };
+                    s.chests = new[]
+                    {
+                        Chest(-2.2f, 5.8f, 2, 5, new ResourceAmount(Log, 3)), Chest(6f, 5.8f, 3, 5, new ResourceAmount(Berry, 2)), Treasure(2.5f, 9f)
+                    };
+                });
+                var mine = Hollow("OldMine", "An old mine. A boulder has come down in front of it...", 4, "giant nugget", 24, s =>
+                {
+                    Dig(s, new[] { Room(-5.4f, 5.4f, -3.6f, -1.4f), Room(-5.4f, -1f, -6.8f, -4.4f), Room(1f, 5.4f, -6.8f, -4.4f) },
+                        Ladder(0f, -3.6f, 0f), Ladder(-4.4f, -6.8f, -3.6f), Ladder(4.4f, -6.8f, -3.6f));
+                    s.chests = new[]
+                    {
+                        Chest(-4.6f, -3.6f, 2, 5, new ResourceAmount(Stone, 3)), Chest(-1.9f, -6.8f, 4, 7, new ResourceAmount(Iron, 3)),
+                        Treasure(1.8f, -6.8f)
+                    };
+                    s.guards = new[] { Guard(spider, 3.2f, -3.6f, -4.6f, 4.6f), Guard(spider, 2.4f, -6.8f, 1.6f, 4.8f) };
+                });
+                var grotto = Hollow("Grotto", "Crystals grow around that boulder. What is behind it?", 5, "golden fossil", 28, s =>
+                {
+                    Dig(s, new[] { Room(-5.2f, 1.4f, -3.9f, -1.5f), Room(-5.2f, 2.6f, -7f, -4.7f), Room(-2f, 5.4f, -10.1f, -7.8f) },
+                        Ladder(0f, -3.9f, 0f), Ladder(-4.2f, -7f, -3.9f), Ladder(1.6f, -10.1f, -7f));
+                    s.chests = new[]
+                    {
+                        Chest(-2f, -3.9f, 3, 5, new ResourceAmount(Stone, 2)), Chest(-0.2f, -7f, 4, 7, new ResourceAmount(Iron, 2)),
+                        Treasure(4.1f, -10.1f)
+                    };
+                    s.guards = new[]
+                    {
+                        Guard(spider, -3f, -3.9f, -4.6f, 0.8f), Guard(spider, 0.4f, -7f, -4.6f, 2f), Guard(spider, 3.6f, -10.1f, -1.4f, 4.8f)
+                    };
+                });
+                foreach (var biome in Journey.biomes)
+                {
+                    if (biome.name == "Forest") biome.secrets = new[] { giantTree, treeHouse, twinTrees };
+                    else if (biome.name == "RockyMountains") biome.secrets = new[] { cave, mine, grotto };
+                    else continue;
+                    EditorUtility.SetDirty(biome);
+                }
+                EditorUtility.SetDirty(giantTree);
+                EditorUtility.SetDirty(cave);
+            }
+
+            private static SecretDefinition Tree(string asset, string clue, int relic, string relicName, int relicGold, Action<SecretDefinition> setup) =>
+                Secret(asset, clue, relic, relicName, relicGold, s =>
+                {
+                    s.doorName = "thick vines";
+                    s.doorVerb = "cut";
+                    s.doorAction = ActionKind.Chop;
+                    s.doorStages = ChalkArt.Frames("Vines");
+                    s.opened = "The way into the tree is free. Climb with [W]";
+                    setup(s);
+                });
+
+            private static SecretDefinition Hollow(string asset, string clue, int relic, string relicName, int relicGold, Action<SecretDefinition> setup) =>
+                Secret(asset, clue, relic, relicName, relicGold, s =>
+                {
+                    s.doorName = "boulder";
+                    s.doorVerb = "break";
+                    s.doorAction = ActionKind.Mine;
+                    s.doorStages = ChalkArt.Frames("Plug");
+                    s.opened = "The way down is open. Climb down with [S]";
+                    setup(s);
+                });
+
+            private static SecretDefinition Secret(string asset, string clue, int relic, string relicName, int relicGold, Action<SecretDefinition> setup) =>
+                Data<SecretDefinition>(asset, s =>
+                {
+                    s.displayName = ObjectNames.NicifyVariableName(asset);
+                    s.art = ChalkArt.Get(asset);
+                    s.clue = clue;
+                    s.relicArt = ChalkArt.Frames("Relic")[relic];
+                    s.relicName = relicName;
+                    s.relicGold = relicGold;
+                    setup(s);
+                });
+
+            private static Rect Room(float left, float right, float floor, float ceiling) => Rect.MinMaxRect(left, floor, right, ceiling);
+
+            /// <summary>Rooms with rock all around them, open where a ladder goes through.</summary>
+            private static void Dig(SecretDefinition secret, Rect[] rooms, params SecretDefinition.Ladder[] ladders)
+            {
+                const float thick = 0.7f, side = 1.2f, shaft = 0.6f;
+                var walls = new List<Rect>();
+                void Slab(Rect room, float bottom, float top)
+                {
+                    float from = room.xMin - side;
+                    foreach (var ladder in ladders.Where(l => l.bottom < bottom && l.top > bottom && l.x > room.xMin && l.x < room.xMax).OrderBy(l => l.x))
+                    {
+                        walls.Add(Rect.MinMaxRect(from, bottom, ladder.x - shaft, top));
+                        from = ladder.x + shaft;
+                    }
+                    walls.Add(Rect.MinMaxRect(from, bottom, room.xMax + side, top));
+                }
+                foreach (var room in rooms)
+                {
+                    walls.Add(Rect.MinMaxRect(room.xMin - side, room.yMin, room.xMin, room.yMax));
+                    walls.Add(Rect.MinMaxRect(room.xMax, room.yMin, room.xMax + side, room.yMax));
+                    Slab(room, room.yMin - thick, room.yMin);
+                    Slab(room, room.yMax, room.yMax > -2f ? -0.3f : room.yMax + 0.6f);
+                }
+                secret.floors = rooms.Select(room => Floor(room.xMin, room.xMax, room.yMin)).ToArray();
+                secret.walls = walls.ToArray();
+                secret.ladders = ladders;
+            }
+
+            private static SecretDefinition.Guard Guard(CreatureDefinition creature, float x, float y, float left, float right) =>
+                new SecretDefinition.Guard { creature = creature, x = x, y = y, left = left, right = right };
+
+            private static SecretDefinition.Chest Treasure(float x, float y) =>
+                new SecretDefinition.Chest { x = x, y = y, relic = true, extras = Array.Empty<ResourceAmount>() };
 
             private static SecretDefinition.Floor Floor(float left, float right, float y) =>
                 new SecretDefinition.Floor { left = left, right = right, y = y };

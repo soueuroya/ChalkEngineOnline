@@ -95,7 +95,7 @@ namespace ChalkEngine.Tests
         private ushort port;
         private Seat Host => seats[0];
         private Seat Guest => seats[1];
-        private ResourceDefinition Log => Host.Session.Balance.trackRepairCost[0].resource;
+        private ResourceDefinition Log => Host.Session.Resources.First(r => r.name == "Log");
 
         private IEnumerator Open(int count)
         {
@@ -208,6 +208,7 @@ namespace ChalkEngine.Tests
             Assert.AreEqual(seen, Pickups(Guest).Single(p => p.Item.Dropped).transform.position.x, 0.15f, "Lies in the same place");
             Host.Player.PlaceAt(new Vector2(seen, 0.8f));
             yield return new WaitForSeconds(0.3f);
+            Assert.IsInstanceOf<Pickup>(Host.Player.Target, $"{Host.Player.Target} at {Host.Player.Position}, log at {seen}, tree at {tree.X}");
             yield return Tap(Host);
             yield return WaitUntil(() => Host.State.Inventory.Count(Log) == logs, 2f, "the host has them");
             yield return WaitUntil(() => !Pickups(Guest).Any(p => p.Item.Dropped), 2f, "gone for the guest too");
@@ -504,7 +505,7 @@ namespace ChalkEngine.Tests
         public IEnumerator CoopSharesSecretsAndJobs()
         {
             yield return Open(3);
-            foreach (var seat in seats) TestJourney.Use(seat.Run, j => j.biomes = j.biomes.OrderByDescending(b => b.name == "RockyMountains").ToArray());
+            foreach (var seat in seats) TestJourney.Use(seat.Run, j => TestJourney.Hide(j, "RockyMountains", "Cave"));
             // Alone at first, with a hired hand who leaves when friends may come.
             Host.Pick("Miner");
             yield return new WaitForSeconds(0.3f);
@@ -532,6 +533,9 @@ namespace ChalkEngine.Tests
             var secret = Guest.Session.Secrets.First();
             var same = session.FindSecret(secret.Id);
             Assert.AreEqual(same.X, secret.X);
+            // A wolf on the way here may have cost the guest the energy for three blows.
+            Host.Other.State.Restore(9, 9);
+            yield return WaitUntil(() => Guest.State.Energy == Guest.State.MaxEnergy, 2f, "rested");
             for (int blow = 1; blow <= 3; blow++)
             {
                 Guest.Player.PlaceAt(new Vector2(secret.X, 0.8f));
@@ -832,7 +836,8 @@ namespace ChalkEngine.Tests
 
         private static CharacterView View(ICrewMember member) => ((Component)member).GetComponentInChildren<CharacterView>();
 
-        private static IEnumerable<Pickup> Pickups(Seat seat) => seat.Run.World.GetComponentsInChildren<Pickup>();
+        private static IEnumerable<Pickup> Pickups(Seat seat) =>
+            seat.Run.World.GetComponentsInChildren<Pickup>().Concat(seat.Run.Train.GetComponentsInChildren<Pickup>());
 
         private static Vector2 At(Seat seat, TrainStation.Kind kind) => seat.Run.Train.Station(kind).transform.position;
 

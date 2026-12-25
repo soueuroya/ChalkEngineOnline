@@ -90,6 +90,11 @@ def jobs():
         # Secrets
         single("GiantTree", "giant_tree", (), GIANT_BOX),
         single("Cave", "cave", (), CAVE_BOX),
+        single("TreeHouse", "tree_house", (), TREE_HOUSE_BOX),
+        single("TwinTrees", "twin_trees", (), TWIN_BOX),
+        single("OldMine", "old_mine", (), MINE_BOX),
+        single("Grotto", "grotto", (), GROTTO_BOX),
+        sheet("Relic", [("relic", (kind,)) for kind in RELICS], RELIC_BOX),
         sheet("Vines", [("vines", (i,)) for i in range(3)], DOOR_BOX),
         sheet("Plug", [("plug", (i,)) for i in range(3)], DOOR_BOX),
         sheet("Chest", [("chest", (False,)), ("chest", (True,))], CHEST_BOX),

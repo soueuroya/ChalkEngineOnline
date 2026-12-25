@@ -51,6 +51,9 @@ namespace ChalkEngine.Game
 
         public override bool IsAvailable => Item != null && Amount > 0 && age > CollectDelay;
 
+        /// <summary>Not to be hidden by a bush it lies under. On the train, the lever and the furnace go first.</summary>
+        protected override float Farness(PlayerState player) => Item.Dropped && !Item.Aboard ? 0.1f : 1f;
+
         public override string Title => Resource.displayName.ToLowerInvariant();
         public override string Prompt(PlayerState player) => Key("E", $"pick up {Amount}", CanInteract(player));
 

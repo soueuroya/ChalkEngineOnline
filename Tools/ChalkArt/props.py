@@ -188,7 +188,7 @@ def marker():
     """Tells where the next broken track is, as long as it is outside the picture."""
     c = Canvas(-0.60, -0.60, 0.60, 0.60, seed=5)
     ring = ellipse(0, 0, 0.52)
-    c.fill(ring, np.array([0.062, 0.082, 0.076]), 0.92).line(ring, 0.05, RED, closed=True)
+    c.fill(ring, np.array([0.062, 0.082, 0.076])).line(ring, 0.05, RED, closed=True)
     left = curve([(-0.40, -0.06), (-0.27, -0.05), (-0.17, 0.02), (-0.09, 0.17)])
     right = curve([(0.40, -0.06), (0.28, -0.07), (0.19, -0.13), (0.12, -0.27)])
     c.line(left, 0.062, RED, taper=0.1).line(right, 0.062, RED, taper=0.1)

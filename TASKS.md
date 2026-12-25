@@ -11,6 +11,8 @@
 - [x] **6 - Quests, NPC crew, polish:** jobs on the notice board, hired hands and switching, music, pause menu with volume and comfort settings
 - [x] **7 - Feedback round (2026-12-25):** trades for hired hands, retaliating wolves, jump height, skid, audio mixer, clickable slots, layered backgrounds, one of each class, one job
 - [x] **8 - Second feedback round (2026-12-25):** log, mineral and food carts, goods to click, held keys, enemies aboard, visible prices, planks in the workshop, trading costs energy
+- [x] **9 - Third feedback round (2026-12-25):** logs in every shop, flat selling prices, iron and steel repairs, reach beside carts, markers for broken track, a crew that drives, stokes and mends, piles on the train, stacks that join
+- [x] **10 - Fourth feedback round (2026-12-25):** track repairs out of the stores beside a break, 2 iron + 3 stone, longer lasting logs, four rocks at the start, a crew that runs ahead of a slow train, treasures in the open, six secrets instead of two
 - [ ] **Next
 
 ## Known gaps after Milestone 6

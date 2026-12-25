@@ -1,0 +1,1144 @@
+fileFormatVersion: 2
+guid: 299a9912c6ec4f540aacea4013a0cf99
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -654244151685303370
+    second: Grotto_0
+  - first:
+      213: 4896361721808151569
+    second: Grotto_1
+  - first:
+      213: -5109521339390051817
+    second: Grotto_2
+  - first:
+      213: 7348419556792400023
+    second: Grotto_3
+  - first:
+      213: -1315334101088028274
+    second: Grotto_4
+  - first:
+      213: 5095411258196968648
+    second: Grotto_5
+  - first:
+      213: -5445311286828900580
+    second: Grotto_6
+  - first:
+      213: 3037430990117845527
+    second: Grotto_7
+  - first:
+      213: 3565276309583112304
+    second: Grotto_8
+  - first:
+      213: -2460957421078486811
+    second: Grotto_9
+  - first:
+      213: 3153421787937212968
+    second: Grotto_10
+  - first:
+      213: 4022631820237648721
+    second: Grotto_11
+  - first:
+      213: -6158706311110871159
+    second: Grotto_12
+  - first:
+      213: 2098059743692657873
+    second: Grotto_13
+  - first:
+      213: 2669868958913537377
+    second: Grotto_14
+  - first:
+      213: -9058252257702691912
+    second: Grotto_15
+  - first:
+      213: 174873052455647762
+    second: Grotto_16
+  - first:
+      213: -4717695893872305233
+    second: Grotto_17
+  - first:
+      213: 6850307145269413818
+    second: Grotto_18
+  - first:
+      213: 436347586857039873
+    second: Grotto_19
+  - first:
+      213: 4903250146092963862
+    second: Grotto_20
+  - first:
+      213: 6201925468362502534
+    second: Grotto_21
+  - first:
+      213: -2765579566376480565
+    second: Grotto_22
+  - first:
+      213: 2626509691078575207
+    second: Grotto_23
+  - first:
+      213: 5161478674707421343
+    second: Grotto_24
+  - first:
+      213: 3939522312384005696
+    second: Grotto_25
+  - first:
+      213: -5844308312064140735
+    second: Grotto_26
+  - first:
+      213: -3960437699481161599
+    second: Grotto_27
+  - first:
+      213: 1429588744794920548
+    second: Grotto_28
+  - first:
+      213: 6487084773087147084
+    second: Grotto_29
+  - first:
+      213: 9023249130114348231
+    second: Grotto_30
+  - first:
+      213: -3355991083180440588
+    second: Grotto_31
+  - first:
+      213: -7094418347264688314
+    second: Grotto_32
+  - first:
+      213: 1474815945529154924
+    second: Grotto_33
+  - first:
+      213: 8407598967987903199
+    second: Grotto_34
+  - first:
+      213: -6944685250511756208
+    second: Grotto_35
+  - first:
+      213: 1542530996256567994
+    second: Grotto_36
+  - first:
+      213: -7918004092210057368
+    second: Grotto_37
+  - first:
+      213: -583243356779742434
+    second: Grotto_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Grotto_0
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 1358
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3bb6e0968abe6f0800000000000000
+      internalID: -654244151685303370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_1
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 79
+        width: 1627
+        height: 1915
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114e1304b0f53f340800000000000000
+      internalID: 4896361721808151569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_2
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 1322
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ab069c9655719b0800000000000000
+      internalID: -5109521339390051817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_3
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1198
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798f42f37a4daf560800000000000000
+      internalID: 7348419556792400023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_4
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 1185
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89b0bf9a9efebde0800000000000000
+      internalID: -1315334101088028274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_5
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 1095
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c44b5dea8986b640800000000000000
+      internalID: 5095411258196968648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_6
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1116
+        width: 22
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f53213c3e5e64b0800000000000000
+      internalID: -5445311286828900580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_7
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 907
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71abcbb746f172a20800000000000000
+      internalID: 3037430990117845527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_8
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 844
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07821d6f9e76a7130800000000000000
+      internalID: 3565276309583112304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_9
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 836
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e06145a34ce8ddd0800000000000000
+      internalID: -2460957421078486811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_10
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 795
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a89f8986433cb20800000000000000
+      internalID: 3153421787937212968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_11
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 751
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 153b273e35243d730800000000000000
+      internalID: 4022631820237648721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_12
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 735
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 987b7428d31e78aa0800000000000000
+      internalID: -6158706311110871159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_13
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 726
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4195c883ecd1d10800000000000000
+      internalID: 2098059743692657873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_14
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 707
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16522ec2ca74d0520800000000000000
+      internalID: 2669868958913537377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_15
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 684
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb30c5709f9a4280800000000000000
+      internalID: -9058252257702691912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_16
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 631
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a386c5d164d6200800000000000000
+      internalID: 174873052455647762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_17
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 572
+        width: 34
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab1c677490678eb0800000000000000
+      internalID: -4717695893872305233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_18
+      rect:
+        serializedVersion: 2
+        x: 1788
+        y: 406
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab78a1cdd0e211f50800000000000000
+      internalID: 6850307145269413818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_19
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 428
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108763181d73e0600800000000000000
+      internalID: 436347586857039873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_20
+      rect:
+        serializedVersion: 2
+        x: 1828
+        y: 354
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618d0c28708db0440800000000000000
+      internalID: 4903250146092963862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_21
+      rect:
+        serializedVersion: 2
+        x: 1794
+        y: 304
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681f131ba5aa11650800000000000000
+      internalID: 6201925468362502534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_22
+      rect:
+        serializedVersion: 2
+        x: 1803
+        y: 264
+        width: 38
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc01d0c7900be99d0800000000000000
+      internalID: -2765579566376480565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_23
+      rect:
+        serializedVersion: 2
+        x: 1791
+        y: 242
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7640cdfe5ac337420800000000000000
+      internalID: 2626509691078575207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_24
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 239
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9890b9028141a740800000000000000
+      internalID: 5161478674707421343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_25
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 194
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046cf5eabaefba630800000000000000
+      internalID: 3939522312384005696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_26
+      rect:
+        serializedVersion: 2
+        x: 1830
+        y: 181
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14add8dfd88d4eea0800000000000000
+      internalID: -5844308312064140735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_27
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 55
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1803c5745e2b909c0800000000000000
+      internalID: -3960437699481161599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_28
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 57
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466d56c936be6d310800000000000000
+      internalID: 1429588744794920548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_29
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 62
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4474b72b31c60a50800000000000000
+      internalID: 6487084773087147084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_30
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 58
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c47150d645093d70800000000000000
+      internalID: 9023249130114348231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_31
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 65
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3c6a104ef1d61d0800000000000000
+      internalID: -3355991083180440588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_32
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 74
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f364bd9109b8d90800000000000000
+      internalID: -7094418347264688314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_33
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 70
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6dd85ed949977410800000000000000
+      internalID: 1474815945529154924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_34
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 61
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda1cdc47bacda470800000000000000
+      internalID: 8407598967987903199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_35
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 55
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0542a562f858f9f90800000000000000
+      internalID: -6944685250511756208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_36
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 58
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2f6e6b4cb286510800000000000000
+      internalID: 1542530996256567994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_37
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 74
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86feab1ca399d1290800000000000000
+      internalID: -7918004092210057368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grotto_38
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 69
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1b7985d147e7e7f0800000000000000
+      internalID: -583243356779742434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Grotto_0: -654244151685303370
+      Grotto_1: 4896361721808151569
+      Grotto_10: 3153421787937212968
+      Grotto_11: 4022631820237648721
+      Grotto_12: -6158706311110871159
+      Grotto_13: 2098059743692657873
+      Grotto_14: 2669868958913537377
+      Grotto_15: -9058252257702691912
+      Grotto_16: 174873052455647762
+      Grotto_17: -4717695893872305233
+      Grotto_18: 6850307145269413818
+      Grotto_19: 436347586857039873
+      Grotto_2: -5109521339390051817
+      Grotto_20: 4903250146092963862
+      Grotto_21: 6201925468362502534
+      Grotto_22: -2765579566376480565
+      Grotto_23: 2626509691078575207
+      Grotto_24: 5161478674707421343
+      Grotto_25: 3939522312384005696
+      Grotto_26: -5844308312064140735
+      Grotto_27: -3960437699481161599
+      Grotto_28: 1429588744794920548
+      Grotto_29: 6487084773087147084
+      Grotto_3: 7348419556792400023
+      Grotto_30: 9023249130114348231
+      Grotto_31: -3355991083180440588
+      Grotto_32: -7094418347264688314
+      Grotto_33: 1474815945529154924
+      Grotto_34: 8407598967987903199
+      Grotto_35: -6944685250511756208
+      Grotto_36: 1542530996256567994
+      Grotto_37: -7918004092210057368
+      Grotto_38: -583243356779742434
+      Grotto_4: -1315334101088028274
+      Grotto_5: 5095411258196968648
+      Grotto_6: -5445311286828900580
+      Grotto_7: 3037430990117845527
+      Grotto_8: 3565276309583112304
+      Grotto_9: -2460957421078486811
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1196 @@
+fileFormatVersion: 2
+guid: e72aae2608574af4a83c84ca0822eb98
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3624925504407558434
+    second: OldMine_0
+  - first:
+      213: 3515224774379155654
+    second: OldMine_1
+  - first:
+      213: -7965292663048925732
+    second: OldMine_2
+  - first:
+      213: 6970977024486634368
+    second: OldMine_3
+  - first:
+      213: 6185160881665485291
+    second: OldMine_4
+  - first:
+      213: 5780985229100172867
+    second: OldMine_5
+  - first:
+      213: -6038009310129973799
+    second: OldMine_6
+  - first:
+      213: 8376805455068759210
+    second: OldMine_7
+  - first:
+      213: -6222302392197367978
+    second: OldMine_8
+  - first:
+      213: -5212235104764772754
+    second: OldMine_9
+  - first:
+      213: -230252046985231937
+    second: OldMine_10
+  - first:
+      213: -3827339480168534319
+    second: OldMine_11
+  - first:
+      213: -216387188681633354
+    second: OldMine_12
+  - first:
+      213: -5101017755209389739
+    second: OldMine_13
+  - first:
+      213: -1073763486911439475
+    second: OldMine_14
+  - first:
+      213: -4166074366801891795
+    second: OldMine_15
+  - first:
+      213: -3815166007978409434
+    second: OldMine_16
+  - first:
+      213: -7853284065221627270
+    second: OldMine_17
+  - first:
+      213: 6252652853186419515
+    second: OldMine_18
+  - first:
+      213: 6758056206054866593
+    second: OldMine_19
+  - first:
+      213: 4636210352080706633
+    second: OldMine_20
+  - first:
+      213: 3605726226258743463
+    second: OldMine_21
+  - first:
+      213: -2224535807693306429
+    second: OldMine_22
+  - first:
+      213: 3482397309309193123
+    second: OldMine_23
+  - first:
+      213: 2002457476505248630
+    second: OldMine_24
+  - first:
+      213: 4460396926441427834
+    second: OldMine_25
+  - first:
+      213: 862488246591232388
+    second: OldMine_26
+  - first:
+      213: 742318652403035310
+    second: OldMine_27
+  - first:
+      213: -84646434054215381
+    second: OldMine_28
+  - first:
+      213: -4122738024868993171
+    second: OldMine_29
+  - first:
+      213: 1782608738806590540
+    second: OldMine_30
+  - first:
+      213: 627867855040390891
+    second: OldMine_31
+  - first:
+      213: -1842521596204421858
+    second: OldMine_32
+  - first:
+      213: -1953185655717553932
+    second: OldMine_33
+  - first:
+      213: 5350908515680367137
+    second: OldMine_34
+  - first:
+      213: 1871514368365529238
+    second: OldMine_35
+  - first:
+      213: 1746652110926555823
+    second: OldMine_36
+  - first:
+      213: 7656867928465128339
+    second: OldMine_37
+  - first:
+      213: 2612333182935004836
+    second: OldMine_38
+  - first:
+      213: -5745921817476497343
+    second: OldMine_39
+  - first:
+      213: 8787578807460038429
+    second: OldMine_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: OldMine_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 894
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6a88c957da1bdc0800000000000000
+      internalID: -3624925504407558434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 61
+        width: 1660
+        height: 1438
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c0b58ece4698c030800000000000000
+      internalID: 3515224774379155654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_2
+      rect:
+        serializedVersion: 2
+        x: 1755
+        y: 897
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd81fe5688957190800000000000000
+      internalID: -7965292663048925732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_3
+      rect:
+        serializedVersion: 2
+        x: 1775
+        y: 908
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0837fe18ba2edb060800000000000000
+      internalID: 6970977024486634368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_4
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 907
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9205e2d0b16d550800000000000000
+      internalID: 6185160881665485291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_5
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 855
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346cb48df6f2a3050800000000000000
+      internalID: 5780985229100172867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_6
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 846
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5933fe58ea43ca0800000000000000
+      internalID: -6038009310129973799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_7
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 864
+        width: 21
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa48deddd24604470800000000000000
+      internalID: 8376805455068759210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_8
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 802
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657330401f0f5a9a0800000000000000
+      internalID: -6222302392197367978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_9
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 764
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6ebcaea9cb6aa7b0800000000000000
+      internalID: -5212235104764772754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_10
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 737
+        width: 31
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb183a2bbfafdccf0800000000000000
+      internalID: -230252046985231937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_11
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 756
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dee9b9550f82eac0800000000000000
+      internalID: -3827339480168534319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_12
+      rect:
+        serializedVersion: 2
+        x: 1758
+        y: 768
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b19fa49ffc3ffcf0800000000000000
+      internalID: -216387188681633354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_13
+      rect:
+        serializedVersion: 2
+        x: 1799
+        y: 774
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559a8c3c06b8539b0800000000000000
+      internalID: -5101017755209389739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_14
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 708
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ddbd53cc93911f0800000000000000
+      internalID: -1073763486911439475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_15
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 731
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2ea9eaaf612f26c0800000000000000
+      internalID: -4166074366801891795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_16
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 683
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6224d47babecd0bc0800000000000000
+      internalID: -3815166007978409434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_17
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 691
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72ba3c40c7830390800000000000000
+      internalID: -7853284065221627270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_18
+      rect:
+        serializedVersion: 2
+        x: 1759
+        y: 676
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b520a54a2e5c650800000000000000
+      internalID: 6252652853186419515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_19
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 648
+        width: 31
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae360e405079cd50800000000000000
+      internalID: 6758056206054866593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_20
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 642
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c52c360c0275040800000000000000
+      internalID: 4636210352080706633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_21
+      rect:
+        serializedVersion: 2
+        x: 1779
+        y: 607
+        width: 34
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0567916ec1a0230800000000000000
+      internalID: 3605726226258743463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_22
+      rect:
+        serializedVersion: 2
+        x: 1759
+        y: 600
+        width: 32
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5cd40187cd021e0800000000000000
+      internalID: -2224535807693306429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_23
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 430
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ab862cf6e5f35030800000000000000
+      internalID: 3482397309309193123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_24
+      rect:
+        serializedVersion: 2
+        x: 1777
+        y: 452
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673abe427782acb10800000000000000
+      internalID: 2002457476505248630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_25
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 344
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7319c55f5386ed30800000000000000
+      internalID: 4460396926441427834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_26
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 327
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48915099d7c28fb00800000000000000
+      internalID: 862488246591232388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_27
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 198
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac21a2a1ee3d4a00800000000000000
+      internalID: 742318652403035310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_28
+      rect:
+        serializedVersion: 2
+        x: 1779
+        y: 207
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29e1b6448643def0800000000000000
+      internalID: -84646434054215381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_29
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 172
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6720bd0c9719c6c0800000000000000
+      internalID: -4122738024868993171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_30
+      rect:
+        serializedVersion: 2
+        x: 1781
+        y: 157
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ce21a04391db810800000000000000
+      internalID: 1782608738806590540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_31
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 115
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6a191dc72a6b800800000000000000
+      internalID: 627867855040390891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_32
+      rect:
+        serializedVersion: 2
+        x: 1784
+        y: 112
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1def3fce5c0e66e0800000000000000
+      internalID: -1842521596204421858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_33
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 54
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f8119a9ef3e4e4e0800000000000000
+      internalID: -1953185655717553932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_34
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 57
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122bdb6d1fe324a40800000000000000
+      internalID: 5350908515680367137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_35
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 52
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698877ef664f8f910800000000000000
+      internalID: 1871514368365529238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_36
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 53
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faaa6f937da5d3810800000000000000
+      internalID: 1746652110926555823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_37
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 55
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39bbe3820d8a24a60800000000000000
+      internalID: 7656867928465128339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_38
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 52
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a67ecb603fd04420800000000000000
+      internalID: 2612333182935004836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_39
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 57
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 140852adc826240b0800000000000000
+      internalID: -5745921817476497343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldMine_40
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 58
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d170866ed50c3f970800000000000000
+      internalID: 8787578807460038429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      OldMine_0: -3624925504407558434
+      OldMine_1: 3515224774379155654
+      OldMine_10: -230252046985231937
+      OldMine_11: -3827339480168534319
+      OldMine_12: -216387188681633354
+      OldMine_13: -5101017755209389739
+      OldMine_14: -1073763486911439475
+      OldMine_15: -4166074366801891795
+      OldMine_16: -3815166007978409434
+      OldMine_17: -7853284065221627270
+      OldMine_18: 6252652853186419515
+      OldMine_19: 6758056206054866593
+      OldMine_2: -7965292663048925732
+      OldMine_20: 4636210352080706633
+      OldMine_21: 3605726226258743463
+      OldMine_22: -2224535807693306429
+      OldMine_23: 3482397309309193123
+      OldMine_24: 2002457476505248630
+      OldMine_25: 4460396926441427834
+      OldMine_26: 862488246591232388
+      OldMine_27: 742318652403035310
+      OldMine_28: -84646434054215381
+      OldMine_29: -4122738024868993171
+      OldMine_3: 6970977024486634368
+      OldMine_30: 1782608738806590540
+      OldMine_31: 627867855040390891
+      OldMine_32: -1842521596204421858
+      OldMine_33: -1953185655717553932
+      OldMine_34: 5350908515680367137
+      OldMine_35: 1871514368365529238
+      OldMine_36: 1746652110926555823
+      OldMine_37: 7656867928465128339
+      OldMine_38: 2612333182935004836
+      OldMine_39: -5745921817476497343
+      OldMine_4: 6185160881665485291
+      OldMine_40: 8787578807460038429
+      OldMine_5: 5780985229100172867
+      OldMine_6: -6038009310129973799
+      OldMine_7: 8376805455068759210
+      OldMine_8: -6222302392197367978
+      OldMine_9: -5212235104764772754
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

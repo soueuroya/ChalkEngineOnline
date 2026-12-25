@@ -34,7 +34,7 @@ namespace ChalkEngine.Game
         public override string Title => "broken track";
         public override string Prompt(PlayerState player) => Key("E", "hold to fix", CanInteract(player));
         public override string Details(PlayerState player) =>
-            $"{RunSession.Describe(Run.Session.TrackRepairPrice(player))}  {EnergyNote(player, ActionKind.RepairTrack)}".TrimEnd();
+            $"{RunSession.Describe(Run.Session.TrackRepairPrice(player, state))}  {EnergyNote(player, ActionKind.RepairTrack)}".TrimEnd();
 
         public override ActionResult CanInteract(PlayerState player) => Run.Session.CanRepairTrack(player, state);
         public override ActionResult Interact(PlayerState player) =>

@@ -67,16 +67,31 @@ namespace ChalkEngine.Game
             return false;
         }
 
-        /// <summary>The ladder that leads from this height back towards the door.</summary>
-        public bool FindWayOut(float height, out Ladder way)
+        /// <summary>The nearest ladder that leads from here back towards the door.</summary>
+        public bool FindWayOut(Vector2 feet, out Ladder way)
         {
             way = default;
+            float nearest = float.PositiveInfinity;
             foreach (var ladder in State.Definition.ladders)
             {
-                way = new Ladder { X = transform.position.x + ladder.x, Bottom = ladder.bottom, Top = ladder.top };
-                if (height < 0f ? Mathf.Abs(ladder.bottom - height) < 0.6f : Mathf.Abs(ladder.top - height) < 0.6f) return true;
+                float x = transform.position.x + ladder.x, away = Mathf.Abs(x - feet.x);
+                if (Mathf.Abs((feet.y < 0f ? ladder.bottom : ladder.top) - feet.y) >= 0.6f || away >= nearest) continue;
+                nearest = away;
+                way = new Ladder { X = x, Bottom = ladder.bottom, Top = ladder.top };
             }
-            return false;
+            return nearest < float.PositiveInfinity;
+        }
+
+        /// <summary>How high up its treasure is, for as long as it is there. 0 if there is none above the ground.</summary>
+        public float TreasureHeight
+        {
+            get
+            {
+                var chests = State.Definition.chests;
+                for (int i = 0; i < chests.Length; i++)
+                    if (chests[i].relic && !State.IsEmptied(i)) return Mathf.Max(0f, chests[i].y);
+                return 0f;
+            }
         }
 
         private void Update()

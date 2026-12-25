@@ -49,8 +49,7 @@ namespace ChalkEngine.Core
         public Vector2 stapleRate = new Vector2(0.75f, 2f);
         [Tooltip("Cart prices vary by this much either way.")]
         [Range(0, 0.9f)] public float cartPriceSpread = 0.15f;
-        [Tooltip("What a class that haggles pays for goods and gets for jobs.")]
-        [Min(0)] public float haggledBuying = 0.75f;
+        [Tooltip("What a class that haggles gets for jobs.")]
         [Min(1)] public float haggledSelling = 1.35f;
 
         [Header("Gold for anything the crew brings")]

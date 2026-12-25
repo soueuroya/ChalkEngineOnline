@@ -119,7 +119,7 @@ namespace ChalkEngine.Game
                         + $"Every crash costs a bar; new bars cost {bar}.");
                 case RunEndCause.StuckAtBrokenTrack:
                     return ("The eraser caught up while the train was held by broken track.",
-                        $"Carry {track} with you so that you can fix a gap as soon as you reach it.");
+                        $"Keep {track} on the train, so that you can fix a gap as soon as you reach it.");
                 case RunEndCause.OutOfFuel:
                     return ("The train ran out of fuel and the eraser caught up.",
                         "Keep spare logs on the pile.\nBurn one before the needle reaches E.");

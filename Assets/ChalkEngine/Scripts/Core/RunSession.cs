@@ -282,9 +282,16 @@ namespace ChalkEngine.Core
         public int TrainRepairHealth(PlayerState player) =>
             Math.Min(Train.MaxHealth - Train.Health, TrainRepairPrice(player) == Balance.trainRepairUpgrade ? Balance.trainUpgradeHealth : 1);
 
-        /// <summary>Track is mended out on the line, so only what somebody carries counts.</summary>
-        public ResourceAmount[] TrackRepairPrice(PlayerState player) =>
-            Balance.trackRepairUpgrade.Length > 0 && Carries(player, Balance.trackRepairUpgrade) ? Balance.trackRepairUpgrade : Balance.trackRepairCost;
+        /// <summary>Whether the train stands close enough to a break to hand out what it has in store.</summary>
+        public bool StoresReach(TrackBreak trackBreak) => trackBreak != null && trackBreak.X - Train.FrontX <= Balance.trackRepairReach;
+
+        /// <summary>Out on the line only what somebody carries counts. Right in front of the train, its stores do as well.</summary>
+        public ResourceAmount[] TrackRepairPrice(PlayerState player, TrackBreak trackBreak) =>
+            Balance.trackRepairUpgrade.Length > 0 && HasAtHand(player, Balance.trackRepairUpgrade, trackBreak)
+                ? Balance.trackRepairUpgrade : Balance.trackRepairCost;
+
+        private bool HasAtHand(PlayerState player, ResourceAmount[] cost, TrackBreak trackBreak) =>
+            StoresReach(trackBreak) ? CanAfford(player, cost) : Carries(player, cost);
 
         public ActionResult CanRepairTrain(PlayerState player)
         {
@@ -310,15 +317,17 @@ namespace ChalkEngine.Core
             if (trackBreak.IsRepaired) return ActionResult.Fail(null);
             var allowed = CanWork(player, ActionKind.RepairTrack);
             if (!allowed.Success) return allowed;
-            var price = TrackRepairPrice(player);
-            return Carries(player, price) ? ActionResult.Ok() : ActionResult.Fail($"Carry {Describe(price)} to fix it");
+            var price = TrackRepairPrice(player, trackBreak);
+            if (HasAtHand(player, price, trackBreak)) return ActionResult.Ok();
+            return ActionResult.Fail(StoresReach(trackBreak) || !CanAfford(player, price)
+                ? "Needs " + Describe(price) : $"Carry {Describe(price)}, or bring the train closer");
         }
 
         public ActionResult TryRepairTrack(PlayerState player, TrackBreak trackBreak)
         {
             var allowed = CanRepairTrack(player, trackBreak);
             if (!allowed.Success) return allowed;
-            Pay(player, ActionKind.RepairTrack, TrackRepairPrice(player));
+            Pay(player, ActionKind.RepairTrack, TrackRepairPrice(player, trackBreak));
             trackBreak.IsRepaired = true;
             TrackRepaired?.Invoke(trackBreak);
             return ActionResult.Ok("Track repaired!");

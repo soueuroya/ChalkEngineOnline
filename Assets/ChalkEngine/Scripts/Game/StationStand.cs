@@ -123,8 +123,8 @@ namespace ChalkEngine.Game
                     if (Papers.Count == 0) return "";
                     string number = papers.Count > 1 ? $"note {Page + 1} of {papers.Count}   " : "";
                     return $"{number}pays {session.Reward(player, papers[Page].Plan)} gold";
-                case Kind.Hand: return $"{session.HirePrice(player, station)} gold";
-                case Kind.Goods: return $"{session.BuyPrice(player, Good)} gold";
+                case Kind.Hand: return $"{station.HandGold} gold";
+                case Kind.Goods: return $"{RunSession.BuyPrice(Good)} gold";
                 case Kind.Cart: return RunSession.Describe(session.CartPrice(Cart));
                 default:
                     var wares = Wares(player);
@@ -216,7 +216,7 @@ namespace ChalkEngine.Game
             priceTag.enabled = player != null && !sold && transform.position.x < Run.Session.FrontierX;
             if (!priceTag.enabled) return;
             var cost = kind == Kind.Cart ? Run.Session.CartPrice(Cart)
-                : new[] { new ResourceAmount(Run.Session.Currency, Run.Session.BuyPrice(player, Good)) };
+                : new[] { new ResourceAmount(Run.Session.Currency, RunSession.BuyPrice(Good)) };
             for (int i = 0; i < prices.Length; i++)
             {
                 prices[i].frame.gameObject.SetActive(i < cost.Length);

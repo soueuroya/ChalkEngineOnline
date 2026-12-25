@@ -1199,6 +1199,66 @@
    "pivotY": 0.5,
    "border": 0,
    "tiled": false
+  },
+  {
+   "name": "TreeHouse",
+   "width": 1560,
+   "height": 1908,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.4807692307692308,
+   "pivotY": 0.007861635220125786,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "TwinTrees",
+   "width": 1952,
+   "height": 1936,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.36885245901639346,
+   "pivotY": 0.007747933884297521,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "OldMine",
+   "width": 1860,
+   "height": 1576,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.5,
+   "pivotY": 0.7138324873096447,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "Grotto",
+   "width": 1920,
+   "height": 2072,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.5,
+   "pivotY": 0.7818532818532818,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "Relic",
+   "width": 188,
+   "height": 188,
+   "columns": 2,
+   "count": 6,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.4946808510638298,
+   "pivotY": 0.0797872340425532,
+   "border": 0,
+   "tiled": false
   }
  ],
  "clips": [

@@ -66,9 +66,9 @@ namespace ChalkEngine.Tests
                     var plan = generator.Generate(i);
                     Assert.AreSame(generator.SecretAt(i), plan.Secret);
                     if (plan.Secret == null) continue;
-                    if (plan.Secret.name == "GiantTree") trees++;
+                    if (plan.Secret.doorAction == ActionKind.Chop) trees++;
                     else caves++;
-                    Assert.AreSame(plan.Biome.secret, plan.Secret);
+                    CollectionAssert.Contains(plan.Biome.secrets, plan.Secret);
                     Assert.IsNull(plan.Station);
                     Assert.IsNull(plan.BrokenTrackX);
                     foreach (var node in plan.Nodes)
@@ -82,6 +82,51 @@ namespace ChalkEngine.Tests
             }
             Assert.Greater(trees, 200);
             Assert.Greater(caves, 50);
+        }
+
+        [Test]
+        public void SecretsVaryAndNoneComesBackBeforeTheOthers()
+        {
+            var firsts = new HashSet<string>();
+            foreach (var land in journey.biomes.Where(b => b.secrets.Length > 0))
+            {
+                Assert.AreEqual(3, land.secrets.Distinct().Count());
+                Assert.AreEqual(3, land.secrets.Select(s => s.relicArt).Distinct().Count());
+            }
+            for (int seed = 1; seed <= 30; seed++)
+            {
+                var generator = new WorldGenerator(journey, seed);
+                var seen = new List<SecretDefinition>();
+                for (int i = 0; i < 400; i++)
+                    if (generator.SecretAt(i) is { } secret && secret.doorAction == ActionKind.Chop) seen.Add(secret);
+                firsts.Add(seen[0].name);
+                Assert.AreEqual(3, seen.Distinct().Count(), "Seed " + seed);
+            }
+            Assert.AreEqual(3, firsts.Count, "Not always the same one first");
+        }
+
+        [Test]
+        public void EverythingInASecretCanBeReached()
+        {
+            foreach (var secret in journey.biomes.SelectMany(b => b.secrets))
+            {
+                bool On(float x, float y, float edge) => secret.floors.Any(f => System.Math.Abs(f.y - y) < 0.15f && x > f.left + edge && x < f.right - edge);
+                Assert.IsTrue(secret.ladders.Any(l => l.x == 0f && l.bottom * l.top == 0f), secret.name + ": the way in");
+                foreach (var ladder in secret.ladders)
+                    foreach (float end in new[] { ladder.bottom, ladder.top })
+                        Assert.IsTrue(end == 0f || On(ladder.x, end, 0.4f), $"{secret.name}: ladder at {ladder.x}");
+                foreach (var floor in secret.floors)
+                    Assert.IsTrue(secret.ladders.Any(l => l.x > floor.left && l.x < floor.right && (l.top == floor.y || l.bottom == floor.y)), secret.name);
+                foreach (var chest in secret.chests) Assert.IsTrue(On(chest.x, chest.y, 0.4f), $"{secret.name}: chest at {chest.x}");
+                foreach (var guard in secret.guards) Assert.IsTrue(On(guard.left, guard.y, 0.3f) && On(guard.right, guard.y, 0.3f), secret.name);
+                Assert.AreEqual(1, secret.chests.Count(c => c.relic));
+                Assert.IsNotNull(secret.relicArt);
+                Assert.IsNotNull(secret.art);
+                foreach (var ladder in secret.ladders)
+                    foreach (var wall in secret.walls)
+                        Assert.IsFalse(ladder.x + 0.45f > wall.xMin && ladder.x - 0.45f < wall.xMax && wall.yMax > ladder.bottom + 0.1f && wall.yMin < ladder.top - 0.1f,
+                            $"{secret.name}: rock in the shaft at {ladder.x}");
+            }
         }
 
         [Test]
@@ -280,8 +325,9 @@ namespace ChalkEngine.Tests
         {
             var session = AtSecret(lumberjack, out var player);
             var secret = session.Secrets.First();
+            int treasure = System.Array.FindIndex(secret.Definition.chests, chest => chest.relic);
             session.Execute(player, new RunCommand(CommandKind.OpenDoor, secret.Id));
-            session.Execute(player, new RunCommand(CommandKind.OpenChest, RunSession.Address(secret.Id, 1)));
+            session.Execute(player, new RunCommand(CommandKind.OpenChest, RunSession.Address(secret.Id, treasure)));
             var guest = RunSession.Follow(balance, journey, 5, session.Capture());
             // Told before the guest has drawn that far.
             guest.ApplySecret(secret.Id, secret.Code);
@@ -289,7 +335,7 @@ namespace ChalkEngine.Tests
             guest.Tick(Step);
             var copy = guest.FindSecret(secret.Id);
             Assert.IsTrue(copy.IsOpen);
-            Assert.IsTrue(copy.IsEmptied(1));
+            Assert.IsTrue(copy.IsEmptied(treasure));
             Assert.IsFalse(copy.IsEmptied(0));
             Assert.AreEqual(session.Quests.Single().Plan.Text, guest.Quests.Single().Plan.Text);
         }

@@ -58,7 +58,8 @@ namespace ChalkEngine.Core
         public const int CreaturesPerSegment = 16;
         private const int BreakStream = 1 << 24, WildStream = 2 << 24, RouteStream = 3 << 24, StationStream = 4 << 24;
         private const int CartStream = 5 << 24, ShopStream = 6 << 24;
-        private const int SecretStream = 8 << 24, QuestStream = 9 << 24, HandStream = 10 << 24, ThinStream = 11 << 24;
+        private const int SecretStream = 8 << 24, QuestStream = 9 << 24, HandStream = 10 << 24, ThinStream = 11 << 24,
+            VariantStream = 12 << 24;
         /// <summary>How far into an endless land its secret may lie, in segments.</summary>
         private const int SecretWithin = 12;
         private const float BreakMargin = 2f;
@@ -102,8 +103,8 @@ namespace ChalkEngine.Core
                 foreach (var spawn in biome.creatures)
                     if (!creatures.Contains(spawn.creature)) creatures.Add(spawn.creature);
             foreach (var biome in journey.biomes)
-                if (biome.secret != null)
-                    foreach (var guard in biome.secret.guards)
+                foreach (var secret in biome.secrets)
+                    foreach (var guard in secret.guards)
                         if (!creatures.Contains(guard.creature)) creatures.Add(guard.creature);
             route.Add(new Stretch(0, journey.HasStations ? journey.firstStretch : int.MaxValue, journey.biomes[0]));
         }
@@ -154,6 +155,7 @@ namespace ChalkEngine.Core
             // A break must never ask for materials that cannot be reached. A long train covers the whole
             // segment it is stopped in, so the one after it offers them as well.
             bool complete = broken || HasBrokenTrack(index - 1);
+            int rocks = broken ? biome.rocksAtBreak : complete ? 1 : 0;
             bool early = index < biome.earlySegments;
 
             var picks = new List<GatherNodeDefinition>();
@@ -162,6 +164,16 @@ namespace ChalkEngine.Core
                 int count = index == 0 ? spawn.startingCount : early ? spawn.guaranteedEarly : spawn.guaranteedLate;
                 if (complete && count < 1) count = 1;
                 for (int i = 0; i < count && picks.Count < SlotsPerSegment; i++) picks.Add(spawn.node);
+            }
+            if (broken)
+            {
+                // One of everything and enough rocks come first, so they get the best places.
+                var kinds = biome.nodes.Select(spawn => spawn.node).ToArray();
+                var minerals = kinds.Where(kind => kind.action == ActionKind.Mine).ToArray();
+                var first = kinds.ToList();
+                for (int i = 0; first.Count(IsRock) < rocks; i++) first.Add(minerals[i % minerals.Length]);
+                foreach (var kind in first) picks.Remove(kind);
+                picks = first.Concat(picks).Take(SlotsPerSegment).ToList();
             }
 
             if (index > 0)
@@ -173,14 +185,15 @@ namespace ChalkEngine.Core
             }
 
             Place(plan, picks, ref random);
-            Thin(plan, complete);
+            Thin(plan, rocks);
             Settle(plan);
             Hide(plan);
             return plan;
         }
 
         /// <summary>Takes some of the rocks and bushes away again. Has its own dice, so every tree stays where it was.</summary>
-        private void Thin(SegmentPlan plan, bool complete)
+        /// <param name="rocks">How many rocks have to stay.</param>
+        private void Thin(SegmentPlan plan, int rocks)
         {
             if (plan.Index == 0) return;
             var random = new DeterministicRandom(seed, ThinStream + plan.Index);
@@ -188,11 +201,13 @@ namespace ChalkEngine.Core
             {
                 var kind = plan.Nodes[i].Definition;
                 bool stays = random.Value() < journey.abundance || kind.action == ActionKind.Chop;
-                // The first of each kind lies where a train that stops at a break does not cover it.
-                if (stays || complete && kind.action == ActionKind.Mine && plan.Nodes.FindIndex(node => node.Definition == kind) == i) continue;
+                // The first ones lie where a train that stops at a break does not cover them.
+                if (stays || IsRock(kind) && plan.Nodes.Take(i).Count(node => IsRock(node.Definition)) < rocks) continue;
                 plan.Nodes.RemoveAt(i);
             }
         }
+
+        private static bool IsRock(GatherNodeDefinition kind) => kind.action == ActionKind.Mine;
 
         private StationPlan PlanStation(int number, SegmentPlan segment)
         {
@@ -238,8 +253,18 @@ namespace ChalkEngine.Core
         {
             if (index < 0) return null;
             int stretch = StretchOf(index);
+            return route[stretch].Biome.secrets.Length > 0 && SecretSegment(stretch) == index ? SecretOf(stretch) : null;
+        }
+
+        /// <summary>Dealt like cards, so that all the secrets of a land turn up before one comes back.</summary>
+        private SecretDefinition SecretOf(int stretch)
+        {
             var biome = route[stretch].Biome;
-            return biome.secret != null && SecretSegment(stretch) == index ? biome.secret : null;
+            int visit = 0;
+            for (int i = 0; i < stretch; i++)
+                if (route[i].Biome == biome) visit++;
+            int count = biome.secrets.Length, land = Array.IndexOf(journey.biomes, biome);
+            return biome.secrets[Deal(VariantStream + (land << 16), visit / count, count)[visit % count]];
         }
 
         /// <summary>At most one per stretch, away from stations and broken track. The first stretch always has one.</summary>

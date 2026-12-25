@@ -357,7 +357,8 @@ namespace ChalkEngine.Tests
             Assert.IsTrue(session.TryFeedFurnace(player, log).Success);
             Run(20f);
             Assert.AreEqual(0f, session.Train.Speed);
-            Assert.AreEqual(log.fuelValue, session.Train.FrontX, 1.5f);
+            float rollsOut = balance.notchSpeeds[1] * balance.notchSpeeds[1] / (2f * balance.trainAcceleration);
+            Assert.AreEqual(14.4f + rollsOut, session.Train.FrontX, 0.1f, "A fifth more than 12 m");
             Assert.IsTrue(session.Eraser.IsActive);
         }
 
@@ -496,10 +497,11 @@ namespace ChalkEngine.Tests
         }
 
         [Test]
-        public void StartingAreaCoversARepairAndFuel()
+        public void StartingAreaCoversTwoRepairsAndFuel()
         {
             var plan = new WorldGenerator(forest, 7).Generate(0);
-            Assert.GreaterOrEqual(plan.Nodes.Count(n => n.Definition == rock), balance.trainRepairCost.Single().amount);
+            Assert.AreEqual(4, plan.Nodes.Count(n => n.Definition == rock));
+            Assert.AreEqual(balance.trainRepairCost.Single().amount * 2, plan.Nodes.Count(n => n.Definition == rock), "Two bars of the cowcatcher");
             Assert.GreaterOrEqual(plan.Nodes.Count(n => n.Definition == tree), 3);
             Assert.GreaterOrEqual(plan.Nodes.Count(n => n.Definition == bush), 1);
         }

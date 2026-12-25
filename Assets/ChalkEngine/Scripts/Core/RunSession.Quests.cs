@@ -154,20 +154,17 @@ namespace ChalkEngine.Core
             return null;
         }
 
-        public int HirePrice(PlayerState player, StationPlan station) =>
-            player.Class.haggles ? (int)Math.Ceiling(station.HandGold * journey.haggledBuying - 0.01f) : station.HandGold;
-
         public ActionResult CanHire(PlayerState player, StationPlan station)
         {
             if (IsOver || player.IsErased || station == null || HandAt(station) == null) return ActionResult.Fail(null);
-            int price = HirePrice(player, station);
+            int price = station.HandGold;
             return Available(player, Currency) < price ? ActionResult.Fail($"Asks for {price} gold") : ActionResult.Ok();
         }
 
         private ActionResult TryHire(PlayerState player, StationPlan station)
         {
             var hand = HandAt(station);
-            Take(player, Currency, HirePrice(player, station));
+            Take(player, Currency, station.HandGold);
             hiredAt.Add(station.Number);
             HandHired?.Invoke(AddPlayer(hand), station);
             return ActionResult.Ok($"The {hand.displayName} joins you!  [Tab] switches between you");

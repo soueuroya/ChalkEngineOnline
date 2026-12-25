@@ -46,8 +46,8 @@ namespace ChalkEngine.Core
         public CreatureSpawn[] creatures = Array.Empty<CreatureSpawn>();
 
         [Header("Secret")]
-        [Tooltip("A hidden place that may turn up once in every stretch of this land.")]
-        public SecretDefinition secret;
+        [Tooltip("Hidden places. One of them may turn up in every stretch of this land, and none comes back before the others were there.")]
+        public SecretDefinition[] secrets = Array.Empty<SecretDefinition>();
         [Range(0, 1)] public float secretChance = 0.8f;
 
         [Header("Broken track")]
@@ -55,6 +55,8 @@ namespace ChalkEngine.Core
         [Range(0, 1)] public float brokenTrackChance = 0.35f;
         [Tooltip("A train stopped at a break covers this much track. Guaranteed nodes are kept out from under it.")]
         [Min(0)] public float breakClearance = 8.5f;
+        [Tooltip("Rocks on the way to a break, so that it can always be mended: one piece of stone and iron each.")]
+        [Min(1)] public int rocksAtBreak = 3;
 
         [Header("Look")]
         [Tooltip("Tiled along the horizon, one behind the other: far, middle, near.")]

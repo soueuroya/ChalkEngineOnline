@@ -20,6 +20,7 @@ namespace ChalkEngine.Tests
         private RenderTexture screen;
         private PlayerAgent Player => run.LocalPlayer;
         private float X => Player.transform.position.x;
+        private ResourceDefinition Log => run.Session.Resources.First(r => r.name == "Log");
 
         private IEnumerator Begin(string className, Action<JourneyDefinition> plan = null)
         {
@@ -52,7 +53,7 @@ namespace ChalkEngine.Tests
             Capture("1_start");
 
             yield return Harvest("Tree");
-            Assert.AreEqual(2, Player.State.Inventory.Count(run.Session.Balance.trackRepairCost[0].resource));
+            Assert.AreEqual(2, Player.State.Inventory.Count(Log));
             yield return Harvest("Tree");
             Assert.AreEqual(5, Player.State.Energy, "Chopping is free for the Lumberjack");
             Capture("2_after_chopping");
@@ -63,7 +64,7 @@ namespace ChalkEngine.Tests
             Capture("3_log_pile_before");
             yield return Tap();
             yield return new WaitForSeconds(0.6f);
-            Assert.AreEqual(4, run.Session.Storage.Count(run.Session.Balance.trackRepairCost[0].resource));
+            Assert.AreEqual(4, run.Session.Storage.Count(Log));
             Capture("3_log_pile");
 
             // One rock holds one piece of iron, and it takes two.
@@ -255,11 +256,11 @@ namespace ChalkEngine.Tests
             bot.Move = -1f;
             bool erased = false;
             Player.State.Erased += () => erased = true;
-            Player.State.Inventory.Add(run.Session.Balance.trackRepairCost[0].resource, 1);
+            Player.State.Inventory.Add(Log, 1);
             yield return WaitUntil(() => erased, 20f);
             bot.Move = 0f;
             Assert.IsFalse(Player.State.IsErased, "Respawns at once");
-            Assert.AreEqual(0, Player.State.Inventory.Count(run.Session.Balance.trackRepairCost[0].resource));
+            Assert.AreEqual(0, Player.State.Inventory.Count(Log));
             yield return null;
             Capture("5_erased");
             yield return new WaitForSeconds(0.5f);
@@ -300,8 +301,8 @@ namespace ChalkEngine.Tests
             }, 500f);
             Time.timeScale = 1f;
             Assert.AreEqual(1, train.Health, "Driving into it costs one bar");
-            Player.State.Inventory.Add(run.Session.Balance.trackRepairCost[0].resource, 1);
-            Player.State.Inventory.Add(run.Session.Balance.trackRepairCost[1].resource, 1);
+            // The train stands right in front of it, so what it has in store will do.
+            foreach (var item in run.Session.Balance.trackRepairCost) run.Session.Storage.Add(item.resource, item.amount);
             float breakX = run.Session.NextBreak().X;
             SendAnimalsAway();
             yield return LeaveTrain();
@@ -567,11 +568,9 @@ namespace ChalkEngine.Tests
             var hunter = Hire("Hunter");
             session.Train.Repair();
             yield return new WaitForSeconds(1f);
-            Assert.IsTrue(hunter.IsOnTrain);
-            // As far in front of the train as in the screenshot, and further.
+            // Out for berries or not, a bird comes first. As far in front of the train as in the screenshot, and further.
             var bird = Bring("Bird", session.Train.FrontX + 9f);
             float left = Time.time;
-            yield return WaitUntil(() => !hunter.IsOnTrain, 5f);
             yield return WaitUntil(() => bird.Health == 0 || session.FindCreature(bird.Id) == null, 14f);
             Debug.Log($"Bird gone after {Time.time - left}, {hunter.State.Inventory.Count(session.Resources.First(r => r.name == "Meat"))} meat");
             Assert.AreEqual(0, bird.Health, "Shot, not scared away");
@@ -671,9 +670,19 @@ namespace ChalkEngine.Tests
         /// <summary>Broken track in every segment that can have it, and nothing else in the way.</summary>
         private static void BreakEverything(JourneyDefinition journey)
         {
-            journey.biomes = new[] { Object.Instantiate(journey.biomes[0]) };
-            journey.biomes[0].brokenTrackChance = 1f;
+            PlantBushes(journey);
+            // Never two in a row, so a chance of 1 would give a single one.
+            journey.biomes[0].brokenTrackChance = 0.5f;
             journey.shops = new JourneyDefinition.Shop[0];
+        }
+
+        /// <summary>At the start there is always a bush within reach of the crew.</summary>
+        private static void PlantBushes(JourneyDefinition journey)
+        {
+            journey.biomes = new[] { Object.Instantiate(journey.biomes[0]) };
+            var nodes = journey.biomes[0].nodes;
+            for (int i = 0; i < nodes.Length; i++)
+                nodes[i].startingCount = nodes[i].node.name == "Bush" ? 4 : Mathf.Min(nodes[i].startingCount, 2);
         }
 
         private void MendNextBreak()
@@ -739,15 +748,15 @@ namespace ChalkEngine.Tests
             var miner = Hire("Miner");
             while (train.Repair()) { }
             session.Execute(Player.State, new RunCommand(CommandKind.Shift, 1));
-            // Out of fuel, with the lever still forward.
+            // Out of fuel, with the lever still all the way forward.
             train.AddFuel(3f);
-            train.SetNotch(1);
+            train.SetNotch(2);
             yield return WaitUntil(() => miner.IsOnTrain && train.Speed > 1f, 8f);
             yield return WaitUntil(() => train.Fuel <= 0f && train.Speed == 0f, 10f);
-            Assert.AreEqual(1, train.Notch);
+            Assert.AreEqual(2, train.Notch);
             yield return WaitUntil(() => !miner.IsOnTrain, 5f);
 
-            // Held by broken track. Stone lies in the store and a log on the floor, and the Miner needs both on them.
+            // Held by broken track. The stone in the store can stay there, but the Miner has to pick up the iron from the floor.
             Time.timeScale = 4f;
             train.SetNotch(2);
             yield return WaitUntil(() =>
@@ -760,16 +769,101 @@ namespace ChalkEngine.Tests
             miner.State.Inventory.Clear();
             foreach (var node in session.Nodes.ToArray()) session.ApplyTaken(node.Id, 99);
             foreach (var item in session.Items.ToArray()) session.RemoveItem(item);
-            session.Storage.Add(cost[1].resource, 1);
+            session.Storage.Add(cost[1].resource, cost[1].amount);
             Player.PlaceAt(new Vector2(train.EngineRearX + 3f, 3.9f));
             yield return new WaitForSeconds(1.2f);
             Player.State.Inventory.Clear();
-            Player.State.Inventory.Add(cost[0].resource, 1);
+            Player.State.Inventory.Add(cost[0].resource, cost[0].amount);
             session.Execute(Player.State, new RunCommand(CommandKind.Drop, 0, train.EngineRearX + 4.6f, 3.9f));
             Assert.IsTrue(session.Items.Single().Aboard);
             var gap = session.NextBreak();
-            yield return WaitUntil(() => gap.IsRepaired, 40f);
+            yield return WaitUntil(() =>
+            {
+                // With a wolf aboard, all the Miner does is keep out of its way.
+                SendAnimalsAway();
+                return gap.IsRepaired;
+            }, 40f);
             Assert.IsFalse(miner.IsOnTrain);
+        }
+
+        [UnityTest, Timeout(170000)]
+        public IEnumerator NewCrewRunsAheadOfASlowTrain()
+        {
+            yield return Begin("Hunter", j =>
+            {
+                TestJourney.KeepEraserAway(run);
+                j.biomes = new[] { Object.Instantiate(j.biomes[0]) };
+                j.biomes[0].brokenTrackChance = 0f;
+                j.shops = new JourneyDefinition.Shop[0];
+            });
+            var session = run.Session;
+            var train = session.Train;
+            var crew = new[] { Hire("Miner"), Hire("Lumberjack") };
+            while (train.Repair()) { }
+            Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
+            // Nothing of the first stretch, so that everything there is comes up in front of the train.
+            foreach (var node in session.Nodes.ToArray())
+                if (node.X < 12f) session.ApplyTaken(node.Id, 99);
+            var taken = session.Nodes.ToDictionary(n => n.Id, n => n.Taken);
+            int ahead = 0, behind = 0, blows = 0;
+            void Watch()
+            {
+                SendAnimalsAway();
+                train.AddFuel(60f);
+                foreach (var node in session.Nodes)
+                {
+                    int before = taken.TryGetValue(node.Id, out int known) ? known : 0;
+                    if (node.Taken > before)
+                    {
+                        blows++;
+                        if (node.X > train.FrontX) ahead++;
+                        if (node.X < train.EngineRearX) behind++;
+                    }
+                    taken[node.Id] = node.Taken;
+                }
+            }
+            train.AddFuel(60f);
+            train.SetNotch(1);
+            Time.timeScale = 2f;
+            bool shot = false;
+            for (float end = Time.time + 45f; Time.time < end;)
+            {
+                Watch();
+                if (!shot && ahead > 1 && crew.Any(hand => !hand.IsOnTrain))
+                {
+                    shot = true;
+                    Capture("26_crew_ahead");
+                }
+                yield return null;
+            }
+            Debug.Log($"{blows} blows, {ahead} ahead, {behind} behind, {train.FrontX} m");
+            Assert.Greater(ahead, 5);
+            Assert.AreEqual(blows, ahead, "Only what is still to the right of the train");
+
+            // Everybody stays aboard at full speed.
+            train.SetNotch(2);
+            yield return WaitUntil(() =>
+            {
+                Watch();
+                return crew.All(hand => hand.IsOnTrain);
+            }, 30f);
+            blows = 0;
+            for (float end = Time.time + 8f; Time.time < end;)
+            {
+                Watch();
+                yield return null;
+            }
+            Assert.AreEqual(0, blows);
+            Assert.IsTrue(crew.All(hand => hand.IsOnTrain));
+
+            // And on both sides once it stands.
+            train.SetNotch(0);
+            behind = 0;
+            yield return WaitUntil(() =>
+            {
+                Watch();
+                return behind > 0;
+            }, 60f);
         }
 
         [UnityTest, Timeout(170000)]
@@ -797,24 +891,42 @@ namespace ChalkEngine.Tests
 
             // Stops short of broken track, waits, and goes on once it is mended.
             float deadline = Time.time + 200f;
+            Creature wolf = null;
             while (train.Notch > 0 || train.Speed > 0f)
             {
                 Assert.Less(Time.time, deadline);
+                // Not even a wolf at their heels keeps them from it.
+                if (wolf == null && session.NextBreak() is { } next && next.X - train.FrontX < 9f)
+                {
+                    SendAnimalsAway();
+                    wolf = Bring("Wolf", manager.Position.x + 1.5f, 0.92f);
+                }
                 train.AddFuel(60f);
                 yield return null;
             }
+            Assert.IsNotNull(wolf);
+            SendAnimalsAway();
             Assert.AreEqual(train.MaxHealth, train.Health, "Nothing was hit");
             Assert.Less(session.NextBreak().X - train.FrontX, 9f);
             yield return new WaitForSeconds(1f);
             Assert.AreEqual(0, train.Notch);
+            // Nobody is waited for.
+            Player.PlaceAt(new Vector2(train.EngineRearX - 2f, 0.8f));
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsFalse(Player.IsOnTrain);
             MendNextBreak();
             yield return WaitUntil(() => train.Notch > 0 && train.Speed > 1f, 20f);
+            Assert.IsFalse(Player.IsOnTrain);
         }
 
         [UnityTest, Timeout(170000)]
         public IEnumerator NewDeckTakesWhatHasNoCart()
         {
-            yield return Begin("Manager", _ => TestJourney.KeepEraserAway(run));
+            yield return Begin("Manager", j =>
+            {
+                TestJourney.KeepEraserAway(run);
+                PlantBushes(j);
+            });
             SendAnimalsAway();
             var session = run.Session;
             var train = session.Train;
@@ -913,13 +1025,14 @@ namespace ChalkEngine.Tests
         [UnityTest, Timeout(120000)]
         public IEnumerator SecretTreeIsClimbedAndLooted([Values("Lumberjack", "Hunter")] string className)
         {
-            yield return Begin(className);
+            yield return Begin(className, j => TestJourney.Hide(j, "Forest", "GiantTree"));
             string said = "";
             run.Message += message => said += message + "|";
             yield return ReachSecret();
             var secret = run.Session.Secrets.First();
             Assert.AreEqual("GiantTree", secret.Definition.name);
             StringAssert.Contains(secret.Definition.clue, said);
+            Assert.Less(Camera.main.WorldToViewportPoint(new Vector3(secret.X, 9.6f + 1.2f)).y, 0.91f, "The acorn can be seen from the ground, below the bar");
             Capture("16_tree_closed_" + className);
             Assert.IsInstanceOf<SecretDoor>(Player.Target);
             bot.Climb = 1f;
@@ -965,9 +1078,14 @@ namespace ChalkEngine.Tests
             yield return Climb(1f, 9.6f);
             yield return GoTo(() => secret.X + secret.Definition.chests[1].x - 0.6f);
             yield return Face(1f);
+            Capture("16_tree_acorn");
+            Assert.AreEqual("golden acorn", Player.Target.Title);
+            var acorn = Player.Target.GetComponentInChildren<SpriteRenderer>();
+            Assert.AreSame(secret.Definition.relicArt, acorn.sprite);
             yield return Tap();
             yield return WaitUntil(() => run.Session.Quests.Count == 1, 2f);
             yield return new WaitForSeconds(0.6f);
+            Assert.IsNull(acorn.sprite, "Taken along");
             Capture("16_tree_crown");
             // Down again: through the floors, or simply off the edge.
             bot.Down = true;
@@ -979,10 +1097,75 @@ namespace ChalkEngine.Tests
             Assert.IsFalse(Player.IsInSecret);
         }
 
+        /// <summary>Climbs through a secret from chest to chest, and out again.</summary>
+        [UnityTest, Timeout(170000)]
+        public IEnumerator SecretTreeAndCaveVariations([Values("TreeHouse", "TwinTrees", "OldMine", "Grotto")] string place)
+        {
+            bool isTree = place.StartsWith("T");
+            yield return Begin(isTree ? "Lumberjack" : "Miner", j => TestJourney.Hide(j, isTree ? "Forest" : "RockyMountains", place));
+            TestJourney.CalmWolves(run);
+            yield return ReachSecret();
+            var secret = run.Session.Secrets.First();
+            Assert.AreEqual(place, secret.Definition.name);
+            Capture($"27_{place}_closed");
+            yield return Tap();
+            yield return WaitUntil(() => secret.IsOpen, 2f);
+            yield return new WaitForSeconds(0.8f);
+            SendAnimalsAway();
+            var kind = secret.Definition;
+            for (int i = 0; i <= kind.chests.Length; i++)
+            {
+                bool leaves = i == kind.chests.Length;
+                float x = leaves ? 0f : kind.chests[i].x, y = leaves ? 0f : kind.chests[i].y;
+                // The ladders there, found backwards from the goal.
+                var way = new System.Collections.Generic.List<(SecretDefinition.Ladder ladder, bool up)>();
+                Assert.IsTrue(FindWay(kind, Feet, X - secret.X, x, y, way), $"No way to {x}, {y}");
+                foreach (var (ladder, up) in way)
+                {
+                    yield return GoTo(() => secret.X + ladder.x);
+                    yield return Climb(up ? 1f : -1f, up ? ladder.top : ladder.bottom);
+                }
+                if (leaves) break;
+                yield return GoTo(() => secret.X + x - 0.6f);
+                yield return Face(1f);
+                yield return new WaitForSeconds(0.6f);
+                Assert.IsInstanceOf<SecretChest>(Player.Target);
+                Assert.AreEqual(kind.chests[i].relic ? kind.relicName : "chest", Player.Target.Title);
+                Capture($"27_{place}_{i}");
+                yield return Tap();
+                int chest = i;
+                yield return WaitUntil(() => secret.IsEmptied(chest), 2f);
+                yield return new WaitForSeconds(0.8f);
+                foreach (var item in run.Session.Items) Assert.Greater(item.Y, y - 0.2f - (isTree ? 99f : 0f), "Loot stays in the room");
+            }
+            Assert.AreEqual(1, run.Session.Quests.Count);
+            Assert.AreEqual(0f, Feet, 0.1f);
+        }
+
+        /// <summary>Which ladders lead from one spot to another. Floors are told apart by their height and ends.</summary>
+        private static bool FindWay(SecretDefinition kind, float height, float from, float x, float y,
+            System.Collections.Generic.List<(SecretDefinition.Ladder, bool)> way)
+        {
+            bool Same(float x1, float y1, float x2, float y2) => Mathf.Abs(y1 - y2) < 0.3f
+                && (Mathf.Abs(y1) < 0.3f || kind.floors.Any(f => Mathf.Abs(f.y - y1) < 0.3f && x1 > f.left && x1 < f.right && x2 > f.left && x2 < f.right));
+            if (Same(from, height, x, y)) return true;
+            if (way.Count > 5) return false;
+            foreach (var ladder in kind.ladders)
+                foreach (bool up in new[] { true, false })
+                {
+                    if (way.Contains((ladder, true)) || way.Contains((ladder, false))) continue;
+                    if (!Same(from, height, ladder.x, up ? ladder.bottom : ladder.top)) continue;
+                    way.Add((ladder, up));
+                    if (FindWay(kind, up ? ladder.top : ladder.bottom, ladder.x, x, y, way)) return true;
+                    way.RemoveAt(way.Count - 1);
+                }
+            return false;
+        }
+
         [UnityTest, Timeout(150000)]
         public IEnumerator SecretCaveHasLadderSpidersAndTreasure()
         {
-            yield return Begin("Miner", j => j.biomes = j.biomes.OrderByDescending(b => b.name == "RockyMountains").ToArray());
+            yield return Begin("Miner", j => TestJourney.Hide(j, "RockyMountains", "Cave"));
             TestJourney.CalmWolves(run);
             yield return ReachSecret();
             var session = run.Session;
@@ -1000,6 +1183,9 @@ namespace ChalkEngine.Tests
             Assert.IsTrue(Player.IsInSecret);
             Capture("17_cave_room");
 
+            // Wolves may have come aboard on the way here. This is about the spider.
+            Player.State.Restore(9, 9);
+            int erasures = Player.State.Erasures;
             var spider = Bring("Spider", X - 4f, -4.2f);
             yield return WaitUntil(() => spider.Mood == CreatureMood.Crouch, 5f);
             Capture("17_cave_spider");
@@ -1014,7 +1200,7 @@ namespace ChalkEngine.Tests
                 yield return null;
             }
             bot.Attack = false;
-            Assert.AreEqual(0, Player.State.Erasures, "A spider is no match for a pickaxe");
+            Assert.AreEqual(erasures, Player.State.Erasures, "A spider is no match for a pickaxe");
             Assert.AreEqual(-4.2f, Feet, 0.1f, "The floor holds during a fight");
 
             yield return new WaitForSeconds(1f); // Catch a breath.
@@ -1055,6 +1241,11 @@ namespace ChalkEngine.Tests
             {
                 j.firstStretch = 2;
                 j.quests = j.quests.Where(q => q.kind != QuestKind.Bring).ToArray();
+                // Something to forage wherever the train stops.
+                j.biomes = j.biomes.Select(b => Object.Instantiate(b)).ToArray();
+                foreach (var biome in j.biomes)
+                    for (int i = 0; i < biome.nodes.Length; i++)
+                        if (biome.nodes[i].node.action == ActionKind.Forage) biome.nodes[i].guaranteedEarly = biome.nodes[i].guaranteedLate = 2;
             });
             SendAnimalsAway();
             var session = run.Session;
@@ -1369,7 +1560,7 @@ namespace ChalkEngine.Tests
                 if (session.NextBreak() is { } gap)
                 {
                     foreach (var item in session.Balance.trackRepairCost)
-                        if (Player.State.Inventory.Count(item.resource) == 0) Player.State.Inventory.Add(item.resource, 1);
+                        Player.State.Inventory.Add(item.resource, Mathf.Max(0, item.amount - Player.State.Inventory.Count(item.resource)));
                     Player.State.Restore(9, 9);
                     session.TryRepairTrack(Player.State, gap);
                 }
@@ -1514,7 +1705,8 @@ namespace ChalkEngine.Tests
                     Capture("timeout_" + line);
                     Assert.Fail($"Timed out, line {line}. At {Player.Position}, {string.Join(", ", run.Session.Creatures.Select(c => $"{c.Definition.displayName} {c.X - X:0.0} {c.Y:0.0} {c.Mood}"))}"
                         + string.Join(", ", run.Agents.Select(a => $" | {a.State.Class.displayName} {a.Position} train {a.IsOnTrain}"))
-                        + " | stocks " + string.Join("; ", Enumerable.Range(0, run.Session.StockCount).Select(i =>
+                        + " | nodes " + string.Join(", ", run.Session.Nodes.Where(n => !n.IsDepleted).Select(n => $"{n.Definition.displayName} {n.X - X:0.0}"))
+                        + $" | train {run.Session.Train.RearX:0.0} to {run.Session.Train.FrontX:0.0}, eraser {run.Session.Eraser.X:0.0}, notch {run.Session.Train.Notch} | stocks " + string.Join("; ", Enumerable.Range(0, run.Session.StockCount).Select(i =>
                             string.Join(" ", run.Session.Resources.Select(r => run.Session.StockAt(i).Count(r))))));
                 }
                 yield return null;

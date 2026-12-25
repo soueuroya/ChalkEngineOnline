@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ChalkEngine.Core
 {
     /// <summary>
-    /// A place off the beaten track: a blocked door, ladders, floors and chests. All positions are relative to the door,
+    /// A place off the beaten track: a blocked door, ladders, floors, chests and a treasure. All positions are relative to the door,
     /// on the ground. Anything below the ground is reached by ladder only.
     /// </summary>
     [CreateAssetMenu(menuName = "Chalk Engine/Secret")]
@@ -28,7 +28,7 @@ namespace ChalkEngine.Core
             public float x, y;
             public int minGold, maxGold;
             public ResourceAmount[] extras;
-            [Tooltip("Holds the treasure that stations pay for.")]
+            [Tooltip("No chest, but the treasure itself: stations pay for it.")]
             public bool relic;
         }
 
@@ -72,6 +72,8 @@ namespace ChalkEngine.Core
 
         [Header("Treasure")]
         public string relicName;
+        [Tooltip("Lies there for everybody to see until somebody takes it.")]
+        public Sprite relicArt;
         [Min(0)] public int relicGold = 20;
 
         [Header("Room")]

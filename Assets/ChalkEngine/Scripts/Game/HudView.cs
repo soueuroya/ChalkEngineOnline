@@ -33,6 +33,8 @@ namespace ChalkEngine.Game
             public Text distance;
         }
 
+        /// <summary>From where the train stops to the middle of the gap.</summary>
+        private const float BreakMiddle = 0.6f;
         private const float ToastSeconds = 2.2f, ToastSecondsPerLetter = 0.055f;
         private static readonly Color Faded = new Color(1f, 1f, 1f, 0.18f);
         private static readonly Color Missing = new Color(1f, 1f, 1f, 0.35f);
@@ -82,7 +84,7 @@ namespace ChalkEngine.Game
         [Tooltip("From the right edge of the screen to the middle of a marker, and from one marker to the next.")]
         [SerializeField] private float markerInset = 100f, markerStep = 170f;
         [Tooltip("Height above the rails, once the break itself is on screen.")]
-        [SerializeField] private float markerHeight = 2.7f;
+        [SerializeField] private float markerHeight = 3f;
 
         [Header("Messages")]
         [SerializeField] private Text objective;
@@ -317,7 +319,7 @@ namespace ChalkEngine.Game
                     if (trackBreak.IsRepaired || trackBreak.X >= session.FrontierX || used == markers.Length) continue;
                     // The prompt says it all to whoever is about to fix it.
                     if (player.Target is BrokenTrack target && target.State == trackBreak) continue;
-                    Show(markers[used++], trackBreak.X, Mathf.Max(0f, trackBreak.X - session.Train.FrontX), ref waiting);
+                    Show(markers[used++], trackBreak.X + BreakMiddle, Mathf.Max(0f, trackBreak.X - session.Train.FrontX), ref waiting);
                 }
             for (int i = 0; i < markers.Length; i++)
                 if (markers[i].root.gameObject.activeSelf != i < used) markers[i].root.gameObject.SetActive(i < used);

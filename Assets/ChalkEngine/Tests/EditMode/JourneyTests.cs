@@ -54,8 +54,7 @@ namespace ChalkEngine.Tests
                 session.Train.SetNotch(2);
                 if (session.NextBreak() is { } gap)
                 {
-                    driver.Inventory.Add(log, 1);
-                    driver.Inventory.Add(stone, 1);
+                    foreach (var item in balance.trackRepairCost) driver.Inventory.Add(item.resource, item.amount);
                     session.TryRepairTrack(driver, gap);
                 }
                 session.Tick(Step);
@@ -102,7 +101,9 @@ namespace ChalkEngine.Tests
                     if (!plan.BrokenTrackX.HasValue) continue;
                     float rear = plan.BrokenTrackX.Value - trainLength - 0.2f;
                     Assert.IsTrue(plan.Nodes.Any(n => Gives(n.Definition, log) && n.X < rear), "No free wood, seed " + seed);
-                    Assert.IsTrue(plan.Nodes.Any(n => Gives(n.Definition, stone) && n.X < rear), "No free stone, seed " + seed);
+                    foreach (var item in balance.trackRepairCost)
+                        Assert.GreaterOrEqual(plan.Nodes.Where(n => n.X < rear).SelectMany(n => n.Definition.drops).Where(d => d.resource == item.resource)
+                            .Sum(d => d.amount), item.amount, $"Not enough {item.resource.name}, seed {seed}");
                     // A long train hides all of that, so the segment behind the gap has it too.
                     var next = a.Generate(i + 1);
                     Assert.IsTrue(next.Nodes.Any(n => Gives(n.Definition, log)) && next.Nodes.Any(n => Gives(n.Definition, stone)));
@@ -127,7 +128,8 @@ namespace ChalkEngine.Tests
             TestContext.WriteLine($"{early} and {late} things in a segment");
             // It was 4.8 and 4.2 before there were fewer rocks and bushes.
             Assert.That(early, Is.InRange(4.2f, 4.8f));
-            Assert.That(late, Is.InRange(3.6f, 4.2f));
+            // More again since every break needs three rocks on the way to it.
+            Assert.That(late, Is.InRange(4.2f, 4.7f));
         }
 
         [Test]
@@ -162,18 +164,18 @@ namespace ChalkEngine.Tests
                 foreach (var who in new[] { manager, miner })
                 {
                     var player = session.AddPlayer(who);
-                    if (who == miner) logPrices.Add(session.BuyPrice(player, station.Goods.First(g => g.Resource == log)));
+                    if (who == miner) logPrices.Add(RunSession.BuyPrice(station.Goods.First(g => g.Resource == log)));
                     Assert.AreEqual(0, session.SellPrice(player, station, gold));
                     // Nothing earns anything here that was bought at any station, as it is or worked on.
                     foreach (var good in station.Goods)
                     {
-                        Assert.GreaterOrEqual(session.BuyPrice(player, good), 2);
+                        Assert.GreaterOrEqual(RunSession.BuyPrice(good), 2);
                         Assert.AreEqual(1, session.SellPrice(player, station, good.Resource));
                     }
                     foreach (var recipe in journey.carts.SelectMany(c => c.recipes))
                         if (recipe.inputs.All(input => station.Sells(input.resource)))
                             Assert.LessOrEqual(session.SellPrice(player, station, recipe.output.resource) * recipe.output.amount,
-                                recipe.inputs.Sum(input => input.amount * session.BuyPrice(player, station.Goods.First(g => g.Resource == input.resource))));
+                                recipe.inputs.Sum(input => input.amount * RunSession.BuyPrice(station.Goods.First(g => g.Resource == input.resource))));
                     foreach (var resource in session.Resources.Where(r => r != gold && r != plank && r != steel && !station.Sells(r)))
                         Assert.AreEqual(2, session.SellPrice(player, station, resource), resource.displayName);
                 }
@@ -219,15 +221,20 @@ namespace ChalkEngine.Tests
             Assert.IsFalse(session.Execute(player, new RunCommand(CommandKind.Sell, session.IndexOf(item), 0f, 1, 6)).Success);
 
             var good = station.Goods[0];
-            Assert.LessOrEqual(session.BuyPrice(boss, good), session.BuyPrice(player, good));
             var buy = new RunCommand(CommandKind.Buy, RunSession.Address(0, 0));
             player.Inventory.Clear();
             Rest();
             StringAssert.Contains("gold", session.Execute(player, buy).Message);
             session.Storage.Add(gold, 10);
-            player.Inventory.Add(gold, session.BuyPrice(player, good));
+            player.Inventory.Add(gold, RunSession.BuyPrice(good));
             Assert.IsTrue(session.Execute(player, buy).Success);
             Assert.AreEqual(1, player.Inventory.Count(good.Resource));
+
+            // The Manager pays the same as everybody.
+            boss.Inventory.Clear();
+            boss.Inventory.Add(gold, 40);
+            Assert.IsTrue(session.Execute(boss, buy).Success);
+            Assert.AreEqual(40 - RunSession.BuyPrice(good), boss.Inventory.Count(gold));
         }
 
         [Test]
@@ -359,15 +366,21 @@ namespace ChalkEngine.Tests
             Assert.IsTrue(session.TryRepairTrain(player).Success);
             Assert.AreEqual((0, 4, 4), (player.Inventory.Count(iron), ore.Count(iron), wood.Count(log)));
 
-            // Track is mended with what somebody carries, and with nothing else.
-            var gap = new TrackBreak(5f);
-            ore.Add(stone, 1);
-            StringAssert.StartsWith("Carry 1 Log + 1 Stone", session.TryRepairTrack(player, gap).Message);
-            player.Inventory.Add(log, 1);
-            Assert.IsFalse(session.TryRepairTrack(player, gap).Success);
+            // Track is mended with what somebody carries, as long as the train is not right there.
+            var far = new TrackBreak(balance.trackRepairReach + 0.1f);
+            Assert.AreEqual("Needs 2 Iron + 3 Stone", session.TryRepairTrack(player, far).Message);
+            ore.Add(stone, 5);
+            Assert.AreEqual("Carry 2 Iron + 3 Stone, or bring the train closer", session.TryRepairTrack(player, far).Message);
+            player.Inventory.Add(iron, 2);
+            Assert.IsFalse(session.TryRepairTrack(player, far).Success);
+            player.Inventory.Add(stone, 3);
+            Assert.IsTrue(session.TryRepairTrack(player, far).Success);
+            Assert.AreEqual((0, 4, 5), (player.Inventory.Count(iron) + player.Inventory.Count(stone), ore.Count(iron), ore.Count(stone)));
+            player.Restore(9, 9);
+            // Next to the train, its stores make up for what is missing in the bag.
             player.Inventory.Add(stone, 1);
-            Assert.IsTrue(session.TryRepairTrack(player, gap).Success);
-            Assert.AreEqual((0, 4, 1), (player.Inventory.Count(log) + player.Inventory.Count(stone), wood.Count(log), ore.Count(stone)));
+            Assert.IsTrue(session.TryRepairTrack(player, new TrackBreak(balance.trackRepairReach - 0.1f)).Success);
+            Assert.AreEqual((0, 2, 3), (player.Inventory.Count(stone), ore.Count(iron), ore.Count(stone)));
             player.Restore(9, 9);
 
             // Cooking in the furnace.
@@ -508,7 +521,7 @@ namespace ChalkEngine.Tests
             Assert.IsTrue(session.TryRepairTrain(player).Success);
             Assert.AreEqual((4, 0), (session.Train.Health, player.Inventory.Count(steel)), "Better than nothing");
             player.Inventory.Add(plank, 2);
-            Assert.AreSame(plank, session.TrackRepairPrice(player)[0].resource);
+            Assert.AreSame(plank, session.TrackRepairPrice(player, new TrackBreak(99f))[0].resource);
         }
 
         [Test]

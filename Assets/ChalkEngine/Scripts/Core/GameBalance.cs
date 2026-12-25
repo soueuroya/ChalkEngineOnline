@@ -16,7 +16,7 @@ namespace ChalkEngine.Core
         [Tooltip("Speed at each lever notch. Element 0 is stopped.")]
         public float[] notchSpeeds = { 0f, 1.6f, 2.6f };
         [Tooltip("Fuel burned per world unit travelled at each notch.")]
-        public float[] notchBurn = { 0f, 1f, 1.3f };
+        public float[] notchBurn = { 0f, 0.8333f, 1.0833f };
         [Min(0.1f)] public float trainAcceleration = 1.5f;
         [Tooltip("How much of each resource the train can store. The log pile draws up to 10.")]
         [Min(1)] public int storageCapacity = 10;
@@ -30,9 +30,12 @@ namespace ChalkEngine.Core
         [Tooltip("Extra fuel burned for every cart, as a share.")]
         [Min(0)] public float cartBurn = 0.08f;
 
-        [Header("Broken track. Whoever mends it has to carry this")]
+        [Header("Broken track")]
         public ResourceAmount[] trackRepairCost = Array.Empty<ResourceAmount>();
+        [Tooltip("Used instead when there is enough of it.")]
         public ResourceAmount[] trackRepairUpgrade = Array.Empty<ResourceAmount>();
+        [Tooltip("With the front of the train this close to the break, its stores can be used. From farther away it has to be carried.")]
+        [Min(0)] public float trackRepairReach = 6f;
         [Tooltip("Health lost by driving into a break. Stopping short of it and repairing costs nothing.")]
         [Min(0)] public int crashDamage = 1;
 

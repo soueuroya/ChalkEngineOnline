@@ -35,6 +35,8 @@ namespace ChalkEngine.Game
         public virtual float MotionSpeed(PlayerState player) => 1f;
 
         protected virtual float Reach => reach;
+        /// <summary>Below 1 it goes before other things that are just as close.</summary>
+        protected virtual float Farness(PlayerState player) => 1f;
 
         /// <summary>Work that is done with a tool in front of the body. Within arm's length either way will do.</summary>
         protected virtual bool NeedsFacing => false;
@@ -55,11 +57,13 @@ namespace ChalkEngine.Game
         public static Interactable FindNearest(RunController run, PlayerState player, Vector2 position, float facing)
         {
             Interactable best = null;
-            float bestScore = 1f;
+            float bestScore = float.PositiveInfinity;
             foreach (var candidate in Active)
             {
                 if (candidate.Run != run || !candidate.IsAvailable) continue;
                 float score = Vector2.Distance(position, candidate.transform.position) / candidate.Reach;
+                if (score > 1f) continue;
+                score *= candidate.Farness(player);
                 if (score > bestScore) continue;
                 float ahead = (candidate.transform.position.x - position.x) * facing;
                 if (candidate.NeedsFacing && ahead < -ArmsLength) continue;

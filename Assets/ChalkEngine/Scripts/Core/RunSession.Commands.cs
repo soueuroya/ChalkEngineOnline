@@ -174,7 +174,8 @@ namespace ChalkEngine.Core
             }
             float place = x - Train.EngineRearX + Math.Sign(velocityX) * DropDistance;
             place = Math.Max(Train.RearX - Train.EngineRearX + 0.3f, Math.Min(EngineFloor - 0.2f, place));
-            float floor = DeckHeight(Math.Max(1, player.Deck), Train.EngineRearX + place);
+            // Whatever is let go above the upper floor lands on it, even in the middle of a jump.
+            float floor = DeckHeight(y - HalfPlayer > UpperDeck - 0.6f ? 2 : 1, Train.EngineRearX + place);
             foreach (var item in items.Values)
             {
                 if (!item.Aboard || item.Resource != content.resource || Math.Abs(item.Y - floor) > 0.5f || Math.Abs(item.X - place) > PileWidth) continue;
@@ -222,9 +223,11 @@ namespace ChalkEngine.Core
                     Add(spawn.node.rareDrop);
                 }
                 foreach (var spawn in biome.creatures) Add(spawn.creature.drop.resource);
-                if (biome.secret == null) continue;
-                foreach (var chest in biome.secret.chests) AddAll(chest.extras);
-                foreach (var guard in biome.secret.guards) Add(guard.creature.drop.resource);
+                foreach (var secret in biome.secrets)
+                {
+                    foreach (var chest in secret.chests) AddAll(chest.extras);
+                    foreach (var guard in secret.guards) Add(guard.creature.drop.resource);
+                }
             }
             AddAll(Balance.trainRepairCost);
             AddAll(Balance.trackRepairCost);

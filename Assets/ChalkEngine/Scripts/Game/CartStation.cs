@@ -18,6 +18,9 @@ namespace ChalkEngine.Game
         /// <summary>Goods are handed in and out from anywhere on a storage cart.</summary>
         protected override float Reach => IsStore ? cart.length * 0.5f : base.Reach;
 
+        /// <summary>For somebody on the ground, a tree or rock beside the cart goes first.</summary>
+        protected override float Farness(PlayerState player) => player.IsAboard ? 1f : 10f;
+
         public override CharacterMotion Motion => cart.motion;
         public override float MotionSpeed(PlayerState player) => IsStore ? 1.5f : Run.Session.WorkSpeed(player, cart.action);
         public override string Title

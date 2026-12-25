@@ -31,12 +31,8 @@ namespace ChalkEngine.Core
 
         // ---------------------------------------------------------------- buying and selling
 
-        public int BuyPrice(PlayerState player, StationPlan.Good good)
-        {
-            float price = good.Resource.goldValue * good.Rate;
-            if (player.Class.haggles) price *= journey.haggledBuying;
-            return Math.Max(1, (int)Math.Ceiling(price - 0.01f));
-        }
+        /// <summary>The same for everybody.</summary>
+        public static int BuyPrice(StationPlan.Good good) => Math.Max(1, (int)Math.Ceiling(good.Resource.goldValue * good.Rate - 0.01f));
 
         /// <summary>Gold for one of it here. Every station takes everything, for less if it sells the same itself. That goes
         /// for whatever a cart makes from its goods alone too, or gold could be made without going anywhere.</summary>
@@ -70,7 +66,7 @@ namespace ChalkEngine.Core
             var allowed = CanWork(player, ActionKind.Trade);
             if (!allowed.Success) return allowed;
             var good = station.Goods[offer];
-            int price = BuyPrice(player, good);
+            int price = BuyPrice(good);
             if (Available(player, Currency) < price) return ActionResult.Fail($"Costs {price} gold");
             var paid = new ResourceAmount(Currency, price);
             return player.Inventory.CanTrade(good.Resource, 1, paid) ? ActionResult.Ok() : ActionResult.Fail("Inventory full");
@@ -79,7 +75,7 @@ namespace ChalkEngine.Core
         private ActionResult TryBuy(PlayerState player, StationPlan station, int offer)
         {
             var good = station.Goods[offer];
-            int price = BuyPrice(player, good);
+            int price = BuyPrice(good);
             player.SpendEnergy(EnergyCost(player, ActionKind.Trade));
             Take(player, Currency, price);
             player.Inventory.Add(good.Resource, 1);

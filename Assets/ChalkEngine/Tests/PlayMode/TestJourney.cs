@@ -23,6 +23,14 @@ namespace ChalkEngine.Tests
             run.Restart();
         }
 
+        /// <summary>Starts in this land, with this as its only secret.</summary>
+        public static void Hide(JourneyDefinition journey, string land, string secret)
+        {
+            journey.biomes = journey.biomes.OrderByDescending(b => b.name == land).ToArray();
+            var biome = journey.biomes[0] = Object.Instantiate(journey.biomes[0]);
+            biome.secrets = biome.secrets.Where(s => s.name == secret).ToArray();
+        }
+
         /// <summary>Room for a train of any length. To be called while a journey is set up.</summary>
         public static void KeepEraserAway(RunController run)
         {
