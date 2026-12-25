@@ -51,15 +51,18 @@ namespace ChalkEngine.Core
             return Math.Max(1, (int)Math.Floor(price));
         }
 
-        /// <summary>What the crew member would sell here: what they hold, or else the first thing that sells.</summary>
-        public ResourceDefinition FindSellable(PlayerState player, StationPlan station, int preferredSlot)
+        /// <summary>What the crew member would sell here out of this slot, or null. Other slots are never touched.</summary>
+        public ResourceDefinition FindSellable(PlayerState player, StationPlan station, int slot)
         {
-            var held = player.Inventory[preferredSlot];
-            if (!held.IsEmpty && SellPrice(player, station, held.Resource) > 0) return held.Resource;
+            var held = player.Inventory[slot];
+            return !held.IsEmpty && SellPrice(player, station, held.Resource) > 0 ? held.Resource : null;
+        }
+
+        private bool HasWares(PlayerState player, StationPlan station)
+        {
             for (int i = 0; i < player.Inventory.SlotCount; i++)
-                if (!player.Inventory[i].IsEmpty && SellPrice(player, station, player.Inventory[i].Resource) > 0)
-                    return player.Inventory[i].Resource;
-            return null;
+                if (FindSellable(player, station, i) != null) return true;
+            return false;
         }
 
         public ActionResult CanBuy(PlayerState player, StationPlan station, int offer)
@@ -81,21 +84,25 @@ namespace ChalkEngine.Core
             return ActionResult.Ok($"+1 {good.Resource.displayName}   -{price} gold");
         }
 
-        public ActionResult CanSell(PlayerState player, StationPlan station, ResourceDefinition resource, int amount)
+        /// <param name="slot">Sells out of this slot only. -1 for all slots.</param>
+        public ActionResult CanSell(PlayerState player, StationPlan station, ResourceDefinition resource, int amount, int slot = -1)
         {
             if (IsOver || player.IsErased || station == null) return ActionResult.Fail(null);
-            if (resource == null) return ActionResult.Fail("You carry nothing they buy here");
+            if (resource == null) return ActionResult.Fail(HasWares(player, station)
+                ? "Select something they buy here" : "You carry nothing they buy here");
             int price = SellPrice(player, station, resource);
-            amount = Math.Min(amount, player.Inventory.Count(resource));
+            amount = Math.Min(amount, slot < 0 ? player.Inventory.Count(resource)
+                : IsSlot(player, slot) && player.Inventory[slot].Resource == resource ? player.Inventory[slot].Amount : 0);
             if (price <= 0 || amount <= 0) return ActionResult.Fail(null);
             return player.Inventory.CanTrade(Currency, price * amount, new ResourceAmount(resource, amount))
                 ? ActionResult.Ok() : ActionResult.Fail("No room for the gold");
         }
 
-        private ActionResult TrySell(PlayerState player, StationPlan station, ResourceDefinition resource, int amount)
+        private ActionResult TrySell(PlayerState player, StationPlan station, ResourceDefinition resource, int amount, int slot)
         {
             int price = SellPrice(player, station, resource);
-            amount = player.Inventory.Remove(resource, amount);
+            if (slot < 0) amount = player.Inventory.Remove(resource, amount);
+            else player.Inventory.RemoveAt(slot, amount = Math.Min(amount, player.Inventory[slot].Amount));
             player.Inventory.Add(Currency, price * amount);
             return ActionResult.Ok($"+{price * amount} gold   -{amount} {resource.displayName}");
         }
@@ -133,7 +140,7 @@ namespace ChalkEngine.Core
         private void Couple(CartDefinition cart)
         {
             if (!Train.AddCart(cart)) return;
-            Storage.Capacity += cart.extraStorage;
+            MoveInto(cart);
             CartAdded?.Invoke(cart);
         }
 
@@ -147,24 +154,34 @@ namespace ChalkEngine.Core
 
         /// <summary>The first recipe there is everything for, or -1.</summary>
         public int FindRecipe(PlayerState player, CartDefinition cart) =>
-            Array.FindIndex(cart.recipes, recipe => CanAfford(player, recipe.inputs));
+            Array.FindIndex(cart.recipes, recipe => CanSupply(player, cart, recipe));
+
+        /// <summary>What was put into the cart is used first. Hired hands use nothing else, so that is how they are told what to make.</summary>
+        private bool CanSupply(PlayerState player, CartDefinition cart, Recipe recipe) => Array.TrueForAll(recipe.inputs, input =>
+            StockOf(cart).Count(input.resource) + (player.IsOnTheirOwn ? 0 : Available(player, input.resource)) >= input.amount);
+
+        /// <summary>The part of a recipe that does not lie in the cart yet.</summary>
+        private ResourceAmount[] Missing(CartDefinition cart, Recipe recipe) => Array.ConvertAll(recipe.inputs, input =>
+            new ResourceAmount(input.resource, Math.Max(0, input.amount - StockOf(cart).Count(input.resource))));
 
         public ActionResult CanCraft(PlayerState player, CartDefinition cart, int recipe)
         {
             if (cart == null || !Train.HasCart(cart)) return ActionResult.Fail(null);
             var allowed = CanWork(player, cart.action);
             if (!allowed.Success) return allowed;
-            if (recipe < 0 || recipe >= cart.recipes.Length || !CanAfford(player, cart.recipes[recipe].inputs))
+            if (recipe < 0 || recipe >= cart.recipes.Length || !CanSupply(player, cart, cart.recipes[recipe]))
                 return ActionResult.Fail(cart.recipes.Length == 0 ? null : "Needs " + DescribeInputs(cart));
             var made = cart.recipes[recipe];
-            return player.Inventory.CanTrade(made.output.resource, made.output.amount, made.inputs)
+            return player.Inventory.CanTrade(made.output.resource, made.output.amount, Missing(cart, made))
                 ? ActionResult.Ok() : ActionResult.Fail("Inventory full");
         }
 
         private ActionResult TryCraft(PlayerState player, CartDefinition cart, int recipe)
         {
             var made = cart.recipes[recipe];
-            Pay(player, cart.action, made.inputs);
+            var missing = Missing(cart, made);
+            foreach (var input in made.inputs) StockOf(cart).Remove(input.resource, input.amount);
+            Pay(player, cart.action, missing);
             player.Inventory.Add(made.output.resource, made.output.amount);
             return ActionResult.Ok($"+{made.output.amount} {made.output.resource.displayName}");
         }

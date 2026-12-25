@@ -52,10 +52,15 @@ MonoBehaviour:
     chance: 0.4
     upTo: 1
     firstSegment: 0
+  secret: {fileID: 0}
+  secretChance: 0.8
   firstBrokenTrackSegment: 5
   brokenTrackChance: 0.4
   breakClearance: 8.5
-  backdrop: {fileID: 21300000, guid: 56799253986712a48abcfef9dad8e7a9, type: 3}
+  backdrops:
+  - {fileID: 21300000, guid: 4c5e79d4a373ba349a22f69c39c2db46, type: 3}
+  - {fileID: 21300000, guid: 79b34c304b4c3bb4e9d67f076ad636fe, type: 3}
+  - {fileID: 21300000, guid: c75c749fc55f683489916e36d309f806, type: 3}
   decor:
   - {fileID: 8256346033249159134, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
   - {fileID: 8594767893849879177, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}

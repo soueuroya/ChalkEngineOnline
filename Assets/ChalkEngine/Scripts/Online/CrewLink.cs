@@ -28,9 +28,10 @@ namespace ChalkEngine.Online
             public Vector2 Position;
             public float Walk, Vertical;
             public sbyte Facing;
-            public bool Grounded, Aboard, Climbing;
+            public bool Grounded, Aboard, Climbing, Skidding;
             public bool Equals(Pose other) => Position == other.Position && Walk == other.Walk && Vertical == other.Vertical
-                && Facing == other.Facing && Grounded == other.Grounded && Aboard == other.Aboard && Climbing == other.Climbing;
+                && Facing == other.Facing && Grounded == other.Grounded && Aboard == other.Aboard && Climbing == other.Climbing
+                && Skidding == other.Skidding;
         }
 
         private struct Slot : INetworkSerializeByMemcpy, IEquatable<Slot>
@@ -139,6 +140,7 @@ namespace ChalkEngine.Online
             view.SetClass(State.Class);
             view.Stepped += () => run.Audio.Play(Sound.Step, Position);
             view.Landed += () => run.Audio.Play(Sound.Land, Position);
+            view.Skidded += start => PlayerAgent.SkidMarks(run, Position, pose.Value.Facing, start);
             State.Hurt += OnHurt;
             State.Erased += OnErased;
             run.AddCrew(this);
@@ -216,7 +218,8 @@ namespace ChalkEngine.Online
                 Facing = (sbyte)(agent.Facing < 0f ? -1 : 1),
                 Grounded = agent.IsGrounded,
                 Aboard = aboard,
-                Climbing = agent.IsClimbing
+                Climbing = agent.IsClimbing,
+                Skidding = agent.IsSkidding
             };
             transform.position = agent.Position;
         }
@@ -239,7 +242,7 @@ namespace ChalkEngine.Online
             if (State.IsErased) return;
             bool free = view.IsFollowingThrough || view.Motion == CharacterMotion.Eat;
             if (view.IsActing && free && (Mathf.Abs(now.Walk) > 0.5f || !now.Grounded)) view.Cancel();
-            view.Tick(now.Walk, now.Vertical, now.Grounded, now.Facing, now.Climbing);
+            view.Tick(now.Walk, now.Vertical, now.Grounded, now.Facing, now.Climbing, now.Skidding);
         }
     }
 }

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 4f4a32edc4368884f8a8e0118db47fcb
+guid: cf1f72fb2478faf498e699a0e9373e42
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3669226616687905682
-    second: Hills_0
+      213: -993906526407017221
+    second: ForestFar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hills_0
+      name: ForestFar_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1600
-        height: 345
+        width: 4096
+        height: 500
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 29b4710ea26bbe230800000000000000
-      internalID: 3669226616687905682
+      spriteID: bfc3199b74fe432f0800000000000000
+      internalID: -993906526407017221
       vertices: []
       indices: 
       edges: []
@@ -148,9 +148,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Hills_0: 3669226616687905682
+      ForestFar_0: -993906526407017221
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: '{"name":"Hills","width":1600,"height":460,"columns":1,"count":1,"border":0,"pixelsPerUnit":100.0,"pivotX":0.0,"pivotY":0.0,"tiled":true}'
+  userData: '{"name":"ForestFar","width":4096,"height":580,"columns":1,"count":1,"border":0,"pixelsPerUnit":100.0,"pivotX":0.0,"pivotY":0.0,"tiled":true}'
   assetBundleName: 
   assetBundleVariant: 

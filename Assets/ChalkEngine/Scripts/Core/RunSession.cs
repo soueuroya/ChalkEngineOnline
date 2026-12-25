@@ -91,6 +91,7 @@ namespace ChalkEngine.Core
         public readonly int Seed;
         public readonly TrainState Train;
         public readonly EraserState Eraser;
+        /// <summary>The store on the engine. Carts have their own, see <see cref="StockOf"/>.</summary>
         public readonly TrainStorage Storage;
 
         public IReadOnlyList<PlayerState> Players => players;
@@ -115,6 +116,7 @@ namespace ChalkEngine.Core
             Storage = new TrainStorage(balance.storageCapacity);
             this.journey = journey;
             Seed = seed;
+            stocks = NewStocks();
             generator = new WorldGenerator(journey, seed);
             lootRandom = new DeterministicRandom(seed, -1);
             wildRandom = new DeterministicRandom(seed, -2);
@@ -203,8 +205,9 @@ namespace ChalkEngine.Core
             return ActionResult.Ok();
         }
 
+        /// <summary>What the crew member can work with: their bag, the engine's store and the storage cart.</summary>
         public int Available(PlayerState player, ResourceDefinition resource) =>
-            player.Inventory.Count(resource) + Storage.Count(resource);
+            player.Inventory.Count(resource) + Stored(resource);
 
         /// <summary>What goes into the fire next, or null if there is nothing to burn.</summary>
         public ResourceDefinition FindFuel(PlayerState player)
@@ -316,35 +319,36 @@ namespace ChalkEngine.Core
             return ActionResult.Ok();
         }
 
-        public ActionResult CanStore(PlayerState player, ResourceDefinition resource)
+        /// <param name="stock">Which store on the train, see <see cref="StockAt"/>. 0 is the engine's.</param>
+        public ActionResult CanStore(PlayerState player, ResourceDefinition resource, int stock = 0)
         {
-            if (IsOver || player.IsErased || player.Inventory.Count(resource) == 0) return ActionResult.Fail(null);
-            return Storage.Room(resource) > 0 ? ActionResult.Ok() : ActionResult.Fail("No room left");
+            if (IsOver || player.IsErased || player.Inventory.Count(resource) == 0 || !Accepts(stock, resource)) return ActionResult.Fail(null);
+            return StockAt(stock).Room(resource) > 0 ? ActionResult.Ok() : ActionResult.Fail("No room left");
         }
 
-        /// <summary>Puts as much as fits of one carried resource into train storage.</summary>
-        public ActionResult TryStore(PlayerState player, ResourceDefinition resource)
+        /// <summary>Puts as much as fits of one carried resource into a store on the train.</summary>
+        public ActionResult TryStore(PlayerState player, ResourceDefinition resource, int stock = 0)
         {
-            var allowed = CanStore(player, resource);
+            var allowed = CanStore(player, resource, stock);
             if (!allowed.Success) return allowed;
-            int moved = Storage.Add(resource, player.Inventory.Count(resource));
+            int moved = StockAt(stock).Add(resource, player.Inventory.Count(resource));
             player.Inventory.Remove(resource, moved);
             return ActionResult.Ok($"Stored {moved}");
         }
 
-        public ActionResult CanTake(PlayerState player, ResourceDefinition resource)
+        public ActionResult CanTake(PlayerState player, ResourceDefinition resource, int stock = 0)
         {
-            if (IsOver || player.IsErased || Storage.Count(resource) == 0) return ActionResult.Fail(null);
+            if (IsOver || player.IsErased || StockAt(stock) is not { } store || store.Count(resource) == 0) return ActionResult.Fail(null);
             return player.Inventory.HasRoomFor(resource) ? ActionResult.Ok() : ActionResult.Fail("Inventory full");
         }
 
-        /// <summary>Takes one unit back out of train storage.</summary>
-        public ActionResult TryTake(PlayerState player, ResourceDefinition resource)
+        /// <summary>Takes one unit back out of a store on the train.</summary>
+        public ActionResult TryTake(PlayerState player, ResourceDefinition resource, int stock = 0)
         {
-            var allowed = CanTake(player, resource);
+            var allowed = CanTake(player, resource, stock);
             if (!allowed.Success) return allowed;
             player.Inventory.Add(resource, 1);
-            Storage.Remove(resource, 1);
+            StockAt(stock).Remove(resource, 1);
             return ActionResult.Ok();
         }
 
@@ -386,8 +390,10 @@ namespace ChalkEngine.Core
 
         private void Take(PlayerState player, ResourceDefinition resource, int amount)
         {
-            int carried = player.Inventory.Remove(resource, amount);
-            Storage.Remove(resource, amount - carried);
+            amount -= player.Inventory.Remove(resource, amount);
+            amount -= Storage.Remove(resource, amount);
+            foreach (var cart in Train.Carts)
+                if (cart.extraStorage > 0) amount -= StockOf(cart).Remove(resource, amount);
         }
 
         public static string Describe(ResourceAmount[] cost)

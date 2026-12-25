@@ -29,6 +29,16 @@ namespace ChalkEngine.Core
         public ResourceDefinition FindResource(int index) => index >= 0 && index < resources.Count ? resources[index] : null;
         public int IndexOf(ResourceDefinition resource) => resources.IndexOf(resource);
 
+        /// <summary>Whether this kind of work brings it in, somewhere on the journey.</summary>
+        public bool ComesFrom(ResourceDefinition resource, ActionKind work)
+        {
+            foreach (var biome in journey.biomes)
+                foreach (var spawn in biome.nodes)
+                    if (spawn.node != null && spawn.node.action == work && (spawn.node.rareDrop == resource
+                        || Array.Exists(spawn.node.drops, drop => drop.resource == resource))) return true;
+            return false;
+        }
+
         /// <summary>Whether the command would work right now. Changes nothing.</summary>
         public ActionResult Check(PlayerState player, RunCommand command)
         {
@@ -37,8 +47,8 @@ namespace ChalkEngine.Core
             {
                 case CommandKind.Gather: return FindNode(target) is { } node ? CanGather(player, node) : ActionResult.Fail(null);
                 case CommandKind.FeedFurnace: return FindResource(target) is { } fuel ? CanFeedFurnace(player, fuel) : ActionResult.Fail(null);
-                case CommandKind.Store: return FindResource(target) is { } stored ? CanStore(player, stored) : ActionResult.Fail(null);
-                case CommandKind.Take: return FindResource(target) is { } taken ? CanTake(player, taken) : ActionResult.Fail(null);
+                case CommandKind.Store: return FindResource(target) is { } stored ? CanStore(player, stored, (int)command.X) : ActionResult.Fail(null);
+                case CommandKind.Take: return FindResource(target) is { } taken ? CanTake(player, taken, (int)command.X) : ActionResult.Fail(null);
                 case CommandKind.RepairTrain: return CanRepairTrain(player);
                 case CommandKind.RepairTrack: return FindBreak(target) is { } gap ? CanRepairTrack(player, gap) : ActionResult.Fail(null);
                 case CommandKind.Shift: return player.IsErased || Math.Abs(target) != 1 ? ActionResult.Fail(null) : CanShift(target);
@@ -51,7 +61,7 @@ namespace ChalkEngine.Core
                 case CommandKind.Swing: return CanSwing(player, command.VelocityX);
                 case CommandKind.Cook: return FindResource(target) is { } raw ? CanCook(player, raw) : ActionResult.Fail(null);
                 case CommandKind.Buy: return CanBuy(player, FindStation(target / Block), target % Block);
-                case CommandKind.Sell: return CanSell(player, FindStation((int)command.X), FindResource(target), (int)command.Y);
+                case CommandKind.Sell: return CanSell(player, FindStation((int)command.X), FindResource(target), (int)command.Y, (int)command.VelocityX - 1);
                 case CommandKind.BuyCart: return CanBuyCart(player, FindStation(target / Block), target % Block);
                 case CommandKind.Craft: return CanCraft(player, CartKind(target / Block), target % Block);
                 case CommandKind.OpenDoor: return CanOpenDoor(player, FindSecret(target));
@@ -75,8 +85,8 @@ namespace ChalkEngine.Core
             {
                 case CommandKind.Gather: return TryGather(player, FindNode(target));
                 case CommandKind.FeedFurnace: return TryFeedFurnace(player, FindResource(target));
-                case CommandKind.Store: return TryStore(player, FindResource(target));
-                case CommandKind.Take: return TryTake(player, FindResource(target));
+                case CommandKind.Store: return TryStore(player, FindResource(target), (int)command.X);
+                case CommandKind.Take: return TryTake(player, FindResource(target), (int)command.X);
                 case CommandKind.RepairTrain: return TryRepairTrain(player);
                 case CommandKind.RepairTrack: return TryRepairTrack(player, FindBreak(target));
                 case CommandKind.Shift: return TryShift(target);
@@ -85,12 +95,12 @@ namespace ChalkEngine.Core
                 case CommandKind.PickUp: return TryPickUp(player, FindItem(target));
                 case CommandKind.Shoot:
                     player.Recover(Balance);
-                    Shoot(command);
+                    Shoot(player, command);
                     return allowed;
                 case CommandKind.Swing: return TrySwing(player, command);
                 case CommandKind.Cook: return TryCook(player, FindResource(target));
                 case CommandKind.Buy: return TryBuy(player, FindStation(target / Block), target % Block);
-                case CommandKind.Sell: return TrySell(player, FindStation((int)command.X), FindResource(target), (int)command.Y);
+                case CommandKind.Sell: return TrySell(player, FindStation((int)command.X), FindResource(target), (int)command.Y, (int)command.VelocityX - 1);
                 case CommandKind.BuyCart: return TryBuyCart(player, FindStation(target / Block), target % Block);
                 case CommandKind.Craft: return TryCraft(player, CartKind(target / Block), target % Block);
                 case CommandKind.OpenDoor: return TryOpenDoor(player, FindSecret(target));
@@ -130,7 +140,7 @@ namespace ChalkEngine.Core
             {
                 var slot = player.Inventory[i];
                 if (slot.IsEmpty) continue;
-                int left = slot.Amount - Storage.Add(slot.Resource, slot.Amount);
+                int left = slot.Amount - Stow(slot.Resource, slot.Amount);
                 if (left > 0) Toss(new ResourceAmount(slot.Resource, left), x, y, 0f, 2f, true);
             }
             player.Inventory.Clear();

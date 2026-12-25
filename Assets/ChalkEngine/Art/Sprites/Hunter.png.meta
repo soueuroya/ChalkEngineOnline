@@ -410,6 +410,18 @@ TextureImporter:
   - first:
       213: 7924740771370083977
     second: Hunter_135
+  - first:
+      213: 4266158185514307155
+    second: Hunter_136
+  - first:
+      213: -2831409978062674995
+    second: Hunter_137
+  - first:
+      213: 2597431679399783330
+    second: Hunter_138
+  - first:
+      213: 3222312015364430302
+    second: Hunter_139
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -3509,6 +3521,94 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Hunter_136
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e84334440743b30800000000000000
+      internalID: 4266158185514307155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hunter_137
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3e31c50afc4b8d0800000000000000
+      internalID: -2831409978062674995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hunter_138
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab68f2c95eeb0420800000000000000
+      internalID: 2597431679399783330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hunter_139
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed9154794b3f7bc20800000000000000
+      internalID: 3222312015364430302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -3565,6 +3665,10 @@ TextureImporter:
       Hunter_133: -8805790395522146603
       Hunter_134: 2906081939179132489
       Hunter_135: 7924740771370083977
+      Hunter_136: 4266158185514307155
+      Hunter_137: -2831409978062674995
+      Hunter_138: 2597431679399783330
+      Hunter_139: 3222312015364430302
       Hunter_14: -3364652120748183635
       Hunter_15: -8254456390893217538
       Hunter_16: 2542324034321794285
@@ -3661,6 +3765,6 @@ TextureImporter:
       Hunter_99: -5142995131231297134
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: '{"name":"Hunter","width":360,"height":336,"columns":11,"count":136,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4791666567325592,"pivotY":0.0535714291036129,"tiled":false}'
+  userData: '{"name":"Hunter","width":360,"height":336,"columns":11,"count":140,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4791666567325592,"pivotY":0.0535714291036129,"tiled":false}'
   assetBundleName: 
   assetBundleVariant: 

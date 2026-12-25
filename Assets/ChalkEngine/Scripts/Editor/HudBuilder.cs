@@ -93,6 +93,7 @@ namespace ChalkEngine.EditorTools
             for (int i = 0; i < slotCount; i++)
             {
                 var slot = Panel("Slot " + (i + 1), bar, TopLeft, new Vector2(slotsLeft + i * (slotSize + slotGap), -14), new Vector2(slotSize, slotSize));
+                slot.gameObject.AddComponent<SlotButton>();
                 Label("Key", slot, (i + 1).ToString(), 16, TextAnchor.UpperLeft, TopLeft, new Vector2(13, -10), new Vector2(24, 24), Soft);
                 var element = slots.GetArrayElementAtIndex(i);
                 element.FindPropertyRelative("frame").objectReferenceValue = slot.GetComponent<Image>();
@@ -159,32 +160,41 @@ namespace ChalkEngine.EditorTools
             var panel = Overlay("Pause", root);
             Set(so, "run", run);
             Set(so, "panel", panel.gameObject);
-            Set(so, "title", Label("Title", panel, "PAUSED", 72, TextAnchor.MiddleCenter, Middle, new Vector2(0, 330), new Vector2(900, 100)));
-            Volume(so, "sound", panel, "Sounds", 200);
-            Volume(so, "music", panel, "Music", 110);
-            Toggle(so, "shake", panel, 10);
-            Toggle(so, "repair", panel, -75);
-            Set(so, "resume", TextButton("Resume", panel, "Back to the train", Middle, new Vector2(0, -190), new Vector2(340, 80)));
-            Set(so, "restart", TextButton("New Run", panel, "New run", Middle, new Vector2(-130, -285), new Vector2(240, 70)));
-            Set(so, "quit", TextButton("Quit", panel, "Quit game", Middle, new Vector2(130, -285), new Vector2(240, 70)));
+            Set(so, "title", Label("Title", panel, "PAUSED", 72, TextAnchor.MiddleCenter, Middle, new Vector2(0, 375), new Vector2(900, 100)));
+            var volumes = ProjectBuilder.Property(so, "volumes");
+            var channels = (AudioChannel[])System.Enum.GetValues(typeof(AudioChannel));
+            volumes.arraySize = channels.Length;
+            for (int i = 0; i < channels.Length; i++) Volume(volumes.GetArrayElementAtIndex(i), channels[i], panel, 275 - i * 78);
+            Toggle(so, "shake", panel, new Vector2(-242, -130));
+            Toggle(so, "repair", panel, new Vector2(242, -130));
+            Set(so, "resume", TextButton("Resume", panel, "Back to the train", Middle, new Vector2(0, -222), new Vector2(340, 80)));
+            Set(so, "restart", TextButton("New Run", panel, "New run", Middle, new Vector2(-130, -310), new Vector2(240, 70)));
+            Set(so, "quit", TextButton("Quit", panel, "Quit game", Middle, new Vector2(130, -310), new Vector2(240, 70)));
             Label("Keys", panel, "[A][D] move   [W] jump, climb up   [S] step down, climb down   [E] use   [Q] other   [F] eat   [G] drop\n"
-                + "[LMB] attack   [1-6] slot   [Tab] switch crew member   [Esc] close", 22, TextAnchor.MiddleCenter, Middle,
+                + "[LMB] attack   [1-6], wheel or click: slot   [Tab] switch crew member   [Esc] close", 22, TextAnchor.MiddleCenter, Middle,
                 new Vector2(0, -400), new Vector2(1500, 70), Soft);
             so.ApplyModifiedPropertiesWithoutUndo();
             panel.gameObject.SetActive(false);
         }
 
-        private static void Volume(SerializedObject so, string field, Transform panel, string text, float y)
+        private static void Volume(SerializedProperty row, AudioChannel channel, Transform panel, float y)
         {
+            string text = channel.ToString();
+            row.FindPropertyRelative("channel").enumValueIndex = (int)channel;
             Label(text, panel, text, 30, TextAnchor.MiddleRight, Middle, new Vector2(-330, y), new Vector2(260, 50));
-            Set(so, field + "Down", TextButton(text + " Down", panel, "-", Middle, new Vector2(-150, y), new Vector2(70, 66)));
-            Set(so, field + "Fill", Bar(text + " Bar", panel, Middle, new Vector2(40, y), new Vector2(280, 36), Yellow));
-            Set(so, field + "Up", TextButton(text + " Up", panel, "+", Middle, new Vector2(230, y), new Vector2(70, 66)));
+            row.FindPropertyRelative("down").objectReferenceValue =
+                TextButton(text + " Down", panel, "-", Middle, new Vector2(-150, y), new Vector2(66, 62));
+            row.FindPropertyRelative("fill").objectReferenceValue =
+                Bar(text + " Bar", panel, Middle, new Vector2(40, y), new Vector2(280, 36), Yellow);
+            row.FindPropertyRelative("up").objectReferenceValue =
+                TextButton(text + " Up", panel, "+", Middle, new Vector2(230, y), new Vector2(66, 62));
+            row.FindPropertyRelative("percent").objectReferenceValue =
+                Label(text + " Percent", panel, "", 26, TextAnchor.MiddleLeft, Middle, new Vector2(335, y), new Vector2(110, 50), Soft);
         }
 
-        private static void Toggle(SerializedObject so, string field, Transform panel, float y)
+        private static void Toggle(SerializedObject so, string field, Transform panel, Vector2 position)
         {
-            var button = TextButton(field, panel, "", Middle, new Vector2(0, y), new Vector2(460, 70));
+            var button = TextButton(field, panel, "", Middle, position, new Vector2(460, 70));
             Set(so, field, button);
             Set(so, field + "Label", button.GetComponentInChildren<Text>());
         }

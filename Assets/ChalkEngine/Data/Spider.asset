@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Spider
   m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
   displayName: Spider
-  maxHealth: 2
+  maxHealth: 12
+  huntWork: 2
   drop:
     resource: {fileID: 11400000, guid: dd1e4f1a1f37a074f8ff0ea7532677f5, type: 2}
     amount: 2

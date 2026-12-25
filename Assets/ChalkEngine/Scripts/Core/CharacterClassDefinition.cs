@@ -27,6 +27,12 @@ namespace ChalkEngine.Core
         [Tooltip("What a blow looks like. None uses the tool of the trade.")]
         public CharacterMotion attackMotion;
 
+        [Header("Fighting")]
+        [Tooltip("Hits this class needs to beat a wolf or any other enemy.")]
+        [Min(1)] public int hitsPerEnemy = 3;
+        [Tooltip("Hits this class needs to catch an animal. Birds always take one.")]
+        [Min(1)] public int hitsPerAnimal = 2;
+
         [Header("Look")]
         public CharacterAnimations animations;
         public Sprite portrait;

@@ -189,6 +189,17 @@ namespace ChalkEngine.Tests
             Assert.IsFalse(session.Execute(player, Sell(item, 1)).Success);
             Assert.IsFalse(session.Execute(player, Sell(item, -3)).Success);
 
+            // Out of the selected slot only.
+            player.Inventory.Clear();
+            player.Inventory.Add(item, item.maxStack + 2);
+            var fromSlot = new RunCommand(CommandKind.Sell, session.IndexOf(item), 0f, 99, 1);
+            Assert.AreSame(item, session.FindSellable(player, station, 0));
+            Assert.IsNull(session.FindSellable(player, station, 5), "An empty slot");
+            Assert.IsTrue(session.Execute(player, fromSlot).Success);
+            Assert.AreEqual((2, price * item.maxStack), (player.Inventory.Count(item), player.Inventory.Count(gold)));
+            Assert.AreEqual(2, player.Inventory[1].Amount, "The other stack is kept");
+            Assert.IsFalse(session.Execute(player, new RunCommand(CommandKind.Sell, session.IndexOf(item), 0f, 1, 6)).Success);
+
             var good = station.Goods[0];
             Assert.LessOrEqual(session.BuyPrice(boss, good), session.BuyPrice(player, good));
             var buy = new RunCommand(CommandKind.Buy, RunSession.Address(0, 0));
@@ -262,7 +273,17 @@ namespace ChalkEngine.Tests
             session.ApplyCart(session.IndexOf(Cart("StorageCart")));
             session.ApplyCart(session.IndexOf(Cart("StorageCart")));
             Assert.AreEqual(1, session.Train.Carts.Count, "One of each kind");
-            Assert.AreEqual(balance.storageCapacity + 10, session.Storage.Capacity);
+            var cart = Cart("StorageCart");
+            Assert.AreEqual(balance.storageCapacity, session.Storage.Capacity);
+            Assert.AreEqual(cart.extraStorage, session.StockOf(cart).Capacity);
+            Assert.AreSame(cart, session.StorageCart);
+            var owner = session.AddPlayer(miner);
+            owner.Inventory.Add(iron, 3);
+            var store = new RunCommand(CommandKind.Store, session.IndexOf(iron), session.StockIndex(cart));
+            Assert.IsTrue(session.Execute(owner, store).Success);
+            Assert.AreEqual((0, 3, 3), (session.Storage.Count(iron), session.Stored(iron), session.Available(owner, iron)));
+            Assert.IsTrue(session.Execute(owner, new RunCommand(CommandKind.Take, session.IndexOf(iron), session.StockIndex(cart))).Success);
+            Assert.AreEqual((1, 2), (owner.Inventory.Count(iron), session.Stored(iron)));
 
             float Burnt(RunSession run)
             {
@@ -272,6 +293,33 @@ namespace ChalkEngine.Tests
                 return 60f - run.Train.Fuel;
             }
             Assert.AreEqual(Burnt(new RunSession(balance, journey, 5)) * (1f + balance.cartBurn), Burnt(session), 0.1f);
+        }
+
+        [Test]
+        public void HandsOnlyWorkOnWhatLiesInTheCart()
+        {
+            var session = new RunSession(balance, journey, 5);
+            var workshop = Cart("WorkshopCart");
+            var boss = session.AddPlayer(manager);
+            var hand = session.AddPlayer(Load<CharacterClassDefinition>("Lumberjack"));
+            hand.IsOnTheirOwn = true;
+            int stock = session.StockIndex(workshop);
+            RunCommand Put(ResourceDefinition what) => new RunCommand(CommandKind.Store, session.IndexOf(what), stock);
+            boss.Inventory.Add(log, 2);
+            boss.Inventory.Add(iron, 1);
+            Assert.IsFalse(session.Execute(boss, Put(log)).Success, "Not without the cart");
+            session.ApplyCart(session.IndexOf(workshop));
+            session.Storage.Add(log, 5);
+            Assert.AreEqual(-1, session.FindRecipe(hand, workshop), "Other logs are left alone");
+            Assert.AreEqual(0, session.FindRecipe(boss, workshop));
+            Assert.IsFalse(session.Execute(boss, Put(iron)).Success, "Nothing to saw");
+            Assert.IsTrue(session.Execute(boss, Put(log)).Success);
+            Assert.AreEqual((2, 5), (session.StockOf(workshop).Count(log), session.Stored(log)), "Waiting logs are not counted as stored");
+            var saw = new RunCommand(CommandKind.Craft, RunSession.Address(session.IndexOf(workshop), 0));
+            Assert.IsTrue(session.Execute(hand, saw).Success);
+            Assert.IsTrue(session.Execute(hand, saw).Success);
+            Assert.IsFalse(session.Execute(hand, saw).Success);
+            Assert.AreEqual((4, 5), (hand.Inventory.Count(plank), session.Storage.Count(log)));
         }
 
         [Test]

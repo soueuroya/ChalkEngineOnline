@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e87a6abbeffce8f4ea01ca521db1a995
+guid: 3ef863e594479ce4fae4244ec5075706
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2891162888192440980
-    second: Marsh_0
+      213: -8257203123098111053
+    second: RockyMountainsFar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Marsh_0
+      name: RockyMountainsFar_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1600
-        height: 422
+        width: 4096
+        height: 544
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c654f75dba680e7d0800000000000000
-      internalID: -2891162888192440980
+      spriteID: 3b3bd711285886d80800000000000000
+      internalID: -8257203123098111053
       vertices: []
       indices: 
       edges: []
@@ -148,9 +148,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Marsh_0: -2891162888192440980
+      RockyMountainsFar_0: -8257203123098111053
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: '{"name":"Marsh","width":1600,"height":460,"columns":1,"count":1,"border":0,"pixelsPerUnit":100.0,"pivotX":0.0,"pivotY":0.0,"tiled":true}'
+  userData: '{"name":"RockyMountainsFar","width":4096,"height":580,"columns":1,"count":1,"border":0,"pixelsPerUnit":100.0,"pivotX":0.0,"pivotY":0.0,"tiled":true}'
   assetBundleName: 
   assetBundleVariant: 

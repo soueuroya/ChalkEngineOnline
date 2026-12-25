@@ -162,40 +162,87 @@ namespace ChalkEngine.EditorTools
                     {
                         Lives(rabbit, 0.375f, 1, 0), Lives(bird, 0.3f, 2, 0), Lives(deer, 0.3f, 1, 1), Lives(wolf, 0.26f, 1, 3)
                     };
-                    Dress(b, "Hills", 0, "wood, game and berries");
+                    Dress(b, "Forest", 0, "wood, game and berries");
                 });
+                var lumberjack = Class("Lumberjack", "Chops trees for free.\nSees farther down the line.", new Color(1f, 0.62f, 0.36f), c =>
+                {
+                    c.extraSight = 0.9f;
+                    c.seesAheadWhenDriving = true;
+                    c.hitsPerEnemy = 4;
+                }, ActionKind.Chop);
                 Classes = new[]
                 {
+                    lumberjack,
                     Class("Manager", ManagerText, new Color(0.8f, 0.72f, 1f), c =>
                     {
                         c.seesAheadWhenDriving = true;
                         Promote(c);
                     }),
-                    Class("Lumberjack", "Chops trees for free.\nSees farther down the line.", new Color(1f, 0.62f, 0.36f),
-                        c =>
-                        {
-                            c.extraSight = 0.9f;
-                            c.seesAheadWhenDriving = true;
-                        }, ActionKind.Chop),
                     Class("Miner", MinerText, new Color(1f, 0.85f, 0.42f), c => c.takesAll = new[] { ActionKind.Mine },
                         ActionKind.Mine, ActionKind.RepairTrain, ActionKind.RepairTrack),
                     Class("Hunter", HunterText, new Color(0.62f, 0.92f, 0.66f),
-                        c => c.canShoot = true, ActionKind.Cook)
+                        c =>
+                        {
+                            c.canShoot = true;
+                            Sharpen(c);
+                        }, ActionKind.Cook)
                 };
                 if (!File.Exists(Root + "Data/Journey.asset")) CatchUp(forest, rock, bush);
                 Journey = Data<JourneyDefinition>("Journey", j => Plan(j, forest, rock, bush));
                 if (!File.Exists(Root + "Data/GiantTree.asset")) AddSecretsAndJobs();
+                if (forest.backdrops.Length == 0) Rebalance();
             }
+
+            /// <summary>
+            /// Runs once, on a project from before the layered backdrops: everybody needs a set number of hits, whatever
+            /// the animal, so health is a number that all of those divide.
+            /// </summary>
+            private void Rebalance()
+            {
+                foreach (var biome in Journey.biomes)
+                {
+                    biome.backdrops = Backdrops(biome.name);
+                    EditorUtility.SetDirty(biome);
+                }
+                foreach (var crew in Classes)
+                {
+                    if (crew.name == "Lumberjack") crew.hitsPerEnemy = 4;
+                    if (crew.canShoot) Sharpen(crew);
+                    crew.animations.clips = ChalkArt.Clips(crew.name);
+                    EditorUtility.SetDirty(crew);
+                    EditorUtility.SetDirty(crew.animations);
+                }
+                var spider = AssetDatabase.LoadAssetAtPath<CreatureDefinition>(Root + "Data/Spider.asset");
+                foreach (var (creature, health, work) in new[] { (wolf, 12, 4), (spider, 12, 2), (deer, 2, 2), (rabbit, 2, 1), (bird, 1, 1) })
+                {
+                    creature.maxHealth = health;
+                    creature.huntWork = work;
+                    EditorUtility.SetDirty(creature);
+                }
+                var storage = AssetDatabase.LoadAssetAtPath<CartDefinition>(Root + "Data/StorageCart.asset");
+                if (storage.extraStorage == 10) storage.extraStorage = 20; // As much as engine and cart held together.
+                EditorUtility.SetDirty(storage);
+            }
+
+            private static void Sharpen(CharacterClassDefinition hunter)
+            {
+                hunter.hitsPerEnemy = 2;
+                hunter.hitsPerAnimal = 1;
+            }
+
+            private static Sprite[] Backdrops(string biome) =>
+                new[] { ChalkArt.Get(biome + "Far"), ChalkArt.Get(biome + "Mid"), ChalkArt.Get(biome + "Near") };
 
             /// <summary>Runs once, also on a project from before there were secrets, jobs and hired hands.</summary>
             private void AddSecretsAndJobs()
             {
-                var spider = Animal("Spider", 2, 2, new Vector2(1.1f, 0.7f), 1f, 3.4f, 5.5f, c =>
+                var spider = Animal("Spider", 12, 2, new Vector2(1.1f, 0.7f), 1f, 3.4f, 5.5f, c =>
                 {
                     c.drop = new ResourceAmount(Gold, 2);
                     c.biteDamage = 1;
                     c.leapRange = 1.8f;
                     c.hisses = true;
+                    c.huntWork = 2;
                     c.idle = Frames("Spider", 0, 12, 9f);
                     c.walk = Frames("Spider", 12, 10, 14f);
                     c.run = Frames("Spider", 12, 10, 24f);
@@ -331,9 +378,7 @@ namespace ChalkEngine.EditorTools
                 if (Gold.maxStack == 20) Gold.maxStack = 99;
                 if (rock.rareAmount == 1) rock.rareAmount = 3;
                 if (bush.verb == "pick a berry") bush.verb = "pick berries";
-                if (Balance.arrowDamage == 1) Balance.arrowDamage = 4;
                 if (Balance.trackRepairUpgrade.Length == 0) Upgrades(Balance);
-                if (wolf.maxHealth == 3) wolf.maxHealth = 4;
                 if (Is(wolf.crouchSeconds, 0.6f)) wolf.crouchSeconds = 0.9f;
 
                 if (Is(forest.fillChance, 0.6f)) forest.fillChance = 0.36f;
@@ -342,13 +387,13 @@ namespace ChalkEngine.EditorTools
                     float chance = forest.creatures[i].chance;
                     forest.creatures[i].chance = Is(chance, 0.5f) ? 0.375f : Is(chance, 0.4f) ? 0.3f : Is(chance, 0.35f) ? 0.26f : chance;
                 }
-                Dress(forest, "Hills", 0, "wood, game and berries");
+                Dress(forest, "Forest", 0, "wood, game and berries");
 
-                var manager = Classes[0];
+                var manager = Array.Find(Classes, c => c.name == "Manager");
                 if (manager.attackMotion == CharacterMotion.None) Promote(manager);
                 if (manager.description.StartsWith("Quests, hiring")) manager.description = ManagerText;
                 if (manager.animations.Find(CharacterMotion.Cane) == null) manager.animations.clips = ChalkArt.Clips("Manager");
-                var miner = Classes[2];
+                var miner = Array.Find(Classes, c => c.name == "Miner");
                 if (miner.takesAll.Length == 0) miner.takesAll = new[] { ActionKind.Mine };
                 if (miner.description.StartsWith("Mines rocks and repairs")) miner.description = MinerText;
 
@@ -376,16 +421,16 @@ namespace ChalkEngine.EditorTools
                 journey.biomes = new[]
                 {
                     forest,
-                    Biome("Desert", "Dunes", 2, 0.35f, "little wood, but gold in the sandstone",
+                    Biome("Desert", 2, 0.35f, "little wood, but gold in the sandstone",
                         new[] { Spawn(deadTree, 3f, 3), Spawn(sandstone, 3f, 1), Spawn(cactus, 1.5f, 1) },
                         Lives(rabbit, 0.3f, 1, 0), Lives(bird, 0.2f, 1, 0), Lives(wolf, 0.3f, 1, 0)),
-                    Biome("Swamp", "Marsh", 4, 0.5f, "mushrooms, and tracks that rot away",
+                    Biome("Swamp", 4, 0.5f, "mushrooms, and tracks that rot away",
                         new[] { Spawn(willow, 3.5f, 1), Spawn(rock, 1.5f, 0), Spawn(mushrooms, 3f, 1) },
                         Lives(bird, 0.4f, 2, 0), Lives(deer, 0.2f, 1, 0), Lives(wolf, 0.3f, 1, 0)),
-                    Biome("RockyMountains", "Peaks", 6, 0.45f, "iron and coal, but loose track",
+                    Biome("RockyMountains", 6, 0.45f, "iron and coal, but loose track",
                         new[] { Spawn(pine, 2f, 1), Spawn(vein, 3f, 1), Spawn(seam, 2.5f, 0), Spawn(bush, 1f, 1) },
                         Lives(rabbit, 0.25f, 1, 0), Lives(bird, 0.25f, 1, 0), Lives(deer, 0.15f, 1, 0), Lives(wolf, 0.35f, 1, 0)),
-                    Biome("IceMountains", "IcePeaks", 8, 0.4f, "coal for the fire, and hungry wolves",
+                    Biome("IceMountains", 8, 0.4f, "coal for the fire, and hungry wolves",
                         new[] { Spawn(snowPine, 2.5f, 1), Spawn(frozen, 2f, 0), Spawn(seam, 2.5f, 0), Spawn(bush, 0.7f, 1) },
                         Lives(rabbit, 0.25f, 1, 0), Lives(deer, 0.3f, 1, 0), Lives(wolf, 0.4f, 1, 0))
                 };
@@ -403,7 +448,7 @@ namespace ChalkEngine.EditorTools
                         c.workplace = "storage";
                         c.workplaceX = 2.4f;
                         c.motion = CharacterMotion.Gather;
-                        c.extraStorage = 10;
+                        c.extraStorage = 20;
                     }),
                     Cart("KitchenCart", "Kitchen cart", "cooks filling stews", 18, new ResourceAmount(Iron, 2), c =>
                     {
@@ -453,7 +498,7 @@ namespace ChalkEngine.EditorTools
                 setup(c);
             });
 
-            private static BiomeDefinition Biome(string asset, string backdrop, int firstDecor, float breakChance, string arrival,
+            private static BiomeDefinition Biome(string asset, int firstDecor, float breakChance, string arrival,
                 BiomeDefinition.NodeSpawn[] nodes, params BiomeDefinition.CreatureSpawn[] creatures) => Data<BiomeDefinition>(asset, b =>
             {
                 b.displayName = ObjectNames.NicifyVariableName(asset);
@@ -461,12 +506,12 @@ namespace ChalkEngine.EditorTools
                 b.brokenTrackChance = breakChance;
                 b.nodes = nodes;
                 b.creatures = creatures;
-                Dress(b, backdrop, firstDecor, arrival);
+                Dress(b, asset, firstDecor, arrival);
             });
 
-            private static void Dress(BiomeDefinition biome, string backdrop, int firstDecor, string arrival)
+            private static void Dress(BiomeDefinition biome, string land, int firstDecor, string arrival)
             {
-                biome.backdrop = ChalkArt.Get(backdrop);
+                biome.backdrops = Backdrops(land);
                 biome.decor = ChalkArt.Frames("Decor", firstDecor, 2);
                 biome.arrival = arrival;
             }
@@ -475,7 +520,7 @@ namespace ChalkEngine.EditorTools
 
             private void TameAnimals()
             {
-                rabbit = Animal("Rabbit", 1, 1, new Vector2(0.55f, 0.5f), 0.9f, 5.6f, 4.5f, c =>
+                rabbit = Animal("Rabbit", 2, 1, new Vector2(0.55f, 0.5f), 0.9f, 5.6f, 4.5f, c =>
                 {
                     c.idle = Frames("Rabbit", 0, 16, 8f);
                     c.walk = Frames("Rabbit", 16, 10, 8f);
@@ -490,13 +535,15 @@ namespace ChalkEngine.EditorTools
                 });
                 deer = Animal("Deer", 2, 2, new Vector2(1.3f, 1.25f), 0.8f, 6f, 6.5f, c =>
                 {
+                    c.huntWork = 2;
                     c.idle = Frames("Deer", 0, 20, 7f);
                     c.walk = Frames("Deer", 20, 12, 12f);
                     c.run = Frames("Deer", 32, 10, 16f);
                 });
-                wolf = Animal("Wolf", 4, 1, new Vector2(1.4f, 0.95f), 1f, 4.3f, 8f, c =>
+                wolf = Animal("Wolf", 12, 1, new Vector2(1.4f, 0.95f), 1f, 4.3f, 8f, c =>
                 {
                     c.biteDamage = 1;
+                    c.huntWork = 4;
                     c.idle = Frames("Wolf", 0, 12, 8f);
                     c.walk = Frames("Wolf", 12, 12, 13f);
                     c.run = Frames("Wolf", 24, 10, 16f);
@@ -1080,12 +1127,6 @@ namespace ChalkEngine.EditorTools
             Wire(eraserView, ("run", run), ("eraser", eraser.transform));
 
             var background = Backdrop("Blackboard", "Board", -100, new Vector2(61.44f, 40.96f), new Vector2(-30.72f, -18f));
-            var hills = Backdrop("Hills", "Hills", -50, new Vector2(64f, 4.6f), new Vector2(-32f, 0f));
-            var horizon = hills.GetComponentInChildren<SpriteRenderer>();
-            horizon.color = new Color(1f, 1f, 1f, 0.24f);
-            var oldHorizon = Object.Instantiate(horizon, hills);
-            oldHorizon.name = "Old Art";
-            oldHorizon.color = Color.clear;
 
             var camera = new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>();
             camera.gameObject.AddComponent<AudioListener>();
@@ -1095,10 +1136,20 @@ namespace ChalkEngine.EditorTools
             camera.backgroundColor = Board;
             camera.transform.position = new Vector3(0f, 2f, -10f);
             var rig = camera.gameObject.AddComponent<CameraRig>();
-            Wire(rig, ("run", run), ("background", background), ("hills", hills), ("horizon", horizon), ("oldHorizon", oldHorizon));
+            Wire(rig, ("run", run), ("background", background));
+            var view = new SerializedObject(rig);
+            Strip(Property(view, "sky"), "Sky", "Sky", -60, 0.95f, 4.7f);
+            var horizon = Property(view, "horizon");
+            horizon.arraySize = 3;
+            Strip(horizon.GetArrayElementAtIndex(0), "Far", "ForestFar", -50, 0.88f);
+            Strip(horizon.GetArrayElementAtIndex(1), "Middle", "ForestMid", -48, 0.76f);
+            Strip(horizon.GetArrayElementAtIndex(2), "Near", "ForestNear", -46, 0.58f);
+            view.ApplyModifiedPropertiesWithoutUndo();
 
             var sounds = new GameObject("Audio").AddComponent<GameAudio>();
-            Wire(sounds, ("bank", BuildSoundBank()), ("view", camera));
+            var mixer = MixerBuilder.LoadOrCreate(Root + "Audio/ChalkMixer.mixer");
+            Wire(sounds, ("bank", BuildSoundBank()), ("view", camera), ("mixer", mixer));
+            WireArray(sounds, "groups", MixerBuilder.Groups(mixer));
 
             Wire(run, ("sounds", sounds), ("balance", data.Balance), ("journey", data.Journey), ("train", train), ("world", world),
                 ("cameraRig", rig), ("playerPrefab", playerPrefab.GetComponent<PlayerAgent>()));
@@ -1122,6 +1173,21 @@ namespace ChalkEngine.EditorTools
             var root = new GameObject(name).transform;
             Tiled("Art", root, sprite, order, size).transform.localPosition = offset;
             return root;
+        }
+
+        /// <summary>One layer of the landscape, wide enough that a picture and a half lies on either side of the camera.</summary>
+        private static void Strip(SerializedProperty layer, string name, string sprite, int order, float parallax, float height = 0f)
+        {
+            var size = ChalkArt.Get(sprite).bounds.size;
+            var root = Backdrop(name, sprite, order, new Vector2(size.x * 3f, size.y), new Vector2(size.x * -1.5f, height));
+            var art = root.GetComponentInChildren<SpriteRenderer>();
+            var oldArt = Object.Instantiate(art, root);
+            oldArt.name = "Old Art";
+            oldArt.enabled = false;
+            layer.FindPropertyRelative("root").objectReferenceValue = root;
+            layer.FindPropertyRelative("art").objectReferenceValue = art;
+            layer.FindPropertyRelative("oldArt").objectReferenceValue = oldArt;
+            layer.FindPropertyRelative("parallax").floatValue = parallax;
         }
 
         private static SpriteRenderer Tiled(string name, Transform parent, string sprite, int order, Vector2 size)

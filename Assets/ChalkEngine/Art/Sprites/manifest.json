@@ -13,18 +13,6 @@
    "tiled": true
   },
   {
-   "name": "Hills",
-   "width": 1600,
-   "height": 460,
-   "columns": 1,
-   "count": 1,
-   "pixelsPerUnit": 100,
-   "pivotX": 0.0,
-   "pivotY": 0.0,
-   "border": 0,
-   "tiled": true
-  },
-  {
    "name": "Board",
    "width": 1024,
    "height": 1024,
@@ -401,7 +389,7 @@
    "width": 360,
    "height": 336,
    "columns": 11,
-   "count": 134,
+   "count": 138,
    "pixelsPerUnit": 150,
    "pivotX": 0.4791666666666667,
    "pivotY": 0.05357142857142857,
@@ -425,7 +413,7 @@
    "width": 360,
    "height": 336,
    "columns": 11,
-   "count": 120,
+   "count": 124,
    "pixelsPerUnit": 150,
    "pivotX": 0.4791666666666667,
    "pivotY": 0.05357142857142857,
@@ -449,7 +437,7 @@
    "width": 360,
    "height": 336,
    "columns": 11,
-   "count": 120,
+   "count": 124,
    "pixelsPerUnit": 150,
    "pivotX": 0.4791666666666667,
    "pivotY": 0.05357142857142857,
@@ -473,7 +461,7 @@
    "width": 360,
    "height": 336,
    "columns": 11,
-   "count": 136,
+   "count": 140,
    "pixelsPerUnit": 150,
    "pivotX": 0.4791666666666667,
    "pivotY": 0.05357142857142857,
@@ -683,54 +671,6 @@
    "pivotY": 0.046875,
    "border": 0,
    "tiled": false
-  },
-  {
-   "name": "Dunes",
-   "width": 1600,
-   "height": 460,
-   "columns": 1,
-   "count": 1,
-   "pixelsPerUnit": 100,
-   "pivotX": 0.0,
-   "pivotY": 0.0,
-   "border": 0,
-   "tiled": true
-  },
-  {
-   "name": "Marsh",
-   "width": 1600,
-   "height": 460,
-   "columns": 1,
-   "count": 1,
-   "pixelsPerUnit": 100,
-   "pivotX": 0.0,
-   "pivotY": 0.0,
-   "border": 0,
-   "tiled": true
-  },
-  {
-   "name": "Peaks",
-   "width": 1600,
-   "height": 460,
-   "columns": 1,
-   "count": 1,
-   "pixelsPerUnit": 100,
-   "pivotX": 0.0,
-   "pivotY": 0.0,
-   "border": 0,
-   "tiled": true
-  },
-  {
-   "name": "IcePeaks",
-   "width": 1600,
-   "height": 460,
-   "columns": 1,
-   "count": 1,
-   "pixelsPerUnit": 100,
-   "pivotX": 0.0,
-   "pivotY": 0.0,
-   "border": 0,
-   "tiled": true
   },
   {
    "name": "Decor",
@@ -1007,6 +947,198 @@
    "pivotY": 0.057692307692307696,
    "border": 0,
    "tiled": false
+  },
+  {
+   "name": "Sky",
+   "width": 4096,
+   "height": 512,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 80,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "ForestFar",
+   "width": 4096,
+   "height": 580,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 100,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "ForestMid",
+   "width": 4096,
+   "height": 484,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 110,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "ForestNear",
+   "width": 4096,
+   "height": 384,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 120,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "DesertFar",
+   "width": 4096,
+   "height": 580,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 100,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "DesertMid",
+   "width": 4096,
+   "height": 484,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 110,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "DesertNear",
+   "width": 4096,
+   "height": 384,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 120,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "SwampFar",
+   "width": 4096,
+   "height": 580,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 100,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "SwampMid",
+   "width": 4096,
+   "height": 484,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 110,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "SwampNear",
+   "width": 4096,
+   "height": 384,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 120,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "RockyMountainsFar",
+   "width": 4096,
+   "height": 580,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 100,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "RockyMountainsMid",
+   "width": 4096,
+   "height": 484,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 110,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "RockyMountainsNear",
+   "width": 4096,
+   "height": 384,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 120,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "IceMountainsFar",
+   "width": 4096,
+   "height": 580,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 100,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "IceMountainsMid",
+   "width": 4096,
+   "height": 484,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 110,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
+  },
+  {
+   "name": "IceMountainsNear",
+   "width": 4096,
+   "height": 384,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 120,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": true
   }
  ],
  "clips": [
@@ -1119,6 +1251,15 @@
    "hitFrame": -1
   },
   {
+   "sheet": "Manager",
+   "motion": "Skid",
+   "first": 134,
+   "count": 4,
+   "framesPerSecond": 16,
+   "loop": true,
+   "hitFrame": -1
+  },
+  {
    "sheet": "Lumberjack",
    "motion": "Idle",
    "first": 0,
@@ -1218,6 +1359,15 @@
    "hitFrame": -1
   },
   {
+   "sheet": "Lumberjack",
+   "motion": "Skid",
+   "first": 120,
+   "count": 4,
+   "framesPerSecond": 16,
+   "loop": true,
+   "hitFrame": -1
+  },
+  {
    "sheet": "Miner",
    "motion": "Idle",
    "first": 0,
@@ -1313,6 +1463,15 @@
    "first": 112,
    "count": 8,
    "framesPerSecond": 14,
+   "loop": true,
+   "hitFrame": -1
+  },
+  {
+   "sheet": "Miner",
+   "motion": "Skid",
+   "first": 120,
+   "count": 4,
+   "framesPerSecond": 16,
    "loop": true,
    "hitFrame": -1
   },
@@ -1421,6 +1580,15 @@
    "first": 128,
    "count": 8,
    "framesPerSecond": 14,
+   "loop": true,
+   "hitFrame": -1
+  },
+  {
+   "sheet": "Hunter",
+   "motion": "Skid",
+   "first": 136,
+   "count": 4,
+   "framesPerSecond": 16,
    "loop": true,
    "hitFrame": -1
   }

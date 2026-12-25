@@ -188,3 +188,12 @@ MonoBehaviour:
     framesPerSecond: 14
     loop: 1
     hitFrame: -1
+  - motion: 14
+    frames:
+    - {fileID: -2909867422059230991, guid: 440f099c6e8229f47a17226c2c33bb6f, type: 3}
+    - {fileID: -6399708815132148148, guid: 440f099c6e8229f47a17226c2c33bb6f, type: 3}
+    - {fileID: -4434940216715071475, guid: 440f099c6e8229f47a17226c2c33bb6f, type: 3}
+    - {fileID: 6616283002954553343, guid: 440f099c6e8229f47a17226c2c33bb6f, type: 3}
+    framesPerSecond: 16
+    loop: 1
+    hitFrame: -1

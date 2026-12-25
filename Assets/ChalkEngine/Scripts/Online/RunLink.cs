@@ -100,6 +100,11 @@ namespace ChalkEngine.Online
         private void PlaceRpc(int classIndex, RpcParams parameters = default) =>
             coop.Admit(parameters.Receive.SenderClientId, classIndex);
 
+        public void Refuse(ulong clientId, string reason) => RefuseRpc(reason, RpcTarget.Single(clientId, RpcTargetUse.Temp));
+
+        [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
+        private void RefuseRpc(string reason, RpcParams parameters) => coop.Run.RefusePlace(reason);
+
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
         private void ShowRpc(int actor, ForceNetworkSerializeByMemcpy<RunCommand> command, Vector2 position)
         {
@@ -123,7 +128,7 @@ namespace ChalkEngine.Online
             foreach (var trackBreak in session.Breaks)
                 if (trackBreak.IsRepaired) OnTrackRepaired(trackBreak);
             foreach (var item in session.Items) OnItemAppeared(item);
-            foreach (var resource in session.Resources) stored.Add(session.Storage.Count(resource));
+            for (int i = 0; i < session.StockCount * session.Resources.Count; i++) stored.Add(StoredAt(i));
             foreach (var cart in session.Train.Carts) OnCartAdded(cart);
             session.CartAdded += OnCartAdded;
             foreach (var secret in session.Secrets)
@@ -149,7 +154,7 @@ namespace ChalkEngine.Online
             snapshot.Value = session.Capture();
             for (int i = 0; i < stored.Count; i++)
             {
-                int amount = session.Storage.Count(session.Resources[i]);
+                int amount = StoredAt(i);
                 if (stored[i] != amount) stored[i] = amount;
             }
             if (Time.time < nextTidy) return;
@@ -277,7 +282,12 @@ namespace ChalkEngine.Online
         private void ApplyStored()
         {
             if (session == null) return;
-            for (int i = 0; i < stored.Count; i++) session.Storage.Apply(session.Resources[i], stored[i]);
+            for (int i = 0; i < stored.Count; i++)
+                session.StockAt(i / session.Resources.Count).Apply(session.Resources[i % session.Resources.Count], stored[i]);
         }
+
+        /// <summary>Every store on the train, one after the other.</summary>
+        private int StoredAt(int index) =>
+            session.StockAt(index / session.Resources.Count).Count(session.Resources[index % session.Resources.Count]);
     }
 }

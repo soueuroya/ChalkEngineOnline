@@ -38,7 +38,11 @@ namespace ChalkEngine.Core
         public CharacterMotion motion = CharacterMotion.Hammer;
         [Tooltip("The first one the crew has everything for is made.")]
         public Recipe[] recipes = Array.Empty<Recipe>();
-        [Tooltip("Room added for every resource. A cart with extra room stores and hands out anything.")]
+        [Tooltip("Its room for every resource. A cart with extra room stores and hands out anything.")]
         [Min(0)] public int extraStorage;
+
+        /// <summary>Whether it is part of anything made here.</summary>
+        public bool Uses(ResourceDefinition resource) =>
+            Array.Exists(recipes, recipe => Array.Exists(recipe.inputs, input => input.resource == resource));
     }
 }

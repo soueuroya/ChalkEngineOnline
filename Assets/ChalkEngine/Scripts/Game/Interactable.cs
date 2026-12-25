@@ -75,8 +75,8 @@ namespace ChalkEngine.Game
             return string.IsNullOrEmpty(allowed.Message) ? "" : $"<color=#FFFFFF60>{text}</color>";
         }
 
-        protected static string Keys(string first, string second) =>
-            first.Length > 0 && second.Length > 0 ? first + "   " + second : first + second;
+        /// <summary>Two prompts side by side, as the keys lie on the keyboard: Q always left, E always right.</summary>
+        protected static string Keys(string q, string e) => q.Length > 0 && e.Length > 0 ? q + "   " + e : q + e;
 
         protected string EnergyNote(PlayerState player, ActionKind action)
         {

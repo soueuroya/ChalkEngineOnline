@@ -6,7 +6,7 @@ namespace ChalkEngine.Core
     // Jobs from the notice boards, and hands for hire.
     public sealed partial class RunSession
     {
-        public const int MaxJobs = 3, MaxCrew = 4;
+        public const int MaxJobs = 1, MaxCrew = 4;
         /// <summary>Treasures are numbered from here, by the secret they come from.</summary>
         private const int RelicBase = 1 << 24;
 
@@ -38,9 +38,8 @@ namespace ChalkEngine.Core
             if (IsOver || player.IsErased || station == null || offer < 0 || offer >= station.Quests.Length) return ActionResult.Fail(null);
             var plan = station.Quests[offer];
             if (FindQuest(plan.Id) != null) return ActionResult.Fail(null);
-            if (plan.Kind == QuestKind.Escort && HasPassenger) return ActionResult.Fail("There is room for one passenger");
             int jobs = quests.FindAll(quest => quest.Status == QuestStatus.Active && quest.Plan.Kind != QuestKind.Relic).Count;
-            return jobs < MaxJobs ? ActionResult.Ok() : ActionResult.Fail($"You already have {MaxJobs} jobs");
+            return jobs < MaxJobs ? ActionResult.Ok() : ActionResult.Fail("Finish the job you have first");
         }
 
         private ActionResult TryAccept(StationPlan station, int offer)
@@ -139,12 +138,15 @@ namespace ChalkEngine.Core
 
         // ---------------------------------------------------------------- hired hands
 
+        /// <summary>The crew has one of each at most.</summary>
+        public bool IsInCrew(CharacterClassDefinition characterClass) => players.Exists(player => player.Class == characterClass);
+
         /// <summary>Who is looking for work at this station, or null. Never somebody the crew already has.</summary>
         public CharacterClassDefinition HandAt(StationPlan station)
         {
             if (!TravelsAlone || IsReplica || hiredAt.Contains(station.Number) || players.Count >= MaxCrew) return null;
             foreach (int index in station.Hands)
-                if (!players.Exists(player => player.Class == journey.hands[index])) return journey.hands[index];
+                if (!IsInCrew(journey.hands[index])) return journey.hands[index];
             return null;
         }
 

@@ -1,9 +1,13 @@
 using ChalkEngine.Core;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace ChalkEngine.Game
 {
-    /// <summary>Plays one-shots placed in the 2D view and keeps the train, fire, eraser and wind loops in step with the run.</summary>
+    /// <summary>
+    /// Plays one-shots placed in the 2D view and keeps the train, fire, eraser and wind loops in step with the run.
+    /// Every sound goes through its channel of the mixer, where the player's volume settings apply.
+    /// </summary>
     public sealed class GameAudio : MonoBehaviour
     {
         private const int Voices = 14;
@@ -12,6 +16,9 @@ namespace ChalkEngine.Game
 
         [SerializeField] private SoundBank bank;
         [SerializeField] private Camera view;
+        [SerializeField] private AudioMixer mixer;
+        [Tooltip("In the order of the channels.")]
+        [SerializeField] private AudioMixerGroup[] groups;
 
         private RunController run;
         private AudioSource[] voices;
@@ -35,6 +42,20 @@ namespace ChalkEngine.Game
             run.RunStarted += OnRunStarted;
         }
 
+        // A mixer ignores what it is told before the first frame.
+        private void Start() => ApplyVolumes();
+
+        /// <summary>Hands the player's settings to the mixer.</summary>
+        public void ApplyVolumes()
+        {
+            foreach (AudioChannel channel in System.Enum.GetValues(typeof(AudioChannel)))
+                mixer.SetFloat(channel + "Volume", Decibels(GameSettings.Volume(channel)));
+        }
+
+        public static float Decibels(float volume) => volume < 0.001f ? -80f : 20f * Mathf.Log10(volume);
+
+        private AudioMixerGroup GroupOf(Sound sound) => groups[(int)SoundBank.ChannelOf(sound)];
+
         private void OnRunStarted()
         {
             warnedAbout = null;
@@ -55,12 +76,13 @@ namespace ChalkEngine.Game
         {
             var entry = bank.Find(sound);
             if (entry == null || entry.clips.Length == 0) return;
-            float loudness = entry.volume * volume * bank.masterVolume * GameSettings.SoundVolume * Nearness(position.x);
+            float loudness = entry.volume * volume * bank.masterVolume * Nearness(position.x);
             if (loudness < 0.005f) return;
             var voice = voices[next];
             next = (next + 1) % Voices;
             voice.clip = entry.clips[Random.Range(0, entry.clips.Length)];
             voice.volume = loudness;
+            voice.outputAudioMixerGroup = GroupOf(sound);
             voice.pitch = 1f + Random.Range(-entry.pitchVariation, entry.pitchVariation);
             voice.panStereo = Pan(position.x);
             voice.PlayDelayed(delay);
@@ -113,15 +135,14 @@ namespace ChalkEngine.Game
         {
             var entry = bank.Find(Sound.Music);
             if (entry == null) return;
-            // Not tied to the game's clock: the volume can be tried out while the game waits.
-            float wanted = amount * entry.volume * bank.masterVolume * GameSettings.MusicVolume;
+            float wanted = amount * entry.volume * bank.masterVolume;
             music.volume = Mathf.MoveTowards(music.volume, wanted, Time.unscaledDeltaTime * 0.3f);
         }
 
         private void Blend(AudioSource source, Sound sound, float amount, float x)
         {
             var entry = bank.Find(sound);
-            float wanted = entry == null ? 0f : amount * entry.volume * bank.masterVolume * GameSettings.SoundVolume;
+            float wanted = entry == null ? 0f : amount * entry.volume * bank.masterVolume;
             source.volume = Mathf.MoveTowards(source.volume, wanted, Time.deltaTime * 0.8f);
             source.panStereo = Pan(x);
         }
@@ -147,6 +168,7 @@ namespace ChalkEngine.Game
             var source = Source(always);
             var entry = bank.Find(sound);
             if (entry == null || entry.clips.Length == 0) return source;
+            source.outputAudioMixerGroup = GroupOf(sound);
             source.clip = entry.clips[0];
             source.loop = true;
             source.volume = 0f;

@@ -55,7 +55,8 @@ namespace ChalkEngine.Game
         Hiss,
         JobDone,
         Join,
-        Music
+        Music,
+        Skid
     }
 
     /// <summary>Clips and mix. Volumes can be tuned here without code.</summary>
@@ -78,7 +79,26 @@ namespace ChalkEngine.Game
 
         public Entry Find(Sound sound) => Array.Find(entries, entry => entry.sound == sound);
 
-        public static bool VariesInPitch(Sound sound) => sound != Sound.Bell && sound < Sound.JobDone && (sound < Sound.Whistle || sound > Sound.WindLoop);
+        public static bool VariesInPitch(Sound sound) => sound == Sound.Skid
+            || sound != Sound.Bell && sound < Sound.JobDone && (sound < Sound.Whistle || sound > Sound.WindLoop);
+
+        /// <summary>The volume setting that a sound listens to.</summary>
+        public static AudioChannel ChannelOf(Sound sound)
+        {
+            switch (sound)
+            {
+                case Sound.Music: return AudioChannel.Music;
+                case Sound.WindLoop: return AudioChannel.Ambience;
+                case Sound.TrainLoop:
+                case Sound.FireLoop:
+                case Sound.Whistle:
+                case Sound.FeedFire:
+                case Sound.Lever:
+                case Sound.Couple:
+                case Sound.Crash: return AudioChannel.Train;
+                default: return AudioChannel.Effects;
+            }
+        }
 
         /// <summary>Starting mix: clips are normalised, so small sounds have to be turned down.</summary>
         public static float DefaultVolume(Sound sound) => sound switch
@@ -99,7 +119,7 @@ namespace ChalkEngine.Game
             Sound.TrainLoop => 0.4f,
             Sound.FireLoop => 0.22f,
             Sound.EraserLoop => 0.6f,
-            Sound.WindLoop => 0.18f,
+            Sound.WindLoop => 0.0625f, // 0.05 after the master volume.
             Sound.Growl => 0.6f,
             Sound.Bite => 0.55f,
             Sound.Yelp => 0.4f,
@@ -118,6 +138,7 @@ namespace ChalkEngine.Game
             Sound.JobDone => 0.5f,
             Sound.Join => 0.45f,
             Sound.Music => 0.3f,
+            Sound.Skid => 0.3f,
             _ => 0.6f
         };
     }

@@ -10,8 +10,10 @@ from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image
 
+import backdrops
 import character
 import props
+from backdrops import layer, sky
 from character import ANIMATIONS, CARRY, CLASSES, FRAME, draw
 from creatures import SHEETS, creature
 from props import *
@@ -43,7 +45,9 @@ def sheet(name, calls, box):
 def jobs():
     out = [
         single("Track", "track", (), (0, -1.7, 4, 0.25), tiled=True),
-        single("Hills", "hills", (), (0, 0, 16, 4.6), 100, tiled=True),
+        single("Sky", "sky", (), backdrops.layer_box(*backdrops.SKY[:2]), backdrops.SKY[0], tiled=True),
+        *[single(biome + depth, "layer", (biome, depth), backdrops.layer_box(ppu, height), ppu, tiled=True)
+          for biome in backdrops.BIOMES for depth, (ppu, height, _) in backdrops.LAYERS.items()],
         single("Board", "board", (), (0, 0, 20.48, 20.48), 50, tiled=True),
         single("Erased", "erased", (), (0, -3, 10, 12), 100, tiled=True),
         single("BrokenTrack", "broken_track", (), (-1.0, -0.42, 1.0, 0.85)),
@@ -80,7 +84,6 @@ def jobs():
                        + [(*rustle_push(i), left) for i in range(RUSTLE)]], box)
           for name, function, box in (("Cactus", "cactus", CACTUS_BOX), ("Mushrooms", "mushrooms", MUSHROOM_BOX))],
         *[sheet(kind, [("boulder", (kind, 0)), ("boulder", (kind, 1))], ROCK_BOX) for kind in ROCKS],
-        *[single(kind, "backdrop", (kind,), (0, 0, 16, 4.6), 100, tiled=True) for kind in ("Dunes", "Marsh", "Peaks", "IcePeaks")],
         sheet("Decor", [("decor", (i,)) for i in range(10)], DECOR_BOX),
         # Secrets
         single("GiantTree", "giant_tree", (), GIANT_BOX),

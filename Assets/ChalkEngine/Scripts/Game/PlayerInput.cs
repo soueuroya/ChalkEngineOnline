@@ -1,4 +1,5 @@
 using System;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace ChalkEngine.Game
@@ -10,6 +11,8 @@ namespace ChalkEngine.Game
         /// <summary>Up (1) or down (-1) a ladder, for as long as it is held.</summary>
         float Climb { get; }
         bool JumpPressed { get; }
+        /// <summary>Letting go early makes for a low jump.</summary>
+        bool JumpHeld { get; }
         bool DownPressed { get; }
         bool InteractPressed { get; }
         bool InteractHeld { get; }
@@ -31,6 +34,7 @@ namespace ChalkEngine.Game
         public float Move => 0f;
         public float Climb => 0f;
         public bool JumpPressed => false;
+        public bool JumpHeld => false;
         public bool DownPressed => false;
         public bool InteractPressed => false;
         public bool InteractHeld => false;
@@ -79,13 +83,16 @@ namespace ChalkEngine.Game
         public float Climb => climb.ReadValue<float>();
         public bool SwitchPressed => change.WasPressedThisFrame();
         public bool JumpPressed => jump.WasPressedThisFrame();
+        public bool JumpHeld => jump.IsPressed();
         public bool DownPressed => down.WasPressedThisFrame();
         public bool InteractPressed => interact.WasPressedThisFrame();
         public bool InteractHeld => interact.IsPressed();
         public bool SecondaryPressed => secondary.WasPressedThisFrame();
         public bool EatPressed => eat.WasPressedThisFrame();
         public bool DropPressed => drop.WasPressedThisFrame();
-        public bool AttackPressed => attack.WasPressedThisFrame();
+        /// <summary>A click on the inventory or a button is not a blow.</summary>
+        public bool AttackPressed => attack.WasPressedThisFrame()
+            && !(attack.activeControl?.device is Mouse && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
 
         public int SlotPressed
         {

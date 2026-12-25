@@ -29,6 +29,7 @@ namespace ChalkEngine.Game
             }
             restartButton.onClick.AddListener(run.Restart);
             run.RunStarted += ShowSelect;
+            run.PlaceRefused += () => selectPanel.SetActive(!run.Session.IsOver);
             ShowSelect();
         }
 
@@ -45,13 +46,13 @@ namespace ChalkEngine.Game
         {
             if (run.LocalPlayer != null && selectPanel.activeSelf) selectPanel.SetActive(false);
             if (endPanel.activeSelf) ShowWhatNext();
+            if (selectPanel.activeSelf) AnimateFigures();
             var keyboard = Keyboard.current;
             if (keyboard == null || IsTyping) return;
             if (selectPanel.activeSelf)
             {
-                AnimateFigures();
                 for (int i = 0; i < classButtons.Length; i++)
-                    if (keyboard[Key.Digit1 + i].wasPressedThisFrame) Choose(i);
+                    if (classButtons[i].interactable && keyboard[Key.Digit1 + i].wasPressedThisFrame) Choose(i);
             }
             else if (endPanel.activeSelf && keyboard.rKey.wasPressedThisFrame) run.Restart();
         }
@@ -73,6 +74,10 @@ namespace ChalkEngine.Game
                 var idle = run.Classes[i].animations.Find(CharacterMotion.Idle);
                 float time = Time.unscaledTime * idle.framesPerSecond + i * 3f;
                 classFigures[i].sprite = idle.frames[(int)time % idle.frames.Length];
+                // One of each: whoever a friend plays already cannot be picked.
+                bool taken = run.Session.IsInCrew(run.Classes[i]);
+                classButtons[i].interactable = !taken;
+                classFigures[i].color = taken ? new Color(1f, 1f, 1f, 0.25f) : Color.white;
             }
         }
 

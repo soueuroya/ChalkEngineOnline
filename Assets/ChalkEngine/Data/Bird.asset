@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
   displayName: Bird
   maxHealth: 1
+  huntWork: 1
   drop:
     resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
     amount: 1
@@ -27,9 +28,12 @@ MonoBehaviour:
   leapRange: 2
   leapSpeed: 5
   crouchSeconds: 0.6
+  firstStrikeChance: 0.25
+  quickCrouchSeconds: 0.25
   leapSeconds: 0.35
   restSeconds: 0.9
   giveUpRange: 14
+  hisses: 0
   idle:
     frames:
     - {fileID: -3551287784963028691, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}

@@ -53,6 +53,10 @@ namespace ChalkEngine.Core
         internal float MinX = float.NegativeInfinity, MaxX = float.PositiveInfinity;
         internal float Home, Goal, Patience, RestFor, HostX, HostY;
         internal bool HasBitten, IsAngry, IsQuick;
+        /// <summary>It has been hit since its last leap: now it strikes back, and nothing stops it until it has.</summary>
+        internal bool IsBraced;
+        /// <summary>Somebody has had it on screen.</summary>
+        internal bool WasSeen;
 
         internal Creature(int id, int kind, CreatureDefinition definition, float x)
         {

@@ -16,6 +16,8 @@ namespace ChalkEngine.Core
 
         public string displayName;
         [Min(1)] public int maxHealth = 1;
+        [Tooltip("How much work it is to hunt one. Decides the size and pay of a hunting job.")]
+        [Min(1)] public int huntWork = 1;
         [Tooltip("Left behind when it is caught.")]
         public ResourceAmount drop;
         [Tooltip("Width and height of the part that can be hit, standing on the ground.")]
@@ -39,7 +41,7 @@ namespace ChalkEngine.Core
         [Min(0)] public float leapSpeed = 5f;
         [Tooltip("The warning before a leap: time to jump, hit back or get away.")]
         [Min(0)] public float crouchSeconds = 0.9f;
-        [Tooltip("Chance that it does not wait: it leaps almost at once, and a blow cannot stop it.")]
+        [Tooltip("Chance that it hardly gives a warning before it leaps.")]
         [Range(0, 1)] public float firstStrikeChance = 0.25f;
         [Min(0)] public float quickCrouchSeconds = 0.25f;
         [Min(0)] public float leapSeconds = 0.35f;

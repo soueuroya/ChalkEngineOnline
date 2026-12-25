@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace ChalkEngine.Game
@@ -7,16 +8,12 @@ namespace ChalkEngine.Game
     {
         [SerializeField] private RunController run;
         [SerializeField] private Transform background;
-        [SerializeField] private Transform hills;
-        [Tooltip("The horizon of this biome, and of the one before it while they change over.")]
-        [SerializeField] private SpriteRenderer horizon;
-        [SerializeField] private SpriteRenderer oldHorizon;
-        [SerializeField, Range(0, 1)] private float horizonAlpha = 0.24f;
+        [SerializeField] private Layer sky;
+        [Tooltip("As many as a biome has backdrops, the farthest first.")]
+        [SerializeField] private Layer[] horizon;
         [SerializeField] private float horizonSeconds = 2.5f;
         [SerializeField] private float backgroundTile = 20.48f;
         [SerializeField, Range(0, 1)] private float backgroundParallax = 0.9f;
-        [SerializeField] private float hillsTile = 16f;
-        [SerializeField, Range(0, 1)] private float hillsParallax = 0.7f;
         [SerializeField] private float baseSize = 5.4f;
         [Tooltip("Extra view while standing at the train lever.")]
         [SerializeField] private float leverSize = 1.6f;
@@ -27,6 +24,20 @@ namespace ChalkEngine.Game
         [Header("Framing")]
         [SerializeField] private float groundFraction = 0.27f;
         [SerializeField] private float smoothTime = 0.18f;
+
+        /// <summary>One strip of the landscape. The nearer it is, the faster it goes by.</summary>
+        [Serializable]
+        private struct Layer
+        {
+            public Transform root;
+            public SpriteRenderer art;
+            [Tooltip("Shows the land that is left behind while the two change over.")]
+            public SpriteRenderer oldArt;
+            [Tooltip("1 stands still on screen, 0 moves with the track.")]
+            [Range(0, 1)] public float parallax;
+
+            public void Follow(float x) => root.position = new Vector3(Parallax(x, parallax, art.sprite.bounds.size.x), 0f, 0f);
+        }
 
         private Camera view;
         private float velocity;
@@ -40,6 +51,10 @@ namespace ChalkEngine.Game
 
         /// <summary>How far the view follows somebody up a tree or down a cave.</summary>
         public float Lift { get; private set; }
+
+        /// <summary>The edges of the picture in the world.</summary>
+        public float Left => transform.position.x - view.orthographicSize * view.aspect;
+        public float Right => transform.position.x + view.orthographicSize * view.aspect;
 
         private void Awake() => view = GetComponent<Camera>();
 
@@ -87,22 +102,31 @@ namespace ChalkEngine.Game
             transform.position = new Vector3(x, y, transform.position.z);
 
             background.position = new Vector3(Parallax(x, backgroundParallax, backgroundTile), 0f, 0f);
-            hills.position = new Vector3(Parallax(x, hillsParallax, hillsTile), 0f, 0f);
             UpdateHorizon();
+            sky.Follow(x);
+            foreach (var layer in horizon) layer.Follow(x);
         }
 
         private void UpdateHorizon()
         {
-            var wanted = run.Session?.BiomeAt(focus).backdrop;
-            if (change >= 1f && wanted != null && wanted != horizon.sprite)
+            var wanted = run.Session?.BiomeAt(focus).backdrops;
+            if (change >= 1f && wanted != null && wanted.Length == horizon.Length && wanted[0] != horizon[0].art.sprite)
             {
-                oldHorizon.sprite = horizon.sprite;
-                horizon.sprite = wanted;
+                for (int i = 0; i < horizon.Length; i++)
+                {
+                    horizon[i].oldArt.sprite = horizon[i].art.sprite;
+                    horizon[i].art.sprite = wanted[i];
+                }
                 change = 0f;
             }
+            if (change >= 1f) return;
             change = Mathf.Min(1f, change + Time.deltaTime / horizonSeconds);
-            horizon.color = new Color(1f, 1f, 1f, horizonAlpha * change);
-            oldHorizon.color = new Color(1f, 1f, 1f, horizonAlpha * (1f - change));
+            foreach (var layer in horizon)
+            {
+                layer.art.color = new Color(1f, 1f, 1f, change);
+                layer.oldArt.color = new Color(1f, 1f, 1f, 1f - change);
+                layer.oldArt.enabled = change < 1f;
+            }
         }
 
         /// <summary>Lags behind the camera, jumping by whole tiles so that it always covers the view.</summary>

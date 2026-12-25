@@ -43,8 +43,8 @@ namespace ChalkEngine.Game
 
         public override string Prompt(PlayerState player) => kind switch
         {
-            Kind.LogPile => Keys(Key("E", "store", Run.Session.CanStore(player, fuel)), Key("Q", "take", Run.Session.CanTake(player, fuel))),
-            Kind.Furnace => Keys(Key("E", BurnText(player), CanInteract(player)), Key("Q", "cook", CanCook(player))),
+            Kind.LogPile => Keys(Key("Q", "take", Run.Session.CanTake(player, fuel)), Key("E", "store", Run.Session.CanStore(player, fuel))),
+            Kind.Furnace => Keys(Key("Q", "cook", CanCook(player)), Key("E", BurnText(player), CanInteract(player))),
             Kind.Lever => Keys(Key("Q", "slower", Run.Session.CanShift(-1)), Key("E", "faster", Run.Session.CanShift(1))),
             _ => Key("E", "hold to repair", CanInteract(player))
         };

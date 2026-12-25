@@ -23,6 +23,8 @@ namespace ChalkEngine.Game
         [SerializeField] private PlayerAgent playerPrefab;
         [SerializeField] private GameAudio sounds;
 
+        private const float NearSight = 12f, FarSight = 25f;
+
         private readonly List<ICrewMember> crew = new List<ICrewMember>();
         private readonly List<PlayerAgent> agents = new List<PlayerAgent>();
         private readonly Dictionary<PlayerAgent, HandBrain> brains = new Dictionary<PlayerAgent, HandBrain>();
@@ -61,6 +63,8 @@ namespace ChalkEngine.Game
         /// <summary>A fresh run is on the board, and nobody of this machine is in it yet.</summary>
         public event Action RunStarted;
         public event Action<PlayerAgent> LocalPlayerEntered;
+        /// <summary>The host turned down the class that was picked.</summary>
+        public event Action PlaceRefused;
 
         private void Awake()
         {
@@ -75,8 +79,15 @@ namespace ChalkEngine.Game
         {
             if (LocalPlayer != null) return;
             pendingInput = input ?? (deviceInput ??= new DevicePlayerInput());
-            if (IsGuest) Coop.RequestPlace(Array.IndexOf(classes, characterClass));
+            if (Session.IsInCrew(characterClass)) RefusePlace($"This crew already has a {characterClass.displayName}. Pick somebody else");
+            else if (IsGuest) Coop.RequestPlace(Array.IndexOf(classes, characterClass));
             else Enter(Session.AddPlayer(characterClass));
+        }
+
+        public void RefusePlace(string reason)
+        {
+            PlaceRefused?.Invoke();
+            Report(ActionResult.Fail(reason));
         }
 
         /// <summary>Puts the local player on the train.</summary>
@@ -100,6 +111,7 @@ namespace ChalkEngine.Game
         {
             var hand = Instantiate(playerPrefab, transform);
             var brain = new HandBrain(this, hand);
+            state.IsOnTheirOwn = true;
             hand.Setup(this, state, brain);
             hand.PlaceAt(new Vector2(station.StartX + StationStand.HandX, 0.8f));
             brains[hand] = brain;
@@ -118,6 +130,8 @@ namespace ChalkEngine.Game
             from.Input = brains[from] = new HandBrain(this, from);
             brains.Remove(to);
             to.Input = controls;
+            from.State.IsOnTheirOwn = true;
+            to.State.IsOnTheirOwn = false;
             LocalPlayer = to;
             sounds.Play(Sound.Click);
             Notify("You are the " + to.State.Class.displayName + " now");
@@ -318,7 +332,16 @@ namespace ChalkEngine.Game
         private void FixedUpdate()
         {
             foreach (var member in crew)
+            {
                 if (!member.State.IsErased) member.State.MoveTo(member.Position.x, member.Position.y, member.IsAboard);
+                if (ReferenceEquals(member, LocalPlayer)) member.State.Look(cameraRig.Left, cameraRig.Right);
+                else if (!(member is PlayerAgent))
+                {
+                    // Somebody else's screen can only be guessed. It is widest at the lever.
+                    float reach = member.IsAboard ? FarSight : NearSight;
+                    member.State.Look(member.Position.x - reach, member.Position.x + reach);
+                }
+            }
             Session.Tick(Time.fixedDeltaTime);
             train.Follow();
         }

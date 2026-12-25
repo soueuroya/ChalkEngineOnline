@@ -25,6 +25,9 @@ namespace ChalkEngine.Game
         private bool wasGrounded = true;
         private float lastVerticalSpeed;
         private float flash;
+        private bool wasSkidding;
+        private float nextMark;
+        private const float MarkSeconds = 0.05f;
         [Tooltip("Speed on a ladder at which the climb plays at its authored rate.")]
         [SerializeField] private float referenceClimbSpeed = 3.4f;
 
@@ -32,6 +35,9 @@ namespace ChalkEngine.Game
         public event Action Stepped;
         /// <summary>Back on the ground after a real fall.</summary>
         public event Action Landed;
+
+        /// <summary>The feet slide: true as it starts, then false again and again until it ends.</summary>
+        public event Action<bool> Skidded;
 
         /// <summary>A work motion begins, at the given speed.</summary>
         public event Action<CharacterMotion, float> Acted;
@@ -68,13 +74,15 @@ namespace ChalkEngine.Game
             onHit = null;
         }
 
-        public void Tick(float speed, float verticalSpeed, bool grounded, float facing, bool climbing = false)
+        public void Tick(float speed, float verticalSpeed, bool grounded, float facing, bool climbing = false, bool skidding = false)
         {
             transform.localScale = new Vector3(facing, 1f, 1f);
             flash -= Time.deltaTime;
             spriteRenderer.color = flash > 0f ? Pain : Color.white;
             if (climbing) ClimbOn(Mathf.Abs(verticalSpeed));
+            else if (!IsActing && skidding && grounded) Skid();
             else if (!IsActing) Move(Mathf.Abs(speed), verticalSpeed, grounded);
+            wasSkidding = skidding && grounded;
             grounded |= climbing;
             if (climbing) verticalSpeed = 0f;
             if (grounded && !wasGrounded && lastVerticalSpeed < LandingSpeed) Landed?.Invoke();
@@ -111,6 +119,15 @@ namespace ChalkEngine.Game
             if (IsActing) Cancel();
             Play(CharacterMotion.Climb);
             rate = speed / referenceClimbSpeed;
+        }
+
+        private void Skid()
+        {
+            rate = 1f;
+            Play(CharacterMotion.Skid);
+            if (wasSkidding && Time.time < nextMark) return;
+            nextMark = Time.time + MarkSeconds;
+            Skidded?.Invoke(!wasSkidding);
         }
 
         private void Move(float speed, float verticalSpeed, bool grounded)

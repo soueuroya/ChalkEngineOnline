@@ -295,8 +295,8 @@ namespace ChalkEngine.Core
                 var wanted = quest.creatures.Where(c => ahead.creatures.Any(spawn => spawn.creature == c)).ToArray();
                 if (wanted.Length == 0) return null;
                 plan.Creature = wanted[random.Index(wanted.Length)];
-                plan.Amount = Math.Max(1, (int)Math.Round(size / plan.Creature.maxHealth));
-                gold += plan.Amount * plan.Creature.maxHealth * quest.goldForWork;
+                plan.Amount = Math.Max(1, (int)Math.Round(size / plan.Creature.huntWork));
+                gold += plan.Amount * plan.Creature.huntWork * quest.goldForWork;
             }
             plan.Gold = Math.Max(1, (int)Math.Round(gold));
             return plan;

@@ -189,6 +189,10 @@ namespace ChalkEngine.Tests
             var accept = new RunCommand(CommandKind.AcceptQuest, RunSession.Address(0, offer));
             Assert.IsTrue(session.Execute(player, accept).Success);
             Assert.IsFalse(session.Execute(player, accept).Success, "Only once");
+            for (int i = 0; i < session.Stations[0].Quests.Length; i++)
+                if (i != offer)
+                    Assert.AreEqual("Finish the job you have first",
+                        session.Execute(player, new RunCommand(CommandKind.AcceptQuest, RunSession.Address(0, i))).Message);
             var quest = session.Quests.Single();
             var plan = quest.Plan;
             Assert.IsFalse(session.Execute(player, new RunCommand(CommandKind.FinishQuest, plan.Id, 0)).Success, "Not where it came from");

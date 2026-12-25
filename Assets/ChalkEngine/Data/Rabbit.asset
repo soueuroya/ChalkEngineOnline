@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Rabbit
   m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
   displayName: Rabbit
-  maxHealth: 1
+  maxHealth: 2
+  huntWork: 1
   drop:
     resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
     amount: 1
@@ -27,9 +28,12 @@ MonoBehaviour:
   leapRange: 2
   leapSpeed: 5
   crouchSeconds: 0.6
+  firstStrikeChance: 0.25
+  quickCrouchSeconds: 0.25
   leapSeconds: 0.35
   restSeconds: 0.9
   giveUpRange: 14
+  hisses: 0
   idle:
     frames:
     - {fileID: 5110612511535974256, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}

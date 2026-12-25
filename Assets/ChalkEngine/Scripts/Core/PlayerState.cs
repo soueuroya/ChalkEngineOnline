@@ -23,6 +23,12 @@ namespace ChalkEngine.Core
         public float Y { get; private set; }
         public bool IsAboard { get; private set; }
         public bool IsPlaced { get; private set; }
+        /// <summary>A hired hand whom nobody is playing at the moment.</summary>
+        public bool IsOnTheirOwn { get; set; }
+        /// <summary>What the person who plays them has on screen, as last reported by the game.</summary>
+        internal float SeesFrom { get; private set; }
+        internal float SeesTo { get; private set; }
+        internal bool HasView { get; private set; }
         private float hurtPause, attackPause;
 
         /// <summary>Still recovering from the last blow or shot. A little shorter than what the player's own game enforces,
@@ -50,6 +56,13 @@ namespace ChalkEngine.Core
             Y = y;
             IsAboard = aboard;
             IsPlaced = true;
+        }
+
+        public void Look(float from, float to)
+        {
+            SeesFrom = from;
+            SeesTo = to;
+            HasView = true;
         }
 
         public void Restore(int health, int energy)

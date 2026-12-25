@@ -20,6 +20,8 @@ namespace ChalkEngine.Core
         [Min(0.1f)] public float trainAcceleration = 1.5f;
         [Tooltip("How much of each resource the train can store. The log pile draws up to 10.")]
         [Min(1)] public int storageCapacity = 10;
+        [Tooltip("How much of each ingredient can wait in a kitchen, workshop or forge cart.")]
+        [Min(1)] public int cartStock = 10;
         public ResourceAmount[] trainRepairCost = Array.Empty<ResourceAmount>();
         [Tooltip("Better material from the carts. Used first when there is enough of it.")]
         public ResourceAmount[] trainRepairUpgrade = Array.Empty<ResourceAmount>();
@@ -42,8 +44,6 @@ namespace ChalkEngine.Core
         [Min(0)] public float workDelay = 0.75f;
 
         [Header("Fighting")]
-        [Min(0)] public int arrowDamage = 4;
-        [Min(0)] public int swingDamage = 1;
         [Tooltip("From the start of one blow or shot to the next.")]
         [Min(0)] public float attackDelay = 1f;
         [Tooltip("How far in front of the body a blow lands.")]

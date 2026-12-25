@@ -40,7 +40,8 @@ namespace ChalkEngine.Core
         /// <summary>Node, break or item id, resource index, inventory slot lever step, offer or recipe, depending on the kind.</summary>
         public int Target;
         /// <summary>Start and speed of something thrown or shot. For a blow, where from and which way.
-        /// For a sale or a finished job, X is the station and Y the amount.</summary>
+        /// For a sale or a finished job, X is the station and Y the amount. A sale out of one slot has its number + 1 in VelocityX.
+        /// For storing and taking, X is the store on the train.</summary>
         public float X, Y, VelocityX, VelocityY;
 
         public RunCommand(CommandKind kind, int target = 0, float x = 0f, float y = 0f, float velocityX = 0f, float velocityY = 0f)

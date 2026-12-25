@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 56799253986712a48abcfef9dad8e7a9
+guid: 79b34c304b4c3bb4e9d67f076ad636fe
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7662988599465027175
-    second: IcePeaks_0
+      213: -9065213981869246196
+    second: IceMountainsMid_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 9
   spritePivot: {x: 0, y: 0}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 110
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IcePeaks_0
+      name: IceMountainsMid_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1600
-        height: 437
+        width: 4096
+        height: 476
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 999d403187897a590800000000000000
-      internalID: -7662988599465027175
+      spriteID: c0977cdb9e3e13280800000000000000
+      internalID: -9065213981869246196
       vertices: []
       indices: 
       edges: []
@@ -148,9 +148,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IcePeaks_0: -7662988599465027175
+      IceMountainsMid_0: -9065213981869246196
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: '{"name":"IcePeaks","width":1600,"height":460,"columns":1,"count":1,"border":0,"pixelsPerUnit":100.0,"pivotX":0.0,"pivotY":0.0,"tiled":true}'
+  userData: '{"name":"IceMountainsMid","width":4096,"height":484,"columns":1,"count":1,"border":0,"pixelsPerUnit":110.0,"pivotX":0.0,"pivotY":0.0,"tiled":true}'
   assetBundleName: 
   assetBundleVariant: 

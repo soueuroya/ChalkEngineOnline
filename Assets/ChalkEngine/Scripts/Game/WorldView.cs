@@ -224,9 +224,10 @@ namespace ChalkEngine.Game
         private void OnCreatureHurt(Creature creature)
         {
             if (creatureViews.TryGetValue(creature.Id, out var view)) view.Flinch();
-            // The arrow that is drawn may be a hair behind the one that counts.
+            // The arrow that is drawn may be a frame or two behind the one that counts.
+            float reach = creature.Definition.size.x * 0.5f + 1.2f;
             for (int i = arrows.Live.Count - 1; i >= 0; i--)
-                if (arrows.Live[i].IsFlying && Mathf.Abs(arrows.Live[i].transform.position.x - creature.X) < 1.2f) arrows.Live[i].Vanish();
+                if (arrows.Live[i].IsFlying && Mathf.Abs(arrows.Live[i].transform.position.x - creature.X) < reach) arrows.Live[i].Vanish();
         }
 
         private void OnCreatureGone(Creature creature)

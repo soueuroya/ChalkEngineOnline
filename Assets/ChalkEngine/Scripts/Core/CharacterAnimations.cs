@@ -18,7 +18,8 @@ namespace ChalkEngine.Core
         Shoot,
         Eat,
         Cane,
-        Climb
+        Climb,
+        Skid
     }
 
     /// <summary>Hand-posed frame sequences for one crew member. Hat and tools are part of every drawing.</summary>

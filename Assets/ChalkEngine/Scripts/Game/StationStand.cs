@@ -77,16 +77,17 @@ namespace ChalkEngine.Game
             {
                 case Kind.Notice:
                     if (Papers.Count == 0) return Key("E", "read", CanInteract(player));
-                    return Keys(Key("E", papers[Page].Taken != null ? "hand in" : "take the job", CanInteract(player)),
-                        papers.Count > 1 ? Key("Q", "next note", ActionResult.Ok()) : "");
+                    string next = papers.Count > 1 ? Key("Q", "next note", ActionResult.Ok()) : "";
+                    return Keys(next, Key("E", papers[Page].Taken != null ? "hand in" : "take the job", CanInteract(player)));
                 case Kind.Hand: return Key("E", "hire", CanInteract(player));
                 case Kind.Goods: return Key("E", "buy", CanInteract(player));
                 case Kind.Cart: return Key("E", "buy this cart", CanInteract(player));
                 default:
                     var wares = Wares(player);
                     if (wares == null) return Key("E", "sell", CanInteract(player));
-                    return Keys(Key("E", $"sell 1 {wares.displayName.ToLowerInvariant()}", CanInteract(player)),
-                        Key("Q", "sell all", Run.Session.CanSell(player, station, wares, player.Inventory.Count(wares))));
+                    int held = Held(player).Amount;
+                    return Keys(held > 1 ? Key("Q", $"sell all {held}", CanSell(player, held)) : "",
+                        Key("E", $"sell 1 {wares.displayName.ToLowerInvariant()}", CanInteract(player)));
             }
         }
 
@@ -114,7 +115,7 @@ namespace ChalkEngine.Game
             Kind.Hand => Run.Session.CanHire(player, station),
             Kind.Goods => Run.Session.CanBuy(player, station, offer),
             Kind.Cart => Run.Session.CanBuyCart(player, station, offer),
-            _ => Run.Session.CanSell(player, station, Wares(player), 1)
+            _ => CanSell(player, 1)
         };
 
         public override ActionResult Interact(PlayerState player) => kind switch
@@ -134,7 +135,7 @@ namespace ChalkEngine.Game
                 return ActionResult.Ok();
             }
             var wares = kind == Kind.Keeper ? Wares(player) : null;
-            return wares == null ? ActionResult.Fail(null) : Sell(player, player.Inventory.Count(wares));
+            return wares == null ? ActionResult.Fail(null) : Sell(player, Held(player).Amount);
         }
 
         private CharacterClassDefinition Hand => Run.Session.HandAt(station);
@@ -186,10 +187,13 @@ namespace ChalkEngine.Game
         private ResourceDefinition Wares(PlayerState player) =>
             Run.Session.FindSellable(player, station, Run.SlotOf(player));
 
-        private ActionResult Sell(PlayerState player, int amount)
-        {
-            var wares = Wares(player);
-            return Run.Request(player, new RunCommand(CommandKind.Sell, Run.Session.IndexOf(wares), station.Number, amount));
-        }
+        private InventorySlot Held(PlayerState player) => player.Inventory[Run.SlotOf(player)];
+
+        private ActionResult CanSell(PlayerState player, int amount) =>
+            Run.Session.CanSell(player, station, Wares(player), amount, Run.SlotOf(player));
+
+        /// <summary>Only what lies in the selected slot. The same thing in another slot is kept.</summary>
+        private ActionResult Sell(PlayerState player, int amount) => Run.Request(player, new RunCommand(CommandKind.Sell,
+            Run.Session.IndexOf(Wares(player)), station.Number, amount, Run.SlotOf(player) + 1));
     }
 }

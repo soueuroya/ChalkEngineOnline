@@ -15,13 +15,16 @@ namespace ChalkEngine.Core
         private const float HalfPlayer = 0.75f;
         /// <summary>Feet above this are out of reach: aboard the train, or in the middle of a jump.</summary>
         private const float BiteHeight = 0.6f;
-        private const float StaggerSeconds = 0.4f;
+        private const float StaggerSeconds = 0.7f;
+        /// <summary>Something that runs off is gone once it is this far outside the picture.</summary>
+        private const float OffScreen = 1f;
         /// <summary>Somebody this much higher or lower is on another floor. More than anybody can jump.</summary>
         private const float OtherFloor = 3f;
 
         private struct Arrow
         {
             public float X, Y, VelocityX, VelocityY, Age, Floor;
+            public CharacterClassDefinition Archer;
         }
 
         private readonly Dictionary<int, Creature> creatures = new Dictionary<int, Creature>();
@@ -104,8 +107,18 @@ namespace ChalkEngine.Core
                 nearest = Math.Abs(ahead);
                 best = creature;
             }
-            if (best != null) Hurt(best, Balance.swingDamage, command.X);
+            if (best != null) Hurt(best, Damage(player.Class, best.Definition), command.X);
             return ActionResult.Ok();
+        }
+
+        public static int HitsNeeded(CharacterClassDefinition attacker, CreatureDefinition target) =>
+            target.Flies ? 1 : target.IsHostile ? attacker.hitsPerEnemy : attacker.hitsPerAnimal;
+
+        /// <summary>A share of its health, so that a crew can finish together what one of them started.</summary>
+        public static int Damage(CharacterClassDefinition attacker, CreatureDefinition target)
+        {
+            int hits = HitsNeeded(attacker, target);
+            return (target.maxHealth + hits - 1) / hits;
         }
 
         /// <summary>Takes health from a creature. It runs, or turns on whoever is near.</summary>
@@ -131,16 +144,18 @@ namespace ChalkEngine.Core
                 return;
             }
             creature.IsAngry = true;
-            // This time it was faster: the blow lands, but the leap goes on.
-            if (creature.IsQuick && (creature.Mood == CreatureMood.Crouch || creature.Mood == CreatureMood.Leap)) return;
+            // The first hit throws it back. After that it strikes back, and further hits hurt but do not stop it.
+            if (creature.IsBraced) return;
+            creature.IsBraced = true;
             creature.RestFor = StaggerSeconds;
             Become(creature, CreatureMood.Rest, away * 2.5f, 0f, -away);
         }
 
         // ---------------------------------------------------------------- host
 
-        private void Shoot(RunCommand command) => arrows.Add(new Arrow
+        private void Shoot(PlayerState player, RunCommand command) => arrows.Add(new Arrow
         {
+            Archer = player.Class,
             X = command.X, Y = command.Y, VelocityX = command.VelocityX, VelocityY = command.VelocityY,
             Floor = command.Y < Underground ? command.Y - 2f : 0f
         });
@@ -178,10 +193,26 @@ namespace ChalkEngine.Core
                 creature.Age += deltaTime;
                 creature.X = Math.Max(creature.MinX, Math.Min(creature.MaxX, creature.X + creature.VelocityX * deltaTime));
                 creature.Y += creature.VelocityY * deltaTime;
-                if (creature.X < Eraser.X || creature.Y > GoneHeight) Remove(creature);
+                if (creature.X < Eraser.X || creature.Y > GoneHeight || HasLeft(creature)) Remove(creature);
                 else if (creature.Definition.IsHostile) Hunt(creature);
                 else Graze(creature);
             }
+        }
+
+        /// <summary>It was on screen and is not any more. What the crew has yet to reach stays, and so do the guards of a secret.</summary>
+        private bool HasLeft(Creature creature)
+        {
+            if (!float.IsInfinity(creature.MinX)) return false;
+            float left = creature.X - creature.Definition.size.x * 0.5f, right = creature.X + creature.Definition.size.x * 0.5f;
+            bool passed = false, shown = false;
+            foreach (var player in players)
+            {
+                if (player.IsOnTheirOwn || !player.HasView) continue;
+                creature.WasSeen |= right > player.SeesFrom && left < player.SeesTo;
+                if (right > player.SeesFrom - OffScreen && left < player.SeesTo + OffScreen) shown = true;
+                else passed |= right < player.SeesFrom || creature.VelocityX > 0f;
+            }
+            return creature.WasSeen && passed && !shown;
         }
 
         private void MoveArrows(float deltaTime)
@@ -195,7 +226,7 @@ namespace ChalkEngine.Core
                 arrow.VelocityY -= ArrowGravity * deltaTime;
                 arrows[i] = arrow;
                 var hit = CreatureAt(arrow.X, arrow.Y);
-                if (hit != null) Hurt(hit, Balance.arrowDamage, arrow.X - Math.Sign(arrow.VelocityX) * 2f);
+                if (hit != null) Hurt(hit, Damage(arrow.Archer, hit.Definition), arrow.X - Math.Sign(arrow.VelocityX) * 2f);
                 if (hit != null || arrow.Y < arrow.Floor || arrow.Age > ArrowSeconds) arrows.RemoveAt(i);
             }
         }
@@ -205,7 +236,7 @@ namespace ChalkEngine.Core
             var kind = creature.Definition;
             bool fleeing = creature.Mood == CreatureMood.Flee;
             if (fleeing && kind.Flies) return;
-            var threat = NearestOnFoot(creature, fleeing ? kind.noticeRange + 4f : kind.noticeRange);
+            var threat = NearestOnFoot(creature, fleeing ? kind.noticeRange + 4f : kind.noticeRange, true);
             if (threat != null) Flee(creature, creature.X < threat.X ? -1 : 1);
             else if (!fleeing) Wander(creature);
             else if (creature.Age > 1.2f)
@@ -231,6 +262,7 @@ namespace ChalkEngine.Core
                 case CreatureMood.Leap:
                     Bite(creature);
                     if (creature.Age < kind.leapSeconds) return;
+                    creature.IsBraced = false;
                     creature.RestFor = kind.restSeconds;
                     Become(creature, CreatureMood.Rest, 0f, 0f, creature.Facing);
                     return;
@@ -244,7 +276,7 @@ namespace ChalkEngine.Core
             var prey = creature.X < FrontierX ? NearestOnFoot(creature, roused ? kind.giveUpRange : kind.noticeRange) : null;
             if (prey == null)
             {
-                creature.IsAngry = false;
+                creature.IsAngry = creature.IsBraced = false;
                 if (creature.Mood == CreatureMood.Calm || creature.Mood == CreatureMood.Stroll) Wander(creature);
                 else Become(creature, CreatureMood.Calm, 0f, 0f, creature.Facing);
                 return;
@@ -252,7 +284,7 @@ namespace ChalkEngine.Core
             int towards = prey.X < creature.X ? -1 : 1;
             if (Math.Abs(prey.X - creature.X) <= kind.leapRange)
             {
-                creature.IsQuick = wildRandom.Value() < kind.firstStrikeChance;
+                creature.IsQuick = !creature.IsBraced && wildRandom.Value() < kind.firstStrikeChance;
                 Become(creature, CreatureMood.Crouch, 0f, 0f, towards);
             }
             else Become(creature, CreatureMood.Chase, towards * kind.runSpeed, 0f, towards);
@@ -291,12 +323,13 @@ namespace ChalkEngine.Core
         }
 
         /// <summary>The closest crew member who is not aboard the train, nor on another floor.</summary>
-        private PlayerState NearestOnFoot(Creature creature, float range)
+        /// <param name="onlyPlayed">Leaves out hired hands. Shy animals are used to them.</param>
+        private PlayerState NearestOnFoot(Creature creature, float range, bool onlyPlayed = false)
         {
             PlayerState nearest = null;
             foreach (var player in players)
             {
-                if (player.IsErased || !player.IsPlaced || player.IsAboard) continue;
+                if (player.IsErased || !player.IsPlaced || player.IsAboard || onlyPlayed && player.IsOnTheirOwn) continue;
                 if (Math.Abs(player.Y - HalfPlayer - creature.Y) > OtherFloor) continue;
                 float distance = Math.Abs(player.X - creature.X);
                 if (distance > range) continue;

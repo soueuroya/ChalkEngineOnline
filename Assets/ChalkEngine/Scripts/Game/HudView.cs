@@ -70,6 +70,18 @@ namespace ChalkEngine.Game
 
         private float toastUntil;
 
+        private void Awake()
+        {
+            for (int i = 0; i < slots.Length; i++)
+            {
+                int slot = i;
+                slots[i].frame.GetComponent<SlotButton>().Pressed += () =>
+                {
+                    if (run.LocalPlayer != null) run.LocalPlayer.SelectSlot(slot);
+                };
+            }
+        }
+
         private void OnEnable() => run.Message += ShowToast;
         private void OnDisable() => run.Message -= ShowToast;
 
@@ -120,7 +132,7 @@ namespace ChalkEngine.Game
             {
                 int total = 0;
                 foreach (var resource in counter.resources)
-                    total += session.Storage.Count(resource)
+                    total += session.Stored(resource)
                         + (player != null ? player.State.Inventory.Count(resource) : 0);
                 Set(counter.label, total.ToString());
                 counter.icon.color = counter.label.color = total > 0 ? Color.white : Missing;

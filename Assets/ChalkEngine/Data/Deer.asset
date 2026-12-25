@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
   displayName: Deer
   maxHealth: 2
+  huntWork: 2
   drop:
     resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
     amount: 2
@@ -27,9 +28,12 @@ MonoBehaviour:
   leapRange: 2
   leapSpeed: 5
   crouchSeconds: 0.6
+  firstStrikeChance: 0.25
+  quickCrouchSeconds: 0.25
   leapSeconds: 0.35
   restSeconds: 0.9
   giveUpRange: 14
+  hisses: 0
   idle:
     frames:
     - {fileID: -2449844058664256442, guid: cb21e9bab508182408d0824016925bd4, type: 3}

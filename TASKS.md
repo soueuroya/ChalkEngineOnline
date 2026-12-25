@@ -9,13 +9,14 @@
 - [x] **4 - Carts and stations:** station segment, four shops, gold, four carts, recipes, notice board as a placeholder for hiring
 - [x] **5 - Biomes:** five biomes with their own resources, animals, art and transitions, pooled world objects, giant tree and cave secrets
 - [x] **6 - Quests, NPC crew, polish:** jobs on the notice board, hired hands and switching, music, pause menu with volume and comfort settings
-- [ ] **Next, once the run is validated by playing:** saving and progression between runs
+- [x] **7 - Feedback round (2026-12-25):** trades for hired hands, retaliating wolves, jump height, skid, audio mixer, clickable slots, layered backgrounds, one of each class, one job
+- [ ] **Next
 
 ## Known gaps after Milestone 6
 - Co-op was tested with up to four copies on one computer, and with simulated delay and packet loss, but not yet between two computers.
 - Join codes were tested against the real Unity Relay, but with both players on one computer.
 - Prices, incomes, job rewards, spiders and the pace of the eraser are balanced on paper and by bots only. Play a few runs and tell what feels off.
-- Hired hands gather, fuel, mend, fight and ride along, but do not enter secrets or work on carts by themselves.
+- Hired hands do not enter secrets.
 - The sound mix and the music were levelled by measurement, not by ear.
 - Keys cannot be changed in the game yet.
 - Balance has only been exercised by automated tests, not by people.

@@ -376,23 +376,6 @@ def board(size=1024):
     return (np.dstack([rgb, np.ones((size, size))]) * 255 + 0.5).astype(np.uint8)
 
 
-def hills():
-    """Two quiet ridges, drawn with the side of the chalk. Tiles every 16 units."""
-    c = Canvas(0, 0, 16, 4.6, ppu=100, seed=26)
-    x = np.linspace(-1, 17, 180)
-    ridge = lambda *w: sum(a * np.sin(TAU * k * x / 16 + p) for a, k, p in w)
-    for base, waves, strength, density in ((2.7, ((0.62, 1, 0.4), (0.42, 2, 2.1), (0.12, 5, 0.3)), 0.55, 0.16), (1.55, ((0.38, 1, 3.4), (0.34, 3, 1.0), (0.08, 7, 2.0)), 0.8, 0.2)):
-        y = base + ridge(*waves)
-        line = np.stack([x, y], 1)
-        c.fill(np.vstack([line, [(17, -1), (-1, -1)]]))
-        for k in range(0, 179, 3):
-            strip = np.array([line[k], line[min(k + 3, 179)], line[min(k + 3, 179)] - (0, 0.9), line[k] - (0, 0.9)])
-            mid = line[min(k + 1, 179)]
-            c.shade(strip, density * 2.0, angle=0, fade=((mid[0], mid[1]), (mid[0], mid[1] - 0.8)))
-        c.line(line, 0.04, strength=strength, taper=0)
-    return c.image()
-
-
 def erased(w=1000, h=1500):
     """What the duster leaves behind: smeared, streaky, cloudy."""
     rng = np.random.default_rng(31)

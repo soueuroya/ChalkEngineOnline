@@ -14,11 +14,20 @@ namespace ChalkEngine.Game
         private const float TapBuffer = 0.35f;
         private const float ArrowSpeed = 13f;
         private const float HalfBody = 0.75f;
+        /// <summary>Turning around below this share of full speed is just a step.</summary>
+        private const float SkidFrom = 0.8f;
+        /// <summary>However short the tap, a jump rises this long.</summary>
+        private const float ShortestJump = 0.07f;
 
         [Header("Movement (feel carried over from the prototype)")]
         [SerializeField] private float runSpeed = 5.15f;
+        [Tooltip("Take-off speed. Decides how high a jump goes while the key is held.")]
         [SerializeField] private float jumpSpeed = 8.8f;
+        [Tooltip("Letting go of the key slows the rise to this.")]
+        [SerializeField] private float cutJumpSpeed = 3.2f;
         [SerializeField] private float acceleration = 60f;
+        [Tooltip("How long the feet slide when turning around at full speed.")]
+        [SerializeField, Min(0.02f)] private float skidSeconds = 0.24f;
         [SerializeField] private float climbSpeed = 3.4f;
 
         [Header("Parts")]
@@ -38,6 +47,8 @@ namespace ChalkEngine.Game
         private float jumpTimer;
         private float coyoteTimer;
         private float dropTimer;
+        /// <summary>Seconds since take-off, while the jump can still be cut short. Negative otherwise.</summary>
+        private float rising = -1f;
         private int footingCount;
         private Interactable target;
         private int alwaysThrough;
@@ -70,6 +81,8 @@ namespace ChalkEngine.Game
         public float VerticalVelocity => body.linearVelocity.y;
         public float Facing => facing;
         public bool IsGrounded => grounded;
+        /// <summary>Digging the heels in before turning around.</summary>
+        public bool IsSkidding { get; private set; }
         public bool IsAboard => IsOnTrain;
         public bool IsWalking => Mathf.Abs(walkVelocity) > 0.5f;
         public bool IsClimbing { get; private set; }
@@ -91,6 +104,7 @@ namespace ChalkEngine.Game
             view.SetClass(state.Class);
             view.Stepped += () => run.Audio.Play(Sound.Step, transform.position);
             view.Landed += () => run.Audio.Play(Sound.Land, transform.position);
+            view.Skidded += start => SkidMarks(run, Position, facing, start);
             state.Hurt += OnHurt;
             state.Erased += OnErased;
             state.Respawned += OnRespawned;
@@ -111,7 +125,8 @@ namespace ChalkEngine.Game
             body.position = position;
             body.linearVelocity = Vector2.zero;
             walkVelocity = 0f;
-            IsClimbing = false;
+            IsClimbing = IsSkidding = false;
+            rising = -1f;
             IsInSecret = below = position.y - HalfBody < -0.1f;
             Collide();
         }
@@ -133,7 +148,7 @@ namespace ChalkEngine.Game
             {
                 Target = null;
             }
-            view.Tick(walkVelocity, body.linearVelocity.y, grounded, facing, IsClimbing);
+            view.Tick(walkVelocity, body.linearVelocity.y, grounded, facing, IsClimbing, IsSkidding);
         }
 
         private void FixedUpdate()
@@ -154,8 +169,12 @@ namespace ChalkEngine.Game
             UpdateDropThrough(delta);
 
             float wanted = run.Session.IsOver ? 0f : WantedSpeed();
-            walkVelocity = Mathf.MoveTowards(walkVelocity, wanted, acceleration * delta);
-            if (Mathf.Abs(wanted) > 0.1f) facing = Mathf.Sign(wanted);
+            bool turning = wanted * walkVelocity < 0f && Mathf.Abs(wanted) > 0.1f;
+            IsSkidding = turning && grounded && (IsSkidding || Mathf.Abs(walkVelocity) >= runSpeed * SkidFrom);
+            // The slide ends at a standstill; from there the usual run-up takes over.
+            walkVelocity = IsSkidding ? Mathf.MoveTowards(walkVelocity, 0f, runSpeed / skidSeconds * delta)
+                : Mathf.MoveTowards(walkVelocity, wanted, acceleration * delta);
+            if (Mathf.Abs(wanted) > 0.1f && !IsSkidding) facing = Mathf.Sign(wanted);
 
             float vertical = body.linearVelocity.y;
             jumpTimer -= delta;
@@ -163,8 +182,18 @@ namespace ChalkEngine.Game
             if (jumpTimer > 0f && coyoteTimer > 0f)
             {
                 vertical = jumpSpeed;
-                jumpTimer = coyoteTimer = 0f;
+                jumpTimer = coyoteTimer = rising = 0f;
                 run.Audio.Play(Sound.Jump, transform.position);
+            }
+            else if (rising >= 0f)
+            {
+                rising += delta;
+                if (vertical <= cutJumpSpeed) rising = -1f;
+                else if (rising >= ShortestJump && !Controls.JumpHeld)
+                {
+                    vertical = cutJumpSpeed;
+                    rising = -1f;
+                }
             }
 
             float carried = IsOnTrain ? run.Train.Speed : 0f;
@@ -186,6 +215,8 @@ namespace ChalkEngine.Game
                 IsOnTrain = grounded = false;
                 below |= ladder.Bottom < 0f;
                 walkVelocity = jumpTimer = 0f;
+                rising = -1f;
+                IsSkidding = false;
                 view.Cancel();
                 Collide();
                 // Left to its layers, a one-way floor goes on holding whoever already stands on it.
@@ -443,10 +474,24 @@ namespace ChalkEngine.Game
                 view.Act(CharacterMotion.Eat, 1f, () => run.World.Dust(transform.position + new Vector3(facing * 0.25f, 0.4f, 0f), 3));
         }
 
+        /// <summary>Takes a slot of the inventory in hand.</summary>
+        public void SelectSlot(int slot)
+        {
+            if (slot >= 0 && slot < State.Inventory.SlotCount && !run.IsMenuOpen) SelectedSlot = slot;
+        }
+
+        /// <summary>Chalk dust in front of the heels, for as long as somebody slides.</summary>
+        public static void SkidMarks(RunController run, Vector2 position, float facing, bool start)
+        {
+            var heels = position + new Vector2(facing * 0.35f, 0.08f - HalfBody);
+            run.World.Dust(heels, start ? 5 : 2);
+            if (start) run.Audio.Play(Sound.Skid, heels);
+        }
+
         private void UpdateItems()
         {
             int slotCount = State.Inventory.SlotCount;
-            if (Controls.SlotPressed >= 0 && Controls.SlotPressed < slotCount) SelectedSlot = Controls.SlotPressed;
+            SelectSlot(Controls.SlotPressed);
             if (Controls.SlotScroll != 0) SelectedSlot = (SelectedSlot + Controls.SlotScroll + slotCount) % slotCount;
 
             if (Controls.EatPressed) Eat();

@@ -404,6 +404,18 @@ TextureImporter:
   - first:
       213: -3213087262064315472
     second: Manager_133
+  - first:
+      213: -4674723076474742522
+    second: Manager_134
+  - first:
+      213: -3383463763183966370
+    second: Manager_135
+  - first:
+      213: -6754055711597117283
+    second: Manager_136
+  - first:
+      213: -8303647511364588269
+    second: Manager_137
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -3459,6 +3471,94 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Manager_134
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 609d663312c002fb0800000000000000
+      internalID: -4674723076474742522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Manager_135
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57630d32a58b01d0800000000000000
+      internalID: -3383463763183966370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Manager_136
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d904e056d16c442a0800000000000000
+      internalID: -6754055711597117283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Manager_137
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31dae01459483cc80800000000000000
+      internalID: -8303647511364588269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -3513,6 +3613,10 @@ TextureImporter:
       Manager_131: -7034594327095483775
       Manager_132: -3584944058863200803
       Manager_133: -3213087262064315472
+      Manager_134: -4674723076474742522
+      Manager_135: -3383463763183966370
+      Manager_136: -6754055711597117283
+      Manager_137: -8303647511364588269
       Manager_14: -7260205234430821961
       Manager_15: -6673905687466355731
       Manager_16: 6629020951596043616
@@ -3609,6 +3713,6 @@ TextureImporter:
       Manager_99: -7659189190307452100
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: '{"name":"Manager","width":360,"height":336,"columns":11,"count":134,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4791666567325592,"pivotY":0.0535714291036129,"tiled":false}'
+  userData: '{"name":"Manager","width":360,"height":336,"columns":11,"count":138,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4791666567325592,"pivotY":0.0535714291036129,"tiled":false}'
   assetBundleName: 
   assetBundleVariant: 

@@ -391,18 +391,29 @@ namespace ChalkEngine.Tests
             Assert.Less(X, spot - 0.5f);
             bot.Move = 0f;
 
-            for (int left = 3; left >= 0; left--)
-            {
-                yield return WaitUntil(() => wolf.Mood == CreatureMood.Crouch, 4f);
-                yield return Face(Mathf.Sign(wolf.X - X));
-                yield return new WaitForSeconds(0.1f);
-                bot.Attack = true;
-                yield return WaitUntil(() => wolf.Health == left, 1.5f);
-                if (left == 3) Capture("12_wolf_struck_" + className);
-            }
+            // The first hit stops it, the second does not, and jumping over its answer leaves time for the last.
+            yield return WaitUntil(() => wolf.Mood == CreatureMood.Crouch, 4f);
+            yield return Face(Mathf.Sign(wolf.X - X));
+            bot.Attack = true;
+            yield return WaitUntil(() => wolf.Health == 8, 1.5f);
+            Assert.AreEqual(CreatureMood.Rest, wolf.Mood);
+            Capture("12_wolf_struck_" + className);
+            yield return WaitUntil(() => !Player.State.IsRecovering, 2f);
+            yield return null;
+            bot.Attack = true;
+            yield return WaitUntil(() => wolf.Health == 4, 1.5f);
+            Assert.AreEqual(CreatureMood.Crouch, wolf.Mood, "In time, but it is not impressed");
+            bot.Jump = true;
+            yield return WaitUntil(() => wolf.Mood == CreatureMood.Rest, 2f);
+            Assert.AreEqual(4, Player.State.Health, "Jumped over it");
+            yield return WaitUntil(() => Player.IsGrounded && !Player.State.IsRecovering, 2f);
+            yield return WaitUntil(() => wolf.Mood == CreatureMood.Crouch, 4f);
+            yield return Face(Mathf.Sign(wolf.X - X));
+            bot.Attack = true;
+            yield return WaitUntil(() => wolf.Health == 0, 1.5f);
             yield return null;
             Assert.IsNull(run.Session.FindCreature(wolf.Id));
-            Assert.AreEqual(4, Player.State.Health, "Striking while it crouches keeps it off");
+            Assert.AreEqual(4, Player.State.Health);
 
             // Hammering the button does not make anybody faster.
             yield return new WaitForSeconds(1.1f);
@@ -428,6 +439,134 @@ namespace ChalkEngine.Tests
             yield return WaitUntil(() => wolf.Mood == CreatureMood.Rest, 2f);
             Capture("12_wolf_jumped_" + className);
             Assert.AreEqual(4, Player.State.Health, "Jumped over it");
+        }
+
+        /// <summary>Jumps on the spot and says how high it went.</summary>
+        private IEnumerator Leap(float hold, Action<float> report)
+        {
+            float floor = Player.transform.position.y, top = floor;
+            bot.JumpHeld = true;
+            bot.Jump = true;
+            float start = Time.time;
+            yield return WaitUntil(() => !Player.IsGrounded, 1f);
+            while (!Player.IsGrounded)
+            {
+                if (Time.time > start + hold) bot.JumpHeld = false;
+                top = Mathf.Max(top, Player.transform.position.y);
+                yield return null;
+            }
+            bot.JumpHeld = true;
+            report(top - floor);
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator MovementJumpsAsHighAsTheKeyIsHeldAndSkidsAround()
+        {
+            yield return Begin("Manager");
+            SendAnimalsAway();
+            Capture("20_cane");
+            yield return LeaveTrain();
+            float low = 0f, middle = 0f, high = 0f;
+            yield return Leap(0.02f, h => low = h);
+            yield return new WaitForSeconds(0.3f);
+            yield return Leap(0.2f, h => middle = h);
+            yield return new WaitForSeconds(0.3f);
+            yield return Leap(5f, h => high = h);
+            Assert.AreEqual(8.8f * 8.8f / (2f * 9.81f * 1.5f), high, 0.15f, "The full jump is what it was");
+            Assert.That(low, Is.InRange(0.4f, high * 0.5f));
+            Assert.That(middle, Is.InRange(low + 0.2f, high - 0.1f));
+
+            // At full speed the feet slide first, still facing forward.
+            bot.Move = 1f;
+            yield return new WaitForSeconds(0.6f);
+            float from = X;
+            bot.Move = -1f;
+            yield return WaitUntil(() => Player.IsSkidding, 0.2f);
+            yield return new WaitForSeconds(0.1f);
+            Capture("20_skid");
+            Assert.IsTrue(Player.IsSkidding);
+            Assert.AreEqual(CharacterMotion.Skid, View.Motion);
+            Assert.Greater(X, from + 0.2f);
+            yield return WaitUntil(() => !Player.IsSkidding, 0.5f);
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(CharacterMotion.Run, View.Motion);
+            bot.Move = 0f;
+            yield return new WaitForSeconds(0.3f);
+            // From a stop there is nothing to slide.
+            bot.Move = 1f;
+            yield return new WaitForSeconds(0.05f);
+            Assert.IsFalse(Player.IsSkidding);
+            bot.Move = 0f;
+            yield return null;
+
+            // Slots can be clicked.
+            foreach (var slot in Object.FindObjectsByType<SlotButton>(FindObjectsSortMode.None))
+            {
+                var click = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
+                UnityEngine.EventSystems.ExecuteEvents.Execute(slot.gameObject, click, UnityEngine.EventSystems.ExecuteEvents.pointerDownHandler);
+                Assert.AreEqual("Slot " + (Player.SelectedSlot + 1), slot.name);
+            }
+        }
+
+        /// <summary>Hires somebody without going to a station.</summary>
+        private PlayerAgent Hire(string className)
+        {
+            var hire = typeof(RunController).GetMethod("OnHandHired", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var nowhere = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(StationPlan));
+            hire.Invoke(run, new[] { run.Session.AddPlayer(run.Classes.First(c => c.displayName == className)), nowhere });
+            var hand = run.Agents.Last();
+            hand.PlaceAt(new Vector2(run.Session.Train.EngineRearX + 1.5f, 1.9f));
+            return hand;
+        }
+
+        [UnityTest, Timeout(170000)]
+        public IEnumerator HandsStickToTheirTrade()
+        {
+            yield return Begin("Manager");
+            SendAnimalsAway();
+            var session = run.Session;
+            for (int i = 0; i < session.CartKinds.Count; i++) session.ApplyCart(i);
+            CartDefinition Cart(string name) => session.CartKinds.First(c => c.name == name);
+            ResourceDefinition Of(string name) => session.Resources.First(r => r.name == name);
+            var log = Of("Log");
+            var hands = new[] { "Lumberjack", "Miner", "Hunter" }.Select(Hire).ToArray();
+            var chopper = hands[0].State;
+            session.StockOf(Cart("WorkshopCart")).Add(log, 2);
+            session.StockOf(Cart("ForgeCart")).Add(Of("Iron"), 2);
+            session.StockOf(Cart("KitchenCart")).Add(Of("Meat"), 1);
+            session.StockOf(Cart("KitchenCart")).Add(Of("Berry"), 1);
+            // Nothing to mend, or the Miner would spend the steel on it.
+            while (session.Train.Repair()) { }
+            session.Storage.Add(log, 3);
+            var hold = session.StockOf(Cart("StorageCart"));
+            Time.timeScale = 3f;
+            yield return WaitUntil(() => hold.Count(Of("Plank")) == 4 && hold.Count(Of("Steel")) == 1 && hold.Count(Of("Stew")) == 1, 60f);
+            Assert.Greater(session.Train.Fuel, 0f, "The Lumberjack lit the fire");
+            int fuelLogs = session.Storage.Count(log);
+            Capture("21_hands");
+            // Then they go out, each to their own.
+            yield return WaitUntil(() => hold.Count(log) > 0 && hold.Count(Of("Stone")) > 0, 90f);
+            Assert.LessOrEqual(session.Storage.Count(log), fuelLogs, "No logs for the pile on the engine");
+            Assert.AreEqual(0, hands[1].State.Inventory.Count(log));
+            Assert.AreEqual(0, chopper.Inventory.Count(Of("Stone")));
+
+            // The Manager on their own stops the train in time.
+            bot.Switch = true;
+            yield return new WaitForSeconds(0.5f);
+            Assert.AreNotEqual("Manager", Player.State.Class.displayName);
+            while (session.Train.Repair()) { }
+            Player.PlaceAt(new Vector2(session.Train.EngineRearX + 1.5f, 1.9f));
+            float deadline = Time.time + 400f;
+            while (session.NextBreak() is not { } gap || gap.X - session.Train.FrontX > 9f || session.Train.Speed > 0f)
+            {
+                Assert.Less(Time.time, deadline, "Never met broken track");
+                Assert.IsFalse(session.IsOver);
+                session.Train.AddFuel(60f);
+                if (session.NextBreak() is { } far && far.X - session.Train.FrontX > 30f || session.NextBreak() == null) session.Train.SetNotch(2);
+                yield return null;
+            }
+            Assert.AreEqual(session.Train.MaxHealth, session.Train.Health, "Nothing was hit");
+            Assert.AreEqual(0, session.Train.Notch);
         }
 
         /// <summary>Stops the train just short of the first secret and walks there.</summary>
@@ -617,9 +756,8 @@ namespace ChalkEngine.Tests
             yield return new WaitForSeconds(0.4f);
             yield return Tap();
             yield return new WaitForSeconds(0.4f);
-            Assert.AreEqual(2, session.Quests.Count);
-            Assert.IsTrue(session.HasPassenger);
-            Assert.IsTrue(run.Train.GetComponentsInChildren<SpriteRenderer>().First(r => r.name == "Passenger").enabled);
+            Assert.AreEqual(1, session.Quests.Count, "One job at a time");
+            if (session.HasPassenger) Assert.IsTrue(run.Train.GetComponentsInChildren<SpriteRenderer>().First(r => r.name == "Passenger").enabled);
 
             yield return Visit(StationStand.Kind.Hand, 0);
             Capture("18_hand_poor");
@@ -668,7 +806,7 @@ namespace ChalkEngine.Tests
         [UnityTest, Timeout(60000)]
         public IEnumerator PauseMenuStopsTheWorldAndRemembersSettings()
         {
-            float sound = GameSettings.SoundVolume;
+            float sound = GameSettings.Volume(AudioChannel.Effects);
             bool tap = GameSettings.TapToRepair;
             yield return Begin("Miner");
             run.Session.Train.AddFuel(60f);
@@ -682,13 +820,21 @@ namespace ChalkEngine.Tests
             Capture("19_pause");
             Assert.AreEqual(front, run.Session.Train.FrontX);
             var buttons = Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None);
-            GameSettings.SoundVolume = 0.5f;
-            buttons.First(b => b.name == "Sounds Down").onClick.Invoke();
-            Assert.AreEqual(0.4f, GameSettings.SoundVolume, 0.001f);
+            var mixer = Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .First(s => s.outputAudioMixerGroup != null).outputAudioMixerGroup.audioMixer;
+            GameSettings.SetVolume(AudioChannel.Effects, 0.5f);
+            buttons.First(b => b.name == "Effects Down").onClick.Invoke();
+            Assert.AreEqual(0.4f, GameSettings.Volume(AudioChannel.Effects), 0.001f);
+            foreach (AudioChannel channel in Enum.GetValues(typeof(AudioChannel)))
+            {
+                Assert.IsTrue(mixer.GetFloat(channel + "Volume", out float decibels), channel + " is in the mixer");
+                Assert.AreEqual(GameAudio.Decibels(GameSettings.Volume(channel)), decibels, 0.01f);
+            }
             buttons.First(b => b.name == "repair").onClick.Invoke();
             Assert.AreEqual(!tap, GameSettings.TapToRepair);
             buttons.First(b => b.name == "Resume").onClick.Invoke();
-            GameSettings.SoundVolume = sound;
+            GameSettings.SetVolume(AudioChannel.Effects, sound);
+            run.Audio.ApplyVolumes();
             GameSettings.TapToRepair = tap;
             Assert.AreEqual(1f, Time.timeScale);
             yield return new WaitForSeconds(0.5f);
@@ -791,16 +937,15 @@ namespace ChalkEngine.Tests
                 Capture("14_" + cart.name + "_lacking");
                 if (cart.extraStorage > 0)
                 {
-                    Assert.AreEqual(session.Balance.storageCapacity + cart.extraStorage, session.Storage.Capacity);
+                    var stock = session.StockOf(cart);
                     bag.Add(iron, 3);
                     yield return new WaitForSeconds(0.2f);
                     Capture("14_" + cart.name);
                     yield return Tap();
-                    yield return WaitUntil(() => session.Storage.Count(iron) == 3, 2f);
+                    yield return WaitUntil(() => stock.Count(iron) == 3, 2f);
                     yield return new WaitForSeconds(0.5f);
                     bot.Secondary = true;
                     yield return WaitUntil(() => bag.Count(iron) == 1, 2f);
-                    session.Storage.Remove(iron, 9);
                     continue;
                 }
                 var recipe = cart.recipes[0];
@@ -1027,7 +1172,9 @@ namespace ChalkEngine.Tests
                 {
                     Capture("timeout_" + line);
                     Assert.Fail($"Timed out, line {line}. At {Player.Position}, {string.Join(", ", run.Session.Creatures.Select(c => $"{c.Definition.displayName} {c.X - X:0.0} {c.Y:0.0} {c.Mood}"))}"
-                        + string.Join(", ", run.Agents.Select(a => $" | {a.State.Class.displayName} {a.Position} train {a.IsOnTrain}")));
+                        + string.Join(", ", run.Agents.Select(a => $" | {a.State.Class.displayName} {a.Position} train {a.IsOnTrain}"))
+                        + " | stocks " + string.Join("; ", Enumerable.Range(0, run.Session.StockCount).Select(i =>
+                            string.Join(" ", run.Session.Resources.Select(r => run.Session.StockAt(i).Count(r))))));
                 }
                 yield return null;
             }

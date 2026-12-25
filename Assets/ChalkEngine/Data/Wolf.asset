@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Wolf
   m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
   displayName: Wolf
-  maxHealth: 4
+  maxHealth: 12
+  huntWork: 4
   drop:
     resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
     amount: 1
@@ -32,6 +33,7 @@ MonoBehaviour:
   leapSeconds: 0.35
   restSeconds: 0.9
   giveUpRange: 14
+  hisses: 0
   idle:
     frames:
     - {fileID: -458185587419916677, guid: ba7c1c553dac34449a82bbed1f62f301, type: 3}

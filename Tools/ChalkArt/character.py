@@ -120,6 +120,13 @@ def tool_cane(c, place, colour):
     c.line(place(crook), LINE * 2.1, colour, taper=0).line(place(crook[1:-1]), LINE * 0.7, BOARD, taper=0)
 
 
+def tool_stick(c, place, colour):
+    """The same cane on a walk: the hand on the crook, the tip near the ground."""
+    c.shape(place([(-0.02, -0.02), (0.62, -0.02), (0.62, 0.02), (-0.02, 0.02)]), LINE * 0.7, colour)
+    crook = curve([(0.0, 0.0), (-0.11, -0.01), (-0.17, -0.09), (-0.13, -0.18), (-0.04, -0.19)])
+    c.line(place(crook), LINE * 2.1, colour, taper=0).line(place(crook[1:-1]), LINE * 0.7, BOARD, taper=0)
+
+
 def tool_hammer(c, place, colour):
     c.shape(place([(-0.12, -0.02), (0.34, -0.02), (0.34, 0.02), (-0.12, 0.02)]), LINE * 0.7, colour)
     c.shape(place(box(0.30, -0.13, 0.43, 0.13, 0.025)), LINE * 0.9, colour)
@@ -136,7 +143,7 @@ def bow(c, place, colour, pull):
 
 
 CLASSES = {
-    "Manager": (hat_top, None, VIOLET),
+    "Manager": (hat_top, "stick", VIOLET),
     "Lumberjack": (hat_lumber, "axe", ORANGE),
     "Miner": (hat_miner, "pickaxe", YELLOW),
     "Hunter": (hat_hunter, "bow", GREEN),
@@ -155,7 +162,7 @@ def tool_suitcase(c, place, colour):
 
 # Not part of the crew: only stands and waits.
 GUESTS = {"Passenger": (hat_bowler, "suitcase", BLUE)}
-TOOLS = {"axe": tool_axe, "pickaxe": tool_pickaxe, "hammer": tool_hammer, "cane": tool_cane, "suitcase": tool_suitcase}
+TOOLS = {"axe": tool_axe, "pickaxe": tool_pickaxe, "hammer": tool_hammer, "cane": tool_cane, "stick": tool_stick, "suitcase": tool_suitcase}
 
 
 # ------------------------------------------------------------------ figure
@@ -258,7 +265,7 @@ def run(crew):
                 hand_a, hand_b = [((0.27, 0.80), (-0.27, 0.72)), ((0.27, 0.77), (-0.24, 0.68)), ((0.20, 0.69), (-0.02, 0.62)), ((0.14, 0.64), (0.14, 0.78))][k]
             f, b = ((near, near_toe), (far, far_toe)) if not half else ((far, far_toe), (near, near_toe))
             keys.append(((half * 4 + k) / 8, pose(c, hip=(0.0, height), lean=lean, foot_f=f[0], toe_f=f[1], foot_b=b[0], toe_b=b[1],
-                        hand_f=hand_a, hand_b=hand_b, tool=c["tool"] - 14 + 9 * np.sin((half * 4 + k) / 8 * 2 * np.pi),
+                        hand_f=hand_a, hand_b=hand_b, tool=max(c["tool"], -52) - 14 + 9 * np.sin((half * 4 + k) / 8 * 2 * np.pi),
                         head=(0.02, 0.0), hat=2 * np.cos((half * 4 + k) / 4 * 2 * np.pi), ease=False)))
     return tween(keys, 12, loop=True)
 
@@ -283,7 +290,7 @@ def fall(crew):
 
 def land(crew):
     c = CARRY[crew]
-    squash = pose(c, hip=(0, 0.46), lean=20, squash=0.96, foot_f=(0.19, 0), foot_b=(-0.17, 0), hand_f=(0.30, 0.48),
+    squash = pose(c, tool=max(c["tool"], -48), hip=(0, 0.46), lean=20, squash=0.96, foot_f=(0.19, 0), foot_b=(-0.17, 0), hand_f=(0.30, 0.48),
                   hand_b=(-0.30, 0.58), head=(0.02, -0.03), hat=-5)
     over = pose(c, hip=(0, 0.68), lean=1, head=(0, 0.008), hat=2)
     return tween([(0, squash), (0.2, squash), (0.7, over), (1, c)], 6)
@@ -291,14 +298,14 @@ def land(crew):
 
 def swing(ready, high, strike, recoil, smear, crew):
     """Anticipate, hang, smear, impact, settle. Uneven timing is what gives the blow its weight."""
-    c = CARRY[crew]
+    c = WORK.get(crew, CARRY[crew])
     keys = [(0.0, pose(c, hold_b=False)), (0.14, ready), (0.30, high), (0.40, pose(high, hip=tuple(np.add(high["hip"], (-0.015, 0.012))))),
             (0.50, pose(strike, smear=smear)), (0.58, pose(strike, smear=None)), (0.70, recoil), (1.0, pose(c, hold_b=False))]
     return tween(keys, 14)
 
 
 def chop(crew):
-    base = pose(CARRY[crew], hold_b=True, foot_f=(0.24, 0), foot_b=(-0.22, 0))
+    base = pose(WORK.get(crew, CARRY[crew]), hold_b=True, foot_f=(0.24, 0), foot_b=(-0.22, 0))
     ready = pose(base, hip=(-0.05, 0.62), lean=-4, hand_f=(0.02, 0.92), hand_b=(-0.09, 0.80), tool=118)
     high = pose(base, hip=(-0.10, 0.63), lean=-15, hand_f=(-0.24, 1.17), hand_b=(-0.22, 1.02), tool=158, hat=-6)
     strike = pose(base, hip=(0.10, 0.575), lean=23, hand_f=(0.50, 0.82), hand_b=(0.36, 0.74), tool=6, toe_b=-30, foot_b=(-0.24, 0.03), hat=6)
@@ -307,7 +314,7 @@ def chop(crew):
 
 
 def mine(crew):
-    base = pose(CARRY[crew], hold_b=True, foot_f=(0.23, 0), foot_b=(-0.21, 0))
+    base = pose(WORK.get(crew, CARRY[crew]), hold_b=True, foot_f=(0.23, 0), foot_b=(-0.21, 0))
     ready = pose(base, hip=(-0.03, 0.62), lean=-3, hand_f=(0.06, 1.02), hand_b=(0.0, 0.88), tool=104)
     high = pose(base, hip=(-0.05, 0.665), lean=-12, hand_f=(-0.02, 1.43), hand_b=(-0.06, 1.29), tool=140, toe_f=-18, foot_f=(0.21, 0.02), hat=-6)
     strike = pose(base, hip=(0.06, 0.53), lean=36, hand_f=(0.50, 0.60), hand_b=(0.38, 0.66), tool=-22, toe_b=-30, foot_b=(-0.23, 0.03), hat=8)
@@ -317,7 +324,7 @@ def mine(crew):
 
 def cane(crew):
     """A fencer's cut: one hand, the other held out for balance, a long step into it."""
-    base = pose(CARRY[crew], foot_f=(0.20, 0), foot_b=(-0.20, 0))
+    base = pose(WORK[crew], foot_f=(0.20, 0), foot_b=(-0.20, 0))
     ready = pose(base, hip=(-0.04, 0.62), lean=-3, hand_f=(0.04, 1.02), hand_b=(-0.26, 0.86), tool=112)
     high = pose(base, hip=(-0.08, 0.635), lean=-12, hand_f=(-0.14, 1.26), hand_b=(0.20, 0.98), tool=150, hat=-6)
     strike = pose(base, hip=(0.11, 0.56), lean=24, hand_f=(0.42, 0.90), hand_b=(-0.30, 0.98), tool=4, toe_b=-34, foot_f=(0.34, 0), foot_b=(-0.26, 0.03), hat=8)
@@ -368,6 +375,16 @@ def climb(crew):
     return tween(keys, 8, loop=True)
 
 
+def skid(crew):
+    """Heels dug in, leaning back against the slide, arms out for balance. Still faces the way it was going."""
+    c = CARRY[crew]
+    tool = max(c["tool"], -62)
+    a = pose(c, hip=(-0.13, 0.52), lean=-19, foot_f=(0.33, 0.015), toe_f=26, foot_b=(0.09, 0.0), toe_b=14,
+             hand_f=(0.30, 0.98), hand_b=(-0.46, 0.92), tool=tool, head=(0.03, -0.012), hat=9)
+    b = pose(a, hip=(-0.14, 0.505), lean=-21, foot_f=(0.345, 0.02), hand_f=(0.31, 1.02), hand_b=(-0.47, 0.97), tool=tool + 6, hat=13)
+    return tween([(0, a), (0.5, b)], 4, loop=True)
+
+
 def shoot(crew):
     c = CARRY[crew]
     aim = pose(c, hip=(-0.01, 0.635), lean=-3, foot_f=(0.22, 0), foot_b=(-0.20, 0), hand_f=(0.47, 1.05), hand_b=(0.26, 1.02), tool=0, draw=0.05)
@@ -377,12 +394,14 @@ def shoot(crew):
 
 
 CARRY = {
-    "Manager": pose(),
+    "Manager": pose(hand_f=(0.31, 0.69), tool=-80),
     "Lumberjack": pose(tool=58),
     "Miner": pose(tool=58),
     "Hunter": pose(hand_f=(0.24, 0.70), tool=-8),
     "Passenger": pose(hand_f=(0.20, 0.64), tool=-88),
 }
+# How the shaft of a tool is held where that differs from how it is carried.
+WORK = {"Manager": pose()}
 # name -> (builder, tool override, frames per second, loops, frame index where the blow lands)
 ANIMATIONS = {
     "Idle": (idle, "class", 10, True, -1),
@@ -398,6 +417,7 @@ ANIMATIONS = {
     "Shoot": (shoot, "bow", 24, False, 11),
     "Cane": (cane, "cane", 24, False, 7),
     "Climb": (climb, None, 14, True, -1),
+    "Skid": (skid, "class", 16, True, -1),
 }
 
 

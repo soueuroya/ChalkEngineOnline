@@ -204,7 +204,7 @@ MonoBehaviour:
     sound: 28
     clips:
     - {fileID: 8300000, guid: f25f47a29892516459a47d5537c83d6c, type: 3}
-    volume: 0.18
+    volume: 0.0625
     pitchVariation: 0
   - name: Growl
     sound: 29
@@ -316,3 +316,10 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 779acd5d5f2cf424f9278c822a059778, type: 3}
     volume: 0.3
     pitchVariation: 0
+  - name: Skid
+    sound: 47
+    clips:
+    - {fileID: 8300000, guid: 8051f001d1fa6ab4990f9a1899fea246, type: 3}
+    - {fileID: 8300000, guid: 8d0395a805e2c4a4f86482c85308f440, type: 3}
+    volume: 0.3
+    pitchVariation: 0.07

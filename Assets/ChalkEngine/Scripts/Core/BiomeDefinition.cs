@@ -57,8 +57,8 @@ namespace ChalkEngine.Core
         [Min(0)] public float breakClearance = 8.5f;
 
         [Header("Look")]
-        [Tooltip("Tiled along the horizon.")]
-        public Sprite backdrop;
+        [Tooltip("Tiled along the horizon, one behind the other: far, middle, near.")]
+        public Sprite[] backdrops = Array.Empty<Sprite>();
         [Tooltip("Small things on the ground that do nothing.")]
         public Sprite[] decor = Array.Empty<Sprite>();
         [Tooltip("Said when the crew arrives: what is to be found here.")]

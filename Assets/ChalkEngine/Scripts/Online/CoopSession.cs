@@ -240,8 +240,13 @@ namespace ChalkEngine.Online
             if (classIndex < 0 || classIndex >= run.Classes.Length || run.Session.IsOver) return;
             foreach (var member in crew)
                 if (member.OwnerClientId == clientId) return;
-            SpawnCrew(run.Session.AddPlayer(run.Classes[classIndex]), clientId);
             string name = run.Classes[classIndex].displayName;
+            if (run.Session.IsInCrew(run.Classes[classIndex]))
+            {
+                link.Refuse(clientId, $"This crew already has a {name}. Pick somebody else");
+                return;
+            }
+            SpawnCrew(run.Session.AddPlayer(run.Classes[classIndex]), clientId);
             names[clientId] = name;
             Announce($"The {name} came aboard");
         }

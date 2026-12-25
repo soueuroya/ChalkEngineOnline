@@ -14,7 +14,7 @@ namespace ChalkEngine.Tests
         private GameBalance balance;
         private BiomeDefinition forest;
         private ResourceDefinition log, meat, roast;
-        private CharacterClassDefinition miner, hunter;
+        private CharacterClassDefinition miner, hunter, manager;
         private CreatureDefinition shippedWolf;
         private RunSession session;
 
@@ -34,6 +34,7 @@ namespace ChalkEngine.Tests
             roast = Load<ResourceDefinition>("Roast");
             miner = Load<CharacterClassDefinition>("Miner");
             hunter = Load<CharacterClassDefinition>("Hunter");
+            manager = Load<CharacterClassDefinition>("Manager");
             session = Empty();
         }
 
@@ -217,77 +218,156 @@ namespace ChalkEngine.Tests
         }
 
         [Test]
-        public void AnybodyCanFightOffAWolf()
+        public void EveryClassNeedsItsOwnNumberOfHits()
+        {
+            var spider = Load<CreatureDefinition>("Spider");
+            foreach (var (name, enemy, animal) in new[] { ("Lumberjack", 4, 2), ("Miner", 3, 2), ("Manager", 3, 2), ("Hunter", 2, 1) })
+            {
+                var who = Load<CharacterClassDefinition>(name);
+                foreach (var (kind, hits) in new[]
+                {
+                    (shippedWolf, enemy), (spider, enemy), (forest.creatures[Deer].creature, animal),
+                    (forest.creatures[Rabbit].creature, animal), (forest.creatures[Bird].creature, 1)
+                })
+                {
+                    int damage = RunSession.Damage(who, kind);
+                    Assert.LessOrEqual(kind.maxHealth, damage * hits, $"{name} and {kind.name}");
+                    Assert.Greater(kind.maxHealth, damage * (hits - 1), $"{name} and {kind.name}");
+                }
+            }
+        }
+
+        /// <summary>Waits for the arm and the wolf, then hits it.</summary>
+        private void Strike(PlayerState player, Creature wolf)
+        {
+            Run(2f, () => !player.IsRecovering);
+            Assert.IsTrue(Swing(player, wolf.X < player.X ? -1 : 1).Success);
+        }
+
+        [Test]
+        public void TheFirstHitThrowsAWolfBackAndTheSecondDoesNot()
         {
             var wolf = Place(Wolf, 9f);
             var player = Stand(miner, 6f);
             player.SpendEnergy(player.MaxEnergy);
             Assert.IsTrue(Swing(player, 1).Success);
-            Assert.AreEqual(4, wolf.Health, "Out of reach");
+            Assert.AreEqual(12, wolf.Health, "Out of reach");
             Assert.IsFalse(Swing(player, 1).Success, "No second blow right after the first");
-            Run(1f, () => !player.IsRecovering);
             Run(3f, () => wolf.Mood == CreatureMood.Crouch);
-            Assert.IsTrue(Swing(player, -1).Success);
-            Assert.AreEqual(4, wolf.Health, "Wrong way");
-            for (int i = 0; i < 4; i++)
-            {
-                Run(3f, () => wolf.Mood == CreatureMood.Crouch);
-                Run(1f, () => !player.IsRecovering);
-                Assert.IsTrue(Swing(player, 1).Success);
-                Assert.AreEqual(3 - i, wolf.Health);
-            }
-            Assert.IsNull(session.FindCreature(wolf.Id));
-            Assert.AreEqual(1, session.Items.Count(i => i.Resource == meat));
-            Assert.AreEqual(player.MaxHealth, player.Health, "Blows in time keep it off");
-            Assert.IsFalse(session.Execute(Stand(hunter, 6f), new RunCommand(CommandKind.Swing, 0, 6f, Ground, 1f)).Success, "The Hunter has a bow");
+            Strike(player, wolf);
+            Assert.AreEqual(8, wolf.Health);
+            Assert.AreEqual(CreatureMood.Rest, wolf.Mood, "The first hit stops it");
+            Run(2f, () => wolf.Mood == CreatureMood.Crouch);
+            Assert.AreEqual(CreatureMood.Crouch, wolf.Mood, "Then it gets ready to strike back");
+            Strike(player, wolf);
+            Assert.AreEqual(4, wolf.Health);
+            Assert.AreEqual(CreatureMood.Crouch, wolf.Mood, "The second hit does not stop it");
+            Run(1f, () => wolf.Mood == CreatureMood.Leap);
+            Assert.AreEqual(CreatureMood.Leap, wolf.Mood);
+            Assert.AreEqual(player.MaxHealth, player.Health);
+            Run(1f, () => wolf.Mood == CreatureMood.Rest);
+            Assert.AreEqual(player.MaxHealth - 1, player.Health, "Staying there costs a heart");
+            Run(3f, () => wolf.Mood == CreatureMood.Crouch);
+            session.Hurt(wolf, 1, player.X);
+            Assert.AreEqual(CreatureMood.Rest, wolf.Mood, "After its attack the first hit stops it again");
         }
 
         [Test]
-        public void OneArrowKillsAWolf()
+        public void AWolfThatWasHitFollowsUntilItHasStruckBack()
         {
-            var wolf = Place(Wolf, 12f);
-            Shoot(Stand(hunter, 6f, Aboard, true), 1);
-            Run(1.5f);
-            Assert.IsNull(session.FindCreature(wolf.Id));
-        }
-
-        [Test]
-        public void AWolfThatStrikesFirstBitesThroughABlow()
-        {
-            SetWolf(1f);
-            session = Empty();
             var wolf = Place(Wolf, 9f);
             var player = Stand(miner, 6f);
             Run(3f, () => wolf.Mood == CreatureMood.Crouch);
-            Assert.IsTrue(Swing(player, 1).Success);
-            Assert.AreEqual(3, wolf.Health, "The blow still counts");
-            Run(1f, () => wolf.Mood == CreatureMood.Rest);
-            Assert.AreEqual(player.MaxHealth - 1, player.Health);
+            Strike(player, wolf);
+            player.MoveTo(1f, Ground, false);
+            Run(1.5f, () => wolf.Mood == CreatureMood.Chase);
+            Assert.AreEqual(CreatureMood.Chase, wolf.Mood);
+            session.Hurt(wolf, 1, player.X);
+            Assert.AreEqual(CreatureMood.Chase, wolf.Mood, "Nothing stops it now");
+            Run(3f, () => wolf.Mood == CreatureMood.Leap);
+            Assert.AreEqual(CreatureMood.Leap, wolf.Mood);
         }
 
         [Test]
-        public void AWolfGetsInFirstAQuarterOfTheTime()
+        public void TwoArrowsKillAWolf()
+        {
+            var wolf = Place(Wolf, 12f);
+            var archer = Stand(hunter, 6f, Aboard, true);
+            Shoot(archer, 1);
+            Run(1.5f);
+            Assert.AreEqual(6, wolf.Health);
+            Shoot(archer, 1);
+            Run(1.5f);
+            Assert.IsNull(session.FindCreature(wolf.Id));
+            Assert.IsFalse(session.Execute(archer, new RunCommand(CommandKind.Swing, 0, 6f, Ground, 1f)).Success, "The Hunter has a bow");
+        }
+
+        [Test]
+        public void AWolfHardlyWarnsAQuarterOfTheTime()
         {
             forest.creatures[Wolf].creature = shippedWolf;
             session = Empty();
             var player = Stand(miner, 6f);
-            int exchanges = 0, bites = 0, id = 6000;
-            Creature wolf = null;
-            player.Hurt += () => bites++;
-            session.CreatureChanged += c => exchanges += c.Mood == CreatureMood.Crouch ? 1 : 0;
-            // Somebody who swings as often as the game allows, a moment after the wolf crouches.
-            float ready = 0f;
-            for (float t = 0; exchanges < 400 && t < 4000f; t += Step)
+            int quick = 0;
+            for (int i = 0; i < 400; i++)
             {
-                if (wolf == null || session.FindCreature(wolf.Id) == null) wolf = Place(session, Wolf, 9f, id++);
-                session.Tick(Step);
+                var wolf = Place(session, Wolf, 8f, 6000 + i);
+                Run(3f, () => wolf.Mood == CreatureMood.Crouch);
+                Run(0.5f, () => wolf.Mood == CreatureMood.Leap);
+                if (wolf.Mood == CreatureMood.Leap) quick++;
+                session.ApplyCreatureGone(wolf.Id);
                 player.Restore(9, 9);
-                if (wolf.Mood != CreatureMood.Crouch || wolf.Age < 0.3f || t < ready) continue;
-                ready = t + balance.attackDelay;
-                Swing(player, wolf.X < player.X ? -1 : 1);
             }
-            Assert.AreEqual(400, exchanges);
-            Assert.That(bites / 400f, Is.InRange(0.18f, 0.32f));
+            Assert.That(quick / 400f, Is.InRange(0.18f, 0.32f));
+        }
+
+        [Test]
+        public void AnimalsAreGoneOnceTheyLeaveThePicture()
+        {
+            var player = Stand(miner, 6f, Aboard, true);
+            var hand = Stand(hunter, 6f, Aboard, true);
+            hand.IsOnTheirOwn = true;
+            var behind = Place(session, Deer, 2f, 5001);
+            var ahead = Place(session, Deer, 40f, 5002);
+            Run(0.1f);
+            Assert.IsNotNull(session.FindCreature(behind.Id), "Nobody has said what they see");
+            hand.Look(-100f, 100f);
+            player.Look(0f, 16f);
+            Run(0.1f);
+            Assert.IsNotNull(session.FindCreature(behind.Id));
+            player.Look(20f, 36f);
+            Run(0.1f);
+            Assert.IsNull(session.FindCreature(behind.Id), "Left behind");
+            Assert.IsNotNull(session.FindCreature(ahead.Id), "Not met yet");
+            var friend = Stand(manager, 6f, Aboard, true);
+            friend.Look(34f, 60f);
+            Run(0.1f);
+            player.Look(50f, 66f);
+            Run(0.1f);
+            Assert.IsNotNull(session.FindCreature(ahead.Id), "A friend still sees it");
+            friend.Look(60f, 80f);
+            Run(0.1f);
+            Assert.IsNull(session.FindCreature(ahead.Id));
+            Assert.AreEqual(0, session.Items.Count, "Nobody caught them");
+
+            var runner = Place(session, Deer, 78f, 5003);
+            Run(0.1f);
+            session.Hurt(runner, 1, 70f);
+            Run(3f);
+            Assert.IsNull(session.FindCreature(runner.Id), "Ran out of the picture");
+        }
+
+        [Test]
+        public void ShyAnimalsAreUsedToHiredHands()
+        {
+            var deer = Place(Deer, 10f);
+            var hand = Stand(miner, 9f);
+            hand.IsOnTheirOwn = true;
+            Run(1f);
+            Assert.AreNotEqual(CreatureMood.Flee, deer.Mood);
+            hand.IsOnTheirOwn = false;
+            Run(0.1f);
+            Assert.AreEqual(CreatureMood.Flee, deer.Mood, "Somebody took over");
         }
 
         [Test]

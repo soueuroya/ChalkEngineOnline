@@ -7,8 +7,14 @@ namespace ChalkEngine.Game
     {
         private const string Prefix = "ChalkEngine.";
 
-        public static float SoundVolume { get => Read("Sound", 1f); set => Write("Sound", value); }
-        public static float MusicVolume { get => Read("Music", 0.6f); set => Write("Music", value); }
+        /// <summary>From 0 (silent) to 1.</summary>
+        public static float Volume(AudioChannel channel) => Mathf.Clamp01(Read(Key(channel), channel == AudioChannel.Music ? 0.6f : 1f));
+        public static void SetVolume(AudioChannel channel, float volume) => Write(Key(channel), Mathf.Clamp01(volume));
+
+        // Kept under the names they had before there was a mixer.
+        private static string Key(AudioChannel channel) =>
+            channel == AudioChannel.Music ? "Music" : channel == AudioChannel.Effects ? "Sound" : "Volume." + channel;
+
         /// <summary>The view trembles when the train crashes.</summary>
         public static bool Shake { get => Read("Shake", 1f) > 0.5f; set => Write("Shake", value ? 1f : 0f); }
         /// <summary>Repairs take one tap instead of holding the key.</summary>
