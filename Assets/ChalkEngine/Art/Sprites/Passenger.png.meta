@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: a7c1101d230b738499f2194873674070
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1330291129118527448
+    second: Passenger_0
+  - first:
+      213: -4211695060957981550
+    second: Passenger_1
+  - first:
+      213: -6221377131471540031
+    second: Passenger_2
+  - first:
+      213: 8574733772250017896
+    second: Passenger_3
+  - first:
+      213: -9019786622573377811
+    second: Passenger_4
+  - first:
+      213: -2434347713717794197
+    second: Passenger_5
+  - first:
+      213: 4012455570576574245
+    second: Passenger_6
+  - first:
+      213: -576671024306166867
+    second: Passenger_7
+  - first:
+      213: -6808711381410210073
+    second: Passenger_8
+  - first:
+      213: -8144645046315948872
+    second: Passenger_9
+  - first:
+      213: 2159848918646382918
+    second: Passenger_10
+  - first:
+      213: 5055599817214929225
+    second: Passenger_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.47916666, y: 0.05357143}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Passenger_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8207909244bd98de0800000000000000
+      internalID: -1330291129118527448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 294155518ad0d85c0800000000000000
+      internalID: -4211695060957981550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_2
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c076e0167a39a9a0800000000000000
+      internalID: -6221377131471540031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860f18a5fe29ff670800000000000000
+      internalID: 8574733772250017896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_4
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de681bb0bd743d280800000000000000
+      internalID: -9019786622573377811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_5
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a0110f6a5773ed0800000000000000
+      internalID: -2434347713717794197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5270141251b1fa730800000000000000
+      internalID: 4012455570576574245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_7
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da368fb32c04ff7f0800000000000000
+      internalID: -576671024306166867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_8
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ee92ec92199281a0800000000000000
+      internalID: -6808711381410210073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b461b88b7868fe80800000000000000
+      internalID: -8144645046315948872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_10
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641ed6ce52359fd10800000000000000
+      internalID: 2159848918646382918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Passenger_11
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94920af7f39192640800000000000000
+      internalID: 5055599817214929225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Passenger_0: -1330291129118527448
+      Passenger_1: -4211695060957981550
+      Passenger_10: 2159848918646382918
+      Passenger_11: 5055599817214929225
+      Passenger_2: -6221377131471540031
+      Passenger_3: 8574733772250017896
+      Passenger_4: -9019786622573377811
+      Passenger_5: -2434347713717794197
+      Passenger_6: 4012455570576574245
+      Passenger_7: -576671024306166867
+      Passenger_8: -6808711381410210073
+      Passenger_9: -8144645046315948872
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: '{"name":"Passenger","width":360,"height":336,"columns":3,"count":12,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4791666567325592,"pivotY":0.0535714291036129,"tiled":false}'
+  assetBundleName: 
+  assetBundleVariant: 

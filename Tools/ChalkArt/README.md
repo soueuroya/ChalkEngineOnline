@@ -1,0 +1,21 @@
+# Chalk art renderer
+
+Draws every sprite in `Assets/ChalkEngine/Art/Sprites`. Needs Python 3 with `numpy scipy pillow`.
+
+    python export.py ../../Assets/ChalkEngine/Art/Sprites              everything, about three minutes
+    python export.py ../../Assets/ChalkEngine/Art/Sprites Tree Miner   just these
+
+Then run `Chalk Engine > Rebuild Prefabs and Scene` in Unity if sizes or frame counts changed.
+
+| File | Contents |
+|---|---|
+| `chalk.py` | Strokes, fills, shading, body outlines |
+| `character.py` | Crew poses, hats, tools and animation timing |
+| `props.py` | Nodes, engine, track, backdrop, icons |
+| `scenery.py` | Biome nodes and backdrops, station, carts, trade goods |
+| `secrets_art.py` | Giant tree, cave, their doors, chest and spider |
+| `creatures.py` | Deer, rabbit, bird and wolf, and their animation timing |
+| `export.py` | Sheets and `manifest.json` (sizes, pivots, timing) |
+| `review.py` | Contact sheets; `python character.py` writes one per motion to `out/` |
+
+A new pose is a few numbers: positions of hip, hands and feet, plus lean and tool angle.

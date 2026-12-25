@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6316fb4ee4327844baf86e7a1ac3124, type: 3}
+  m_Name: GiantTree
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.SecretDefinition
+  displayName: Giant Tree
+  art: {fileID: 21300000, guid: 702fb9db2b5610d44a70136d0f2d0088, type: 3}
+  sortingOrder: 3
+  clue: That giant tree... are those vines hiding a way in?
+  doorName: thick vines
+  doorVerb: cut
+  doorAction: 1
+  doorHits: 3
+  doorStages:
+  - {fileID: -406496011657995516, guid: e0f9efb0538a96840b63baa20a364a00, type: 3}
+  - {fileID: 7295689168946027194, guid: e0f9efb0538a96840b63baa20a364a00, type: 3}
+  - {fileID: 7324600648951913920, guid: e0f9efb0538a96840b63baa20a364a00, type: 3}
+  opened: 'The way into the tree is free. Climb with [W]'
+  floors:
+  - left: -3.6
+    right: 3.4
+    y: 6.4
+  - left: -4
+    right: 0.9
+    y: 9.6
+  walls: []
+  ladders:
+  - x: 0
+    bottom: 0
+    top: 6.4
+  - x: -2.6
+    bottom: 6.4
+    top: 9.6
+  chests:
+  - x: 2.3
+    y: 6.4
+    minGold: 3
+    maxGold: 6
+    extras:
+    - resource: {fileID: 11400000, guid: abea7516599193d46b1506eab63a3c22, type: 2}
+      amount: 2
+    - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+      amount: 2
+    relic: 0
+  - x: -0.7
+    y: 9.6
+    minGold: 0
+    maxGold: 0
+    extras: []
+    relic: 1
+  guards: []
+  relicName: golden acorn
+  relicGold: 16
+  clearance: 3.2

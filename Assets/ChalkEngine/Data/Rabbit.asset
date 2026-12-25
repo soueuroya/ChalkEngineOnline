@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b2fb76b11f54042a82cdb4f6b974a8, type: 3}
+  m_Name: Rabbit
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
+  displayName: Rabbit
+  maxHealth: 1
+  drop:
+    resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
+    amount: 1
+  size: {x: 0.55, y: 0.5}
+  walkSpeed: 0.9
+  runSpeed: 5.6
+  roamRange: 3
+  noticeRange: 4.5
+  climbSpeed: 0
+  biteDamage: 0
+  leapRange: 2
+  leapSpeed: 5
+  crouchSeconds: 0.6
+  leapSeconds: 0.35
+  restSeconds: 0.9
+  giveUpRange: 14
+  idle:
+    frames:
+    - {fileID: 5110612511535974256, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -222240863053324594, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 2432565387844668451, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 4816785876274365535, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -1653878730169601261, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 8921065075590835690, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 4162195501045513883, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -6810987973591907380, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 8483281626818359214, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 5810904220289010611, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -3868067968618034872, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 397816082326491237, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 3447857485270517426, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -7586914578529987128, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -9153298705482003373, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 5778207463267439413, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    framesPerSecond: 8
+  walk:
+    frames:
+    - {fileID: -4338055479657457495, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 789601047637525704, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 5305276748236255998, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -5020512122120133138, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -6893074869574333023, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -2970297545714548618, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 3959744616456444350, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 8293917875276900993, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -7844870168030191582, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 3485556836204218101, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    framesPerSecond: 8
+  run:
+    frames:
+    - {fileID: -4338055479657457495, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 789601047637525704, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 5305276748236255998, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -5020512122120133138, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -6893074869574333023, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -2970297545714548618, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 3959744616456444350, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 8293917875276900993, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: -7844870168030191582, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    - {fileID: 3485556836204218101, guid: 596bdf00e9a444543a54315c8bf0951e, type: 3}
+    framesPerSecond: 20
+  crouch:
+    frames: []
+    framesPerSecond: 0
+  leap:
+    frames: []
+    framesPerSecond: 0

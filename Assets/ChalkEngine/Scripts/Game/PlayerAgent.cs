@@ -1,0 +1,496 @@
+using System.Collections.Generic;
+using ChalkEngine.Core;
+using UnityEngine;
+
+namespace ChalkEngine.Game
+{
+    /// <summary>One crew member in the world: movement, targeting and item use.</summary>
+    [RequireComponent(typeof(Rigidbody2D))]
+    public sealed class PlayerAgent : MonoBehaviour, ICrewMember
+    {
+        private const float JumpBuffer = 0.12f;
+        private const float CoyoteTime = 0.1f;
+        private const float DropThroughSeconds = 0.3f;
+        private const float TapBuffer = 0.35f;
+        private const float ArrowSpeed = 13f;
+        private const float HalfBody = 0.75f;
+
+        [Header("Movement (feel carried over from the prototype)")]
+        [SerializeField] private float runSpeed = 5.15f;
+        [SerializeField] private float jumpSpeed = 8.8f;
+        [SerializeField] private float acceleration = 60f;
+        [SerializeField] private float climbSpeed = 3.4f;
+
+        [Header("Parts")]
+        [SerializeField] private Rigidbody2D body;
+        [SerializeField] private Collider2D hull;
+        [SerializeField] private CharacterView view;
+        [SerializeField] private LayerMask groundMask;
+        [SerializeField] private LayerMask platformMask;
+        [Tooltip("Floors and rock of secret places.")]
+        [SerializeField] private LayerMask secretMask;
+
+        private readonly Collider2D[] footing = new Collider2D[4];
+        private readonly List<Collider2D> dropped = new List<Collider2D>();
+        private RunController run;
+        private float walkVelocity;
+        private float facing = 1f;
+        private float jumpTimer;
+        private float coyoteTimer;
+        private float dropTimer;
+        private int footingCount;
+        private Interactable target;
+        private int alwaysThrough;
+        private float gravity;
+        private SecretView.Ladder ladder;
+        /// <summary>Under the surface, so the ground overhead does not count.</summary>
+        private bool below;
+        private bool heldRepair;
+        private bool grounded;
+        private float hold;
+        private float tapTimer;
+        private float attackTimer;
+        private float readyAt;
+        private float erasedAskedAt = float.NegativeInfinity;
+
+        public PlayerState State { get; private set; }
+        public IPlayerInput Input { get; set; }
+        /// <summary>What can be used right now. Null as soon as it is gone, even if that happens later in the same frame.</summary>
+        public Interactable Target
+        {
+            get => target != null && target.isActiveAndEnabled && target.IsAvailable ? target : null;
+            private set => target = value;
+        }
+        public float HoldProgress { get; private set; }
+        public int SelectedSlot { get; private set; }
+        public bool IsOnTrain { get; private set; }
+        public Vector2 Position => transform.position;
+        public CharacterView View => view;
+        public float WalkVelocity => walkVelocity;
+        public float VerticalVelocity => body.linearVelocity.y;
+        public float Facing => facing;
+        public bool IsGrounded => grounded;
+        public bool IsAboard => IsOnTrain;
+        public bool IsWalking => Mathf.Abs(walkVelocity) > 0.5f;
+        public bool IsClimbing { get; private set; }
+        /// <summary>On a ladder or floor of a giant tree or cave.</summary>
+        public bool IsInSecret { get; private set; }
+        /// <summary>The one the person at this machine is playing, as opposed to a hired hand.</summary>
+        public bool IsLocal => run.LocalPlayer == this;
+
+        private IPlayerInput Controls => run.IsMenuOpen ? NoInput.Instance : Input;
+        private Vector2 Feet => new Vector2(body.position.x, body.position.y - HalfBody);
+
+        public void Setup(RunController controller, PlayerState state, IPlayerInput input)
+        {
+            run = controller;
+            alwaysThrough = hull.excludeLayers;
+            gravity = body.gravityScale;
+            State = state;
+            Input = input;
+            view.SetClass(state.Class);
+            view.Stepped += () => run.Audio.Play(Sound.Step, transform.position);
+            view.Landed += () => run.Audio.Play(Sound.Land, transform.position);
+            state.Hurt += OnHurt;
+            state.Erased += OnErased;
+            state.Respawned += OnRespawned;
+            PlaceAt(run.Train.SpawnFor(State));
+        }
+
+        private void OnDestroy()
+        {
+            if (State == null) return;
+            State.Hurt -= OnHurt;
+            State.Erased -= OnErased;
+            State.Respawned -= OnRespawned;
+        }
+
+        public void PlaceAt(Vector2 position)
+        {
+            transform.position = position;
+            body.position = position;
+            body.linearVelocity = Vector2.zero;
+            walkVelocity = 0f;
+            IsClimbing = false;
+            IsInSecret = below = position.y - HalfBody < -0.1f;
+            Collide();
+        }
+
+        private void Update()
+        {
+            if (State == null || State.IsErased) return;
+            bool active = !run.Session.IsOver;
+            if (active)
+            {
+                // On or at a ladder, up and down belong to the ladder. Space still jumps.
+                if (Controls.JumpPressed && !(Controls.Climb > 0.5f && (IsClimbing || CanClimb(1f)))) jumpTimer = JumpBuffer;
+                if (Controls.DownPressed && !IsClimbing && !CanClimb(-1f)) GoDown();
+                if (IsClimbing) Target = null;
+                else UpdateTarget();
+                UpdateItems();
+            }
+            else
+            {
+                Target = null;
+            }
+            view.Tick(walkVelocity, body.linearVelocity.y, grounded, facing, IsClimbing);
+        }
+
+        private void FixedUpdate()
+        {
+            if (State == null || State.IsErased) return;
+            float delta = Time.fixedDeltaTime;
+            if (UpdateClimbing(delta))
+            {
+                if (body.position.x < run.Session.Eraser.X) GetErased();
+                return;
+            }
+            if (below && Feet.y > -0.03f)
+            {
+                below = false;
+                Collide();
+            }
+            CheckFooting();
+            UpdateDropThrough(delta);
+
+            float wanted = run.Session.IsOver ? 0f : WantedSpeed();
+            walkVelocity = Mathf.MoveTowards(walkVelocity, wanted, acceleration * delta);
+            if (Mathf.Abs(wanted) > 0.1f) facing = Mathf.Sign(wanted);
+
+            float vertical = body.linearVelocity.y;
+            jumpTimer -= delta;
+            coyoteTimer = grounded ? CoyoteTime : coyoteTimer - delta;
+            if (jumpTimer > 0f && coyoteTimer > 0f)
+            {
+                vertical = jumpSpeed;
+                jumpTimer = coyoteTimer = 0f;
+                run.Audio.Play(Sound.Jump, transform.position);
+            }
+
+            float carried = IsOnTrain ? run.Train.Speed : 0f;
+            body.linearVelocity = new Vector2(LimitToWorld(walkVelocity + carried, delta), vertical);
+
+            if (body.position.x < run.Session.Eraser.X) GetErased();
+        }
+
+        private bool CanClimb(float direction) => run.World.FindLadder(Feet, direction, out _);
+
+        /// <summary>Up and down as long as the key is held. A step to the side or a jump lets go.</summary>
+        private bool UpdateClimbing(float delta)
+        {
+            float climb = run.Session.IsOver ? 0f : Controls.Climb;
+            if (!IsClimbing)
+            {
+                if (Mathf.Abs(climb) < 0.5f || !run.World.FindLadder(Feet, climb, out ladder)) return false;
+                IsClimbing = IsInSecret = true;
+                IsOnTrain = grounded = false;
+                below |= ladder.Bottom < 0f;
+                walkVelocity = jumpTimer = 0f;
+                view.Cancel();
+                Collide();
+                // Left to its layers, a one-way floor goes on holding whoever already stands on it.
+                if (climb < 0f) DropThrough();
+            }
+            bool still = Mathf.Abs(climb) < 0.5f;
+            if (still && (jumpTimer > 0f || Mathf.Abs(Controls.Move) > 0.5f))
+            {
+                coyoteTimer = CoyoteTime;
+                LetGo();
+                return false;
+            }
+            float speed = still ? 0f : climb > 0f ? climbSpeed : -climbSpeed * 1.25f;
+            float next = Feet.y + speed * delta;
+            if (speed > 0f && next >= ladder.Top || speed < 0f && next <= ladder.Bottom)
+            {
+                body.position = new Vector2(ladder.X, (speed > 0f ? ladder.Top : ladder.Bottom) + HalfBody + 0.02f);
+                body.linearVelocity = Vector2.zero;
+                LetGo();
+                return true;
+            }
+            body.linearVelocity = new Vector2(Mathf.Clamp((ladder.X - body.position.x) * 12f, -4f, 4f), speed);
+            return true;
+        }
+
+        private void LetGo()
+        {
+            IsClimbing = false;
+            if (Feet.y > -0.03f) below = false;
+            Collide();
+        }
+
+        /// <summary>A ladder leads through floors, and a cave lies inside the ground.</summary>
+        private void Collide()
+        {
+            int through = alwaysThrough;
+            if (IsClimbing) through |= groundMask | platformMask | secretMask;
+            else if (below) through |= groundMask;
+            hull.excludeLayers = through;
+            body.gravityScale = IsClimbing ? 0f : gravity;
+        }
+
+        private void GetErased()
+        {
+            // A guest waits for the host's answer, and only asks again if none comes.
+            if (Time.time < erasedAskedAt + 0.5f) return;
+            erasedAskedAt = Time.time;
+            run.Request(State, new RunCommand(CommandKind.Erase));
+        }
+
+        /// <summary>Always the player's own input. Only the wind-up of a blow plants the feet, for a fraction of a second.</summary>
+        private float WantedSpeed()
+        {
+            float move = Mathf.Clamp(Controls.Move, -1f, 1f) * runSpeed;
+            if (!view.IsActing) return move;
+            bool free = view.Motion == CharacterMotion.Eat || view.IsFollowingThrough;
+            if (!free) return 0f;
+            if (Mathf.Abs(move) > 0.1f || !grounded) view.Cancel();
+            return move;
+        }
+
+        /// <summary>No walking into the undrawn world, nor into the eraser while it is still asleep.</summary>
+        private float LimitToWorld(float velocity, float delta)
+        {
+            float next = body.position.x + velocity * delta;
+            if (velocity > 0f && next > run.Session.FrontierX) return 0f;
+            var eraser = run.Session.Eraser;
+            if (velocity < 0f && !eraser.IsActive && next < eraser.X + 1.5f) return 0f;
+            return velocity;
+        }
+
+        private void CheckFooting()
+        {
+            var bounds = hull.bounds;
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = (below ? 0 : (int)groundMask) | platformMask | secretMask };
+            footingCount = gameObject.scene.GetPhysicsScene2D().OverlapBox(
+                new Vector2(bounds.center.x, bounds.min.y), new Vector2(bounds.size.x * 0.9f, 0.1f), 0f, filter, footing);
+            grounded = false;
+            bool onTrain = false, inSecret = below;
+            for (int i = 0; i < footingCount; i++)
+            {
+                if (dropped.Contains(footing[i])) continue;
+                int layer = 1 << footing[i].gameObject.layer;
+                bool platform = footing[i].usedByEffector;
+                // A one-way platform only counts once the feet are at its surface.
+                if (platform && (bounds.min.y < footing[i].bounds.max.y - 0.08f || body.linearVelocity.y > 0.1f)) continue;
+                grounded = true;
+                onTrain |= (platformMask & layer) != 0;
+                inSecret |= (secretMask & layer) != 0;
+            }
+            // Keep the train's momentum while airborne so jumping on a moving train feels natural.
+            if (!grounded) return;
+            IsOnTrain = onTrain;
+            IsInSecret = inSecret && (below || Feet.y > 1f);
+        }
+
+        private void GoDown()
+        {
+            if (!grounded)
+            {
+                body.linearVelocity = new Vector2(body.linearVelocity.x, Mathf.Min(body.linearVelocity.y, -jumpSpeed));
+                return;
+            }
+            if (IsOnTrain || IsInSecret) DropThrough();
+        }
+
+        private void DropThrough()
+        {
+            for (int i = 0; i < footingCount; i++)
+            {
+                var platform = footing[i];
+                if (!platform.usedByEffector || dropped.Contains(platform)) continue;
+                Physics2D.IgnoreCollision(hull, platform, true);
+                dropped.Add(platform);
+            }
+            dropTimer = DropThroughSeconds;
+        }
+
+        /// <summary>A platform turns solid again only once the player is clear of it; sooner would pop them back up.</summary>
+        private void UpdateDropThrough(float delta)
+        {
+            dropTimer -= delta;
+            if (dropTimer > 0f) return;
+            for (int i = dropped.Count - 1; i >= 0; i--)
+            {
+                if (dropped[i] != null && hull.bounds.Intersects(dropped[i].bounds)) continue;
+                if (dropped[i] != null)
+                    Physics2D.IgnoreCollision(hull, dropped[i], false);
+                dropped.RemoveAt(i);
+            }
+        }
+
+        private void UpdateTarget()
+        {
+            var nearest = Interactable.FindNearest(run, State, transform.position, facing);
+            if (nearest != Target)
+            {
+                Target = nearest;
+                hold = 0f;
+            }
+            tapTimer = Controls.InteractPressed ? TapBuffer : tapTimer - Time.deltaTime;
+            HoldProgress = 0f;
+            attackTimer = Controls.AttackPressed ? TapBuffer : attackTimer - Time.deltaTime;
+            if (attackTimer > 0f && CanStartWork) Attack();
+            if (Target == null) return;
+
+            if (Controls.SecondaryPressed) Report(Target.InteractSecondary(State));
+            float seconds = Target.HoldSeconds(State);
+            if (seconds > 0f) HoldToWork(seconds);
+            else if (tapTimer > 0f && CanStartWork) StartWork();
+        }
+
+        /// <summary>Every blow, shot and tap of work needs a moment before the next. Walking and jumping never wait.</summary>
+        private bool CanStartWork => grounded && Time.time >= readyAt && (!view.IsActing || view.IsFollowingThrough);
+
+        /// <summary>Works from wherever the player stands. The resource comes out when the blow lands.</summary>
+        private void StartWork()
+        {
+            tapTimer = 0f;
+            var aim = Target;
+            var allowed = aim.CanInteract(State);
+            if (!allowed.Success || aim.Motion == CharacterMotion.None)
+            {
+                Report(allowed.Success ? aim.Interact(State) : allowed);
+                return;
+            }
+            readyAt = Time.time + run.Session.Balance.workDelay / aim.MotionSpeed(State);
+            view.Act(aim.Motion, aim.MotionSpeed(State), () =>
+            {
+                bool near = aim != null && Vector2.Distance(aim.transform.position, transform.position) < 3f;
+                if (near && aim.IsAvailable) Report(aim.Interact(State));
+            });
+        }
+
+        private void Report(ActionResult result)
+        {
+            if (IsLocal) run.Report(result);
+        }
+
+        private void HoldToWork(float seconds)
+        {
+            // Those who cannot hold a key may tap once; moving away stops the work.
+            if (Controls.InteractPressed) heldRepair = GameSettings.TapToRepair && IsLocal;
+            if (!Controls.InteractHeld && !heldRepair || !grounded || Mathf.Abs(Controls.Move) > 0.1f)
+            {
+                heldRepair = false;
+                hold = 0f;
+                return;
+            }
+            var allowed = Target.CanInteract(State);
+            if (!allowed.Success)
+            {
+                hold = 0f;
+                heldRepair = false;
+                if (Controls.InteractPressed) Report(allowed);
+                return;
+            }
+            if (!view.IsActing) Hammer(Target);
+            hold += Time.deltaTime;
+            if (hold >= seconds)
+            {
+                hold = 0f;
+                heldRepair = false;
+                Report(Target.Interact(State));
+            }
+            HoldProgress = hold / seconds;
+        }
+
+        private void Hammer(Interactable target)
+        {
+            view.Act(target.Motion, target.MotionSpeed(State), () => HammerBlow(run, Position, facing));
+        }
+
+        public static void HammerBlow(RunController run, Vector2 position, float facing)
+        {
+            var blow = position + new Vector2(facing * 0.8f, -0.35f);
+            run.World.Dust(blow, 4);
+            run.Audio.Play(Sound.Hammer, blow);
+        }
+
+        private void Attack()
+        {
+            attackTimer = 0f;
+            readyAt = Time.time + run.Session.Balance.attackDelay;
+            if (State.Class.canShoot) view.Act(State.Class.AttackMotion, 1.3f, Shoot);
+            else view.Act(State.Class.AttackMotion, 1.6f, () =>
+                run.Request(State, new RunCommand(CommandKind.Swing, 0, Position.x, Position.y, facing)));
+        }
+
+        private void Shoot()
+        {
+            float x = Position.x + facing * 0.6f, y = Position.y + 0.32f;
+            float speed = facing * ArrowSpeed + (IsOnTrain ? run.Train.Speed : 0f);
+            run.Request(State, new RunCommand(CommandKind.Shoot, 0, x, y, speed, run.Session.Aim(x, y, speed, 1.6f)));
+        }
+
+        /// <summary>Whether it was the eraser that got somebody here.</summary>
+        public static bool IsAtEraser(RunController run, Vector2 position) => position.x < run.Session.Eraser.X + 1.5f;
+
+        /// <summary>It hurts, but it never takes the controls away.</summary>
+        private void OnHurt()
+        {
+            view.Flash();
+            run.Audio.Play(Sound.Hurt, transform.position);
+        }
+
+        /// <summary>Works at once and never stops the player; the motion is only seen when standing still.</summary>
+        private void Eat()
+        {
+            if (view.IsActing && !view.IsFollowingThrough) return;
+            var result = run.Request(State, new RunCommand(CommandKind.Eat, SelectedSlot));
+            Report(result);
+            if (!result.Success) return;
+            if (grounded && !IsWalking)
+                view.Act(CharacterMotion.Eat, 1f, () => run.World.Dust(transform.position + new Vector3(facing * 0.25f, 0.4f, 0f), 3));
+        }
+
+        private void UpdateItems()
+        {
+            int slotCount = State.Inventory.SlotCount;
+            if (Controls.SlotPressed >= 0 && Controls.SlotPressed < slotCount) SelectedSlot = Controls.SlotPressed;
+            if (Controls.SlotScroll != 0) SelectedSlot = (SelectedSlot + Controls.SlotScroll + slotCount) % slotCount;
+
+            if (Controls.EatPressed) Eat();
+            if (Controls.DropPressed)
+                run.Request(State, new RunCommand(CommandKind.Drop, SelectedSlot, Position.x, Position.y, facing * 2.5f, 2f));
+        }
+
+        private void OnErased()
+        {
+            Target = null;
+            hold = tapTimer = attackTimer = 0f;
+            view.Cancel();
+            run.World.Dust(transform.position, 14);
+            run.Audio.Play(Sound.Erased, transform.position);
+            body.simulated = false;
+            view.gameObject.SetActive(false);
+            string culprit = IsAtEraser(run, Position) ? "eraser" : NearestBeast();
+            run.Notify(!IsLocal ? $"The {culprit} got your {State.Class.displayName}! They lost what they carried"
+                : culprit == "eraser" ? "You were erased! Everything you carried is gone"
+                : $"The {culprit} got you! Everything you carried is gone. Eat to stay healthy");
+        }
+
+        private string NearestBeast()
+        {
+            string nearest = "wolf";
+            float best = float.PositiveInfinity;
+            foreach (var creature in run.Session.Creatures)
+            {
+                float distance = Vector2.Distance(Position, new Vector2(creature.X, creature.Y));
+                if (!creature.Definition.IsHostile || distance >= best) continue;
+                best = distance;
+                nearest = creature.Definition.displayName.ToLowerInvariant();
+            }
+            return nearest;
+        }
+
+        private void OnRespawned()
+        {
+            body.simulated = true;
+            view.gameObject.SetActive(true);
+            IsOnTrain = true;
+            PlaceAt(run.Train.SpawnFor(State));
+            run.World.Dust(transform.position, 10);
+            run.Audio.Play(Sound.Redrawn, transform.position, 0.4f);
+        }
+    }
+}

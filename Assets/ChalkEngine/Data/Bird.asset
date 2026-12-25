@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b2fb76b11f54042a82cdb4f6b974a8, type: 3}
+  m_Name: Bird
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
+  displayName: Bird
+  maxHealth: 1
+  drop:
+    resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
+    amount: 1
+  size: {x: 0.5, y: 0.45}
+  walkSpeed: 0
+  runSpeed: 3.6
+  roamRange: 0
+  noticeRange: 3.6
+  climbSpeed: 2.4
+  biteDamage: 0
+  leapRange: 2
+  leapSpeed: 5
+  crouchSeconds: 0.6
+  leapSeconds: 0.35
+  restSeconds: 0.9
+  giveUpRange: 14
+  idle:
+    frames:
+    - {fileID: -3551287784963028691, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -2298939645060189070, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 1895172606582820919, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 5980626864169998078, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 8986552820007831746, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -1668088635038598787, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 9177113774106814834, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 1301620291070084624, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -8940190047350322386, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -5605100838794769530, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -9082791309001452898, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -7212266152277416363, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 1222713079602975838, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -6229516013575671, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -5973983943985436684, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 160591600486031257, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    framesPerSecond: 9
+  walk:
+    frames: []
+    framesPerSecond: 0
+  run:
+    frames:
+    - {fileID: -8565559552482250847, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -2349413496534533070, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 5689157554986871449, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 4661716027380346737, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 2403992040740285831, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: -1447154239487158881, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 7533114420929452678, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    - {fileID: 266720560923447419, guid: 90bb4ab92c3472e46ac1e365a9608e23, type: 3}
+    framesPerSecond: 20
+  crouch:
+    frames: []
+    framesPerSecond: 0
+  leap:
+    frames: []
+    framesPerSecond: 0

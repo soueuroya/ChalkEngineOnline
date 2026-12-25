@@ -1,0 +1,1 @@
+{ "name": "ChalkEngine.Game", "rootNamespace": "ChalkEngine.Game", "references": ["ChalkEngine.Core", "Unity.InputSystem", "UnityEngine.UI"], "autoReferenced": true }

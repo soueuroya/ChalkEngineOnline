@@ -1,0 +1,29 @@
+# Milestones
+
+- [x] **0 - Audit and setup:** prototype audit, 2D renderer, project structure
+- [x] **1 - Vertical slice:** forest, engine, four classes, gathering, inventory, energy, fuel, repairs, eraser, HUD, game over
+- [x] **1b - Art style:** chalk renderer, outlined characters, frame-by-frame animation, two-storey engine, wind and motion
+- [x] **1c - Feel:** eating animation, on-the-spot work, clear prompts, driving view, run-over advice, sound effects
+- [x] **2 - Co-op:** Netcode for GameObjects, host-owned run, guest commands, player sync, item sharing, late joining, disconnects, join codes over the internet
+- [x] **3 - Food, combat, wildlife:** deer, rabbit, bird, bow, tool strikes, wolf, meat, cooking at the furnace
+- [x] **4 - Carts and stations:** station segment, four shops, gold, four carts, recipes, notice board as a placeholder for hiring
+- [x] **5 - Biomes:** five biomes with their own resources, animals, art and transitions, pooled world objects, giant tree and cave secrets
+- [x] **6 - Quests, NPC crew, polish:** jobs on the notice board, hired hands and switching, music, pause menu with volume and comfort settings
+- [ ] **Next, once the run is validated by playing:** saving and progression between runs
+
+## Known gaps after Milestone 6
+- Co-op was tested with up to four copies on one computer, and with simulated delay and packet loss, but not yet between two computers.
+- Join codes were tested against the real Unity Relay, but with both players on one computer.
+- Prices, incomes, job rewards, spiders and the pace of the eraser are balanced on paper and by bots only. Play a few runs and tell what feels off.
+- Hired hands gather, fuel, mend, fight and ride along, but do not enter secrets or work on carts by themselves.
+- The sound mix and the music were levelled by measurement, not by ear.
+- Keys cannot be changed in the game yet.
+- Balance has only been exercised by automated tests, not by people.
+
+## Testing
+- **Play:** open `Assets/ChalkEngine/Scenes/Run.unity` and press Play.
+- **Co-op on one computer:** make a build, start it, press *Host a run*. Press Play in the editor, type the code it shows and press *Join*. Windows may ask once to allow the game on the network.
+- **Two programs:** the test `TwoProgramsPlayTogether` runs only when two test runs are started with `CHALK_COOP_ROLE` set to `host` and `guest`.
+- **Real relay:** the test `CoopOverTheRealRelay` runs only with `CHALK_RELAY=1`. All other tests stay off the internet.
+- **Automated:** Window > General > Test Runner. EditMode covers the rules; PlayMode has bots play the opening, alone and in co-op.
+- **Rebuild:** `Chalk Engine > Rebuild Prefabs and Scene` replaces the scene and prefabs but keeps data assets. Delete a data asset first to get its defaults back.

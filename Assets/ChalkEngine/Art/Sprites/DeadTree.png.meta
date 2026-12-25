@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: d0cad466493b16c41948e8ae6fe6f56e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4347544937462273523
+    second: DeadTree_0
+  - first:
+      213: -1026097030117784396
+    second: DeadTree_1
+  - first:
+      213: 9212328322180366616
+    second: DeadTree_2
+  - first:
+      213: -23988443532099599
+    second: DeadTree_3
+  - first:
+      213: 2486580609437022561
+    second: DeadTree_4
+  - first:
+      213: -5558502025194518494
+    second: DeadTree_5
+  - first:
+      213: -3664076660282065250
+    second: DeadTree_6
+  - first:
+      213: 8611323447689168602
+    second: DeadTree_7
+  - first:
+      213: 5085747657881731780
+    second: DeadTree_8
+  - first:
+      213: -6692849173144687466
+    second: DeadTree_9
+  - first:
+      213: 4398595152571222850
+    second: DeadTree_10
+  - first:
+      213: -6406775272674658087
+    second: DeadTree_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.4779412, y: 0.023622047}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DeadTree_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1016
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f59c7a1615955c30800000000000000
+      internalID: 4347544937462273523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_1
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 1016
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b40fb6003292c1f0800000000000000
+      internalID: -1026097030117784396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_2
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1016
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811c4ddccc3c8df70800000000000000
+      internalID: 9212328322180366616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_3
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 1016
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fffd8043a6caaff0800000000000000
+      internalID: -23988443532099599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 508
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1693edac3eb128220800000000000000
+      internalID: 2486580609437022561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_5
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 508
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228cdf8bbdb3cd2b0800000000000000
+      internalID: -5558502025194518494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_6
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 508
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e761ac0b5962dc0800000000000000
+      internalID: -3664076660282065250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_7
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 508
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad641890d01918770800000000000000
+      internalID: 8611323447689168602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2c055ac84349640800000000000000
+      internalID: 5085747657881731780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_9
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 0
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ca17323293e13a0800000000000000
+      internalID: -6692849173144687466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_10
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 0
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b43cb8cf2fa0d30800000000000000
+      internalID: 4398595152571222850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeadTree_11
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 0
+        width: 408
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.023622047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d8787485df8617a0800000000000000
+      internalID: -6406775272674658087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DeadTree_0: 4347544937462273523
+      DeadTree_1: -1026097030117784396
+      DeadTree_10: 4398595152571222850
+      DeadTree_11: -6406775272674658087
+      DeadTree_2: 9212328322180366616
+      DeadTree_3: -23988443532099599
+      DeadTree_4: 2486580609437022561
+      DeadTree_5: -5558502025194518494
+      DeadTree_6: -3664076660282065250
+      DeadTree_7: 8611323447689168602
+      DeadTree_8: 5085747657881731780
+      DeadTree_9: -6692849173144687466
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: '{"name":"DeadTree","width":408,"height":508,"columns":4,"count":12,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4779411852359772,"pivotY":0.023622047156095506,"tiled":false}'
+  assetBundleName: 
+  assetBundleVariant: 

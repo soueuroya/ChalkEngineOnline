@@ -1,0 +1,1 @@
+{ "name": "ChalkEngine.Editor", "rootNamespace": "ChalkEngine.EditorTools", "references": ["ChalkEngine.Core", "ChalkEngine.Game", "ChalkEngine.Online", "Unity.Netcode.Runtime", "Unity.InputSystem", "UnityEngine.UI", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Universal.2D.Runtime", "Unity.RenderPipelines.Core.Runtime"], "includePlatforms": ["Editor"] }

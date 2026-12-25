@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 92170af19a8daf54ca665fd896b42a98
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4408199426896362574
+    second: Willow_0
+  - first:
+      213: -373214274081658374
+    second: Willow_1
+  - first:
+      213: 1317612764312161368
+    second: Willow_2
+  - first:
+      213: 1305291555273374309
+    second: Willow_3
+  - first:
+      213: -8572980374780766485
+    second: Willow_4
+  - first:
+      213: 1972113922121427999
+    second: Willow_5
+  - first:
+      213: -8203179933069669471
+    second: Willow_6
+  - first:
+      213: -7547589892937477310
+    second: Willow_7
+  - first:
+      213: -2857386028527143670
+    second: Willow_8
+  - first:
+      213: 8600105460011531850
+    second: Willow_9
+  - first:
+      213: 4271375044165551117
+    second: Willow_10
+  - first:
+      213: 2639637080307561652
+    second: Willow_11
+  - first:
+      213: 7823269887512506422
+    second: Willow_12
+  - first:
+      213: -346834343447276014
+    second: Willow_13
+  - first:
+      213: -1408170518607020656
+    second: Willow_14
+  - first:
+      213: -5340770188346334804
+    second: Willow_15
+  - first:
+      213: -4210800188538011759
+    second: Willow_16
+  - first:
+      213: 6680941101062905693
+    second: Willow_17
+  - first:
+      213: 6075603290174739024
+    second: Willow_18
+  - first:
+      213: -5927356195149350691
+    second: Willow_19
+  - first:
+      213: 5522697133228320273
+    second: Willow_20
+  - first:
+      213: 1499472475930139601
+    second: Willow_21
+  - first:
+      213: -6111589400867456026
+    second: Willow_22
+  - first:
+      213: 3601397558699236177
+    second: Willow_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.017441861}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Willow_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2752
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b303c41afde2d2c0800000000000000
+      internalID: -4408199426896362574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_1
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 2752
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af9e148589312daf0800000000000000
+      internalID: -373214274081658374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_2
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 2752
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cc85004d9194210800000000000000
+      internalID: 1317612764312161368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_3
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 2752
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56af268f0c35d1210800000000000000
+      internalID: 1305291555273374309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_4
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 2752
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be61cce45c7a60980800000000000000
+      internalID: -8572980374780766485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2064
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c66a8d92b5e5b10800000000000000
+      internalID: 1972113922121427999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 2064
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab05cc2053782e80800000000000000
+      internalID: -8203179933069669471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_7
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 2064
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24312213bf2914790800000000000000
+      internalID: -7547589892937477310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_8
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 2064
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05b97fcb868858d0800000000000000
+      internalID: -2857386028527143670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_9
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 2064
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e72eeb956b95770800000000000000
+      internalID: 8600105460011531850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1376
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04c4f1d8f8f64b30800000000000000
+      internalID: 4271375044165551117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_11
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1376
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b47eab60ffd1a420800000000000000
+      internalID: 2639637080307561652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1376
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63071336386d19c60800000000000000
+      internalID: 7823269887512506422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_13
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1376
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2165be2900ccf2bf0800000000000000
+      internalID: -346834343447276014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_14
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1376
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d3047cf5c257ce0800000000000000
+      internalID: -1408170518607020656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 688
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1ee907fc5c1e5b0800000000000000
+      internalID: -5340770188346334804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_16
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 688
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f3b0ec98b3095c0800000000000000
+      internalID: -4210800188538011759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_17
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 688
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f5926c88877bc50800000000000000
+      internalID: 6680941101062905693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_18
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 688
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0525f03a001e05450800000000000000
+      internalID: 6075603290174739024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_19
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 688
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd879eae1fccdbda0800000000000000
+      internalID: -5927356195149350691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 116642c38cf84ac40800000000000000
+      internalID: 5522697133228320273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_21
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db9a46b5423fc410800000000000000
+      internalID: 1499472475930139601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_22
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ebb04c02d54f2ba0800000000000000
+      internalID: -6111589400867456026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Willow_23
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 0
+        width: 600
+        height: 688
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017441861}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15b1a35affbbaf130800000000000000
+      internalID: 3601397558699236177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Willow_0: -4408199426896362574
+      Willow_1: -373214274081658374
+      Willow_10: 4271375044165551117
+      Willow_11: 2639637080307561652
+      Willow_12: 7823269887512506422
+      Willow_13: -346834343447276014
+      Willow_14: -1408170518607020656
+      Willow_15: -5340770188346334804
+      Willow_16: -4210800188538011759
+      Willow_17: 6680941101062905693
+      Willow_18: 6075603290174739024
+      Willow_19: -5927356195149350691
+      Willow_2: 1317612764312161368
+      Willow_20: 5522697133228320273
+      Willow_21: 1499472475930139601
+      Willow_22: -6111589400867456026
+      Willow_23: 3601397558699236177
+      Willow_3: 1305291555273374309
+      Willow_4: -8572980374780766485
+      Willow_5: 1972113922121427999
+      Willow_6: -8203179933069669471
+      Willow_7: -7547589892937477310
+      Willow_8: -2857386028527143670
+      Willow_9: 8600105460011531850
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: '{"name":"Willow","width":600,"height":688,"columns":5,"count":24,"border":0,"pixelsPerUnit":150.0,"pivotX":0.5,"pivotY":0.01744186133146286,"tiled":false}'
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 281a24ba8650cd14fbe009f0be1a8401, type: 3}
+  m_Name: Manager
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CharacterClassDefinition
+  displayName: Manager
+  description: 'Trades well at stations and picks
+
+    bushes clean. Fights with
+    a cane.'
+  specialties: 
+  specialtySpeed: 1.5
+  extraSight: 0
+  seesAheadWhenDriving: 1
+  canShoot: 0
+  takesAll: 00000000
+  haggles: 1
+  attackMotion: 12
+  animations: {fileID: 11400000, guid: 6633bc7985d138545a4f3049c2a6c9cf, type: 2}
+  portrait: {fileID: 21300000, guid: 20a77fff555d1a242805e66171569446, type: 3}
+  accent: {r: 0.8, g: 0.72, b: 1, a: 1}

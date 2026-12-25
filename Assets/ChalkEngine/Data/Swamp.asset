@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f4764084ac0c2141872c999aa420e46, type: 3}
+  m_Name: Swamp
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.BiomeDefinition
+  displayName: Swamp
+  segmentLength: 24
+  slotsPerSegment: 8
+  fillChance: 0.36
+  earlyFillChance: 0.2
+  nodes:
+  - node: {fileID: 11400000, guid: b3143d63ad9042140aa7c75c803f8ba5, type: 2}
+    weight: 3.5
+    guaranteedEarly: 1
+    guaranteedLate: 1
+    startingCount: 1
+  - node: {fileID: 11400000, guid: 69dfb455e2d051046bf48987c1f06648, type: 2}
+    weight: 1.5
+    guaranteedEarly: 0
+    guaranteedLate: 0
+    startingCount: 0
+  - node: {fileID: 11400000, guid: 0dcc50dc45b8de045a00c0a9dfd2efee, type: 2}
+    weight: 3
+    guaranteedEarly: 1
+    guaranteedLate: 1
+    startingCount: 1
+  earlySegments: 0
+  creatures:
+  - creature: {fileID: 11400000, guid: cb4c0a86c08853b4abb836aae985395b, type: 2}
+    chance: 0.4
+    upTo: 2
+    firstSegment: 0
+  - creature: {fileID: 11400000, guid: a80b7b88901a86c49be6da9fd2b652f7, type: 2}
+    chance: 0.2
+    upTo: 1
+    firstSegment: 0
+  - creature: {fileID: 11400000, guid: 8de9a91ae83c7ad43ae303e06c1b4f06, type: 2}
+    chance: 0.3
+    upTo: 1
+    firstSegment: 0
+  firstBrokenTrackSegment: 5
+  brokenTrackChance: 0.5
+  breakClearance: 8.5
+  backdrop: {fileID: 21300000, guid: e87a6abbeffce8f4ea01ca521db1a995, type: 3}
+  decor:
+  - {fileID: -8502563662169142480, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
+  - {fileID: -2976628631366175011, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
+  arrival: mushrooms, and tracks that rot away

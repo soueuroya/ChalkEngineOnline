@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 542db57ae54fbe748b949e1226526186, type: 3}
+  m_Name: HuntingParty
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.QuestDefinition
+  displayName: Hunting Party
+  kind: 1
+  gold: {x: 5, y: 8}
+  goldForWork: 1.5
+  size: {x: 2, y: 5}
+  creatures:
+  - {fileID: 11400000, guid: 84484562ca1c5bc4c81a066a3af13bac, type: 2}
+  - {fileID: 11400000, guid: cb4c0a86c08853b4abb836aae985395b, type: 2}
+  - {fileID: 11400000, guid: a80b7b88901a86c49be6da9fd2b652f7, type: 2}
+  - {fileID: 11400000, guid: 8de9a91ae83c7ad43ae303e06c1b4f06, type: 2}

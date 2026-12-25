@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d6ef401b83c534ab34677ee6f900b7, type: 3}
+  m_Name: Bush
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.GatherNodeDefinition
+  displayName: Bush
+  verb: pick berries
+  action: 0
+  drops:
+  - resource: {fileID: 11400000, guid: abea7516599193d46b1506eab63a3c22, type: 2}
+    amount: 2
+  rareDrop: {fileID: 0}
+  rareChance: 0
+  rareAmount: 1
+  stages:
+  - idle:
+    - {fileID: 4296193443984631328, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -2770932246066905560, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -8304077115233230222, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -8663683955189347131, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 8806556967682631439, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -128224018499578198, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -6592894847292831164, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -5560952714569976523, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -3059043393212727673, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -4030060161196363777, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -1319362557057053838, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -752204895765698589, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    rustle:
+    - {fileID: 765601927131512949, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -6537794838370415218, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 1959484262110174510, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 3834715587431984081, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 9195377205761361555, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -7933063816233435266, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -889960457759243319, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 3500719040804890184, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -5475844548191541413, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -188862396739039094, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+  - idle:
+    - {fileID: -4257315802630729741, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -5915337918624839303, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 688018899951720957, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 2388313829062532414, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -7669333864757351048, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 149001249906669023, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 872039427565985949, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -1276910125325914059, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 1217954372101381808, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -3633005894753579035, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -3886134265035955905, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 2740552961812925307, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    rustle:
+    - {fileID: -4040800776723197419, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -2741036039768142284, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 5136725134860790, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -69557648542005531, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 3179299202846610176, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 7592587734156953322, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -8461807420545733881, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: -3810358248241081801, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 2988354835747474442, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+    - {fileID: 6337374380014053784, guid: bbb10dccba935c146897262ce7e86f3e, type: 3}
+  framesPerSecond: 8
+  reach: 1.45
+  promptHeight: 1.75

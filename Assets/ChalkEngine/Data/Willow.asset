@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d6ef401b83c534ab34677ee6f900b7, type: 3}
+  m_Name: Willow
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.GatherNodeDefinition
+  displayName: Willow
+  verb: chop
+  action: 1
+  drops:
+  - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+    amount: 2
+  rareDrop: {fileID: 11400000, guid: 510a22c7fae68c347a5953d8c0dfb9c6, type: 2}
+  rareChance: 0.25
+  rareAmount: 1
+  stages:
+  - idle:
+    - {fileID: -4408199426896362574, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -373214274081658374, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 1317612764312161368, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 1305291555273374309, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -8572980374780766485, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 1972113922121427999, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -8203179933069669471, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -7547589892937477310, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -2857386028527143670, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 8600105460011531850, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 4271375044165551117, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 2639637080307561652, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    rustle: []
+  - idle:
+    - {fileID: 7823269887512506422, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -346834343447276014, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -1408170518607020656, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -5340770188346334804, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -4210800188538011759, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 6680941101062905693, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 6075603290174739024, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -5927356195149350691, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 5522697133228320273, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 1499472475930139601, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: -6111589400867456026, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    - {fileID: 3601397558699236177, guid: 92170af19a8daf54ca665fd896b42a98, type: 3}
+    rustle: []
+  framesPerSecond: 8
+  reach: 1.45
+  promptHeight: 4.5

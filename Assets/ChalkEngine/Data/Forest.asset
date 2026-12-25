@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f4764084ac0c2141872c999aa420e46, type: 3}
+  m_Name: Forest
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.BiomeDefinition
+  displayName: Forest
+  segmentLength: 24
+  slotsPerSegment: 8
+  fillChance: 0.36
+  earlyFillChance: 0.2
+  nodes:
+  - node: {fileID: 11400000, guid: 8139ff0092b38bd4394a3ccdcd6d39f2, type: 2}
+    weight: 4
+    guaranteedEarly: 2
+    guaranteedLate: 1
+    startingCount: 4
+  - node: {fileID: 11400000, guid: 69dfb455e2d051046bf48987c1f06648, type: 2}
+    weight: 2.5
+    guaranteedEarly: 1
+    guaranteedLate: 0
+    startingCount: 3
+  - node: {fileID: 11400000, guid: cf40bd92c7a5ea140a7d57a2d4ed0119, type: 2}
+    weight: 2
+    guaranteedEarly: 1
+    guaranteedLate: 1
+    startingCount: 1
+  earlySegments: 10
+  creatures:
+  - creature: {fileID: 11400000, guid: 84484562ca1c5bc4c81a066a3af13bac, type: 2}
+    chance: 0.375
+    upTo: 1
+    firstSegment: 0
+  - creature: {fileID: 11400000, guid: cb4c0a86c08853b4abb836aae985395b, type: 2}
+    chance: 0.3
+    upTo: 2
+    firstSegment: 0
+  - creature: {fileID: 11400000, guid: a80b7b88901a86c49be6da9fd2b652f7, type: 2}
+    chance: 0.3
+    upTo: 1
+    firstSegment: 1
+  - creature: {fileID: 11400000, guid: 8de9a91ae83c7ad43ae303e06c1b4f06, type: 2}
+    chance: 0.26
+    upTo: 1
+    firstSegment: 3
+  secret: {fileID: 11400000, guid: fa224b3a40ad9444c81abb9343916c89, type: 2}
+  secretChance: 0.8
+  firstBrokenTrackSegment: 5
+  brokenTrackChance: 0.35
+  breakClearance: 8.5
+  backdrop: {fileID: 21300000, guid: 4f4a32edc4368884f8a8e0118db47fcb, type: 3}
+  decor:
+  - {fileID: -8126706027523564625, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
+  - {fileID: -7701600710164591835, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
+  arrival: wood, game and berries

@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 117a74eaca048e64f9302ec99211ebb5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3537567184382436873
+    second: SnowPine_0
+  - first:
+      213: 7293623949965302249
+    second: SnowPine_1
+  - first:
+      213: -2589587016458649879
+    second: SnowPine_2
+  - first:
+      213: 4296024243000990309
+    second: SnowPine_3
+  - first:
+      213: -3895551801605123048
+    second: SnowPine_4
+  - first:
+      213: -7436761030550106427
+    second: SnowPine_5
+  - first:
+      213: -2143613319920793654
+    second: SnowPine_6
+  - first:
+      213: 5978492805746290194
+    second: SnowPine_7
+  - first:
+      213: 1188643015335503688
+    second: SnowPine_8
+  - first:
+      213: -2123884341040333014
+    second: SnowPine_9
+  - first:
+      213: 5522601964038102788
+    second: SnowPine_10
+  - first:
+      213: 7930670074548124858
+    second: SnowPine_11
+  - first:
+      213: 6302833371980895816
+    second: SnowPine_12
+  - first:
+      213: -7242434832596100481
+    second: SnowPine_13
+  - first:
+      213: 6931338501427781580
+    second: SnowPine_14
+  - first:
+      213: 8633989551966349321
+    second: SnowPine_15
+  - first:
+      213: 3061499197939971587
+    second: SnowPine_16
+  - first:
+      213: 7902867529964018192
+    second: SnowPine_17
+  - first:
+      213: 514577565262967075
+    second: SnowPine_18
+  - first:
+      213: -4114757106663640912
+    second: SnowPine_19
+  - first:
+      213: -6502403319213966034
+    second: SnowPine_20
+  - first:
+      213: -9040150633839492797
+    second: SnowPine_21
+  - first:
+      213: -7438584166902125396
+    second: SnowPine_22
+  - first:
+      213: -7743960347297376179
+    second: SnowPine_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.4988532, y: 0.016574586}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SnowPine_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906a1328c96f71130800000000000000
+      internalID: 3537567184382436873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_1
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e996f6d658283560800000000000000
+      internalID: 7293623949965302249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_2
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eeb4092450ff0cd0800000000000000
+      internalID: -2589587016458649879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_3
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a5a86a94b8e9b30800000000000000
+      internalID: 4296024243000990309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_4
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8149135a64830f9c0800000000000000
+      internalID: -3895551801605123048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_5
+      rect:
+        serializedVersion: 2
+        x: 2180
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cec79e8e315bc890800000000000000
+      internalID: -7436761030550106427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_6
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7435afa0b5042e0800000000000000
+      internalID: -2143613319920793654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e6cba088fd7f250800000000000000
+      internalID: 5978492805746290194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_8
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84762d55688ee7010800000000000000
+      internalID: 1188643015335503688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_9
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2fb644d1727682e0800000000000000
+      internalID: -2123884341040333014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_10
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40f9d5ee93934ac40800000000000000
+      internalID: 5522601964038102788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_11
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abcf2401a666f0e60800000000000000
+      internalID: 7930670074548124858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_12
+      rect:
+        serializedVersion: 2
+        x: 2180
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8461667de89287750800000000000000
+      internalID: 6302833371980895816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_13
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a913e44e3bd7b90800000000000000
+      internalID: -7242434832596100481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccf579ba4af013060800000000000000
+      internalID: 6931338501427781580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_15
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908636fa0c712d770800000000000000
+      internalID: 8633989551966349321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_16
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306fa5dcc41ac7a20800000000000000
+      internalID: 3061499197939971587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_17
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a5976b520acad60800000000000000
+      internalID: 7902867529964018192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_18
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32172eab195242700800000000000000
+      internalID: 514577565262967075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_19
+      rect:
+        serializedVersion: 2
+        x: 2180
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0bc40663275e6c0800000000000000
+      internalID: -4114757106663640912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_20
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d3ee3e1a2d2c5a0800000000000000
+      internalID: -6502403319213966034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34189f135eeea8280800000000000000
+      internalID: -9040150633839492797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_22
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 0
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac24fb8c17d4c890800000000000000
+      internalID: -7438584166902125396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowPine_23
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 0
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4811a8e71de78490800000000000000
+      internalID: -7743960347297376179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SnowPine_0: 3537567184382436873
+      SnowPine_1: 7293623949965302249
+      SnowPine_10: 5522601964038102788
+      SnowPine_11: 7930670074548124858
+      SnowPine_12: 6302833371980895816
+      SnowPine_13: -7242434832596100481
+      SnowPine_14: 6931338501427781580
+      SnowPine_15: 8633989551966349321
+      SnowPine_16: 3061499197939971587
+      SnowPine_17: 7902867529964018192
+      SnowPine_18: 514577565262967075
+      SnowPine_19: -4114757106663640912
+      SnowPine_2: -2589587016458649879
+      SnowPine_20: -6502403319213966034
+      SnowPine_21: -9040150633839492797
+      SnowPine_22: -7438584166902125396
+      SnowPine_23: -7743960347297376179
+      SnowPine_3: 4296024243000990309
+      SnowPine_4: -3895551801605123048
+      SnowPine_5: -7436761030550106427
+      SnowPine_6: -2143613319920793654
+      SnowPine_7: 5978492805746290194
+      SnowPine_8: 1188643015335503688
+      SnowPine_9: -2123884341040333014
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: '{"name":"SnowPine","width":436,"height":724,"columns":7,"count":24,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4988532066345215,"pivotY":0.016574585810303689,"tiled":false}'
+  assetBundleName: 
+  assetBundleVariant: 

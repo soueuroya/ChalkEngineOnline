@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6316fb4ee4327844baf86e7a1ac3124, type: 3}
+  m_Name: Cave
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.SecretDefinition
+  displayName: Cave
+  art: {fileID: 21300000, guid: de61b8e668db94746b5e17b5511f5833, type: 3}
+  sortingOrder: 3
+  clue: A boulder blocks a cave. Something glitters behind it...
+  doorName: boulder
+  doorVerb: break
+  doorAction: 2
+  doorHits: 3
+  doorStages:
+  - {fileID: 1270609813507171205, guid: ff77791a5dab0cd4e9cb18ef65e95c68, type: 3}
+  - {fileID: 6113325661582512934, guid: ff77791a5dab0cd4e9cb18ef65e95c68, type: 3}
+  - {fileID: -3921071060179994468, guid: ff77791a5dab0cd4e9cb18ef65e95c68, type: 3}
+  opened: 'The cave is open. Climb down with [S]'
+  floors:
+  - left: -4.8
+    right: 4.8
+    y: -4.2
+  - left: -5.4
+    right: 5
+    y: -7.4
+  walls:
+  - serializedVersion: 2
+    x: -6.1
+    y: -1.75
+    width: 5.5
+    height: 1.45
+  - serializedVersion: 2
+    x: 0.6
+    y: -1.75
+    width: 5.5
+    height: 1.45
+  - serializedVersion: 2
+    x: -6.6
+    y: -4.9
+    width: 1.7999997
+    height: 3.15
+  - serializedVersion: 2
+    x: 4.8
+    y: -4.9
+    width: 1.2999997
+    height: 3.15
+  - serializedVersion: 2
+    x: -4.8
+    y: -4.9
+    width: 8.200001
+    height: 0.7000003
+  - serializedVersion: 2
+    x: 4.6
+    y: -4.9
+    width: 0.20000029
+    height: 0.7000003
+  - serializedVersion: 2
+    x: -6.6
+    y: -8.4
+    width: 1.1999998
+    height: 3.4999995
+  - serializedVersion: 2
+    x: 5
+    y: -8.4
+    width: 1.0999999
+    height: 3.4999995
+  - serializedVersion: 2
+    x: -5.4
+    y: -8.4
+    width: 10.4
+    height: 0.9999995
+  ladders:
+  - x: 0
+    bottom: -4.2
+    top: 0
+  - x: 4
+    bottom: -7.4
+    top: -4.2
+  chests:
+  - x: -3.8
+    y: -4.2
+    minGold: 4
+    maxGold: 7
+    extras:
+    - resource: {fileID: 11400000, guid: 0732cd38d57d5c34881c9aa9ae79c3e8, type: 2}
+      amount: 2
+    relic: 0
+  - x: 0.6
+    y: -7.4
+    minGold: 5
+    maxGold: 9
+    extras:
+    - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+      amount: 2
+    relic: 0
+  - x: -4.3
+    y: -7.4
+    minGold: 0
+    maxGold: 0
+    extras: []
+    relic: 1
+  guards:
+  - creature: {fileID: 11400000, guid: 4448f5e08832f2d419521884bdec914a, type: 2}
+    x: -3
+    y: -4.2
+    left: -4.2
+    right: 4.2
+  - creature: {fileID: 11400000, guid: 4448f5e08832f2d419521884bdec914a, type: 2}
+    x: -2.2
+    y: -7.4
+    left: -4.8
+    right: 4.4
+  relicName: crystal heart
+  relicGold: 24
+  clearance: 3.2

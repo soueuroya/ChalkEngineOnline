@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: f2f65e28ce5b9d04489b8e2d09fea1f4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5265680274069023162
+    second: Pine_0
+  - first:
+      213: -7743467011714361862
+    second: Pine_1
+  - first:
+      213: 8597169530912069336
+    second: Pine_2
+  - first:
+      213: -5266522045472817086
+    second: Pine_3
+  - first:
+      213: 2008354730931198054
+    second: Pine_4
+  - first:
+      213: 459575006551184890
+    second: Pine_5
+  - first:
+      213: -2436204277729614453
+    second: Pine_6
+  - first:
+      213: -7197797491976244750
+    second: Pine_7
+  - first:
+      213: -7313151426895044334
+    second: Pine_8
+  - first:
+      213: -9062738472348889048
+    second: Pine_9
+  - first:
+      213: 8984141440583038215
+    second: Pine_10
+  - first:
+      213: 3853829055292901516
+    second: Pine_11
+  - first:
+      213: 3263533092064014665
+    second: Pine_12
+  - first:
+      213: -609100404090433940
+    second: Pine_13
+  - first:
+      213: 8010090452818045609
+    second: Pine_14
+  - first:
+      213: 5184868886786191431
+    second: Pine_15
+  - first:
+      213: 7040702501202282234
+    second: Pine_16
+  - first:
+      213: 5962533907624543670
+    second: Pine_17
+  - first:
+      213: 4017163471227313484
+    second: Pine_18
+  - first:
+      213: 4434494812003899256
+    second: Pine_19
+  - first:
+      213: -6213241749901565114
+    second: Pine_20
+  - first:
+      213: -8478118636007353392
+    second: Pine_21
+  - first:
+      213: -6925446221931919639
+    second: Pine_22
+  - first:
+      213: 8119626522760760402
+    second: Pine_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.4988532, y: 0.016574586}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pine_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 646955380bb8ce6b0800000000000000
+      internalID: -5265680274069023162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_1
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af55fcc87cda98490800000000000000
+      internalID: -7743467011714361862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_2
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d653db73284f4770800000000000000
+      internalID: 8597169530912069336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_3
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24044d55a1e89e6b0800000000000000
+      internalID: -5266522045472817086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_4
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6681120bcfb1fdb10800000000000000
+      internalID: 2008354730931198054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_5
+      rect:
+        serializedVersion: 2
+        x: 2180
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af59125980db06600800000000000000
+      internalID: 459575006551184890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_6
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 2172
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85a3a1fd1dd03ed0800000000000000
+      internalID: -2436204277729614453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f1fe8d01594c1c90800000000000000
+      internalID: -7197797491976244750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_8
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211a7432687728a90800000000000000
+      internalID: -7313151426895044334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_9
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820d067306faa3280800000000000000
+      internalID: -9062738472348889048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_10
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70571d94a051eac70800000000000000
+      internalID: 8984141440583038215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_11
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8800d97b1d8b7530800000000000000
+      internalID: 3853829055292901516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_12
+      rect:
+        serializedVersion: 2
+        x: 2180
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94135396e066a4d20800000000000000
+      internalID: 3263533092064014665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_13
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 1448
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e84add86a0c87f0800000000000000
+      internalID: -609100404090433940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aaa7fad3de892f60800000000000000
+      internalID: 8010090452818045609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_15
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 740bddb28ca54f740800000000000000
+      internalID: 5184868886786191431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_16
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af6cd512f9995b160800000000000000
+      internalID: 7040702501202282234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_17
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5ce258ffc2fb250800000000000000
+      internalID: 5962533907624543670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_18
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ddd2ba4e4dfb730800000000000000
+      internalID: 4017163471227313484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_19
+      rect:
+        serializedVersion: 2
+        x: 2180
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8771ecb598d7a8d30800000000000000
+      internalID: 4434494812003899256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_20
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 724
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643ad713c8126c9a0800000000000000
+      internalID: -6213241749901565114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d39921050ca75a80800000000000000
+      internalID: -8478118636007353392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_22
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 0
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e64dae8a5fd3ef90800000000000000
+      internalID: -6925446221931919639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pine_23
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 0
+        width: 436
+        height: 724
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.016574586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ccef58d45bea070800000000000000
+      internalID: 8119626522760760402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pine_0: -5265680274069023162
+      Pine_1: -7743467011714361862
+      Pine_10: 8984141440583038215
+      Pine_11: 3853829055292901516
+      Pine_12: 3263533092064014665
+      Pine_13: -609100404090433940
+      Pine_14: 8010090452818045609
+      Pine_15: 5184868886786191431
+      Pine_16: 7040702501202282234
+      Pine_17: 5962533907624543670
+      Pine_18: 4017163471227313484
+      Pine_19: 4434494812003899256
+      Pine_2: 8597169530912069336
+      Pine_20: -6213241749901565114
+      Pine_21: -8478118636007353392
+      Pine_22: -6925446221931919639
+      Pine_23: 8119626522760760402
+      Pine_3: -5266522045472817086
+      Pine_4: 2008354730931198054
+      Pine_5: 459575006551184890
+      Pine_6: -2436204277729614453
+      Pine_7: -7197797491976244750
+      Pine_8: -7313151426895044334
+      Pine_9: -9062738472348889048
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: '{"name":"Pine","width":436,"height":724,"columns":7,"count":24,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4988532066345215,"pivotY":0.016574585810303689,"tiled":false}'
+  assetBundleName: 
+  assetBundleVariant: 

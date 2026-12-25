@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d6ef401b83c534ab34677ee6f900b7, type: 3}
+  m_Name: IceRock
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.GatherNodeDefinition
+  displayName: Frozen rock
+  verb: mine
+  action: 2
+  drops:
+  - resource: {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
+    amount: 1
+  - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+    amount: 1
+  rareDrop: {fileID: 11400000, guid: dd1e4f1a1f37a074f8ff0ea7532677f5, type: 2}
+  rareChance: 0.15
+  rareAmount: 3
+  stages:
+  - idle:
+    - {fileID: -7966399555523960940, guid: e3f83f8b1799c2c4c8e2311e713b653e, type: 3}
+    rustle: []
+  - idle:
+    - {fileID: -8869247185826993047, guid: e3f83f8b1799c2c4c8e2311e713b653e, type: 3}
+    rustle: []
+  framesPerSecond: 8
+  reach: 1.65
+  promptHeight: 1.75

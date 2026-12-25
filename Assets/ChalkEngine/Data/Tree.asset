@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d6ef401b83c534ab34677ee6f900b7, type: 3}
+  m_Name: Tree
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.GatherNodeDefinition
+  displayName: Tree
+  verb: chop
+  action: 1
+  drops:
+  - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+    amount: 2
+  rareDrop: {fileID: 11400000, guid: abea7516599193d46b1506eab63a3c22, type: 2}
+  rareChance: 0.15
+  stages:
+  - idle:
+    - {fileID: 6853316077166303748, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 4134985361545656292, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -1566730818833404899, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -7301469273254094464, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 4246777929600769233, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -1089773682390131457, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 3690649294209121615, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -4890764911649256556, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -8127015393120116528, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 122658613021007611, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 4341258077969132138, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 6303027525152896281, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 8041207151843567810, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -1921113608159746711, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -5295274489873633319, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -7777939480886888245, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    rustle: []
+  - idle:
+    - {fileID: -1137869447793322338, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -6083667377778154095, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 3552660002861457104, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 617833147183450433, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -707010732455714461, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 4682808080075712983, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -2845657302247953931, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 4043487455925114237, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -7971387490291459497, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -8875472736455148079, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -3381216137672610271, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -7360247437026586284, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -1104953916532618253, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: 4438322636450946815, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -6006536916999730582, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    - {fileID: -3330101596792146158, guid: 6a833bb613a69bf4b8c2a51051a90bbb, type: 3}
+    rustle: []
+  framesPerSecond: 8
+  reach: 1.45
+  promptHeight: 4.6

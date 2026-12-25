@@ -1,0 +1,1274 @@
+fileFormatVersion: 2
+guid: bbb10dccba935c146897262ce7e86f3e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4296193443984631328
+    second: Bush_0
+  - first:
+      213: -2770932246066905560
+    second: Bush_1
+  - first:
+      213: -8304077115233230222
+    second: Bush_2
+  - first:
+      213: -8663683955189347131
+    second: Bush_3
+  - first:
+      213: 8806556967682631439
+    second: Bush_4
+  - first:
+      213: -128224018499578198
+    second: Bush_5
+  - first:
+      213: -6592894847292831164
+    second: Bush_6
+  - first:
+      213: -5560952714569976523
+    second: Bush_7
+  - first:
+      213: -3059043393212727673
+    second: Bush_8
+  - first:
+      213: -4030060161196363777
+    second: Bush_9
+  - first:
+      213: -1319362557057053838
+    second: Bush_10
+  - first:
+      213: -752204895765698589
+    second: Bush_11
+  - first:
+      213: 765601927131512949
+    second: Bush_12
+  - first:
+      213: -6537794838370415218
+    second: Bush_13
+  - first:
+      213: 1959484262110174510
+    second: Bush_14
+  - first:
+      213: 3834715587431984081
+    second: Bush_15
+  - first:
+      213: 9195377205761361555
+    second: Bush_16
+  - first:
+      213: -7933063816233435266
+    second: Bush_17
+  - first:
+      213: -889960457759243319
+    second: Bush_18
+  - first:
+      213: 3500719040804890184
+    second: Bush_19
+  - first:
+      213: -5475844548191541413
+    second: Bush_20
+  - first:
+      213: -188862396739039094
+    second: Bush_21
+  - first:
+      213: -4257315802630729741
+    second: Bush_22
+  - first:
+      213: -5915337918624839303
+    second: Bush_23
+  - first:
+      213: 688018899951720957
+    second: Bush_24
+  - first:
+      213: 2388313829062532414
+    second: Bush_25
+  - first:
+      213: -7669333864757351048
+    second: Bush_26
+  - first:
+      213: 149001249906669023
+    second: Bush_27
+  - first:
+      213: 872039427565985949
+    second: Bush_28
+  - first:
+      213: -1276910125325914059
+    second: Bush_29
+  - first:
+      213: 1217954372101381808
+    second: Bush_30
+  - first:
+      213: -3633005894753579035
+    second: Bush_31
+  - first:
+      213: -3886134265035955905
+    second: Bush_32
+  - first:
+      213: 2740552961812925307
+    second: Bush_33
+  - first:
+      213: -4040800776723197419
+    second: Bush_34
+  - first:
+      213: -2741036039768142284
+    second: Bush_35
+  - first:
+      213: 5136725134860790
+    second: Bush_36
+  - first:
+      213: -69557648542005531
+    second: Bush_37
+  - first:
+      213: 3179299202846610176
+    second: Bush_38
+  - first:
+      213: 7592587734156953322
+    second: Bush_39
+  - first:
+      213: -8461807420545733881
+    second: Bush_40
+  - first:
+      213: -3810358248241081801
+    second: Bush_41
+  - first:
+      213: 2988354835747474442
+    second: Bush_42
+  - first:
+      213: 6337374380014053784
+    second: Bush_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.49841774, y: 0.05263158}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bush_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1596
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 026e013dc252f9b30800000000000000
+      internalID: 4296193443984631328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_1
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1596
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82eb180adcbab89d0800000000000000
+      internalID: -2770932246066905560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_2
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1596
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272a21f4cddf1cc80800000000000000
+      internalID: -8304077115233230222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_3
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1596
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc00bc485964c780800000000000000
+      internalID: -8663683955189347131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_4
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1596
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07e6f827ec273a70800000000000000
+      internalID: 8806556967682631439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_5
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1596
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6d8ad3fe4783ef0800000000000000
+      internalID: -128224018499578198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1368
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a8b9921155184a0800000000000000
+      internalID: -6592894847292831164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_7
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1368
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535ff4328f683d2b0800000000000000
+      internalID: -5560952714569976523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_8
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1368
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ebc0bcd381c85d0800000000000000
+      internalID: -3059043393212727673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_9
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1368
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fffef64b2a95218c0800000000000000
+      internalID: -4030060161196363777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_10
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1368
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27bc9a0aebea0bde0800000000000000
+      internalID: -1319362557057053838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_11
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1368
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e76395f1a1af85f0800000000000000
+      internalID: -752204895765698589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1140
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570470a75e6ff9a00800000000000000
+      internalID: 765601927131512949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_13
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1140
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d8c84bb361545a0800000000000000
+      internalID: -6537794838370415218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_14
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1140
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d9b0afd8c713b10800000000000000
+      internalID: 1959484262110174510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_15
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1140
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db69837285a73530800000000000000
+      internalID: 3834715587431984081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_16
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1140
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 396412579da8c9f70800000000000000
+      internalID: 9195377205761361555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_17
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1140
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fb6e48d7818e190800000000000000
+      internalID: -7933063816233435266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 912
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3cd1bcda936a3f0800000000000000
+      internalID: -889960457759243319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_19
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 912
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8462f958b6d059030800000000000000
+      internalID: 3500719040804890184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_20
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 912
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57a8cb4564e104b0800000000000000
+      internalID: -5475844548191541413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_21
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 912
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a80d0fa96a6016df0800000000000000
+      internalID: -188862396739039094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_22
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 912
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ffc98f65d9fae4c0800000000000000
+      internalID: -4257315802630729741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_23
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 912
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 979c7f9f08f78eda0800000000000000
+      internalID: -5915337918624839303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 684
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df990625b855c8900800000000000000
+      internalID: 688018899951720957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_25
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 684
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ddc6116cef42120800000000000000
+      internalID: 2388313829062532414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_26
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 684
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87da34fdb7d019590800000000000000
+      internalID: -7669333864757351048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_27
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 684
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5b6cbe8db511200800000000000000
+      internalID: 149001249906669023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_28
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 684
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90a4363d3b1a1c00800000000000000
+      internalID: 872039427565985949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_29
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 684
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53079d1a101874ee0800000000000000
+      internalID: -1276910125325914059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 456
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be9cb56c0b07e010800000000000000
+      internalID: 1217954372101381808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_31
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 456
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef00502368f49dc0800000000000000
+      internalID: -3633005894753579035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_32
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 456
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f31ee0fb97da11ac0800000000000000
+      internalID: -3886134265035955905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_33
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 456
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b01011666680620800000000000000
+      internalID: 2740552961812925307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_34
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 456
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5129a474a113ce7c0800000000000000
+      internalID: -4040800776723197419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_35
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 456
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e83159e32e5f9d0800000000000000
+      internalID: -2741036039768142284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 228
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1e8f403df321000800000000000000
+      internalID: 5136725134860790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_37
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 228
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e60e3befa1e80ff0800000000000000
+      internalID: -69557648542005531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_38
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 228
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003da54c7c32f1c20800000000000000
+      internalID: 3179299202846610176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_39
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 228
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae6c964215a4e5960800000000000000
+      internalID: 7592587734156953322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_40
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 228
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b6b9ccbfe919a80800000000000000
+      internalID: -8461807420545733881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_41
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 228
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7325c928c53ee1bc0800000000000000
+      internalID: -3810358248241081801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c8c8fd3e4c87920800000000000000
+      internalID: 2988354835747474442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush_43
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 0
+        width: 316
+        height: 228
+      alignment: 9
+      pivot: {x: 0.49841774, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8992669fb60e2f750800000000000000
+      internalID: 6337374380014053784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bush_0: 4296193443984631328
+      Bush_1: -2770932246066905560
+      Bush_10: -1319362557057053838
+      Bush_11: -752204895765698589
+      Bush_12: 765601927131512949
+      Bush_13: -6537794838370415218
+      Bush_14: 1959484262110174510
+      Bush_15: 3834715587431984081
+      Bush_16: 9195377205761361555
+      Bush_17: -7933063816233435266
+      Bush_18: -889960457759243319
+      Bush_19: 3500719040804890184
+      Bush_2: -8304077115233230222
+      Bush_20: -5475844548191541413
+      Bush_21: -188862396739039094
+      Bush_22: -4257315802630729741
+      Bush_23: -5915337918624839303
+      Bush_24: 688018899951720957
+      Bush_25: 2388313829062532414
+      Bush_26: -7669333864757351048
+      Bush_27: 149001249906669023
+      Bush_28: 872039427565985949
+      Bush_29: -1276910125325914059
+      Bush_3: -8663683955189347131
+      Bush_30: 1217954372101381808
+      Bush_31: -3633005894753579035
+      Bush_32: -3886134265035955905
+      Bush_33: 2740552961812925307
+      Bush_34: -4040800776723197419
+      Bush_35: -2741036039768142284
+      Bush_36: 5136725134860790
+      Bush_37: -69557648542005531
+      Bush_38: 3179299202846610176
+      Bush_39: 7592587734156953322
+      Bush_4: 8806556967682631439
+      Bush_40: -8461807420545733881
+      Bush_41: -3810358248241081801
+      Bush_42: 2988354835747474442
+      Bush_43: 6337374380014053784
+      Bush_5: -128224018499578198
+      Bush_6: -6592894847292831164
+      Bush_7: -5560952714569976523
+      Bush_8: -3059043393212727673
+      Bush_9: -4030060161196363777
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: '{"name":"Bush","width":316,"height":228,"columns":6,"count":44,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4984177350997925,"pivotY":0.05263157933950424,"tiled":false}'
+  assetBundleName: 
+  assetBundleVariant: 

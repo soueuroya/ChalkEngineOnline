@@ -1,0 +1,3250 @@
+fileFormatVersion: 2
+guid: 269f549a52eaa7f4dbc651a010fdd880
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8583497377803505370
+    second: Lumberjack_0
+  - first:
+      213: -6973361718058982690
+    second: Lumberjack_1
+  - first:
+      213: 5859908727467415569
+    second: Lumberjack_2
+  - first:
+      213: -7629307097481996015
+    second: Lumberjack_3
+  - first:
+      213: 3161970848039359997
+    second: Lumberjack_4
+  - first:
+      213: -6262234386597503093
+    second: Lumberjack_5
+  - first:
+      213: -3806759578361857551
+    second: Lumberjack_6
+  - first:
+      213: -1322053696079951878
+    second: Lumberjack_7
+  - first:
+      213: -849239008400285058
+    second: Lumberjack_8
+  - first:
+      213: 3870157698389825563
+    second: Lumberjack_9
+  - first:
+      213: -7262349209040234278
+    second: Lumberjack_10
+  - first:
+      213: -5147191244887487143
+    second: Lumberjack_11
+  - first:
+      213: -4937734796100727872
+    second: Lumberjack_12
+  - first:
+      213: -7665259039290413894
+    second: Lumberjack_13
+  - first:
+      213: -4097031805823336802
+    second: Lumberjack_14
+  - first:
+      213: -4848108632010802427
+    second: Lumberjack_15
+  - first:
+      213: 8590931421064432514
+    second: Lumberjack_16
+  - first:
+      213: -5297679261687613070
+    second: Lumberjack_17
+  - first:
+      213: 6746726548226246278
+    second: Lumberjack_18
+  - first:
+      213: -2941070843247365810
+    second: Lumberjack_19
+  - first:
+      213: 8478870315704952370
+    second: Lumberjack_20
+  - first:
+      213: -1507908857499390384
+    second: Lumberjack_21
+  - first:
+      213: -1662563984677114688
+    second: Lumberjack_22
+  - first:
+      213: 3680767355914557345
+    second: Lumberjack_23
+  - first:
+      213: -4193989178430039914
+    second: Lumberjack_24
+  - first:
+      213: -444692431067381144
+    second: Lumberjack_25
+  - first:
+      213: 9166505447043073399
+    second: Lumberjack_26
+  - first:
+      213: 5869544828721711224
+    second: Lumberjack_27
+  - first:
+      213: -3661626303112320110
+    second: Lumberjack_28
+  - first:
+      213: -2194284296421377298
+    second: Lumberjack_29
+  - first:
+      213: 8258897730897068707
+    second: Lumberjack_30
+  - first:
+      213: -165534663424780201
+    second: Lumberjack_31
+  - first:
+      213: -3702133148043956296
+    second: Lumberjack_32
+  - first:
+      213: -4288470733074993654
+    second: Lumberjack_33
+  - first:
+      213: -5698991453633627688
+    second: Lumberjack_34
+  - first:
+      213: 5553547734378866280
+    second: Lumberjack_35
+  - first:
+      213: 583274160986759262
+    second: Lumberjack_36
+  - first:
+      213: 7790251928464716020
+    second: Lumberjack_37
+  - first:
+      213: -3433547286950499385
+    second: Lumberjack_38
+  - first:
+      213: -1302318033111501694
+    second: Lumberjack_39
+  - first:
+      213: -8362515307989202555
+    second: Lumberjack_40
+  - first:
+      213: 3661559511691453379
+    second: Lumberjack_41
+  - first:
+      213: -7558524063794149591
+    second: Lumberjack_42
+  - first:
+      213: 2212929905280028469
+    second: Lumberjack_43
+  - first:
+      213: 3242224126549642362
+    second: Lumberjack_44
+  - first:
+      213: 4042249443101338365
+    second: Lumberjack_45
+  - first:
+      213: -1806014940614246469
+    second: Lumberjack_46
+  - first:
+      213: 902823036294015639
+    second: Lumberjack_47
+  - first:
+      213: 3042549763104106155
+    second: Lumberjack_48
+  - first:
+      213: -8412475924768476822
+    second: Lumberjack_49
+  - first:
+      213: 5923062169448088279
+    second: Lumberjack_50
+  - first:
+      213: -5003365880680169880
+    second: Lumberjack_51
+  - first:
+      213: 120174419250838239
+    second: Lumberjack_52
+  - first:
+      213: -3765006759529096979
+    second: Lumberjack_53
+  - first:
+      213: 105055349649438211
+    second: Lumberjack_54
+  - first:
+      213: 5105735760815414657
+    second: Lumberjack_55
+  - first:
+      213: -879673603529085144
+    second: Lumberjack_56
+  - first:
+      213: -8609505267047209232
+    second: Lumberjack_57
+  - first:
+      213: -4960999613624165830
+    second: Lumberjack_58
+  - first:
+      213: -4774750957169691635
+    second: Lumberjack_59
+  - first:
+      213: 1335589499669494790
+    second: Lumberjack_60
+  - first:
+      213: 5968719574004561520
+    second: Lumberjack_61
+  - first:
+      213: 5743856346618180670
+    second: Lumberjack_62
+  - first:
+      213: -4258843528035042312
+    second: Lumberjack_63
+  - first:
+      213: -138817912775309363
+    second: Lumberjack_64
+  - first:
+      213: -114891732132155733
+    second: Lumberjack_65
+  - first:
+      213: -1700381564927291529
+    second: Lumberjack_66
+  - first:
+      213: 8960489012529871558
+    second: Lumberjack_67
+  - first:
+      213: 6340614023746743464
+    second: Lumberjack_68
+  - first:
+      213: 229490814539025945
+    second: Lumberjack_69
+  - first:
+      213: -1529005806734120899
+    second: Lumberjack_70
+  - first:
+      213: -4153738397006599409
+    second: Lumberjack_71
+  - first:
+      213: -7121585474659023673
+    second: Lumberjack_72
+  - first:
+      213: -6145794639223968128
+    second: Lumberjack_73
+  - first:
+      213: 6700476849193850336
+    second: Lumberjack_74
+  - first:
+      213: -791495812438191971
+    second: Lumberjack_75
+  - first:
+      213: 5416180005088394122
+    second: Lumberjack_76
+  - first:
+      213: -9056652849091571236
+    second: Lumberjack_77
+  - first:
+      213: 4218227722498084025
+    second: Lumberjack_78
+  - first:
+      213: 411101741737084957
+    second: Lumberjack_79
+  - first:
+      213: 6533675270417836063
+    second: Lumberjack_80
+  - first:
+      213: 5554864829812767419
+    second: Lumberjack_81
+  - first:
+      213: 4240166605150436726
+    second: Lumberjack_82
+  - first:
+      213: -3775310206761991635
+    second: Lumberjack_83
+  - first:
+      213: 8684961096838361606
+    second: Lumberjack_84
+  - first:
+      213: -7125181773863569394
+    second: Lumberjack_85
+  - first:
+      213: 1843917539524888377
+    second: Lumberjack_86
+  - first:
+      213: 2700252853071513193
+    second: Lumberjack_87
+  - first:
+      213: 4416445239937131067
+    second: Lumberjack_88
+  - first:
+      213: -6358847546451497019
+    second: Lumberjack_89
+  - first:
+      213: -7852388522178543061
+    second: Lumberjack_90
+  - first:
+      213: -4444147273693908354
+    second: Lumberjack_91
+  - first:
+      213: -5855849934100124075
+    second: Lumberjack_92
+  - first:
+      213: 4780293932250772270
+    second: Lumberjack_93
+  - first:
+      213: 8089265514227767018
+    second: Lumberjack_94
+  - first:
+      213: -6551581201691194420
+    second: Lumberjack_95
+  - first:
+      213: 5504469685946013624
+    second: Lumberjack_96
+  - first:
+      213: -631602639986849454
+    second: Lumberjack_97
+  - first:
+      213: 3027845449750425312
+    second: Lumberjack_98
+  - first:
+      213: -5450066335040127183
+    second: Lumberjack_99
+  - first:
+      213: -328754521694669321
+    second: Lumberjack_100
+  - first:
+      213: 1490269811162125353
+    second: Lumberjack_101
+  - first:
+      213: -5380482347361133760
+    second: Lumberjack_102
+  - first:
+      213: -6841954861526915196
+    second: Lumberjack_103
+  - first:
+      213: -1144648754794503760
+    second: Lumberjack_104
+  - first:
+      213: -932967581366756031
+    second: Lumberjack_105
+  - first:
+      213: -193310104465405130
+    second: Lumberjack_106
+  - first:
+      213: 6348435271087583434
+    second: Lumberjack_107
+  - first:
+      213: -176758199350158177
+    second: Lumberjack_108
+  - first:
+      213: -2173113844880437264
+    second: Lumberjack_109
+  - first:
+      213: 5052649721470868230
+    second: Lumberjack_110
+  - first:
+      213: -8998720443339743424
+    second: Lumberjack_111
+  - first:
+      213: 3384967955327674602
+    second: Lumberjack_112
+  - first:
+      213: -6217783677219778235
+    second: Lumberjack_113
+  - first:
+      213: 3244463129017871870
+    second: Lumberjack_114
+  - first:
+      213: 8096819417986838437
+    second: Lumberjack_115
+  - first:
+      213: 9022351371099491697
+    second: Lumberjack_116
+  - first:
+      213: 772147759077426604
+    second: Lumberjack_117
+  - first:
+      213: -3563303704110892480
+    second: Lumberjack_118
+  - first:
+      213: 2005872065130586558
+    second: Lumberjack_119
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.47916666, y: 0.05357143}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Lumberjack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade89764365be1770800000000000000
+      internalID: 8583497377803505370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed269c0c674a93f90800000000000000
+      internalID: -6973361718058982690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_2
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11818e4c0f3925150800000000000000
+      internalID: 5859908727467415569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_3
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119183cdd914f1690800000000000000
+      internalID: -7629307097481996015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_4
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5d683cbb391eb20800000000000000
+      internalID: 3161970848039359997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_5
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f9e9e01031819a0800000000000000
+      internalID: -6262234386597503093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_6
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9fc62255cab2bc0800000000000000
+      internalID: -3806759578361857551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_7
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af7892ffa2f17ade0800000000000000
+      internalID: -1322053696079951878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_8
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7265ee0f95e634f0800000000000000
+      internalID: -849239008400285058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_9
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18d445fbef85b530800000000000000
+      internalID: 3870157698389825563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_10
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 3360
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad851583fd3f63b90800000000000000
+      internalID: -7262349209040234278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d0b7175d08198b0800000000000000
+      internalID: -5147191244887487143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_12
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb845b3d54a97bb0800000000000000
+      internalID: -4937734796100727872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_13
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc2ebb14878f9590800000000000000
+      internalID: -7665259039290413894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_14
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e3c64974b6427c0800000000000000
+      internalID: -4097031805823336802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_15
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50bbd74b2ee08bcb0800000000000000
+      internalID: -4848108632010802427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_16
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b894a5c9e193770800000000000000
+      internalID: 8590931421064432514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_17
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279f721a7ccda76b0800000000000000
+      internalID: -5297679261687613070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_18
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68609b7cc0031ad50800000000000000
+      internalID: 6746726548226246278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_19
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e417bf886a73f27d0800000000000000
+      internalID: -2941070843247365810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_20
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 236a23011affaa570800000000000000
+      internalID: 8478870315704952370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_21
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 3024
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e651322e4d21be0800000000000000
+      internalID: -1507908857499390384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc66f45dd26de8e0800000000000000
+      internalID: -1662563984677114688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_23
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a7142e9866b41330800000000000000
+      internalID: 3680767355914557345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_24
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69858db1015fbc5c0800000000000000
+      internalID: -4193989178430039914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_25
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8628ceb079224d9f0800000000000000
+      internalID: -444692431067381144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_26
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7758faa4328f53f70800000000000000
+      internalID: 9166505447043073399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_27
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 878403d6cefc47150800000000000000
+      internalID: 5869544828721711224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_28
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b63c6074a4f2dc0800000000000000
+      internalID: -3661626303112320110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_29
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeaf597ee065c81e0800000000000000
+      internalID: -2194284296421377298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_30
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2466e8abf7d9270800000000000000
+      internalID: 8258897730897068707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_31
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7585d84c917e3bdf0800000000000000
+      internalID: -165534663424780201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_32
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 2688
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf24af34816f9cc0800000000000000
+      internalID: -3702133148043956296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ee76de69a4c74c0800000000000000
+      internalID: -4288470733074993654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_34
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d93e2ca77d19e0b0800000000000000
+      internalID: -5698991453633627688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_35
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 866e3de8d3a221d40800000000000000
+      internalID: 5553547734378866280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_36
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50a74452c4381800800000000000000
+      internalID: 583274160986759262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_37
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0f0fabad88c1c60800000000000000
+      internalID: 7790251928464716020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_38
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb2fc92fe69950d0800000000000000
+      internalID: -3433547286950499385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_39
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284bdcb16ac3dede0800000000000000
+      internalID: -1302318033111501694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_40
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589898642a062fb80800000000000000
+      internalID: -8362515307989202555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_41
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c36252e9f870d230800000000000000
+      internalID: 3661559511691453379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_42
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927ce47296aba1790800000000000000
+      internalID: -7558524063794149591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_43
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 2352
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f0e053608e5be10800000000000000
+      internalID: 2212929905280028469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c41314aa1befc20800000000000000
+      internalID: 3242224126549642362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_45
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa6395a374f81830800000000000000
+      internalID: 4042249443101338365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_46
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbfb3adeafebfe6e0800000000000000
+      internalID: -1806014940614246469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_47
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a2855a4c8778c00800000000000000
+      internalID: 902823036294015639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_48
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba6e441b3ee493a20800000000000000
+      internalID: 3042549763104106155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_49
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6136a6b7b1e04b80800000000000000
+      internalID: -8412475924768476822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_50
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2028059a1f23250800000000000000
+      internalID: 5923062169448088279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_51
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ebfb09d39709ab0800000000000000
+      internalID: -5003365880680169880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_52
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdaf8826ff1faa100800000000000000
+      internalID: 120174419250838239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_53
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de8d251dc4200cbc0800000000000000
+      internalID: -3765006759529096979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_54
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 2016
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306fb9da84b357100800000000000000
+      internalID: 105055349649438211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d59648f973bd640800000000000000
+      internalID: 5105735760815414657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_56
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f6c5fa485cac3f0800000000000000
+      internalID: -879673603529085144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_57
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6ebc12394e48880800000000000000
+      internalID: -8609505267047209232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_58
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ad41bc22df62bb0800000000000000
+      internalID: -4960999613624165830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_59
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04b1fa5d4dacbdb0800000000000000
+      internalID: -4774750957169691635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_60
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cba8dd297f88210800000000000000
+      internalID: 1335589499669494790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_61
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 076767434d625d250800000000000000
+      internalID: 5968719574004561520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_62
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34bc0d3ae646bf40800000000000000
+      internalID: 5743856346618180670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_63
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fbff75206c85e4c0800000000000000
+      internalID: -4258843528035042312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_64
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7019408d1d21ef0800000000000000
+      internalID: -138817912775309363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_65
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 1680
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae22ae0492d76ef0800000000000000
+      internalID: -114891732132155733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_66
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fc2e7c9f70768e0800000000000000
+      internalID: -1700381564927291529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_67
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca32ad384d0a5c70800000000000000
+      internalID: 8960489012529871558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_68
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ace84f4cd26ef750800000000000000
+      internalID: 6340614023746743464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_69
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e40df0ea05f2300800000000000000
+      internalID: 229490814539025945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_70
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d386a1ed151e7cae0800000000000000
+      internalID: -1529005806734120899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_71
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b65847fe4fa56c0800000000000000
+      internalID: -4153738397006599409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_72
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c40e591ebb0b2d90800000000000000
+      internalID: -7121585474659023673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_73
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e2e826650c5baa0800000000000000
+      internalID: -6145794639223968128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_74
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e59de59130ecfc50800000000000000
+      internalID: 6700476849193850336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_75
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90996a80ca0405f0800000000000000
+      internalID: -791495812438191971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_76
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 1344
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8bfddab4032a2b40800000000000000
+      internalID: 5416180005088394122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_77
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd11edbc73e405280800000000000000
+      internalID: -9056652849091571236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_78
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc0435b3c72a8a30800000000000000
+      internalID: 4218227722498084025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_79
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1888c22bd684b500800000000000000
+      internalID: 411101741737084957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_80
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f186203aa074caa50800000000000000
+      internalID: 6533675270417836063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_81
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbafc4cb128d61d40800000000000000
+      internalID: 5554864829812767419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_82
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d3770ef0918da30800000000000000
+      internalID: 4240166605150436726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_83
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d228b019e576b9bc0800000000000000
+      internalID: -3775310206761991635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_84
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60233294a1e278870800000000000000
+      internalID: 8684961096838361606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_85
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0836c07de44e1d90800000000000000
+      internalID: -7125181773863569394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_86
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9374e729b39e69910800000000000000
+      internalID: 1843917539524888377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_87
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 1008
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966001fc9a9397520800000000000000
+      internalID: 2700252853071513193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_88
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32ea60eb8d5a4d30800000000000000
+      internalID: 4416445239937131067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_89
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfe4ecd8d5d0c7a0800000000000000
+      internalID: -6358847546451497019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_90
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2281392e36b60390800000000000000
+      internalID: -7852388522178543061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_91
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7234f5c9973352c0800000000000000
+      internalID: -4444147273693908354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_92
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ea7f3b287dbbea0800000000000000
+      internalID: -5855849934100124075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_93
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2333c91104075240800000000000000
+      internalID: 4780293932250772270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_94
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae61d5d5028d24070800000000000000
+      internalID: 8089265514227767018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_95
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccbc11cdb9b1415a0800000000000000
+      internalID: -6551581201691194420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_96
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7d7b3f30ec36c40800000000000000
+      internalID: 5504469685946013624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_97
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259826cceb81c37f0800000000000000
+      internalID: -631602639986849454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_98
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 672
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee2823f461150a20800000000000000
+      internalID: 3027845449750425312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_99
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f3e914b897d54b0800000000000000
+      internalID: -5450066335040127183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_100
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f5f51c1187007bf0800000000000000
+      internalID: -328754521694669321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_101
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9249ec95f708ea410800000000000000
+      internalID: 1490269811162125353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_102
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b9745efcfa455b0800000000000000
+      internalID: -5380482347361133760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_103
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4876e6dbd4e7c01a0800000000000000
+      internalID: -6841954861526915196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_104
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b161e9a5046d10f0800000000000000
+      internalID: -1144648754794503760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_105
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ddda58dee6d03f0800000000000000
+      internalID: -932967581366756031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_106
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b88d3fb79315df0800000000000000
+      internalID: -193310104465405130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_107
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac07cbc5e3c2a1850800000000000000
+      internalID: 6348435271087583434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_108
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c989caa570c8df0800000000000000
+      internalID: -176758199350158177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_109
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 336
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff0b63c87c87d1e0800000000000000
+      internalID: -2173113844880437264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_110
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b5fbec62e9e1640800000000000000
+      internalID: 5052649721470868230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_111
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f50bd1f6f1e1380800000000000000
+      internalID: -8998720443339743424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_112
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8e269cb62d9fe20800000000000000
+      internalID: 3384967955327674602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_113
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 541d71550bef5b9a0800000000000000
+      internalID: -6217783677219778235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_114
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd66f3a606a60d20800000000000000
+      internalID: 3244463129017871870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_115
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af2793ac5ead5070800000000000000
+      internalID: 8096819417986838437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_116
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17dc42105c4d53d70800000000000000
+      internalID: 9022351371099491697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_117
+      rect:
+        serializedVersion: 2
+        x: 2520
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca58cedbb4837ba00800000000000000
+      internalID: 772147759077426604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_118
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04af2a9092a9c8ec0800000000000000
+      internalID: -3563303704110892480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lumberjack_119
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 0
+        width: 360
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb1ecf2040a46db10800000000000000
+      internalID: 2005872065130586558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Lumberjack_0: 8583497377803505370
+      Lumberjack_1: -6973361718058982690
+      Lumberjack_10: -7262349209040234278
+      Lumberjack_100: -328754521694669321
+      Lumberjack_101: 1490269811162125353
+      Lumberjack_102: -5380482347361133760
+      Lumberjack_103: -6841954861526915196
+      Lumberjack_104: -1144648754794503760
+      Lumberjack_105: -932967581366756031
+      Lumberjack_106: -193310104465405130
+      Lumberjack_107: 6348435271087583434
+      Lumberjack_108: -176758199350158177
+      Lumberjack_109: -2173113844880437264
+      Lumberjack_11: -5147191244887487143
+      Lumberjack_110: 5052649721470868230
+      Lumberjack_111: -8998720443339743424
+      Lumberjack_112: 3384967955327674602
+      Lumberjack_113: -6217783677219778235
+      Lumberjack_114: 3244463129017871870
+      Lumberjack_115: 8096819417986838437
+      Lumberjack_116: 9022351371099491697
+      Lumberjack_117: 772147759077426604
+      Lumberjack_118: -3563303704110892480
+      Lumberjack_119: 2005872065130586558
+      Lumberjack_12: -4937734796100727872
+      Lumberjack_13: -7665259039290413894
+      Lumberjack_14: -4097031805823336802
+      Lumberjack_15: -4848108632010802427
+      Lumberjack_16: 8590931421064432514
+      Lumberjack_17: -5297679261687613070
+      Lumberjack_18: 6746726548226246278
+      Lumberjack_19: -2941070843247365810
+      Lumberjack_2: 5859908727467415569
+      Lumberjack_20: 8478870315704952370
+      Lumberjack_21: -1507908857499390384
+      Lumberjack_22: -1662563984677114688
+      Lumberjack_23: 3680767355914557345
+      Lumberjack_24: -4193989178430039914
+      Lumberjack_25: -444692431067381144
+      Lumberjack_26: 9166505447043073399
+      Lumberjack_27: 5869544828721711224
+      Lumberjack_28: -3661626303112320110
+      Lumberjack_29: -2194284296421377298
+      Lumberjack_3: -7629307097481996015
+      Lumberjack_30: 8258897730897068707
+      Lumberjack_31: -165534663424780201
+      Lumberjack_32: -3702133148043956296
+      Lumberjack_33: -4288470733074993654
+      Lumberjack_34: -5698991453633627688
+      Lumberjack_35: 5553547734378866280
+      Lumberjack_36: 583274160986759262
+      Lumberjack_37: 7790251928464716020
+      Lumberjack_38: -3433547286950499385
+      Lumberjack_39: -1302318033111501694
+      Lumberjack_4: 3161970848039359997
+      Lumberjack_40: -8362515307989202555
+      Lumberjack_41: 3661559511691453379
+      Lumberjack_42: -7558524063794149591
+      Lumberjack_43: 2212929905280028469
+      Lumberjack_44: 3242224126549642362
+      Lumberjack_45: 4042249443101338365
+      Lumberjack_46: -1806014940614246469
+      Lumberjack_47: 902823036294015639
+      Lumberjack_48: 3042549763104106155
+      Lumberjack_49: -8412475924768476822
+      Lumberjack_5: -6262234386597503093
+      Lumberjack_50: 5923062169448088279
+      Lumberjack_51: -5003365880680169880
+      Lumberjack_52: 120174419250838239
+      Lumberjack_53: -3765006759529096979
+      Lumberjack_54: 105055349649438211
+      Lumberjack_55: 5105735760815414657
+      Lumberjack_56: -879673603529085144
+      Lumberjack_57: -8609505267047209232
+      Lumberjack_58: -4960999613624165830
+      Lumberjack_59: -4774750957169691635
+      Lumberjack_6: -3806759578361857551
+      Lumberjack_60: 1335589499669494790
+      Lumberjack_61: 5968719574004561520
+      Lumberjack_62: 5743856346618180670
+      Lumberjack_63: -4258843528035042312
+      Lumberjack_64: -138817912775309363
+      Lumberjack_65: -114891732132155733
+      Lumberjack_66: -1700381564927291529
+      Lumberjack_67: 8960489012529871558
+      Lumberjack_68: 6340614023746743464
+      Lumberjack_69: 229490814539025945
+      Lumberjack_7: -1322053696079951878
+      Lumberjack_70: -1529005806734120899
+      Lumberjack_71: -4153738397006599409
+      Lumberjack_72: -7121585474659023673
+      Lumberjack_73: -6145794639223968128
+      Lumberjack_74: 6700476849193850336
+      Lumberjack_75: -791495812438191971
+      Lumberjack_76: 5416180005088394122
+      Lumberjack_77: -9056652849091571236
+      Lumberjack_78: 4218227722498084025
+      Lumberjack_79: 411101741737084957
+      Lumberjack_8: -849239008400285058
+      Lumberjack_80: 6533675270417836063
+      Lumberjack_81: 5554864829812767419
+      Lumberjack_82: 4240166605150436726
+      Lumberjack_83: -3775310206761991635
+      Lumberjack_84: 8684961096838361606
+      Lumberjack_85: -7125181773863569394
+      Lumberjack_86: 1843917539524888377
+      Lumberjack_87: 2700252853071513193
+      Lumberjack_88: 4416445239937131067
+      Lumberjack_89: -6358847546451497019
+      Lumberjack_9: 3870157698389825563
+      Lumberjack_90: -7852388522178543061
+      Lumberjack_91: -4444147273693908354
+      Lumberjack_92: -5855849934100124075
+      Lumberjack_93: 4780293932250772270
+      Lumberjack_94: 8089265514227767018
+      Lumberjack_95: -6551581201691194420
+      Lumberjack_96: 5504469685946013624
+      Lumberjack_97: -631602639986849454
+      Lumberjack_98: 3027845449750425312
+      Lumberjack_99: -5450066335040127183
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: '{"name":"Lumberjack","width":360,"height":336,"columns":11,"count":120,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4791666567325592,"pivotY":0.0535714291036129,"tiled":false}'
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0aea33281f424cb42ba3baf5192c67d1, type: 3}
+  m_Name: Journey
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.JourneyDefinition
+  biomes:
+  - {fileID: 11400000, guid: cadc144d47a661048b96f36ea1b5b786, type: 2}
+  - {fileID: 11400000, guid: c60a76b7d3dd0d545ab9a2ebb51ed683, type: 2}
+  - {fileID: 11400000, guid: 463415c2a3553704bb03a9718a6a126d, type: 2}
+  - {fileID: 11400000, guid: 761bf20f644b9b44ca16dc3488ed70ec, type: 2}
+  - {fileID: 11400000, guid: dc2f27ee5c345dc4cb0c6d75b0b1844d, type: 2}
+  firstStretch: 7
+  minStretch: 6
+  maxStretch: 9
+  currency: {fileID: 11400000, guid: dd1e4f1a1f37a074f8ff0ea7532677f5, type: 2}
+  shops:
+  - displayName: Lumber yard
+    goods:
+    - {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+    - {fileID: 11400000, guid: 344c91850049dc34abee771b07d4e9ed, type: 2}
+    - {fileID: 11400000, guid: 0732cd38d57d5c34881c9aa9ae79c3e8, type: 2}
+  - displayName: Quarry
+    goods:
+    - {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
+    - {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+    - {fileID: 11400000, guid: 0732cd38d57d5c34881c9aa9ae79c3e8, type: 2}
+  - displayName: Food stall
+    goods:
+    - {fileID: 11400000, guid: abea7516599193d46b1506eab63a3c22, type: 2}
+    - {fileID: 11400000, guid: 510a22c7fae68c347a5953d8c0dfb9c6, type: 2}
+    - {fileID: 11400000, guid: 5a9cf66c5bb64534980aedecafe800a1, type: 2}
+    - {fileID: 11400000, guid: 8adc1f8513e318c41836bf4913ca4c11, type: 2}
+    - {fileID: 11400000, guid: 84068c82d9b374a4b88af0ce56a9d62c, type: 2}
+  - displayName: Smithy
+    goods:
+    - {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+    - {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
+    - {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
+  goodsPerShop: 3
+  carts:
+  - {fileID: 11400000, guid: 380a28995a5f29943829a9a6bfca3f71, type: 2}
+  - {fileID: 11400000, guid: b42942a8680d6e94a9c1160294d2a7aa, type: 2}
+  - {fileID: 11400000, guid: 3c86c35ae2ea28347b393cc66e1bcee2, type: 2}
+  - {fileID: 11400000, guid: 5278b840c48d03a42b2faff97a3882dc, type: 2}
+  cartsPerStation: 2
+  quests:
+  - {fileID: 11400000, guid: 7c0e9350866d61643a9cf96b548af48f, type: 2}
+  - {fileID: 11400000, guid: ff635e112bc136a43bb9ec30cda07868, type: 2}
+  - {fileID: 11400000, guid: 480dfa734d2d7114db68e19ee93b15e7, type: 2}
+  questsPerStation: 2
+  hands:
+  - {fileID: 11400000, guid: 1bbbc72cc6bc4ce459f2ddba6b68cb2f, type: 2}
+  - {fileID: 11400000, guid: 5e5ca3af34566354f8bb1329cbd91055, type: 2}
+  - {fileID: 11400000, guid: 16a09d035462a50438a60862e4d44ec5, type: 2}
+  - {fileID: 11400000, guid: 20b7f3f30b68e144b981645755469b43, type: 2}
+  handGold: {x: 9, y: 14}
+  buyRate: {x: 1, y: 1.5}
+  sellRate: {x: 0.45, y: 0.8}
+  cartPriceSpread: 0.15
+  haggledBuying: 0.75
+  haggledSelling: 1.35

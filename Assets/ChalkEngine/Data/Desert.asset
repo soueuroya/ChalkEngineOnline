@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f4764084ac0c2141872c999aa420e46, type: 3}
+  m_Name: Desert
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.BiomeDefinition
+  displayName: Desert
+  segmentLength: 24
+  slotsPerSegment: 8
+  fillChance: 0.36
+  earlyFillChance: 0.2
+  nodes:
+  - node: {fileID: 11400000, guid: 53b67051309445c4fb494cd40f96f091, type: 2}
+    weight: 3
+    guaranteedEarly: 3
+    guaranteedLate: 3
+    startingCount: 3
+  - node: {fileID: 11400000, guid: c6abd164eaee6564ea9f851ccf1608d9, type: 2}
+    weight: 3
+    guaranteedEarly: 1
+    guaranteedLate: 1
+    startingCount: 1
+  - node: {fileID: 11400000, guid: 3a16b998908878a4e8eb6c243a5adf96, type: 2}
+    weight: 1.5
+    guaranteedEarly: 1
+    guaranteedLate: 1
+    startingCount: 1
+  earlySegments: 0
+  creatures:
+  - creature: {fileID: 11400000, guid: 84484562ca1c5bc4c81a066a3af13bac, type: 2}
+    chance: 0.3
+    upTo: 1
+    firstSegment: 0
+  - creature: {fileID: 11400000, guid: cb4c0a86c08853b4abb836aae985395b, type: 2}
+    chance: 0.2
+    upTo: 1
+    firstSegment: 0
+  - creature: {fileID: 11400000, guid: 8de9a91ae83c7ad43ae303e06c1b4f06, type: 2}
+    chance: 0.3
+    upTo: 1
+    firstSegment: 0
+  firstBrokenTrackSegment: 5
+  brokenTrackChance: 0.35
+  breakClearance: 8.5
+  backdrop: {fileID: 21300000, guid: 2a86c402b0324f44ab4cd3d507c52405, type: 3}
+  decor:
+  - {fileID: 6518737276950443075, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
+  - {fileID: -5490112108248013230, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
+  arrival: little wood, but gold in the sandstone

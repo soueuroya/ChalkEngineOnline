@@ -1,0 +1,1168 @@
+using System;
+using System.IO;
+using System.Linq;
+using ChalkEngine.Core;
+using ChalkEngine.Game;
+using ChalkEngine.Online;
+using Unity.Netcode;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace ChalkEngine.EditorTools
+{
+    /// <summary>
+    /// Imports the art and creates the data, prefabs and scene for the vertical slice. Existing data assets are never overwritten,
+    /// so tuning is safe; prefabs and the scene are rebuilt from scratch.
+    /// </summary>
+    public static class ProjectBuilder
+    {
+        private const string Root = "Assets/ChalkEngine/";
+        public const string ScenePath = Root + "Scenes/Run.unity";
+        private const int GroundLayer = 6, TrainLayer = 7, PickupLayer = 8, PlayerLayer = 9, SecretLayer = 10;
+
+        // Heights of the two storeys, as drawn in Tools/ChalkArt/props.py.
+        private const float LowerFloor = 0.92f, UpperFloor = 3.02f, CartRoof = 3.2f;
+        private const float HalfPlayer = 0.75f;
+        /// <summary>Things rest on the chalk line of the rail rather than on its middle.</summary>
+        private const float LineThickness = 0.05f;
+        private static readonly Color Board = new Color(0.105f, 0.135f, 0.125f);
+
+        private static Material material;
+        private static Font font;
+
+        /// <summary>One-time 2D setup for an editor that had this project open before the slice was added.</summary>
+        [InitializeOnLoadMethod]
+        private static void ApplySettingsOnce()
+        {
+            EditorApplication.delayCall += () =>
+            {
+                if (File.Exists(ScenePath) && EditorBuildSettings.scenes.All(scene => scene.path != ScenePath))
+                {
+                    ApplyProjectSettings();
+                    AssetDatabase.SaveAssets();
+                }
+            };
+        }
+
+        [MenuItem("Chalk Engine/Rebuild Prefabs and Scene")]
+        private static void BuildFromMenu()
+        {
+            if (!EditorUtility.DisplayDialog("Rebuild Chalk Engine",
+                    "This replaces the Run scene and the prefabs in ChalkEngine/Prefabs. Data assets are kept.",
+                    "Rebuild", "Cancel")) return;
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) Build();
+        }
+
+        public static void Build()
+        {
+            foreach (string folder in new[] { "Art", "Data", "Prefabs", "Scenes" }) Directory.CreateDirectory(Root + folder);
+            // Opening a scene unloads assets nothing references yet, so do it before creating any.
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            ChalkArt.Import();
+            SetUp2DRenderer();
+            material = LoadOrCreate(Root + "Art/Chalk.mat",
+                () => new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default")));
+            font = AssetDatabase.LoadAssetAtPath<Font>(Root + "Fonts/Montserrat-Bold.ttf");
+
+            var data = new GameData();
+            BuildScene(scene, data);
+            ApplyProjectSettings();
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void ApplyProjectSettings()
+        {
+            EditorSettings.defaultBehaviorMode = EditorBehaviorMode.Mode2D;
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            var tags = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+            var layers = tags.FindProperty("layers");
+            layers.GetArrayElementAtIndex(GroundLayer).stringValue = "Ground";
+            layers.GetArrayElementAtIndex(TrainLayer).stringValue = "Train";
+            layers.GetArrayElementAtIndex(PickupLayer).stringValue = "Pickup";
+            layers.GetArrayElementAtIndex(PlayerLayer).stringValue = "Player";
+            layers.GetArrayElementAtIndex(SecretLayer).stringValue = "Secret";
+            tags.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void SetUp2DRenderer()
+        {
+            var renderer = LoadOrCreate("Assets/Settings/Renderer2D.asset", () =>
+            {
+                var created = ScriptableObject.CreateInstance<Renderer2DData>();
+                ResourceReloader.ReloadAllNullIn(created, UniversalRenderPipelineAsset.packagePath);
+                return created;
+            });
+            foreach (string path in new[] { "Assets/Settings/PC_RPAsset.asset", "Assets/Settings/Mobile_RPAsset.asset" })
+            {
+                var pipeline = new SerializedObject(AssetDatabase.LoadMainAssetAtPath(path));
+                pipeline.FindProperty("m_RendererDataList").GetArrayElementAtIndex(0).objectReferenceValue = renderer;
+                pipeline.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        // ---------------------------------------------------------------- data
+
+        private sealed class GameData
+        {
+            public readonly ResourceDefinition Log, Stone, Iron, Gold, Berry, Meat, Roast;
+            public readonly ResourceDefinition Coal, Plank, Steel, Mushroom, Fruit, Stew;
+            public readonly GameBalance Balance;
+            public readonly JourneyDefinition Journey;
+            public readonly CharacterClassDefinition[] Classes;
+
+            private const string ManagerText = "Trades well at stations and picks\nbushes clean. Fights with a cane.";
+            private const string MinerText = "Empties a rock with one swing.\nMines and repairs for free.";
+
+            private CreatureDefinition rabbit, bird, deer, wolf;
+
+            public GameData()
+            {
+                Log = Resource("Log", 2, r => r.fuelValue = 12f);
+                Stone = Resource("Stone", 2);
+                Iron = Resource("Iron", 4);
+                Gold = Resource("Gold", 0, r => r.maxStack = 99);
+                Coal = Resource("Coal", 4, r => r.fuelValue = 25f);
+                Plank = Resource("Plank", 3);
+                Steel = Resource("Steel", 9);
+                Berry = Food("Berry", "Berry", 2, 1);
+                Mushroom = Food("Mushroom", "Mushroom", 2, 1);
+                Fruit = Food("Fruit", "Cactus fruit", 2, 1);
+                Stew = Food("Stew", "Stew", 8, 5);
+                Roast = Food("Roast", "Cooked meat", 5, 3);
+                Meat = Food("Meat", "Raw meat", 3, 2, r => r.cooksInto = Roast);
+
+                var tree = Node("Tree", "Tree", "chop", ActionKind.Chop, 1.45f, 4.6f, Berry, 0.15f, 1, new ResourceAmount(Log, 2));
+                var rock = Rock("Rock", "Rock", Gold, 0.15f, 3, new ResourceAmount(Stone, 1), new ResourceAmount(Iron, 1));
+                var bush = Bush("Bush", "Bush", "pick berries", Berry);
+
+                Balance = Data<GameBalance>("GameBalance", b =>
+                {
+                    b.trainRepairCost = new[] { new ResourceAmount(Log, 1), new ResourceAmount(Iron, 1) };
+                    b.trackRepairCost = new[] { new ResourceAmount(Log, 1), new ResourceAmount(Stone, 1) };
+                    Upgrades(b);
+                });
+                TameAnimals();
+                var forest = Data<BiomeDefinition>("Forest", b =>
+                {
+                    b.displayName = "Forest";
+                    // The first stretch holds enough to rebuild the whole cowcatcher and still light the fire.
+                    b.nodes = new[]
+                    {
+                        Spawn(tree, 4f, 2, 1, 4), Spawn(rock, 2.5f, 1, 0, 3), Spawn(bush, 2f, 1, 1, 1)
+                    };
+                    b.creatures = new[]
+                    {
+                        Lives(rabbit, 0.375f, 1, 0), Lives(bird, 0.3f, 2, 0), Lives(deer, 0.3f, 1, 1), Lives(wolf, 0.26f, 1, 3)
+                    };
+                    Dress(b, "Hills", 0, "wood, game and berries");
+                });
+                Classes = new[]
+                {
+                    Class("Manager", ManagerText, new Color(0.8f, 0.72f, 1f), c =>
+                    {
+                        c.seesAheadWhenDriving = true;
+                        Promote(c);
+                    }),
+                    Class("Lumberjack", "Chops trees for free.\nSees farther down the line.", new Color(1f, 0.62f, 0.36f),
+                        c =>
+                        {
+                            c.extraSight = 0.9f;
+                            c.seesAheadWhenDriving = true;
+                        }, ActionKind.Chop),
+                    Class("Miner", MinerText, new Color(1f, 0.85f, 0.42f), c => c.takesAll = new[] { ActionKind.Mine },
+                        ActionKind.Mine, ActionKind.RepairTrain, ActionKind.RepairTrack),
+                    Class("Hunter", HunterText, new Color(0.62f, 0.92f, 0.66f),
+                        c => c.canShoot = true, ActionKind.Cook)
+                };
+                if (!File.Exists(Root + "Data/Journey.asset")) CatchUp(forest, rock, bush);
+                Journey = Data<JourneyDefinition>("Journey", j => Plan(j, forest, rock, bush));
+                if (!File.Exists(Root + "Data/GiantTree.asset")) AddSecretsAndJobs();
+            }
+
+            /// <summary>Runs once, also on a project from before there were secrets, jobs and hired hands.</summary>
+            private void AddSecretsAndJobs()
+            {
+                var spider = Animal("Spider", 2, 2, new Vector2(1.1f, 0.7f), 1f, 3.4f, 5.5f, c =>
+                {
+                    c.drop = new ResourceAmount(Gold, 2);
+                    c.biteDamage = 1;
+                    c.leapRange = 1.8f;
+                    c.hisses = true;
+                    c.idle = Frames("Spider", 0, 12, 9f);
+                    c.walk = Frames("Spider", 12, 10, 14f);
+                    c.run = Frames("Spider", 12, 10, 24f);
+                    c.crouch = Frames("Spider", 22, 5, 9f);
+                    c.leap = Frames("Spider", 27, 6, 14f);
+                });
+                // Positions as drawn in Tools/ChalkArt.
+                var giantTree = Data<SecretDefinition>("GiantTree", s =>
+                {
+                    s.displayName = "Giant Tree";
+                    s.art = ChalkArt.Get("GiantTree");
+                    s.clue = "That giant tree... are those vines hiding a way in?";
+                    s.doorName = "thick vines";
+                    s.doorVerb = "cut";
+                    s.doorAction = ActionKind.Chop;
+                    s.doorStages = ChalkArt.Frames("Vines");
+                    s.opened = "The way into the tree is free. Climb with [W]";
+                    s.floors = new[] { Floor(-3.6f, 3.4f, 6.4f), Floor(-4f, 0.9f, 9.6f) };
+                    s.ladders = new[] { Ladder(0f, 0f, 6.4f), Ladder(-2.6f, 6.4f, 9.6f) };
+                    s.chests = new[]
+                    {
+                        Chest(2.3f, 6.4f, 3, 6, new ResourceAmount(Berry, 2), new ResourceAmount(Log, 2)),
+                        new SecretDefinition.Chest { x = -0.7f, y = 9.6f, relic = true, extras = Array.Empty<ResourceAmount>() }
+                    };
+                    s.relicName = "golden acorn";
+                    s.relicGold = 16;
+                });
+                var cave = Data<SecretDefinition>("Cave", s =>
+                {
+                    s.displayName = "Cave";
+                    s.art = ChalkArt.Get("Cave");
+                    s.clue = "A boulder blocks a cave. Something glitters behind it...";
+                    s.doorName = "boulder";
+                    s.doorVerb = "break";
+                    s.doorAction = ActionKind.Mine;
+                    s.doorStages = ChalkArt.Frames("Plug");
+                    s.opened = "The cave is open. Climb down with [S]";
+                    s.floors = new[] { Floor(-4.8f, 4.8f, -4.2f), Floor(-5.4f, 5f, -7.4f) };
+                    s.ladders = new[] { Ladder(0f, -4.2f, 0f), Ladder(4f, -7.4f, -4.2f) };
+                    s.walls = new[]
+                    {
+                        // Rock around the first shaft, then left and right of the upper room.
+                        Rect.MinMaxRect(-6.1f, -1.75f, -0.6f, -0.3f), Rect.MinMaxRect(0.6f, -1.75f, 6.1f, -0.3f),
+                        Rect.MinMaxRect(-6.6f, -4.9f, -4.8f, -1.75f), Rect.MinMaxRect(4.8f, -4.9f, 6.1f, -1.75f),
+                        // Between the rooms, open at the second shaft.
+                        Rect.MinMaxRect(-4.8f, -4.9f, 3.4f, -4.2f), Rect.MinMaxRect(4.6f, -4.9f, 4.8f, -4.2f),
+                        // Around the lower room.
+                        Rect.MinMaxRect(-6.6f, -8.4f, -5.4f, -4.9f), Rect.MinMaxRect(5f, -8.4f, 6.1f, -4.9f),
+                        Rect.MinMaxRect(-5.4f, -8.4f, 5f, -7.4f)
+                    };
+                    s.chests = new[]
+                    {
+                        Chest(-3.8f, -4.2f, 4, 7, new ResourceAmount(Coal, 2)),
+                        Chest(0.6f, -7.4f, 5, 9, new ResourceAmount(Iron, 2)),
+                        new SecretDefinition.Chest { x = -4.3f, y = -7.4f, relic = true, extras = Array.Empty<ResourceAmount>() }
+                    };
+                    s.guards = new[]
+                    {
+                        new SecretDefinition.Guard { creature = spider, x = -3f, y = -4.2f, left = -4.2f, right = 4.2f },
+                        new SecretDefinition.Guard { creature = spider, x = -2.2f, y = -7.4f, left = -4.8f, right = 4.4f }
+                    };
+                    s.relicName = "crystal heart";
+                    s.relicGold = 24;
+                });
+                foreach (var biome in Journey.biomes)
+                {
+                    if (biome.secret != null || biome.name != "Forest" && biome.name != "RockyMountains") continue;
+                    biome.secret = biome.name == "Forest" ? giantTree : cave;
+                    EditorUtility.SetDirty(biome);
+                }
+
+                if (Journey.quests.Length == 0)
+                    Journey.quests = new[]
+                    {
+                        Quest("Delivery", QuestKind.Bring, 4, 7),
+                        Quest("HuntingParty", QuestKind.Hunt, 5, 8, q =>
+                        {
+                            q.goldForWork = 1.5f;
+                            q.size = new Vector2(2f, 5f);
+                            q.creatures = new[] { rabbit, bird, deer, wolf };
+                        }),
+                        Quest("Passenger", QuestKind.Escort, 9, 13)
+                    };
+                if (Journey.hands.Length == 0) Journey.hands = Classes;
+                EditorUtility.SetDirty(Journey);
+                foreach (var crew in Classes)
+                {
+                    if (crew.animations.Find(CharacterMotion.Climb) != null) continue;
+                    crew.animations.clips = crew.animations.clips
+                        .Concat(ChalkArt.Clips(crew.name).Where(clip => clip.motion == CharacterMotion.Climb)).ToArray();
+                    EditorUtility.SetDirty(crew.animations);
+                }
+            }
+
+            private static SecretDefinition.Floor Floor(float left, float right, float y) =>
+                new SecretDefinition.Floor { left = left, right = right, y = y };
+
+            private static SecretDefinition.Ladder Ladder(float x, float bottom, float top) =>
+                new SecretDefinition.Ladder { x = x, bottom = bottom, top = top };
+
+            private static SecretDefinition.Chest Chest(float x, float y, int minGold, int maxGold, params ResourceAmount[] extras) =>
+                new SecretDefinition.Chest { x = x, y = y, minGold = minGold, maxGold = maxGold, extras = extras };
+
+            private static QuestDefinition Quest(string asset, QuestKind kind, int minGold, int maxGold, Action<QuestDefinition> setup = null) =>
+                Data<QuestDefinition>(asset, q =>
+                {
+                    q.displayName = ObjectNames.NicifyVariableName(asset);
+                    q.kind = kind;
+                    q.gold = new Vector2Int(minGold, maxGold);
+                    setup?.Invoke(q);
+                });
+
+            private void Upgrades(GameBalance b)
+            {
+                b.trackRepairUpgrade = new[] { new ResourceAmount(Plank, 2) };
+                b.trainRepairUpgrade = new[] { new ResourceAmount(Steel, 1) };
+            }
+
+            private static void Promote(CharacterClassDefinition manager)
+            {
+                manager.takesAll = new[] { ActionKind.Forage };
+                manager.haggles = true;
+                manager.attackMotion = CharacterMotion.Cane;
+            }
+
+            /// <summary>Runs once, on a project from before there were stations. Values that were tuned by hand stay as they are.</summary>
+            private void CatchUp(BiomeDefinition forest, GatherNodeDefinition rock, GatherNodeDefinition bush)
+            {
+                static bool Is(float value, float old) => Mathf.Abs(value - old) < 0.001f;
+
+                foreach (var (resource, worth) in new[] { (Log, 2), (Stone, 2), (Iron, 4), (Berry, 2), (Meat, 3), (Roast, 5) })
+                    if (resource.goldValue == 0) resource.goldValue = worth;
+                if (Gold.maxStack == 20) Gold.maxStack = 99;
+                if (rock.rareAmount == 1) rock.rareAmount = 3;
+                if (bush.verb == "pick a berry") bush.verb = "pick berries";
+                if (Balance.arrowDamage == 1) Balance.arrowDamage = 4;
+                if (Balance.trackRepairUpgrade.Length == 0) Upgrades(Balance);
+                if (wolf.maxHealth == 3) wolf.maxHealth = 4;
+                if (Is(wolf.crouchSeconds, 0.6f)) wolf.crouchSeconds = 0.9f;
+
+                if (Is(forest.fillChance, 0.6f)) forest.fillChance = 0.36f;
+                for (int i = 0; i < forest.creatures.Length; i++)
+                {
+                    float chance = forest.creatures[i].chance;
+                    forest.creatures[i].chance = Is(chance, 0.5f) ? 0.375f : Is(chance, 0.4f) ? 0.3f : Is(chance, 0.35f) ? 0.26f : chance;
+                }
+                Dress(forest, "Hills", 0, "wood, game and berries");
+
+                var manager = Classes[0];
+                if (manager.attackMotion == CharacterMotion.None) Promote(manager);
+                if (manager.description.StartsWith("Quests, hiring")) manager.description = ManagerText;
+                if (manager.animations.Find(CharacterMotion.Cane) == null) manager.animations.clips = ChalkArt.Clips("Manager");
+                var miner = Classes[2];
+                if (miner.takesAll.Length == 0) miner.takesAll = new[] { ActionKind.Mine };
+                if (miner.description.StartsWith("Mines rocks and repairs")) miner.description = MinerText;
+
+                foreach (var changed in new Object[]
+                    { Log, Stone, Iron, Berry, Meat, Roast, Gold, rock, bush, Balance, wolf, forest, manager, manager.animations, miner })
+                    EditorUtility.SetDirty(changed);
+            }
+
+            private void Plan(JourneyDefinition journey, BiomeDefinition forest, GatherNodeDefinition rock, GatherNodeDefinition bush)
+            {
+                var stone = new ResourceAmount(Stone, 1);
+                var iron = new ResourceAmount(Iron, 1);
+                var coal = new ResourceAmount(Coal, 1);
+                var sandstone = Rock("Sandstone", "Sandstone", Gold, 0.35f, 3, stone, iron);
+                var vein = Rock("IronVein", "Iron vein", Gold, 0.15f, 3, stone, new ResourceAmount(Iron, 2));
+                var seam = Rock("CoalSeam", "Coal seam", null, 0f, 1, stone, coal);
+                var frozen = Rock("IceRock", "Frozen rock", Gold, 0.15f, 3, stone, iron);
+                var deadTree = Node("DeadTree", "Dead tree", "chop", ActionKind.Chop, 1.4f, 3.4f, null, 0f, 1, new ResourceAmount(Log, 1));
+                var willow = Node("Willow", "Willow", "chop", ActionKind.Chop, 1.45f, 4.5f, Mushroom, 0.25f, 1, new ResourceAmount(Log, 2));
+                var pine = Node("Pine", "Pine", "chop", ActionKind.Chop, 1.45f, 4.6f, null, 0f, 1, new ResourceAmount(Log, 2));
+                var snowPine = Node("SnowPine", "Snowy pine", "chop", ActionKind.Chop, 1.45f, 4.6f, null, 0f, 1, new ResourceAmount(Log, 2));
+                var cactus = Bush("Cactus", "Cactus", "pick fruit", Fruit);
+                var mushrooms = Bush("Mushrooms", "Mushrooms", "pick mushrooms", Mushroom);
+
+                journey.biomes = new[]
+                {
+                    forest,
+                    Biome("Desert", "Dunes", 2, 0.35f, "little wood, but gold in the sandstone",
+                        new[] { Spawn(deadTree, 3f, 3), Spawn(sandstone, 3f, 1), Spawn(cactus, 1.5f, 1) },
+                        Lives(rabbit, 0.3f, 1, 0), Lives(bird, 0.2f, 1, 0), Lives(wolf, 0.3f, 1, 0)),
+                    Biome("Swamp", "Marsh", 4, 0.5f, "mushrooms, and tracks that rot away",
+                        new[] { Spawn(willow, 3.5f, 1), Spawn(rock, 1.5f, 0), Spawn(mushrooms, 3f, 1) },
+                        Lives(bird, 0.4f, 2, 0), Lives(deer, 0.2f, 1, 0), Lives(wolf, 0.3f, 1, 0)),
+                    Biome("RockyMountains", "Peaks", 6, 0.45f, "iron and coal, but loose track",
+                        new[] { Spawn(pine, 2f, 1), Spawn(vein, 3f, 1), Spawn(seam, 2.5f, 0), Spawn(bush, 1f, 1) },
+                        Lives(rabbit, 0.25f, 1, 0), Lives(bird, 0.25f, 1, 0), Lives(deer, 0.15f, 1, 0), Lives(wolf, 0.35f, 1, 0)),
+                    Biome("IceMountains", "IcePeaks", 8, 0.4f, "coal for the fire, and hungry wolves",
+                        new[] { Spawn(snowPine, 2.5f, 1), Spawn(frozen, 2f, 0), Spawn(seam, 2.5f, 0), Spawn(bush, 0.7f, 1) },
+                        Lives(rabbit, 0.25f, 1, 0), Lives(deer, 0.3f, 1, 0), Lives(wolf, 0.4f, 1, 0))
+                };
+                journey.currency = Gold;
+                journey.shops = new[]
+                {
+                    Shop("Lumber yard", Log, Plank, Coal), Shop("Quarry", Stone, Iron, Coal),
+                    Shop("Food stall", Berry, Mushroom, Fruit, Roast, Stew), Shop("Smithy", Iron, Steel, Stone)
+                };
+                journey.carts = new[]
+                {
+                    Cart("StorageCart", "Storage cart", "room for everything", 10, new ResourceAmount(Log, 4), c =>
+                    {
+                        c.hasRoof = false;
+                        c.workplace = "storage";
+                        c.workplaceX = 2.4f;
+                        c.motion = CharacterMotion.Gather;
+                        c.extraStorage = 10;
+                    }),
+                    Cart("KitchenCart", "Kitchen cart", "cooks filling stews", 18, new ResourceAmount(Iron, 2), c =>
+                    {
+                        c.workplace = "stove";
+                        c.verb = "cook stew";
+                        c.action = ActionKind.Cook;
+                        c.motion = CharacterMotion.Gather;
+                        c.recipes = new[]
+                        {
+                            Makes(Stew, 1, new ResourceAmount(Meat, 1), new ResourceAmount(Berry, 1)),
+                            Makes(Stew, 1, new ResourceAmount(Meat, 1), new ResourceAmount(Mushroom, 1)),
+                            Makes(Stew, 1, new ResourceAmount(Meat, 1), new ResourceAmount(Fruit, 1))
+                        };
+                    }),
+                    Cart("WorkshopCart", "Workshop cart", "saws logs into planks", 18, new ResourceAmount(Iron, 2), c =>
+                    {
+                        c.workplace = "saw";
+                        c.verb = "saw planks";
+                        c.action = ActionKind.Chop;
+                        c.recipes = new[] { Makes(Plank, 2, new ResourceAmount(Log, 1)) };
+                    }),
+                    Cart("ForgeCart", "Forge cart", "turns iron into steel", 24, new ResourceAmount(Stone, 4), c =>
+                    {
+                        c.workplace = "anvil";
+                        c.workplaceX = 2.2f;
+                        c.verb = "forge steel";
+                        c.action = ActionKind.Mine;
+                        c.recipes = new[] { Makes(Steel, 1, iron, coal), Makes(Steel, 1, new ResourceAmount(Iron, 2)) };
+                    })
+                };
+            }
+
+            private static Recipe Makes(ResourceDefinition output, int amount, params ResourceAmount[] inputs) =>
+                new Recipe { inputs = inputs, output = new ResourceAmount(output, amount) };
+
+            private static JourneyDefinition.Shop Shop(string name, params ResourceDefinition[] goods) =>
+                new JourneyDefinition.Shop { displayName = name, goods = goods };
+
+            private static CartDefinition Cart(string asset, string name, string description, int gold, ResourceAmount material,
+                Action<CartDefinition> setup) => Data<CartDefinition>(asset, c =>
+            {
+                c.displayName = name;
+                c.description = description;
+                c.sprite = ChalkArt.Get(asset);
+                c.gold = gold;
+                c.materials = new[] { material };
+                setup(c);
+            });
+
+            private static BiomeDefinition Biome(string asset, string backdrop, int firstDecor, float breakChance, string arrival,
+                BiomeDefinition.NodeSpawn[] nodes, params BiomeDefinition.CreatureSpawn[] creatures) => Data<BiomeDefinition>(asset, b =>
+            {
+                b.displayName = ObjectNames.NicifyVariableName(asset);
+                b.earlySegments = 0;
+                b.brokenTrackChance = breakChance;
+                b.nodes = nodes;
+                b.creatures = creatures;
+                Dress(b, backdrop, firstDecor, arrival);
+            });
+
+            private static void Dress(BiomeDefinition biome, string backdrop, int firstDecor, string arrival)
+            {
+                biome.backdrop = ChalkArt.Get(backdrop);
+                biome.decor = ChalkArt.Frames("Decor", firstDecor, 2);
+                biome.arrival = arrival;
+            }
+
+            private const string HunterText = "Hunts with a bow.\nCooks meat for free.";
+
+            private void TameAnimals()
+            {
+                rabbit = Animal("Rabbit", 1, 1, new Vector2(0.55f, 0.5f), 0.9f, 5.6f, 4.5f, c =>
+                {
+                    c.idle = Frames("Rabbit", 0, 16, 8f);
+                    c.walk = Frames("Rabbit", 16, 10, 8f);
+                    c.run = Frames("Rabbit", 16, 10, 20f);
+                });
+                bird = Animal("Bird", 1, 1, new Vector2(0.5f, 0.45f), 0f, 3.6f, 3.6f, c =>
+                {
+                    c.climbSpeed = 2.4f;
+                    c.roamRange = 0f;
+                    c.idle = Frames("Bird", 0, 16, 9f);
+                    c.run = Frames("Bird", 16, 8, 20f);
+                });
+                deer = Animal("Deer", 2, 2, new Vector2(1.3f, 1.25f), 0.8f, 6f, 6.5f, c =>
+                {
+                    c.idle = Frames("Deer", 0, 20, 7f);
+                    c.walk = Frames("Deer", 20, 12, 12f);
+                    c.run = Frames("Deer", 32, 10, 16f);
+                });
+                wolf = Animal("Wolf", 4, 1, new Vector2(1.4f, 0.95f), 1f, 4.3f, 8f, c =>
+                {
+                    c.biteDamage = 1;
+                    c.idle = Frames("Wolf", 0, 12, 8f);
+                    c.walk = Frames("Wolf", 12, 12, 13f);
+                    c.run = Frames("Wolf", 24, 10, 16f);
+                    c.crouch = Frames("Wolf", 34, 5, 9f);
+                    c.leap = Frames("Wolf", 39, 6, 10f);
+                });
+            }
+
+            private static BiomeDefinition.CreatureSpawn Lives(CreatureDefinition creature, float chance, int upTo, int first) =>
+                new BiomeDefinition.CreatureSpawn { creature = creature, chance = chance, upTo = upTo, firstSegment = first };
+
+            private static CreatureDefinition.Clip Frames(string sheet, int first, int count, float speed) =>
+                new CreatureDefinition.Clip { frames = ChalkArt.Frames(sheet, first, count), framesPerSecond = speed };
+
+            private CreatureDefinition Animal(string asset, int health, int meat, Vector2 size, float walk, float run, float notice,
+                Action<CreatureDefinition> setup) => Data<CreatureDefinition>(asset, c =>
+            {
+                c.displayName = asset;
+                c.maxHealth = health;
+                c.drop = new ResourceAmount(Meat, meat);
+                c.size = size;
+                c.walkSpeed = walk;
+                c.runSpeed = run;
+                c.noticeRange = notice;
+                setup(c);
+            });
+
+            private static BiomeDefinition.NodeSpawn Spawn(GatherNodeDefinition node, float weight, int early, int late, int start) =>
+                new BiomeDefinition.NodeSpawn
+                {
+                    node = node, weight = weight, guaranteedEarly = early, guaranteedLate = late, startingCount = start
+                };
+
+            /// <summary>The same count from the first segment of the biome to the last.</summary>
+            private static BiomeDefinition.NodeSpawn Spawn(GatherNodeDefinition node, float weight, int guaranteed) =>
+                Spawn(node, weight, guaranteed, guaranteed, guaranteed);
+
+            private static ResourceDefinition Food(string asset, string name, int worth, int restores, Action<ResourceDefinition> setup = null) =>
+                Resource(asset, worth, r =>
+                {
+                    r.displayName = name;
+                    r.energyRestored = restores;
+                    r.healthRestored = restores;
+                    setup?.Invoke(r);
+                });
+
+            private static GatherNodeDefinition Rock(string asset, string name, ResourceDefinition rare, float rareChance, int rareAmount,
+                params ResourceAmount[] drops) =>
+                Node(asset, name, "mine", ActionKind.Mine, 1.65f, 1.75f, rare, rareChance, rareAmount, drops);
+
+            private static GatherNodeDefinition Bush(string asset, string name, string verb, ResourceDefinition fruit) =>
+                Node(asset, name, verb, ActionKind.Forage, 1.45f, 1.75f, null, 0f, 1, new ResourceAmount(fruit, 2));
+
+            private static ResourceDefinition Resource(string asset, int worth, Action<ResourceDefinition> setup = null) =>
+                Data<ResourceDefinition>(asset, r =>
+                {
+                    r.displayName = asset;
+                    r.icon = ChalkArt.Get(asset);
+                    r.tint = Color.white;
+                    r.goldValue = worth;
+                    setup?.Invoke(r);
+                });
+
+            private static GatherNodeDefinition Node(string asset, string name, string verb, ActionKind action, float reach,
+                float promptHeight, ResourceDefinition rare, float rareChance, int rareAmount, params ResourceAmount[] drops) => Data<GatherNodeDefinition>(asset, n =>
+            {
+                n.displayName = name;
+                n.verb = verb;
+                n.action = action;
+                n.reach = reach;
+                n.promptHeight = promptHeight;
+                n.drops = drops;
+                n.rareDrop = rare;
+                n.rareChance = rareChance;
+                n.rareAmount = rareAmount;
+                // One set of frames per resource that is left. Plants also have frames for being brushed against.
+                int taps = n.TotalDrops, sets = Math.Min(taps, 2), each = ChalkArt.Frames(asset).Length / sets;
+                int rustle = action == ActionKind.Forage ? 10 : 0;
+                n.stages = Enumerable.Range(0, sets).Select(i => Stage(asset, i * each, each - rustle, rustle)).ToArray();
+            });
+
+            private static GatherNodeDefinition.Stage Stage(string sheet, int first, int idle, int rustle = 0) =>
+                new GatherNodeDefinition.Stage
+                {
+                    idle = ChalkArt.Frames(sheet, first, idle),
+                    rustle = ChalkArt.Frames(sheet, first + idle, rustle)
+                };
+
+            private static CharacterClassDefinition Class(string asset, string description, Color accent,
+                Action<CharacterClassDefinition> setup = null, params ActionKind[] specialties)
+            {
+                var animations = Data<CharacterAnimations>(asset + "Animations", a => a.clips = ChalkArt.Clips(asset));
+                return Data<CharacterClassDefinition>(asset, c =>
+                {
+                    c.displayName = asset;
+                    c.description = description;
+                    c.animations = animations;
+                    c.portrait = ChalkArt.Get(asset + "Portrait");
+                    c.accent = accent;
+                    c.specialties = specialties;
+                    setup?.Invoke(c);
+                });
+            }
+
+            private static T Data<T>(string name, Action<T> setup) where T : ScriptableObject =>
+                LoadOrCreate(Root + "Data/" + name + ".asset", () =>
+                {
+                    var asset = ScriptableObject.CreateInstance<T>();
+                    setup(asset);
+                    return asset;
+                });
+        }
+
+        /// <summary>One entry per sound, using Audio/Name.wav and any variations Audio/Name_2.wav and up.</summary>
+        private static SoundBank BuildSoundBank()
+        {
+            var bank = LoadOrCreate(Root + "Data/SoundBank.asset", ScriptableObject.CreateInstance<SoundBank>);
+            // Sounds that are already there keep their clips and volume.
+            bank.entries = bank.entries.Where(entry => entry.clips.Length > 0).ToArray();
+            var missing = Enum.GetValues(typeof(Sound)).Cast<Sound>().Where(sound => bank.Find(sound) == null).ToArray();
+            if (missing.Length == 0) return bank;
+            bank.entries = bank.entries.Concat(missing.Select(sound => new SoundBank.Entry
+            {
+                name = sound.ToString(),
+                sound = sound,
+                clips = new[] { "", "_2", "_3" }
+                    .Select(take => LoadClip($"{Root}Audio/{sound}{take}"))
+                    .Where(clip => clip != null).ToArray(),
+                volume = SoundBank.DefaultVolume(sound),
+                pitchVariation = SoundBank.VariesInPitch(sound) ? 0.07f : 0f
+            })).ToArray();
+            EditorUtility.SetDirty(bank);
+            return bank;
+        }
+
+        private static AudioClip LoadClip(string path)
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path + ".wav");
+            if (clip != null || !(AssetImporter.GetAtPath(path + ".ogg") is AudioImporter importer)) return clip;
+            // Long pieces are read from disk as they play.
+            var settings = importer.defaultSampleSettings;
+            settings.loadType = AudioClipLoadType.Streaming;
+            importer.defaultSampleSettings = settings;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path + ".ogg");
+        }
+
+        // ---------------------------------------------------------------- prefabs
+
+        private static T LoadOrCreate<T>(string path, Func<T> create) where T : Object
+        {
+            var existing = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (existing != null) return existing;
+            var asset = create();
+            AssetDatabase.CreateAsset(asset, path);
+            return asset;
+        }
+
+        private static GameObject SavePrefab(GameObject instance)
+        {
+            var prefab = PrefabUtility.SaveAsPrefabAsset(instance, Root + "Prefabs/" + instance.name + ".prefab");
+            Object.DestroyImmediate(instance);
+            return prefab;
+        }
+
+        private static SpriteRenderer Sprite(string name, Transform parent, Sprite sprite, int order, float x = 0, float y = 0)
+        {
+            var renderer = new GameObject(name).AddComponent<SpriteRenderer>();
+            renderer.transform.SetParent(parent, false);
+            renderer.transform.localPosition = new Vector3(x, y, 0f);
+            renderer.sprite = sprite;
+            renderer.sharedMaterial = material;
+            renderer.sortingOrder = order;
+            return renderer;
+        }
+
+        private static GameObject BuildNodePrefab()
+        {
+            var root = new GameObject("GatherNode");
+            var art = Sprite("Art", root.transform, ChalkArt.Get("Tree"), 10, 0f, LineThickness - HalfPlayer);
+            Wire(root.AddComponent<GatherNode>(), ("art", art.transform), ("spriteRenderer", art));
+            return SavePrefab(root);
+        }
+
+        private static GameObject BuildPickupPrefab()
+        {
+            var root = new GameObject("Pickup") { layer = PickupLayer };
+            var body = root.AddComponent<Rigidbody2D>();
+            body.freezeRotation = true;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            body.linearDamping = 0.8f;
+            var hull = root.AddComponent<CircleCollider2D>();
+            hull.radius = 0.16f;
+            hull.excludeLayers = 1 << PlayerLayer | 1 << TrainLayer | 1 << PickupLayer;
+            var art = Sprite("Art", root.transform, ChalkArt.Get("Log"), 25);
+            var pickup = root.AddComponent<Pickup>();
+            Wire(pickup, ("spriteRenderer", art), ("body", body), ("hull", hull));
+            WireMask(pickup, "throughAbove", hull.excludeLayers);
+            WireMask(pickup, "throughBelow", hull.excludeLayers | 1 << GroundLayer);
+            return SavePrefab(root);
+        }
+
+        private static GameObject BuildBrokenTrackPrefab()
+        {
+            var root = new GameObject("BrokenTrack");
+            var art = Sprite("Art", root.transform, ChalkArt.Get("BrokenTrack"), 5, 0f, -HalfPlayer);
+            var warning = Sprite("Warning", root.transform, ChalkArt.Get("Warning"), 12, 0f, 0.35f);
+            Wire(root.AddComponent<BrokenTrack>(), ("spriteRenderer", art), ("warning", warning));
+            SetReach(root.GetComponent<BrokenTrack>(), 1.3f, 1.2f);
+            return SavePrefab(root);
+        }
+
+        private static GameObject BuildArrowPrefab()
+        {
+            var root = new GameObject("Arrow") { layer = PickupLayer };
+            var body = root.AddComponent<Rigidbody2D>();
+            body.gravityScale = RunSession.ArrowGravity / 9.81f;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            var tip = root.AddComponent<CircleCollider2D>();
+            tip.isTrigger = true;
+            tip.radius = 0.04f;
+            var art = Sprite("Art", root.transform, ChalkArt.Get("Arrow"), 28);
+            var arrow = root.AddComponent<Arrow>();
+            Wire(arrow, ("body", body), ("spriteRenderer", art), ("tip", tip));
+            WireMask(arrow, "throughAbove", ~(1 << GroundLayer | 1 << SecretLayer));
+            WireMask(arrow, "throughBelow", ~(1 << SecretLayer));
+            return SavePrefab(root);
+        }
+
+        private static SpriteRenderer BuildDecorPrefab() =>
+            SavePrefab(Sprite("Decor", null, ChalkArt.Get("Decor"), 2).gameObject).GetComponent<SpriteRenderer>();
+
+        private static GameObject BuildCreaturePrefab()
+        {
+            var art = Sprite("Creature", null, ChalkArt.Get("Rabbit"), 12);
+            Wire(art.gameObject.AddComponent<CreatureView>(), ("spriteRenderer", art));
+            return SavePrefab(art.gameObject);
+        }
+
+        private static GameObject BuildSecretPrefab()
+        {
+            // Origin is the door at ground level. Picture, floors, ladders and chests follow the definition.
+            var chest = new GameObject("SecretChest").AddComponent<SecretChest>();
+            var lid = Sprite("Art", chest.transform, ChalkArt.Get("Chest"), 9, 0f, LineThickness - HalfPlayer);
+            Wire(chest, ("art", lid), ("closed", ChalkArt.Frames("Chest")[0]), ("open", ChalkArt.Frames("Chest")[1]));
+            SetReach(chest, 1.1f, 1.3f);
+            var chestPrefab = SavePrefab(chest.gameObject).GetComponent<SecretChest>();
+
+            var root = new GameObject("Secret");
+            var art = Sprite("Art", root.transform, ChalkArt.Get("GiantTree"), 3);
+            var door = new GameObject("Door").AddComponent<SecretDoor>();
+            door.transform.SetParent(root.transform, false);
+            door.transform.localPosition = new Vector3(0f, HalfPlayer, 0f);
+            Wire(door, ("art", Sprite("Art", door.transform, ChalkArt.Get("Vines"), 8, 0f, -HalfPlayer)));
+            SetReach(door, 1.5f, 2.2f);
+            var view = root.AddComponent<SecretView>();
+            Wire(view, ("art", art), ("door", door), ("chestPrefab", chestPrefab));
+            var serialized = new SerializedObject(view);
+            Property(serialized, "layer").intValue = SecretLayer;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            return SavePrefab(root);
+        }
+
+        private static GameObject BuildPlayerPrefab()
+        {
+            // Origin is the middle of the figure; feet are at -0.75.
+            var root = new GameObject("Player") { layer = PlayerLayer };
+            var body = root.AddComponent<Rigidbody2D>();
+            body.freezeRotation = true;
+            body.gravityScale = 1.5f;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            body.sleepMode = RigidbodySleepMode2D.NeverSleep;
+            var hull = root.AddComponent<CapsuleCollider2D>();
+            hull.size = new Vector2(0.45f, 1.5f);
+            hull.excludeLayers = 1 << PlayerLayer;
+            hull.sharedMaterial = LoadOrCreate(Root + "Data/NoFriction.physicsMaterial2D",
+                () => new PhysicsMaterial2D { friction = 0f, bounciness = 0f });
+
+            var art = Sprite("View", root.transform, ChalkArt.Get("Manager"), 30, 0f, LineThickness - HalfPlayer);
+            var view = art.gameObject.AddComponent<CharacterView>();
+            Wire(view, ("spriteRenderer", art));
+            var agent = root.AddComponent<PlayerAgent>();
+            Wire(agent, ("body", body), ("hull", hull), ("view", view));
+            WireMask(agent, "groundMask", 1 << GroundLayer);
+            WireMask(agent, "platformMask", 1 << TrainLayer);
+            WireMask(agent, "secretMask", 1 << SecretLayer);
+            return SavePrefab(root);
+        }
+
+        /// <summary>Carries the host's run to the guests. Nothing to see.</summary>
+        private static GameObject BuildRunLinkPrefab()
+        {
+            var root = new GameObject("RunLink", typeof(NetworkObject), typeof(RunLink));
+            return SaveNetworkPrefab(root);
+        }
+
+        /// <summary>A crew member who is played on another machine.</summary>
+        private static GameObject BuildCrewLinkPrefab()
+        {
+            var root = new GameObject("CrewLink", typeof(NetworkObject), typeof(CrewLink));
+            var art = Sprite("View", root.transform, ChalkArt.Get("Manager"), 29, 0f, LineThickness - HalfPlayer);
+            var view = art.gameObject.AddComponent<CharacterView>();
+            Wire(view, ("spriteRenderer", art));
+            Wire(root.GetComponent<CrewLink>(), ("view", view));
+            return SaveNetworkPrefab(root);
+        }
+
+        /// <summary>Netcode works out a prefab's network id once it is an asset, so it takes a second save to store it.</summary>
+        private static GameObject SaveNetworkPrefab(GameObject instance)
+        {
+            var prefab = SavePrefab(instance);
+            EditorUtility.SetDirty(prefab.GetComponent<NetworkObject>());
+            return PrefabUtility.SavePrefabAsset(prefab);
+        }
+
+        private static GameObject BuildTrainPrefab(GameData data)
+        {
+            // Origin is the rear of the engine at ground level.
+            var root = new GameObject("TrainEngine");
+            var body = root.AddComponent<Rigidbody2D>();
+            body.bodyType = RigidbodyType2D.Kinematic;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            var t = root.transform;
+            Sprite("Art", t, ChalkArt.Get("Engine"), 20);
+
+            var wheels = new Object[4];
+            float[] wheelX = { 0.85f, 2.05f, 4.05f, 5.25f };
+            for (int i = 0; i < wheels.Length; i++)
+                wheels[i] = Sprite("Wheel", t, ChalkArt.Get("Wheel"), 17, wheelX[i], 0.55f).transform;
+            var rod = Sprite("Rod", t, ChalkArt.Get("Rod"), 18, 3.65f, 0.55f);
+
+            Platform(t, "Lower Floor", 0f, 6.4f, LowerFloor);
+            Platform(t, "Upper Floor", 0.05f, 6.25f, UpperFloor);
+
+            var pile = Station(t, TrainStation.Kind.LogPile, 0.95f, LowerFloor, data.Log, 0.85f, 1.35f);
+            var furnace = Station(t, TrainStation.Kind.Furnace, 2.3f, LowerFloor, data.Log, 0.8f, 1.35f);
+            var leverSpot = Station(t, TrainStation.Kind.Lever, 1.75f, UpperFloor, data.Log, 1.1f, 1.85f);
+            var repair = Station(t, TrainStation.Kind.Repair, 7.1f, 0f, data.Log, 1.2f, 1.5f);
+
+            // Ten logs, stacked four high; one appears per stored log.
+            var logs = new Object[10];
+            int log = 0;
+            for (int row = 0; row < 4; row++)
+                for (int i = 0; i < 4 - row; i++, log++)
+                    logs[log] = Sprite("Log " + (log + 1), t, ChalkArt.Frames("LogEnd")[(row + i) % 3], 22,
+                        0.40f + 0.2f * row + 0.4f * i, LowerFloor + 0.2f + row * 0.345f);
+
+            var needle = Sprite("Needle", t, ChalkArt.Get("Needle"), 23, 3.13f, 1.98f);
+            var flames = Sprite("Flames", t, ChalkArt.Get("Flames"), 21, 4.61f, 1.55f);
+            var lever = Sprite("Lever", t, ChalkArt.Get("Lever"), 22, 2.1f, UpperFloor + 0.05f);
+            Sprite("Lever Base", t, ChalkArt.Get("LeverBase"), 23, 2.1f, UpperFloor);
+            var bars = new Object[4];
+            for (int i = 0; i < bars.Length; i++)
+                bars[i] = Sprite("Cowcatcher Bar " + (i + 1), t, ChalkArt.Frames("Bars")[i], 20);
+
+            var spawn = new GameObject("Spawn Point").transform;
+            spawn.SetParent(t, false);
+            spawn.localPosition = new Vector3(1.7f, LowerFloor + HalfPlayer + 0.05f, 0f);
+
+            var passenger = Sprite("Passenger", t, ChalkArt.Get("Passenger"), 24, 0.75f, UpperFloor + LineThickness);
+            passenger.enabled = false;
+            var view = root.AddComponent<TrainView>();
+            Wire(view, ("passenger", passenger), ("body", body), ("spawnPoint", spawn), ("rod", rod.transform), ("smoke", BuildSmoke(t)),
+                ("cartPrefab", BuildCartPrefab(data).GetComponent<CartView>()), ("lever", lever.transform), ("fuel", data.Log), ("needle", needle.transform), ("flames", flames));
+            WireArray(view, "wheels", wheels);
+            WireArray(view, "passengerFrames", ChalkArt.Frames("Passenger"));
+            WireArray(view, "stations", pile, furnace, leverSpot, repair);
+            WireArray(view, "logs", logs);
+            WireArray(view, "flameFrames", ChalkArt.Frames("Flames"));
+            WireArray(view, "bars", bars);
+            WireArray(view, "wholeBars", ChalkArt.Frames("Bars", 0, 4));
+            WireArray(view, "brokenBars", ChalkArt.Frames("Bars", 4, 4));
+            return SavePrefab(root);
+        }
+
+        private static GameObject BuildCartPrefab(GameData data)
+        {
+            // Origin is the rear of the cart at ground level. Sprite, roof and workplace follow the cart definition.
+            const float length = 4.8f;
+            var root = new GameObject("Cart");
+            var t = root.transform;
+            var art = Sprite("Art", t, ChalkArt.Get("StorageCart"), 20);
+            var wheels = new Object[]
+            {
+                Sprite("Wheel", t, ChalkArt.Get("Wheel"), 17, 1f, 0.55f).transform,
+                Sprite("Wheel", t, ChalkArt.Get("Wheel"), 17, 3.7f, 0.55f).transform
+            };
+            // A little longer than the cart, so that nobody falls between two of them.
+            Platform(t, "Floor", 0f, length + 0.1f, LowerFloor);
+            var roof = Platform(t, "Roof", 0f, length + 0.1f, CartRoof);
+            var station = new GameObject("Workplace").AddComponent<CartStation>();
+            station.transform.SetParent(t, false);
+            station.transform.localPosition = new Vector3(3.4f, LowerFloor + HalfPlayer, 0f);
+            SetReach(station, 0.95f, 1.95f); // Above the roof.
+            var view = root.AddComponent<CartView>();
+            Wire(view, ("art", art), ("roof", roof), ("station", station));
+            WireArray(view, "wheels", wheels);
+            return SavePrefab(root);
+        }
+
+        private static GameObject BuildStationPrefab(GameData data)
+        {
+            // Origin is the left end at ground level. A segment is 24 long.
+            var root = new GameObject("Station");
+            var t = root.transform;
+            Sprite("House", t, ChalkArt.Get("House"), 3, 6.4f, LineThickness);
+            var stands = new System.Collections.Generic.List<Object>
+            {
+                Stand(t, StationStand.Kind.Notice, 0, 1.8f, "Notice", 2.0f),
+                Stand(t, StationStand.Kind.Keeper, 0, 10.9f, "Stall", 2.55f),
+                Stand(t, StationStand.Kind.Hand, 0, StationStand.HandX, null, 1.9f)
+            };
+            float[] goods = { 13.2f, 14.95f, 16.7f }, carts = { 19f, 21.9f };
+            for (int i = 0; i < goods.Length; i++)
+                stands.Add(Stand(t, StationStand.Kind.Goods, i, goods[i], "Stand", 1.3f, new Vector2(0.62f, 0.62f), 1.12f));
+            for (int i = 0; i < carts.Length; i++)
+                stands.Add(Stand(t, StationStand.Kind.Cart, i, carts[i], "Easel", 1.9f, new Vector2(1.8f, 1.12f), 1.46f));
+            var view = root.AddComponent<StationView>();
+            WireArray(view, "stands", stands.ToArray());
+            Wire(view, ("passenger", Sprite("Passenger", t, ChalkArt.Get("Passenger"), 8, 8.7f, LineThickness)));
+            WireArray(view, "passengerFrames", ChalkArt.Frames("Passenger"));
+            return SavePrefab(root);
+        }
+
+        private static StationStand Stand(Transform parent, StationStand.Kind kind, int offer, float x, string sprite, float promptHeight,
+            Vector2 pictureSize = default, float pictureY = 0f)
+        {
+            var stand = new GameObject(kind + (offer > 0 ? " " + (offer + 1) : "")).AddComponent<StationStand>();
+            stand.transform.SetParent(parent, false);
+            stand.transform.localPosition = new Vector3(x, HalfPlayer, 0f);
+            if (sprite != null) Sprite("Art", stand.transform, ChalkArt.Get(sprite), 8, 0f, LineThickness - HalfPlayer);
+            var serialized = new SerializedObject(stand);
+            Property(serialized, "kind").enumValueIndex = (int)kind;
+            Property(serialized, "offer").intValue = offer;
+            Property(serialized, "pictureSize").vector2Value = pictureSize;
+            if (pictureY > 0f || kind == StationStand.Kind.Hand)
+                Property(serialized, "picture").objectReferenceValue =
+                    Sprite("Picture", stand.transform, ChalkArt.Get("Log"), 9, 0f, pictureY + LineThickness - HalfPlayer);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            SetReach(stand, 1.1f, promptHeight);
+            return stand;
+        }
+
+        private static GameObject Platform(Transform parent, string name, float left, float right, float top)
+        {
+            var platform = new GameObject(name) { layer = TrainLayer };
+            platform.transform.SetParent(parent, false);
+            var box = platform.AddComponent<BoxCollider2D>();
+            box.size = new Vector2(right - left, 0.2f);
+            box.offset = new Vector2((left + right) * 0.5f, top - 0.1f);
+            box.usedByEffector = true;
+            var effector = platform.AddComponent<PlatformEffector2D>();
+            effector.surfaceArc = 160f;
+            effector.useSideFriction = false;
+            return platform;
+        }
+
+        private static TrainStation Station(Transform parent, TrainStation.Kind kind, float x, float floor, ResourceDefinition fuel,
+            float reach, float promptHeight)
+        {
+            var station = new GameObject(kind.ToString()).AddComponent<TrainStation>();
+            station.transform.SetParent(parent, false);
+            station.transform.localPosition = new Vector3(x, floor + HalfPlayer, 0f);
+            var serialized = new SerializedObject(station);
+            serialized.FindProperty("kind").enumValueIndex = (int)kind;
+            serialized.FindProperty("fuel").objectReferenceValue = fuel;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            SetReach(station, reach, promptHeight);
+            return station;
+        }
+
+        private static void SetReach(Interactable target, float reach, float promptHeight)
+        {
+            var serialized = new SerializedObject(target);
+            serialized.FindProperty("reach").floatValue = reach;
+            serialized.FindProperty("promptHeight").floatValue = promptHeight;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static ParticleSystem BuildDust(Transform parent)
+        {
+            var dust = new GameObject("Chalk Dust").AddComponent<ParticleSystem>();
+            dust.transform.SetParent(parent, false);
+            var main = dust.main;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.35f, 0.7f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(1.2f, 3.2f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.07f, 0.17f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.gravityModifier = 0.9f;
+            var emission = dust.emission;
+            emission.enabled = false;
+            var shape = dust.shape;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.radius = 0.12f;
+            var color = dust.colorOverLifetime;
+            color.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.6f), new GradientAlphaKey(0f, 1f) });
+            color.color = gradient;
+            var renderer = dust.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = LoadOrCreate(Root + "Art/Dust.mat", () =>
+                new Material(material) { mainTexture = ChalkArt.Get("Chip").texture });
+            renderer.sortingOrder = 35;
+            return dust;
+        }
+
+        private static ParticleSystem BuildSmoke(Transform parent)
+        {
+            var smoke = new GameObject("Smoke").AddComponent<ParticleSystem>();
+            smoke.transform.SetParent(parent, false);
+            smoke.transform.localPosition = new Vector3(4.93f, 4.35f, 0f);
+            smoke.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+            var main = smoke.main;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.startLifetime = 2.2f;
+            main.startSpeed = 1.3f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.45f, 0.8f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(-0.6f, 0.6f);
+            var emission = smoke.emission;
+            emission.rateOverTime = 0f;
+            var shape = smoke.shape;
+            shape.angle = 8f;
+            shape.radius = 0.15f;
+            var size = smoke.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.6f, 1f, 1.8f));
+            var color = smoke.colorOverLifetime;
+            color.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f) },
+                new[] { new GradientAlphaKey(0.7f, 0f), new GradientAlphaKey(0f, 1f) });
+            color.color = gradient;
+            var renderer = smoke.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = LoadOrCreate(Root + "Art/Smoke.mat", () =>
+                new Material(material) { mainTexture = ChalkArt.Get("Puff").texture });
+            renderer.sortingOrder = 16;
+            return smoke;
+        }
+
+        // ---------------------------------------------------------------- scene
+
+        private static void BuildScene(Scene scene, GameData data)
+        {
+            var nodePrefab = BuildNodePrefab();
+            var pickupPrefab = BuildPickupPrefab();
+            var trackPrefab = BuildBrokenTrackPrefab();
+            var arrowPrefab = BuildArrowPrefab();
+            var creaturePrefab = BuildCreaturePrefab();
+            var playerPrefab = BuildPlayerPrefab();
+            var trainPrefab = BuildTrainPrefab(data);
+
+            var run = new GameObject("Run").AddComponent<RunController>();
+            var train = ((GameObject)PrefabUtility.InstantiatePrefab(trainPrefab)).GetComponent<TrainView>();
+            train.transform.position = new Vector3(-data.Balance.trainLength, 0f, 0f);
+
+            var ground = new GameObject("Ground") { layer = GroundLayer };
+            var groundBox = ground.AddComponent<BoxCollider2D>();
+            groundBox.size = new Vector2(400f, 4f);
+            groundBox.offset = new Vector2(0f, -2f);
+
+            var world = new GameObject("World").AddComponent<WorldView>();
+            var track = Tiled("Track", world.transform, "Track", 0, new Vector2(40f, ChalkArt.Get("Track").bounds.size.y));
+            var tip = Sprite("Drawing Chalk", world.transform, ChalkArt.Get("ChalkStick"), 15);
+            Wire(world, ("nodePrefab", nodePrefab.GetComponent<GatherNode>()), ("pickupPrefab", pickupPrefab.GetComponent<Pickup>()),
+                ("brokenTrackPrefab", trackPrefab.GetComponent<BrokenTrack>()), ("arrowPrefab", arrowPrefab.GetComponent<Arrow>()),
+                ("creaturePrefab", creaturePrefab.GetComponent<CreatureView>()),
+                ("stationPrefab", BuildStationPrefab(data).GetComponent<StationView>()), ("decorPrefab", BuildDecorPrefab()),
+                ("secretPrefab", BuildSecretPrefab().GetComponent<SecretView>()),
+                ("dust", BuildDust(world.transform)), ("track", track),
+                ("chalkTip", tip.transform), ("ground", ground.transform));
+
+            var eraserView = new GameObject("Eraser").AddComponent<EraserView>();
+            var erased = Tiled("Erased Board", eraserView.transform, "Erased", 50, new Vector2(60f, 45f));
+            // Tall enough for the crown of a giant tree and the floor of a cave.
+            erased.transform.localPosition = new Vector3(-60f, -9f, 0f);
+            var eraser = Sprite("Eraser Block", eraserView.transform, ChalkArt.Get("Duster"), 60, -0.1f, 3f);
+            Wire(eraserView, ("run", run), ("eraser", eraser.transform));
+
+            var background = Backdrop("Blackboard", "Board", -100, new Vector2(61.44f, 40.96f), new Vector2(-30.72f, -18f));
+            var hills = Backdrop("Hills", "Hills", -50, new Vector2(64f, 4.6f), new Vector2(-32f, 0f));
+            var horizon = hills.GetComponentInChildren<SpriteRenderer>();
+            horizon.color = new Color(1f, 1f, 1f, 0.24f);
+            var oldHorizon = Object.Instantiate(horizon, hills);
+            oldHorizon.name = "Old Art";
+            oldHorizon.color = Color.clear;
+
+            var camera = new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>();
+            camera.gameObject.AddComponent<AudioListener>();
+            camera.orthographic = true;
+            camera.orthographicSize = 5.4f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Board;
+            camera.transform.position = new Vector3(0f, 2f, -10f);
+            var rig = camera.gameObject.AddComponent<CameraRig>();
+            Wire(rig, ("run", run), ("background", background), ("hills", hills), ("horizon", horizon), ("oldHorizon", oldHorizon));
+
+            var sounds = new GameObject("Audio").AddComponent<GameAudio>();
+            Wire(sounds, ("bank", BuildSoundBank()), ("view", camera));
+
+            Wire(run, ("sounds", sounds), ("balance", data.Balance), ("journey", data.Journey), ("train", train), ("world", world),
+                ("cameraRig", rig), ("playerPrefab", playerPrefab.GetComponent<PlayerAgent>()));
+            WireArray(run, "classes", data.Classes);
+
+            var coop = new GameObject("Co-op").AddComponent<CoopSession>();
+            Wire(coop, ("run", run), ("runPrefab", BuildRunLinkPrefab().GetComponent<RunLink>()),
+                ("crewPrefab", BuildCrewLinkPrefab().GetComponent<CrewLink>()));
+
+            HudBuilder.Build(run, coop, camera, font, data.Classes,
+                new Object[] { data.Log }, new Object[] { data.Stone }, new Object[] { data.Iron },
+                new Object[] { data.Berry, data.Mushroom, data.Fruit }, new Object[] { data.Meat, data.Roast, data.Stew },
+                new Object[] { data.Gold }, new Object[] { data.Plank }, new Object[] { data.Steel }, new Object[] { data.Coal });
+            new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            EditorSceneManager.SaveScene(scene, ScenePath);
+        }
+
+        /// <summary>A tiled picture centred on a transform that the camera rig moves.</summary>
+        private static Transform Backdrop(string name, string sprite, int order, Vector2 size, Vector2 offset)
+        {
+            var root = new GameObject(name).transform;
+            Tiled("Art", root, sprite, order, size).transform.localPosition = offset;
+            return root;
+        }
+
+        private static SpriteRenderer Tiled(string name, Transform parent, string sprite, int order, Vector2 size)
+        {
+            var renderer = Sprite(name, parent, ChalkArt.Get(sprite), order);
+            renderer.drawMode = SpriteDrawMode.Tiled;
+            renderer.tileMode = SpriteTileMode.Continuous;
+            renderer.size = size;
+            return renderer;
+        }
+
+        // ---------------------------------------------------------------- wiring
+
+        public static void Wire(Object target, params (string field, Object value)[] values)
+        {
+            var serialized = new SerializedObject(target);
+            foreach (var (field, value) in values) Property(serialized, field).objectReferenceValue = value;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        public static void WireArray(Object target, string field, params Object[] values)
+        {
+            var serialized = new SerializedObject(target);
+            Fill(Property(serialized, field), values);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        public static void Fill(SerializedProperty array, Object[] values)
+        {
+            array.arraySize = values.Length;
+            for (int i = 0; i < values.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+        }
+
+        public static SerializedProperty Property(SerializedObject serialized, string field) =>
+            serialized.FindProperty(field) ?? throw new MissingFieldException(serialized.targetObject.GetType().Name, field);
+
+        private static void WireMask(Object target, string field, int mask)
+        {
+            var serialized = new SerializedObject(target);
+            Property(serialized, field).intValue = mask;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}

@@ -3,38 +3,21 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags:
-  - Debri
-  - Bullet
-  - PowerUpSpecial
-  - DefenseMatrix
-  - Enemy
-  - EnemyDespawner
-  - PlayerBulletDespawner
-  - Ground
-  - fires
-  - train
-  - controls
-  - nothing
-  - interact
-  - resource
-  - chest
-  - eraser
-  - logs
+  tags: []
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Ground
+  - 
   - Water
   - UI
-  - Enemy
+  - Ground
+  - Train
+  - Pickup
   - Player
-  - TrainPlatform
-  - TrainWheel
-  - Building
-  - Resource
-  - Interactable
+  - 
+  - 
+  - 
   - 
   - 
   - 
@@ -55,17 +38,15 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Background
-    uniqueID: 2682266015
-    locked: 0
-  - name: Gameplay
-    uniqueID: 4102571313
-    locked: 0
-  - name: Frontground
-    uniqueID: 2961614731
-    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
   m_RenderingLayers:
   - Default
+  - Light Layer 1
+  - Light Layer 2
+  - Light Layer 3
+  - Light Layer 4
+  - Light Layer 5
+  - Light Layer 6
+  - Light Layer 7

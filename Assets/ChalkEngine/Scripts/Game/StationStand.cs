@@ -1,0 +1,195 @@
+using ChalkEngine.Core;
+using UnityEngine;
+
+namespace ChalkEngine.Game
+{
+    /// <summary>One spot at a station where the crew can trade.</summary>
+    public sealed class StationStand : Interactable
+    {
+        public enum Kind
+        {
+            Notice,
+            Keeper,
+            Goods,
+            Cart,
+            Hand
+        }
+
+        /// <summary>Where somebody looking for work stands, from the left end of the station.</summary>
+        public const float HandX = 3.9f;
+
+        [SerializeField] private Kind kind;
+        [Tooltip("Which of the station's goods or carts stands here.")]
+        [SerializeField] private int offer;
+        [SerializeField] private SpriteRenderer picture;
+        [Tooltip("Room for the picture.")]
+        [SerializeField] private Vector2 pictureSize;
+
+        private StationPlan station;
+        private Vector3? pictureRest;
+        private int page;
+        private readonly System.Collections.Generic.List<Paper> papers = new System.Collections.Generic.List<Paper>();
+
+        /// <summary>A job on offer, or one the crew has taken on that pays here.</summary>
+        private struct Paper
+        {
+            public QuestPlan Plan;
+            public QuestState Taken;
+            public int Offer;
+        }
+
+        public Kind StandKind => kind;
+        public int Offer => offer;
+        public StationPlan Station => station;
+
+        public void Setup(RunController run, StationPlan plan)
+        {
+            bool empty = kind == Kind.Goods && offer >= plan.Goods.Length || kind == Kind.Cart && offer >= plan.Carts.Length;
+            gameObject.SetActive(!empty);
+            if (empty) return;
+            Bind(run);
+            station = plan;
+            page = 0;
+            if (picture == null || kind == Kind.Hand) return;
+            pictureRest ??= picture.transform.localPosition;
+            picture.sprite = kind == Kind.Cart ? plan.Carts[offer].Cart.sprite : plan.Goods[offer].Resource.icon;
+            var bounds = picture.sprite.bounds;
+            float scale = Mathf.Min(pictureSize.x / bounds.size.x, pictureSize.y / bounds.size.y);
+            picture.transform.localScale = Vector3.one * scale;
+            picture.transform.localPosition = pictureRest.Value - bounds.center * scale;
+        }
+
+        public override bool IsAvailable => base.IsAvailable && transform.position.x < Run.Session.FrontierX
+            && !Run.Session.IsBehindTrain(transform.position.x) && (kind != Kind.Hand || Hand != null);
+
+        public override string Title => kind switch
+        {
+            Kind.Notice => Papers.Count == 0 ? "notice board" : papers[Page].Plan.Text,
+            Kind.Hand => $"{Hand.displayName} looking for work",
+            Kind.Keeper => station.Shop.displayName.ToLowerInvariant(),
+            Kind.Goods => Good.Resource.displayName.ToLowerInvariant(),
+            _ => $"{Cart.Cart.displayName.ToLowerInvariant()} - {Cart.Cart.description}"
+        };
+
+        public override string Prompt(PlayerState player)
+        {
+            switch (kind)
+            {
+                case Kind.Notice:
+                    if (Papers.Count == 0) return Key("E", "read", CanInteract(player));
+                    return Keys(Key("E", papers[Page].Taken != null ? "hand in" : "take the job", CanInteract(player)),
+                        papers.Count > 1 ? Key("Q", "next note", ActionResult.Ok()) : "");
+                case Kind.Hand: return Key("E", "hire", CanInteract(player));
+                case Kind.Goods: return Key("E", "buy", CanInteract(player));
+                case Kind.Cart: return Key("E", "buy this cart", CanInteract(player));
+                default:
+                    var wares = Wares(player);
+                    if (wares == null) return Key("E", "sell", CanInteract(player));
+                    return Keys(Key("E", $"sell 1 {wares.displayName.ToLowerInvariant()}", CanInteract(player)),
+                        Key("Q", "sell all", Run.Session.CanSell(player, station, wares, player.Inventory.Count(wares))));
+            }
+        }
+
+        public override string Details(PlayerState player)
+        {
+            var session = Run.Session;
+            switch (kind)
+            {
+                case Kind.Notice:
+                    if (Papers.Count == 0) return "";
+                    string number = papers.Count > 1 ? $"note {Page + 1} of {papers.Count}   " : "";
+                    return $"{number}pays {session.Reward(player, papers[Page].Plan)} gold";
+                case Kind.Hand: return $"{session.HirePrice(player, station)} gold";
+                case Kind.Goods: return $"{session.BuyPrice(player, Good)} gold";
+                case Kind.Cart: return RunSession.Describe(session.CartPrice(Cart));
+                default:
+                    var wares = Wares(player);
+                    return wares == null ? "" : $"{session.SellPrice(player, station, wares)} gold each";
+            }
+        }
+
+        public override ActionResult CanInteract(PlayerState player) => kind switch
+        {
+            Kind.Notice => CheckPaper(player),
+            Kind.Hand => Run.Session.CanHire(player, station),
+            Kind.Goods => Run.Session.CanBuy(player, station, offer),
+            Kind.Cart => Run.Session.CanBuyCart(player, station, offer),
+            _ => Run.Session.CanSell(player, station, Wares(player), 1)
+        };
+
+        public override ActionResult Interact(PlayerState player) => kind switch
+        {
+            Kind.Notice => UsePaper(player),
+            Kind.Hand => Run.Request(player, new RunCommand(CommandKind.Hire, station.Number)),
+            Kind.Goods => Run.Request(player, new RunCommand(CommandKind.Buy, RunSession.Address(station.Number, offer))),
+            Kind.Cart => Run.Request(player, new RunCommand(CommandKind.BuyCart, RunSession.Address(station.Number, offer))),
+            _ => Sell(player, 1)
+        };
+
+        public override ActionResult InteractSecondary(PlayerState player)
+        {
+            if (kind == Kind.Notice)
+            {
+                page = Papers.Count == 0 ? 0 : (Page + 1) % papers.Count;
+                return ActionResult.Ok();
+            }
+            var wares = kind == Kind.Keeper ? Wares(player) : null;
+            return wares == null ? ActionResult.Fail(null) : Sell(player, player.Inventory.Count(wares));
+        }
+
+        private CharacterClassDefinition Hand => Run.Session.HandAt(station);
+        private int Page => Mathf.Clamp(page, 0, Mathf.Max(0, papers.Count - 1));
+
+        /// <summary>What pays here first, then what is on offer.</summary>
+        private System.Collections.Generic.List<Paper> Papers
+        {
+            get
+            {
+                papers.Clear();
+                foreach (var quest in Run.Session.Quests)
+                    if (RunSession.IsFor(quest, station)) papers.Add(new Paper { Plan = quest.Plan, Taken = quest });
+                for (int i = 0; i < station.Quests.Length; i++)
+                    if (Run.Session.FindQuest(station.Quests[i].Id) == null) papers.Add(new Paper { Plan = station.Quests[i], Offer = i });
+                return papers;
+            }
+        }
+
+        private ActionResult CheckPaper(PlayerState player)
+        {
+            if (Papers.Count == 0) return ActionResult.Fail("No jobs left here");
+            var paper = papers[Page];
+            return paper.Taken != null ? Run.Session.CanFinish(player, station, paper.Taken) : Run.Session.CanAccept(player, station, paper.Offer);
+        }
+
+        private ActionResult UsePaper(PlayerState player)
+        {
+            if (Papers.Count == 0) return ActionResult.Fail("No jobs left here");
+            var paper = papers[Page];
+            return Run.Request(player, paper.Taken != null
+                ? new RunCommand(CommandKind.FinishQuest, paper.Taken.Id, station.Number)
+                : new RunCommand(CommandKind.AcceptQuest, RunSession.Address(station.Number, paper.Offer)));
+        }
+
+        private void Update()
+        {
+            if (kind != Kind.Hand || station == null) return;
+            var hand = Hand;
+            picture.enabled = hand != null;
+            if (hand == null) return;
+            var idle = hand.animations.Find(CharacterMotion.Idle);
+            picture.sprite = idle.frames[(int)(Time.time * idle.framesPerSecond) % idle.frames.Length];
+        }
+
+        private StationPlan.Good Good => station.Goods[offer];
+        private StationPlan.CartOffer Cart => station.Carts[offer];
+
+        private ResourceDefinition Wares(PlayerState player) =>
+            Run.Session.FindSellable(player, station, Run.SlotOf(player));
+
+        private ActionResult Sell(PlayerState player, int amount)
+        {
+            var wares = Wares(player);
+            return Run.Request(player, new RunCommand(CommandKind.Sell, Run.Session.IndexOf(wares), station.Number, amount));
+        }
+    }
+}

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d6ef401b83c534ab34677ee6f900b7, type: 3}
+  m_Name: Mushrooms
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.GatherNodeDefinition
+  displayName: Mushrooms
+  verb: pick mushrooms
+  action: 0
+  drops:
+  - resource: {fileID: 11400000, guid: 510a22c7fae68c347a5953d8c0dfb9c6, type: 2}
+    amount: 2
+  rareDrop: {fileID: 0}
+  rareChance: 0
+  rareAmount: 1
+  stages:
+  - idle:
+    - {fileID: 8901842017000291208, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -4684916708011110980, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -8612262464314026121, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 7984067896440218411, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -7452734229695302290, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 7867013949421113598, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 2150037251790107788, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -9180973116910467, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -8343811899734127622, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 3865670605412730120, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -6601640576500483663, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -5524504641911343858, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    rustle:
+    - {fileID: -4836797003071857454, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -4782200708248010318, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -7294089734545683413, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 5933316839877026164, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -8160026517544024341, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 4053803884656177018, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 6680204013445068189, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 2264634339793979006, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 350670315621155779, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -4367466178238860522, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+  - idle:
+    - {fileID: -4625744227408088043, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 8399372266289984216, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 9175077989965368846, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -3728899048224833942, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -8361712906656301065, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 3859254850953577414, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -763994117416756504, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -5812730906527157266, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -5836096099204825636, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -6563227498072892768, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -6875807785122808167, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 6671378361615878277, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    rustle:
+    - {fileID: 9197864318994336191, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -4301835353662999868, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 8302523652935131559, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -1163811336189242890, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -5732425550576608182, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -5917966280532080439, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 228973181325674104, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -4940978500425461577, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: 46145928629936684, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+    - {fileID: -6848283510884572351, guid: 4466b08bcc83a424686d70815608dee8, type: 3}
+  framesPerSecond: 8
+  reach: 1.45
+  promptHeight: 1.75

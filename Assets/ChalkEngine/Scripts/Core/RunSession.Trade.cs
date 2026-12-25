@@ -1,0 +1,181 @@
+using System;
+using System.Collections.Generic;
+
+namespace ChalkEngine.Core
+{
+    // Stations, gold, and the carts that are bought there.
+    public sealed partial class RunSession
+    {
+        /// <summary>Room left between the eraser and a new last cart.</summary>
+        private const float CouplingGap = 6f;
+        /// <summary>Offers at a station, and recipes of a cart, are addressed as owner * this + position.</summary>
+        private const int Block = 16;
+
+        private readonly List<StationPlan> stations = new List<StationPlan>();
+
+        public IReadOnlyList<StationPlan> Stations => stations;
+        public IReadOnlyList<CartDefinition> CartKinds => journey.carts;
+        public ResourceDefinition Currency => journey.currency;
+
+        /// <summary>A cart was hung on behind the train.</summary>
+        public event Action<CartDefinition> CartAdded;
+
+        public static int Address(int owner, int position) => owner * Block + position;
+
+        public StationPlan FindStation(int number) => stations.Find(s => s.Number == number);
+
+        /// <summary>The first station the train has not reached yet.</summary>
+        public StationPlan NextStation() => stations.Find(s => s.StartX > Train.FrontX);
+
+        public BiomeDefinition BiomeAt(float x) => generator.BiomeAt(x);
+
+        // ---------------------------------------------------------------- buying and selling
+
+        public int BuyPrice(PlayerState player, StationPlan.Good good)
+        {
+            float price = good.Resource.goldValue * good.Rate;
+            if (player.Class.haggles) price *= journey.haggledBuying;
+            return Math.Max(1, (int)Math.Ceiling(price - 0.01f));
+        }
+
+        /// <summary>Gold for one of it here. 0 if this station has no use for it, which includes everything it sells
+        /// and everything a cart could make from that alone. Otherwise gold could be made without going anywhere.</summary>
+        public int SellPrice(PlayerState player, StationPlan station, ResourceDefinition resource)
+        {
+            if (resource == null || resource.goldValue <= 0 || resource == Currency || station.Sells(resource)) return 0;
+            foreach (var cart in journey.carts)
+                foreach (var recipe in cart.recipes)
+                    if (recipe.output.resource == resource && Array.TrueForAll(recipe.inputs, input => station.Sells(input.resource))) return 0;
+            float price = resource.goldValue * generator.SellRate(station.Number, IndexOf(resource));
+            if (player.Class.haggles) price *= journey.haggledSelling;
+            return Math.Max(1, (int)Math.Floor(price));
+        }
+
+        /// <summary>What the crew member would sell here: what they hold, or else the first thing that sells.</summary>
+        public ResourceDefinition FindSellable(PlayerState player, StationPlan station, int preferredSlot)
+        {
+            var held = player.Inventory[preferredSlot];
+            if (!held.IsEmpty && SellPrice(player, station, held.Resource) > 0) return held.Resource;
+            for (int i = 0; i < player.Inventory.SlotCount; i++)
+                if (!player.Inventory[i].IsEmpty && SellPrice(player, station, player.Inventory[i].Resource) > 0)
+                    return player.Inventory[i].Resource;
+            return null;
+        }
+
+        public ActionResult CanBuy(PlayerState player, StationPlan station, int offer)
+        {
+            if (IsOver || player.IsErased || station == null || offer < 0 || offer >= station.Goods.Length) return ActionResult.Fail(null);
+            var good = station.Goods[offer];
+            int price = BuyPrice(player, good);
+            if (Available(player, Currency) < price) return ActionResult.Fail($"Costs {price} gold");
+            var paid = new ResourceAmount(Currency, price);
+            return player.Inventory.CanTrade(good.Resource, 1, paid) ? ActionResult.Ok() : ActionResult.Fail("Inventory full");
+        }
+
+        private ActionResult TryBuy(PlayerState player, StationPlan station, int offer)
+        {
+            var good = station.Goods[offer];
+            int price = BuyPrice(player, good);
+            Take(player, Currency, price);
+            player.Inventory.Add(good.Resource, 1);
+            return ActionResult.Ok($"+1 {good.Resource.displayName}   -{price} gold");
+        }
+
+        public ActionResult CanSell(PlayerState player, StationPlan station, ResourceDefinition resource, int amount)
+        {
+            if (IsOver || player.IsErased || station == null) return ActionResult.Fail(null);
+            if (resource == null) return ActionResult.Fail("You carry nothing they buy here");
+            int price = SellPrice(player, station, resource);
+            amount = Math.Min(amount, player.Inventory.Count(resource));
+            if (price <= 0 || amount <= 0) return ActionResult.Fail(null);
+            return player.Inventory.CanTrade(Currency, price * amount, new ResourceAmount(resource, amount))
+                ? ActionResult.Ok() : ActionResult.Fail("No room for the gold");
+        }
+
+        private ActionResult TrySell(PlayerState player, StationPlan station, ResourceDefinition resource, int amount)
+        {
+            int price = SellPrice(player, station, resource);
+            amount = player.Inventory.Remove(resource, amount);
+            player.Inventory.Add(Currency, price * amount);
+            return ActionResult.Ok($"+{price * amount} gold   -{amount} {resource.displayName}");
+        }
+
+        // ---------------------------------------------------------------- carts
+
+        public ResourceAmount[] CartPrice(StationPlan.CartOffer offer)
+        {
+            var price = new ResourceAmount[offer.Cart.materials.Length + 1];
+            price[0] = new ResourceAmount(Currency, offer.Gold);
+            offer.Cart.materials.CopyTo(price, 1);
+            return price;
+        }
+
+        public ActionResult CanBuyCart(PlayerState player, StationPlan station, int offer)
+        {
+            if (IsOver || player.IsErased || station == null || offer < 0 || offer >= station.Carts.Length) return ActionResult.Fail(null);
+            var wanted = station.Carts[offer];
+            if (Train.HasCart(wanted.Cart)) return ActionResult.Fail("Already behind your train");
+            var price = CartPrice(wanted);
+            if (!CanAfford(player, price)) return ActionResult.Fail("Needs " + Describe(price));
+            return EraserGap < wanted.Cart.length + CouplingGap
+                ? ActionResult.Fail("The eraser is too close to hang it on")
+                : ActionResult.Ok();
+        }
+
+        private ActionResult TryBuyCart(PlayerState player, StationPlan station, int offer)
+        {
+            var bought = station.Carts[offer];
+            foreach (var item in CartPrice(bought)) Take(player, item.resource, item.amount);
+            Couple(bought.Cart);
+            return ActionResult.Ok($"{bought.Cart.displayName} added to the train!");
+        }
+
+        private void Couple(CartDefinition cart)
+        {
+            if (!Train.AddCart(cart)) return;
+            Storage.Capacity += cart.extraStorage;
+            CartAdded?.Invoke(cart);
+        }
+
+        public int IndexOf(CartDefinition cart) => Array.IndexOf(journey.carts, cart);
+
+        /// <summary>The host's word that this cart is part of the train.</summary>
+        public void ApplyCart(int kind)
+        {
+            if (kind >= 0 && kind < journey.carts.Length) Couple(journey.carts[kind]);
+        }
+
+        /// <summary>The first recipe there is everything for, or -1.</summary>
+        public int FindRecipe(PlayerState player, CartDefinition cart) =>
+            Array.FindIndex(cart.recipes, recipe => CanAfford(player, recipe.inputs));
+
+        public ActionResult CanCraft(PlayerState player, CartDefinition cart, int recipe)
+        {
+            if (cart == null || !Train.HasCart(cart)) return ActionResult.Fail(null);
+            var allowed = CanWork(player, cart.action);
+            if (!allowed.Success) return allowed;
+            if (recipe < 0 || recipe >= cart.recipes.Length || !CanAfford(player, cart.recipes[recipe].inputs))
+                return ActionResult.Fail(cart.recipes.Length == 0 ? null : "Needs " + DescribeInputs(cart));
+            var made = cart.recipes[recipe];
+            return player.Inventory.CanTrade(made.output.resource, made.output.amount, made.inputs)
+                ? ActionResult.Ok() : ActionResult.Fail("Inventory full");
+        }
+
+        private ActionResult TryCraft(PlayerState player, CartDefinition cart, int recipe)
+        {
+            var made = cart.recipes[recipe];
+            Pay(player, cart.action, made.inputs);
+            player.Inventory.Add(made.output.resource, made.output.amount);
+            return ActionResult.Ok($"+{made.output.amount} {made.output.resource.displayName}");
+        }
+
+        private static string DescribeInputs(CartDefinition cart)
+        {
+            // Two ways are enough to understand it: "1 Raw meat + 1 Berry, or 1 Raw meat + 1 Mushroom".
+            string text = Describe(cart.recipes[0].inputs);
+            return cart.recipes.Length < 2 ? text : text + ", or " + Describe(cart.recipes[1].inputs);
+        }
+
+        private CartDefinition CartKind(int index) => index >= 0 && index < journey.carts.Length ? journey.carts[index] : null;
+    }
+}

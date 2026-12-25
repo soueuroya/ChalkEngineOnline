@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edf31f8a171e35f43bc94e4ca7fc24d3, type: 3}
+  m_Name: WorkshopCart
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CartDefinition
+  displayName: Workshop cart
+  description: saws logs into planks
+  sprite: {fileID: 21300000, guid: 07f6364c24215d044b52212a38b6f5dd, type: 3}
+  length: 4.8
+  hasRoof: 1
+  gold: 18
+  materials:
+  - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+    amount: 2
+  workplace: saw
+  verb: saw planks
+  workplaceX: 3.4
+  action: 1
+  motion: 9
+  recipes:
+  - inputs:
+    - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+      amount: 1
+    output:
+      resource: {fileID: 11400000, guid: 344c91850049dc34abee771b07d4e9ed, type: 2}
+      amount: 2
+  extraStorage: 0

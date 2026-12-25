@@ -1,0 +1,318 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2586fa5e92874df47a9c942866b619f2, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: ChalkEngine.Game::ChalkEngine.Game.SoundBank
+  masterVolume: 0.8
+  entries:
+  - name: Chop
+    sound: 0
+    clips:
+    - {fileID: 8300000, guid: 0efdef0d16d9b454fa43f78174d649ee, type: 3}
+    - {fileID: 8300000, guid: f505f35add874ad4a8a5537b167b0cb0, type: 3}
+    - {fileID: 8300000, guid: 7eb96d919fe684044b9947bb47407c54, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Mine
+    sound: 1
+    clips:
+    - {fileID: 8300000, guid: 5388a17fe4676ef46bd5ed9f19476286, type: 3}
+    - {fileID: 8300000, guid: 6ef2e2e8d90675f41a2cae3291d0938c, type: 3}
+    - {fileID: 8300000, guid: b9cc16fda909b9d408b917d7bd0afafb, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Rustle
+    sound: 2
+    clips:
+    - {fileID: 8300000, guid: 1373df82d347cae41b30231d01c8b450, type: 3}
+    - {fileID: 8300000, guid: 7830ffe78b4975544ab6507437b15eb9, type: 3}
+    - {fileID: 8300000, guid: 70c8980cda610b44cb6b0e7ff36ca269, type: 3}
+    volume: 0.4
+    pitchVariation: 0.07
+  - name: TreeFall
+    sound: 3
+    clips:
+    - {fileID: 8300000, guid: 0d0552386daa0ef4d80847815d7ab937, type: 3}
+    - {fileID: 8300000, guid: 5d9cb2e053b28254bb2cc49a9c8c08cb, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: RockCrumble
+    sound: 4
+    clips:
+    - {fileID: 8300000, guid: 350e6d8d4ce6e094d8e3b86dd1fa7d4a, type: 3}
+    - {fileID: 8300000, guid: e6fa041faeeb3974eba3305fc1115c3b, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Hammer
+    sound: 5
+    clips:
+    - {fileID: 8300000, guid: 3c085c0df27a69445b766491444ea68d, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Pickup
+    sound: 6
+    clips:
+    - {fileID: 8300000, guid: 98a15078f31d4e64d9b489a6b9a941b6, type: 3}
+    - {fileID: 8300000, guid: c8b7b086e7dc25c4a8baec9c532651ac, type: 3}
+    volume: 0.4
+    pitchVariation: 0.07
+  - name: Eat
+    sound: 7
+    clips:
+    - {fileID: 8300000, guid: 1b4eb0c4a1021724da30fdb857c34a27, type: 3}
+    - {fileID: 8300000, guid: ccade27eb8a590743a4ebea36a7cbe09, type: 3}
+    volume: 0.55
+    pitchVariation: 0.07
+  - name: BowShoot
+    sound: 8
+    clips:
+    - {fileID: 8300000, guid: 64bc72ab505015b44b479e81cfea3d1e, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: ArrowHit
+    sound: 9
+    clips:
+    - {fileID: 8300000, guid: 4de836fe95d9d7542b2d432606f252d7, type: 3}
+    - {fileID: 8300000, guid: 1bdf892867e6e3d4cabc8e23c8cbdb83, type: 3}
+    volume: 0.4
+    pitchVariation: 0.07
+  - name: Step
+    sound: 10
+    clips:
+    - {fileID: 8300000, guid: 311a650b6b1e9504694747bfe1aeeecd, type: 3}
+    - {fileID: 8300000, guid: 4d6e9dc2c892a3745b97448a0b1eef2d, type: 3}
+    - {fileID: 8300000, guid: 3a9991d1b414d2e4c966c17ada3254f5, type: 3}
+    volume: 0.14
+    pitchVariation: 0.07
+  - name: Jump
+    sound: 11
+    clips:
+    - {fileID: 8300000, guid: 4b366a37059704e40aa5060065f4de69, type: 3}
+    - {fileID: 8300000, guid: b3ea09941b4209d41b0a2377939737c7, type: 3}
+    volume: 0.22
+    pitchVariation: 0.07
+  - name: Land
+    sound: 12
+    clips:
+    - {fileID: 8300000, guid: 25325fa6210e144409ba34d17c1656b8, type: 3}
+    - {fileID: 8300000, guid: 16c7e2bf8b7f07648ba2e1cad3755779, type: 3}
+    volume: 0.3
+    pitchVariation: 0.07
+  - name: LogStore
+    sound: 13
+    clips:
+    - {fileID: 8300000, guid: f418c2e1bbbb1e743b5bf1bac1d32aa1, type: 3}
+    - {fileID: 8300000, guid: b434a048428367d4eaedaadce441f256, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: FeedFire
+    sound: 14
+    clips:
+    - {fileID: 8300000, guid: f88176256e71f1944bed390c60294f93, type: 3}
+    - {fileID: 8300000, guid: 3fc34850d8ee33c4085f530f4abe8915, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Lever
+    sound: 15
+    clips:
+    - {fileID: 8300000, guid: a3b3ed7b90483cf4c890c447269b4490, type: 3}
+    - {fileID: 8300000, guid: 044e2e5d237b7694383a3c95876a0ba8, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Erased
+    sound: 16
+    clips:
+    - {fileID: 8300000, guid: c387ae27945007448963bef3b697593d, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Redrawn
+    sound: 17
+    clips:
+    - {fileID: 8300000, guid: 7698d3439f6dc1c43bb4bbb79d5e360c, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Crash
+    sound: 18
+    clips:
+    - {fileID: 8300000, guid: 49458a6d171878641aa0f229cb792f44, type: 3}
+    volume: 0.9
+    pitchVariation: 0.07
+  - name: Whistle
+    sound: 19
+    clips:
+    - {fileID: 8300000, guid: 5b1afa91a435a0d4c94363ee65468ac2, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+  - name: Repaired
+    sound: 20
+    clips:
+    - {fileID: 8300000, guid: 946654422e2b18340bab1a66ee7bfe56, type: 3}
+    volume: 0.6
+    pitchVariation: 0
+  - name: Warning
+    sound: 21
+    clips:
+    - {fileID: 8300000, guid: e82f77d89da336141855f131322da975, type: 3}
+    volume: 0.45
+    pitchVariation: 0
+  - name: Denied
+    sound: 22
+    clips:
+    - {fileID: 8300000, guid: 6b8bb0e101690984f819abd156a1d028, type: 3}
+    volume: 0.35
+    pitchVariation: 0
+  - name: Click
+    sound: 23
+    clips:
+    - {fileID: 8300000, guid: a5d1e6fb244eed548808d25f1def82e2, type: 3}
+    volume: 0.4
+    pitchVariation: 0
+  - name: GameOver
+    sound: 24
+    clips:
+    - {fileID: 8300000, guid: 7d5b79e1baa7a454781b6b7bd2350604, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+  - name: TrainLoop
+    sound: 25
+    clips:
+    - {fileID: 8300000, guid: 17f6320ee8841a347ae5a53917185be2, type: 3}
+    volume: 0.4
+    pitchVariation: 0
+  - name: FireLoop
+    sound: 26
+    clips:
+    - {fileID: 8300000, guid: a61c41a7ebb5f884b930ae17913de1fb, type: 3}
+    volume: 0.22
+    pitchVariation: 0
+  - name: EraserLoop
+    sound: 27
+    clips:
+    - {fileID: 8300000, guid: d6cb59aabf127424199976539ff3ba81, type: 3}
+    volume: 0.6
+    pitchVariation: 0
+  - name: WindLoop
+    sound: 28
+    clips:
+    - {fileID: 8300000, guid: f25f47a29892516459a47d5537c83d6c, type: 3}
+    volume: 0.18
+    pitchVariation: 0
+  - name: Growl
+    sound: 29
+    clips:
+    - {fileID: 8300000, guid: d2a43848266c18b4996f2dc73e0b8220, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Bite
+    sound: 30
+    clips:
+    - {fileID: 8300000, guid: c2cca6a0d79d7aa4184687d0002018d1, type: 3}
+    volume: 0.55
+    pitchVariation: 0.07
+  - name: Yelp
+    sound: 31
+    clips:
+    - {fileID: 8300000, guid: 5a2565d9dd682244d872af36c10e3141, type: 3}
+    volume: 0.4
+    pitchVariation: 0.07
+  - name: Thump
+    sound: 32
+    clips:
+    - {fileID: 8300000, guid: 5414e89fb335c2146b192ccc5daafeb2, type: 3}
+    volume: 0.5
+    pitchVariation: 0.07
+  - name: Flutter
+    sound: 33
+    clips:
+    - {fileID: 8300000, guid: 9e2817eda26cdf546864b87d8a122cf0, type: 3}
+    volume: 0.3
+    pitchVariation: 0.07
+  - name: Swing
+    sound: 34
+    clips:
+    - {fileID: 8300000, guid: 3cf1903be1618ba47824c0d88998c09c, type: 3}
+    volume: 0.3
+    pitchVariation: 0.07
+  - name: Hurt
+    sound: 35
+    clips:
+    - {fileID: 8300000, guid: 65e9e4b04cd8bdf4387e90d2c4451d48, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+  - name: Sizzle
+    sound: 36
+    clips:
+    - {fileID: 8300000, guid: 4986213bca06c034ab2822540aa5100a, type: 3}
+    volume: 0.45
+    pitchVariation: 0.07
+  - name: Coin
+    sound: 37
+    clips:
+    - {fileID: 8300000, guid: abe91ab8ce4f27c4f822b8849a3fa22b, type: 3}
+    - {fileID: 8300000, guid: ddfa752e939b73840854b3f97b68f56f, type: 3}
+    volume: 0.4
+    pitchVariation: 0.07
+  - name: Saw
+    sound: 38
+    clips:
+    - {fileID: 8300000, guid: 011aa73c38e82984381ccc4544cca3e0, type: 3}
+    volume: 0.45
+    pitchVariation: 0.07
+  - name: Anvil
+    sound: 39
+    clips:
+    - {fileID: 8300000, guid: 2b5e3b168744ce147ae345b2bd4ecda4, type: 3}
+    - {fileID: 8300000, guid: 5c6dd673d211ed643bcd1090d24e6954, type: 3}
+    volume: 0.4
+    pitchVariation: 0.07
+  - name: Couple
+    sound: 40
+    clips:
+    - {fileID: 8300000, guid: 5529948a78f4c3a4ab39f98503c00208, type: 3}
+    volume: 0.65
+    pitchVariation: 0.07
+  - name: Bell
+    sound: 41
+    clips:
+    - {fileID: 8300000, guid: a68c521cf0e74da4091826d3275eb09b, type: 3}
+    volume: 0.4
+    pitchVariation: 0
+  - name: Chest
+    sound: 42
+    clips:
+    - {fileID: 8300000, guid: 398a5da053bcdfa40aa516c54d7be39c, type: 3}
+    volume: 0.5
+    pitchVariation: 0.07
+  - name: Hiss
+    sound: 43
+    clips:
+    - {fileID: 8300000, guid: 5b03639adc3f5bf4fbe28f6d7a0f0fad, type: 3}
+    volume: 0.5
+    pitchVariation: 0.07
+  - name: JobDone
+    sound: 44
+    clips:
+    - {fileID: 8300000, guid: 4317d37bfff391244b5debe736fbde49, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+  - name: Join
+    sound: 45
+    clips:
+    - {fileID: 8300000, guid: 636169a56d3090148b8890f469fb992e, type: 3}
+    volume: 0.45
+    pitchVariation: 0
+  - name: Music
+    sound: 46
+    clips:
+    - {fileID: 8300000, guid: 779acd5d5f2cf424f9278c822a059778, type: 3}
+    volume: 0.3
+    pitchVariation: 0
