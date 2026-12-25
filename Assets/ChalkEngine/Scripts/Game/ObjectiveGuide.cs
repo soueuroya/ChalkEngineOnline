@@ -23,7 +23,7 @@ namespace ChalkEngine.Game
                     ? "Chop a tree for logs - they fuel the train"
                     : "Hop on the train and burn logs next to the gauge";
             if (!train.HasDeparted) return train.Notch == 0
-                ? "Jump up to the cab and pull the lever. The eraser wakes up when you do!"
+                ? "Jump up to the cab and pull the lever." + (session.Eraser.Exists ? " The eraser wakes up when you do!" : "")
                 : "";
             if (repairedOnce) return "";
 

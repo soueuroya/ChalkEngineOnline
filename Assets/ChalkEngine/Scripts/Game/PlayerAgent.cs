@@ -292,7 +292,7 @@ namespace ChalkEngine.Game
             float next = body.position.x + velocity * delta;
             if (velocity > 0f && next > run.Session.FrontierX) return 0f;
             var eraser = run.Session.Eraser;
-            if (velocity < 0f && !eraser.IsActive && next < eraser.X + 1.5f) return 0f;
+            if (velocity < 0f && !eraser.IsActive && next < eraser.X + eraser.Margin) return 0f;
             return velocity;
         }
 
@@ -485,13 +485,33 @@ namespace ChalkEngine.Game
         {
             attackTimer = 0f;
             readyAt = Time.time + run.Session.Balance.attackDelay;
+            if (State.Class.canShoot) FaceCursor();
             if (State.Class.canShoot) view.Act(State.Class.AttackMotion, 1.3f, Shoot);
             else view.Act(State.Class.AttackMotion, 1.6f, () =>
                 run.Request(State, new RunCommand(CommandKind.Swing, 0, Position.x, Position.y, facing)));
         }
 
+        private Vector2 Bow => Position + new Vector2(0f, 0.32f);
+
+        /// <summary>From the bow to the cursor. An archer who looks the other way turns around for it.</summary>
+        private Vector2? FaceCursor()
+        {
+            if (Controls.Cursor is not { } cursor || (cursor - Bow).sqrMagnitude < 0.01f) return null;
+            var direction = (cursor - Bow).normalized;
+            if (Mathf.Abs(direction.x) > 0.02f) facing = Mathf.Sign(direction.x);
+            return direction;
+        }
+
+        /// <summary>Straight at the cursor, and from there on the arrow is left to gravity.</summary>
         private void Shoot()
         {
+            if (FaceCursor() is { } direction)
+            {
+                var from = Bow + direction * 0.6f;
+                var velocity = direction * ArrowSpeed + new Vector2(IsOnTrain ? run.Train.Speed : 0f, 0f);
+                run.Request(State, new RunCommand(CommandKind.Shoot, 0, from.x, from.y, velocity.x, velocity.y));
+                return;
+            }
             float x = Position.x + facing * 0.6f, y = Position.y + 0.32f;
             float speed = facing * ArrowSpeed + (IsOnTrain ? run.Train.Speed : 0f);
             run.Request(State, new RunCommand(CommandKind.Shoot, 0, x, y, speed, run.Session.Aim(x, y, speed, 1.6f)));

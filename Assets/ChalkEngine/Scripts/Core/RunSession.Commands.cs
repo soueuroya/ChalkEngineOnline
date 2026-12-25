@@ -55,7 +55,7 @@ namespace ChalkEngine.Core
                 case CommandKind.RepairTrack: return FindBreak(target) is { } gap ? CanRepairTrack(player, gap) : ActionResult.Fail(null);
                 case CommandKind.Shift: return player.IsErased || Math.Abs(target) != 1 ? ActionResult.Fail(null) : CanShift(target);
                 case CommandKind.Eat: return IsSlot(player, target) ? CanEat(player, target) : ActionResult.Fail(null);
-                case CommandKind.Drop: return IsSlot(player, target) ? CanDrop(player, target) : ActionResult.Fail(null);
+                case CommandKind.Drop: return target >= 0 && IsSlot(player, target % Block) ? CanDrop(player, target % Block) : ActionResult.Fail(null);
                 case CommandKind.PickUp: return FindItem(target) is { } item ? CanPickUp(player, item) : ActionResult.Fail(null);
                 case CommandKind.Shoot:
                     return !IsOver && !player.IsErased && player.Class.canShoot && !player.IsRecovering
@@ -72,6 +72,7 @@ namespace ChalkEngine.Core
                 case CommandKind.AcceptQuest: return CanAccept(player, FindStation(target / Block), target % Block);
                 case CommandKind.FinishQuest: return CanFinish(player, FindStation((int)command.X), FindQuest(target));
                 case CommandKind.Hire: return CanHire(player, FindStation(target));
+                case CommandKind.BuySpeed: return CanBuySpeed(player, FindStation(target));
                 case CommandKind.Erase: return IsOver || player.IsErased ? ActionResult.Fail(null) : ActionResult.Ok();
                 default: return ActionResult.Fail(null);
             }
@@ -87,7 +88,7 @@ namespace ChalkEngine.Core
             {
                 case CommandKind.Gather: return TryGather(player, FindNode(target));
                 case CommandKind.FeedFurnace: return TryFeedFurnace(player, FindResource(target));
-                case CommandKind.Store: return TryStore(player, FindResource(target), (int)command.X);
+                case CommandKind.Store: return TryStore(player, FindResource(target), (int)command.X, (int)command.Y);
                 case CommandKind.Take: return TryTake(player, FindResource(target), (int)command.X);
                 case CommandKind.RepairTrain: return TryRepairTrain(player);
                 case CommandKind.RepairTrack: return TryRepairTrack(player, FindBreak(target));
@@ -110,6 +111,7 @@ namespace ChalkEngine.Core
                 case CommandKind.AcceptQuest: return TryAccept(player, FindStation(target / Block), target % Block);
                 case CommandKind.FinishQuest: return TryFinish(player, FindQuest(target));
                 case CommandKind.Hire: return TryHire(player, FindStation(target));
+                case CommandKind.BuySpeed: return TryBuySpeed(player, FindStation(target));
                 case CommandKind.Erase: player.Erase(Balance); return allowed;
                 default: return allowed;
             }
@@ -153,11 +155,14 @@ namespace ChalkEngine.Core
         private ActionResult CanDrop(PlayerState player, int slot) =>
             IsOver || player.IsErased || player.Inventory[slot].IsEmpty ? ActionResult.Fail(null) : ActionResult.Ok();
 
+        /// <summary>The whole stack, unless the target also names an amount, see <see cref="Address"/>.</summary>
         private ActionResult TryDrop(PlayerState player, RunCommand command)
         {
-            var slot = player.Inventory[command.Target];
-            player.Inventory.RemoveAt(command.Target, slot.Amount);
-            PutDown(player, new ResourceAmount(slot.Resource, slot.Amount), command.X, command.Y, command.VelocityX, command.VelocityY);
+            int index = command.Target % Block, some = command.Target / Block;
+            var slot = player.Inventory[index];
+            int amount = some > 0 ? Math.Min(some, slot.Amount) : slot.Amount;
+            player.Inventory.RemoveAt(index, amount);
+            PutDown(player, new ResourceAmount(slot.Resource, amount), command.X, command.Y, command.VelocityX, command.VelocityY);
             return ActionResult.Ok();
         }
 
@@ -233,6 +238,7 @@ namespace ChalkEngine.Core
             AddAll(Balance.trackRepairCost);
             AddAll(Balance.trainRepairUpgrade);
             AddAll(Balance.trackRepairUpgrade);
+            AddAll(journey.speedMaterials);
             Add(journey.currency);
             Add(journey.staple);
             foreach (var shop in journey.shops)

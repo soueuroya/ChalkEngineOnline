@@ -1259,6 +1259,54 @@
    "pivotY": 0.0797872340425532,
    "border": 0,
    "tiled": false
+  },
+  {
+   "name": "VinesGiantTree",
+   "width": 436,
+   "height": 1072,
+   "columns": 3,
+   "count": 3,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.4988532110091743,
+   "pivotY": 0.013992537313432836,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "VinesTreeHouse",
+   "width": 436,
+   "height": 864,
+   "columns": 2,
+   "count": 3,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.4988532110091743,
+   "pivotY": 0.017361111111111112,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "VinesTwinTrees",
+   "width": 436,
+   "height": 984,
+   "columns": 2,
+   "count": 3,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.4988532110091743,
+   "pivotY": 0.01524390243902439,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "FasterEngine",
+   "width": 300,
+   "height": 180,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "tiled": false
   }
  ],
  "clips": [

@@ -52,6 +52,9 @@ namespace ChalkEngine.Game
             int left = Kind.doorStages.Length;
             if (left > 0) art.sprite = Kind.doorStages[Mathf.Clamp(secret.Hits * left / Kind.doorHits, 0, left - 1)];
             if (!gives) return;
+            // Vines come down along the whole ladder.
+            for (float height = 2f; height < art.sprite.bounds.max.y; height += 0.8f)
+                Run.World.Dust(transform.position + new Vector3(Mathf.Sin(height * 5f) * 0.5f, height - 0.75f, 0f), 5);
             for (int i = 0; i < 6; i++) Run.World.Dust(transform.position + new Vector3((i - 2.5f) * 0.35f, i % 2 * 0.8f - 0.4f, 0f), 7);
             Run.Audio.Play(Kind.doorAction == ActionKind.Mine ? Sound.RockCrumble : Sound.Rustle, transform.position);
         }

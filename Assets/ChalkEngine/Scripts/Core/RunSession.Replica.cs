@@ -18,9 +18,9 @@ namespace ChalkEngine.Core
         public static RunSession Follow(GameBalance balance, BiomeDefinition biome, int seed, RunSnapshot start) =>
             Follow(balance, JourneyDefinition.Only(biome), seed, start);
 
-        public static RunSession Follow(GameBalance balance, JourneyDefinition journey, int seed, RunSnapshot start)
+        public static RunSession Follow(GameBalance balance, JourneyDefinition journey, int seed, RunSnapshot start, GameModeDefinition mode = null)
         {
-            var session = new RunSession(balance, journey, seed) { IsReplica = true };
+            var session = new RunSession(balance, journey, seed, mode) { IsReplica = true };
             session.Apply(start, true);
             // Whatever has been erased already never needs to be drawn.
             session.nextSegment = Math.Max(0, (int)Math.Floor(start.EraserX / session.generator.SegmentLength));
@@ -35,6 +35,7 @@ namespace ChalkEngine.Core
             Health = (byte)Train.Health,
             Notch = (byte)Train.Notch,
             Crashes = (byte)Train.Crashes,
+            SpeedUpgrades = (byte)Train.SpeedUpgrades,
             Blocked = Train.IsBlocked,
             Departed = Train.HasDeparted,
             EraserX = Eraser.X,

@@ -365,6 +365,25 @@ def easel(seed=77):
     return c.image()
 
 
+FASTER_BOX = (-1.0, -0.6, 1.0, 0.6)
+
+
+def faster_engine(seed=81):
+    """The picture on the easel when the engine can be made faster: a driving wheel in a hurry."""
+    c = Canvas(*FASTER_BOX, seed=seed)
+    r, at = 0.46, np.array([-0.12, 0.0])
+    c.shape(ellipse(*at, r, n=60), L * 1.2).line(ellipse(*at, r - 0.085, n=50), D * 1.3, strength=0.85, closed=True)
+    for a in range(10, 370, 45):
+        u = np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
+        c.line([at + u * 0.11, at + u * (r - 0.09)], D * 1.4, strength=0.9, taper=0)
+    c.shape(ellipse(*at, 0.11), L)
+    for y, x in ((0.30, -0.62), (0.08, -0.72), (-0.14, -0.70), (-0.36, -0.58)):
+        c.line([(x, y), (x - 0.24, y)], L, taper=0.4)
+    for x in (0.46, 0.70):
+        c.line([(x, 0.26), (x + 0.2, 0.0), (x, -0.26)], L * 1.7, YELLOW, taper=0)
+    return c.image()
+
+
 BOARD_BOX = (-1.0, -0.08, 1.0, 2.5)
 
 

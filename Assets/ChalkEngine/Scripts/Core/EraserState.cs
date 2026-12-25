@@ -4,19 +4,31 @@ namespace ChalkEngine.Core
 {
     public sealed class EraserState
     {
+        /// <summary>Without an eraser the board is still wiped, this much farther back, where nobody can see it.</summary>
+        private const float OutOfSight = 20f;
+
         private readonly GameBalance balance;
         private float hostX;
+
+        /// <summary>False in a mode without one. Nothing ever wakes up then.</summary>
+        public readonly bool Exists;
+        /// <summary>How close somebody on foot can get to it from the start.</summary>
+        public float Margin => Exists ? 1.5f : OutOfSight;
 
         /// <summary>Everything to the left of X has been erased.</summary>
         public float X { get; private set; }
         public float Speed { get; private set; }
         public bool IsActive { get; private set; }
 
-        public EraserState(GameBalance balance, float trainRearX)
+        public EraserState(GameBalance balance, float trainRearX, bool exists = true)
         {
             this.balance = balance;
-            X = trainRearX - balance.eraserStartGap;
+            Exists = exists;
+            X = trainRearX - balance.eraserStartGap - (exists ? 0f : OutOfSight);
         }
+
+        /// <summary>In place of Tick when there is no eraser: whatever lies far behind the train and the whole crew is forgotten.</summary>
+        internal void Trail(float last) => X = Math.Max(X, last - balance.eraserStartGap - OutOfSight);
 
         internal void Apply(RunSnapshot host, bool snap, float snapDistance)
         {
@@ -35,6 +47,7 @@ namespace ChalkEngine.Core
         public void Tick(float deltaTime, TrainState train)
         {
             // Grace period: the eraser wakes up when the train first moves, then never stops.
+            if (!Exists) return;
             if (!IsActive && train.HasDeparted) IsActive = true;
             if (!IsActive) return;
 

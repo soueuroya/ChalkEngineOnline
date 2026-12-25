@@ -68,13 +68,14 @@ namespace ChalkEngine.Tests
         }
 
         [Test]
-        public void TheRouteIsTheSameForASeedAndAlwaysSurvivable()
+        public void TheRouteIsTheSameForASeedAndAlwaysSurvivable([Values("ModeStandard", "ModeChaos")] string modeName)
         {
+            var mode = Load<GameModeDefinition>(modeName);
             float trainLength = balance.trainLength;
             for (int seed = 1; seed <= 150; seed++)
             {
-                var a = new WorldGenerator(journey, seed);
-                var b = new WorldGenerator(journey, seed);
+                var a = new WorldGenerator(journey, seed, mode);
+                var b = new WorldGenerator(journey, seed, mode);
                 var visited = new HashSet<BiomeDefinition>();
                 Assert.AreSame(journey.biomes[0], a.BiomeOf(0));
                 Assert.IsTrue(a.IsStation(journey.firstStretch - 1));
@@ -141,7 +142,13 @@ namespace ChalkEngine.Tests
                 var stations = Enumerable.Range(0, 60).Select(i => world.Generate(i).Station).Where(s => s != null).Take(4).ToArray();
                 Assert.AreEqual(4, stations.Length);
                 CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 }, stations.Select(s => s.Number));
-                CollectionAssert.AreEquivalent(journey.carts, stations.Take(3).SelectMany(s => s.Carts).Select(c => c.Cart));
+                CollectionAssert.AreEquivalent(journey.carts, stations.SelectMany(CartsForSale), "All six within four stations");
+                Assert.AreEqual(2, stations.Count(s => s.SpeedGold > 0), "And two faster engines");
+                foreach (var station in stations)
+                {
+                    Assert.GreaterOrEqual(CartsForSale(station).Count(), 1);
+                    CollectionAssert.AllItemsAreUnique(station.Carts.Select(c => c.Cart));
+                }
                 CollectionAssert.AreEquivalent(journey.shops.Select(s => s.displayName), stations.Select(s => s.Shop.displayName));
                 foreach (var station in stations)
                 {
@@ -149,6 +156,127 @@ namespace ChalkEngine.Tests
                     CollectionAssert.AllItemsAreUnique(station.Goods.Select(g => g.Resource));
                     Assert.IsTrue(station.Sells(log), "Logs are for sale everywhere");
                     Assert.LessOrEqual(station.Goods.Length, 3);
+                }
+            }
+        }
+
+        private static IEnumerable<CartDefinition> CartsForSale(StationPlan station) =>
+            station.Carts.Take(station.Carts.Length - (station.SpeedGold > 0 ? 1 : 0)).Select(c => c.Cart);
+
+        [Test]
+        public void TheEngineGetsFasterTwice()
+        {
+            int seed = Enumerable.Range(1, 50).First(s => AtStation(s).Stations[0].SpeedGold > 0);
+            var session = AtStation(seed);
+            var guest = RunSession.Follow(balance, journey, seed, session.Capture());
+            var station = session.Stations[0];
+            var player = session.AddPlayer(manager);
+            var buy = new RunCommand(CommandKind.BuySpeed, station.Number);
+            float slow = session.Train.SpeedAt(1), fast = session.Train.SpeedAt(2);
+            Assert.AreEqual(balance.notchSpeeds[2], fast);
+            Assert.IsFalse(session.Execute(player, buy).Success, "Not for free");
+            for (int i = 1; i <= 2; i++)
+            {
+                Assert.IsTrue(session.OffersSpeed(station, 1));
+                Assert.IsFalse(session.OffersSpeed(station, 0));
+                foreach (var item in session.CartPrice(station.Carts[1])) player.Inventory.Add(item.resource, item.amount);
+                Assert.IsFalse(session.CanBuyCart(player, station, 1).Success, "The faster engine stands in its place");
+                player.Inventory.Clear();
+                foreach (var item in session.SpeedPrice(station)) player.Inventory.Add(item.resource, item.amount);
+                Assert.IsTrue(session.Execute(player, buy).Success);
+                Assert.IsTrue(session.SpeedPrice(station).All(item => player.Inventory.Count(item.resource) == 0), "Paid");
+                Assert.AreEqual(fast * (1f + 0.1f * i), session.Train.SpeedAt(2), 0.001f, "Of the speed it started with");
+                Assert.AreEqual(slow * (1f + 0.1f * i), session.Train.SpeedAt(1), 0.001f);
+                guest.Apply(session.Capture());
+                Assert.AreEqual(i, guest.Train.SpeedUpgrades);
+            }
+            foreach (var item in session.SpeedPrice(station)) player.Inventory.Add(item.resource, item.amount);
+            Assert.IsFalse(session.OffersSpeed(station, 1));
+            Assert.IsFalse(session.Execute(player, buy).Success, "Two are all it takes");
+            player.Inventory.Clear();
+            foreach (var item in session.CartPrice(station.Carts[1])) player.Inventory.Add(item.resource, item.amount);
+            Assert.IsTrue(session.Execute(player, new RunCommand(CommandKind.BuyCart, RunSession.Address(station.Number, 1))).Success, "A cart stands there instead");
+            session.Train.AddFuel(60f);
+            session.Train.SetNotch(2);
+            for (int i = 0; i < 400; i++) session.Tick(Step);
+            Assert.AreEqual(fast * 1.2f, session.Train.Speed, 0.001f);
+        }
+
+        [Test]
+        public void ModesChangeWhatThereIs()
+        {
+            var standard = Load<GameModeDefinition>("ModeStandard");
+            var chaos = Load<GameModeDefinition>("ModeChaos");
+            float[] Count(GameModeDefinition mode)
+            {
+                var counts = new float[3];
+                var kinds = new RunSession(balance, journey, 1).CreatureKinds;
+                for (int seed = 1; seed <= 150; seed++)
+                {
+                    var world = new WorldGenerator(journey, seed, mode);
+                    for (int i = 0; i < 40; i++)
+                    {
+                        var plan = world.Generate(i);
+                        counts[0] += plan.Nodes.Count;
+                        counts[1] += plan.Creatures.Count(c => !kinds[c.Kind].IsHostile);
+                        counts[2] += plan.Creatures.Count(c => kinds[c.Kind].IsHostile);
+                    }
+                }
+                return counts;
+            }
+            var usual = Count(null);
+            CollectionAssert.AreEqual(usual, Count(standard), "Standard is the game as it was");
+            var wild = Count(chaos);
+            TestContext.WriteLine($"Nodes, prey and enemies: {string.Join(" ", usual)}, in chaos {string.Join(" ", wild)}");
+            Assert.That(wild[0] / usual[0], Is.InRange(0.82f, 0.92f), "What a run cannot do without stays");
+            Assert.That(wild[1] / usual[1], Is.InRange(0.8f, 0.9f));
+            Assert.That(wild[2] / usual[2], Is.InRange(1.8f, 2.05f));
+        }
+
+        [Test]
+        public void ChaosBitesTwiceAsHard()
+        {
+            int Hurt(GameModeDefinition mode)
+            {
+                var session = new RunSession(balance, journey, 3, mode);
+                var player = session.AddPlayer(manager);
+                int kind = session.CreatureKinds.ToList().FindIndex(c => c.IsHostile);
+                player.MoveTo(5f, 0.8f, false);
+                session.ApplyCreature(new CreatureSnapshot { Id = 90000, Kind = (byte)kind, Health = (byte)session.CreatureKinds[kind].maxHealth, Facing = -1, X = 7f });
+                for (int i = 0; i < 3000 && player.Health == player.MaxHealth; i++) session.Tick(Step);
+                return player.MaxHealth - player.Health;
+            }
+            Assert.Greater(Hurt(null), 0);
+            Assert.AreEqual(2 * Hurt(null), Hurt(Load<GameModeDefinition>("ModeChaos")));
+        }
+
+        [Test]
+        public void WithoutAnEraserThereIsTimeForEverything()
+        {
+            var session = new RunSession(balance, journey, 9, Load<GameModeDefinition>("ModeChill"));
+            var player = session.AddPlayer(miner);
+            session.Train.Repair();
+            session.Train.AddFuel(60f);
+            session.Train.SetNotch(2);
+            player.MoveTo(-10f, 0.8f, false);
+            for (int i = 0; i < 3000; i++) session.Tick(Step);
+            Assert.Greater(session.Train.FrontX, 15f);
+            Assert.Less(session.Eraser.X, -10f - 20f, "The world stays around whoever was left behind");
+            for (int i = 0; i < 30000; i++) session.Tick(Step);
+            Assert.IsFalse(session.IsOver || session.Eraser.IsActive || player.IsErased);
+        }
+
+        [Test]
+        public void VinesHideTheWholeFirstLadder()
+        {
+            foreach (string name in new[] { "GiantTree", "TreeHouse", "TwinTrees" })
+            {
+                var tree = Load<SecretDefinition>(name);
+                Assert.AreEqual(3, tree.doorStages.Length);
+                foreach (var stage in tree.doorStages)
+                {
+                    Assert.Greater(stage.bounds.max.y, tree.ladders[0].top + 0.3f, name);
+                    Assert.AreEqual("Vines" + name, stage.texture.name);
                 }
             }
         }

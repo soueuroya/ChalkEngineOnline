@@ -4,7 +4,9 @@ Numbers live in `Assets/ChalkEngine/Data` and can be changed without code.
 
 ## Confirmed by the owner (2026-12-24)
 - **Fuel:** logs burn directly in the furnace.
-- **Eraser:** never pauses. It wakes when the train first departs.
+- **Eraser:** never pauses. It wakes when the train first departs. The Chill mode has none.
+- **Game modes (2026-12-25):** Chill, Standard and Chaos, see below.
+- **Speed upgrades (2026-12-25):** 10% of the initial speed each, two at most.
 - **Erased or 0 health:** the player is back on the train at once, with an empty inventory. The run ends only when the train is lost.
 - **Networking:** Netcode for GameObjects, host-authoritative.
 
@@ -67,6 +69,15 @@ GDD section 18 numbers in brackets.
 | Log pile | Logs only, holds 10. Repairs, carts and the fire use the bag first, then the train. |
 | Better repairs | 2 planks mend the track, 1 steel mends the train. Used before the raw materials if the crew has them. |
 
+### Game modes
+Chosen on the class screen (click or M), by the host in co-op. The choice stays for the next runs until the game is closed. A new mode is a new `GameModeDefinition`, listed in `ProjectBuilder`.
+
+| Mode | What is different |
+|---|---|
+| Chill | No eraser. The world is still forgotten 46 m behind the last of the crew. |
+| Standard | Nothing |
+| Chaos | Twice as many enemies along the track, 15% fewer trees, rocks, bushes and shy animals, and every bite hurts twice as much. There is always a tree in a segment and what broken track needs. Guards of a secret are as many as ever, and station prices stay. |
+
 ### Food, combat and wildlife
 | Rule | Current value |
 |---|---|
@@ -110,6 +121,7 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Where | At most one per stretch between stations. The first stretch always has one, later ones 80%. Only forest and rocky mountains have them so far. |
 | Variety | Three kinds of giant tree in the forest, three kinds of cave in the mountains. All three turn up, in any order, before one comes back. |
 | Getting in | The Lumberjack cuts the vines of a tree, the Miner breaks the boulder of a cave, each with one free blow. Anybody else needs 3 blows and 1 energy for each. |
+| Vines | Hide the whole first ladder, so that nobody takes it for a way in from the roof of the train |
 | Climbing | Hold up or down at a ladder. A step to the side or a jump lets go. |
 | Giant tree | Two floors, a chest with gold, berries and logs, and the golden acorn (16 gold) |
 | Tree house | A hut on a branch, chests with gold, planks and berries, and the golden egg in a nest on the roof (16 gold) |
@@ -139,9 +151,9 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Tab | Switches between them. The others look after themselves. |
 | Everybody, on their own | Works within 15 m of the train whenever it stands: stopped, out of fuel or held by broken track. While it rolls at the first notch, they run ahead for what is in front of the engine and never for what lies behind; at full speed they stay aboard. Eats. Goods go into the storage cart for them. If there is none or it is full, they go on a pile on top of the engine, and into the cart once there is room. Never uses the log pile on the engine for storage. Backs away from an enemy on the train. |
 | Goods on the floor | Ride along with the train, and the same goods make one pile. They have to be picked up before they can be used. |
-| Lumberjack | Cuts trees, keeps the tank at least half full from the bag, the stores or the piles, saws the logs that lie in the workshop cart. Never fights. |
-| Miner | Mines rocks, mends the train and track, fetches what that takes from the piles, and from the stores if the train is too far from the break, keeps enough iron for the track, makes steel from the iron in the forge cart. Never feeds the fire or fights. |
-| Manager | Drives: stops before broken track, goes on as soon as it is mended, whoever is still outside, and goes full speed while the eraser is within 12 m until it is 24 m away. If the player stops the train, only the eraser is a reason to go. Forages while the train stands, stores gold. Never fights. |
+| Lumberjack | Cuts trees, burns a log as soon as the tank is three quarters full or less, out of the bag, the stores or the piles, and below a quarter even those in the workshop cart. Keeps 3 logs in the bag. With fewer than 5 logs aboard, wood comes before anything else, up to 24 m ahead. Then saws the logs that lie in the workshop cart. Never fights. |
+| Miner | Broken track comes first, up to 26 m ahead and also while the train rolls slowly, then the train, also on the way, and what is missing for either is mined next. Only then come other rocks and the forge. For a repair the Miner fetches what it takes from the piles, and from the stores if the train is too far from the break, keeps enough iron for the track, makes steel from the iron in the forge cart. Never feeds the fire or fights. |
+| Manager | Keeps the train moving. Slows down once for each broken track in sight, so that the Miner can mend it before the train is there, and for a damaged train if the Miner has what it takes. Stops before broken track that is not mended, goes on as soon as it is mended, whoever is still outside, and goes full speed while the eraser is within 12 m until it is 24 m away. If the player stops the train, it goes on after 15 s with the player aboard, 30 s with the player outside and 45 s with the player at a station. Feeds a dying fire if there is no Lumberjack. Forages while the train stands, stores gold. Never fights. |
 | Hunter | Walks up to animals and enemies along the train and shoots them before anything else, then cooks what lies in the kitchen cart and forages. |
 | Friends join | Hired hands leave when a run is opened for co-op. What they carried stays on the train. |
 
@@ -161,7 +173,8 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Logs | For sale at every shop, 2 to 4 gold |
 | Prices | Other goods cost 100-150% of their worth. Every shop takes anything for 2 gold, or for 1 if it sells the same. A shop that sells what something is made of counts as selling it, so planks bring 1: bought logs sawn into planks would make gold out of nothing. |
 | Manager | Gets a third more for jobs. Buys, hires and sells at the same prices as anybody else. |
-| Cart choice | Two of the six at each station, all six within three stations. One of each kind. |
+| Cart choice | Two of the six at each station, or one and a faster engine. All six within four stations. One of each kind. |
+| Faster engine | At one of every two stations, in place of the second cart. About 20 gold + 3 iron. 10% of the initial speed, twice at most; after that the cart stands there instead. |
 | Energy | 1 for each purchase, sale, cart, and job taken or handed in. A whole stack sold is one sale. Hiring is free, and so is everything for the Manager. |
 | Log cart | About 8 gold + 3 logs. Logs and planks, 20 of each. |
 | Mineral cart | About 8 gold + 2 logs + 2 stone. Stone, iron and steel, 20 of each, and any amount of gold. |

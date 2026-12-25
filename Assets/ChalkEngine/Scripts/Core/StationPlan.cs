@@ -36,6 +36,8 @@ namespace ChalkEngine.Core
         public JourneyDefinition.Shop Shop;
         public Good[] Goods = Array.Empty<Good>();
         public CartOffer[] Carts = Array.Empty<CartOffer>();
+        /// <summary>A faster engine is on offer for this much gold, in place of the last cart. 0 if there is none.</summary>
+        public int SpeedGold;
         public QuestPlan[] Quests = Array.Empty<QuestPlan>();
         /// <summary>Who looks for work here: positions in the journey's list of hands, in the order they are asked.</summary>
         public int[] Hands = Array.Empty<int>();

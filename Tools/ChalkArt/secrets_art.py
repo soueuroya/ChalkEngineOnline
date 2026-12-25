@@ -205,28 +205,46 @@ def twin_trees(seed=192):
 DOOR_BOX = (-1.45, -0.1, 1.45, 2.35)
 
 
-def vines(stage, seed=92):
-    """Three stages: a thick curtain, half of it cut, stumps."""
-    c = Canvas(*DOOR_BOX, seed=seed)
+# The first ladder of each tree. The vines hide all of it, so that nobody takes it for a way in from the roof of the train.
+VINES = {"GiantTree": 6.4, "TreeHouse": 5.0, "TwinTrees": 5.8}
+
+
+def vines_box(tree):
+    return (-1.45, -0.1, 1.45, VINES[tree] + 0.65)
+
+
+def vines(tree, stage, seed=92):
+    """Three stages: a thick curtain, half of it cut at the bottom, stumps. The upper part stays shut until the last blow."""
+    c = Canvas(*vines_box(tree), seed=seed)
+    top = VINES[tree]
     rng = np.random.default_rng(12)
-    xs = np.linspace(-0.62, 0.62, 9)
-    order = [0, 2, 1, 2, 0, 1, 2, 1, 0]  # the stage at which each strand is gone
-    if stage < 3:
-        for k, x in enumerate(xs):
-            low = 0.0 if order[k] >= stage else 1.35 + 0.12 * (k % 3)
-            sway = rng.uniform(-0.12, 0.12)
-            strand = curve([(x * 0.8, 2.12), (x + sway, 1.5), (x - sway, 0.8), (x + sway * 0.6, 0.0)], steps=10)
-            strand = strand[strand[:, 1] >= low]
-            c.line(strand, L * 2.1, BOARD, taper=0).line(strand, L * 1.2, GREEN, taper=0.2)
-            for i in range(3 + k % 2, len(strand) - 2, 6):
-                side = 1 if (i // 6 + k) % 2 else -1
-                leaf = curve([(0, 0), (0.09, 0.065), (0.19, 0), (0.09, -0.065)], True, steps=6)
-                c.shape(transform(leaf, -35 if side > 0 else 215, 1, strand[i]), D * 1.4, GREEN)
-        rope = curve([(-0.8, 1.55), (-0.3, 1.25), (0.3, 1.4), (0.82, 1.2)])
-        if stage < 2:
-            c.line(rope, L * 2.1, BOARD, taper=0).line(rope, L * 1.2, GREEN)
-        if stage < 1:
-            c.line(rope - (0, 0.72), L * 2.1, BOARD, taper=0).line(rope - (0, 0.72), L * 1.2, GREEN)
+    # Nothing of the ladder shows through.
+    low = (0.0, 1.0, 1.75)[stage]
+    c.fill(box(-0.62, low, 0.62, top + 0.12, 0.1))
+    xs = np.linspace(-0.66, 0.66, 11)
+    order = [0, 2, 1, 2, 0, 1, 2, 0, 1, 2, 0]  # the stage at which each strand is cut
+    for k, x in enumerate(xs):
+        end = 0.0 if order[k] >= stage else 1.35 + 0.14 * (k % 3)
+        n = int(top / 0.75) + 1
+        sway = rng.uniform(-0.11, 0.11, n + 1)
+        strand = curve([(x * (0.85 if i == n else 1) + sway[i], (top + 0.35) * i / n) for i in range(n, -1, -1)], steps=8)
+        strand = strand[strand[:, 1] >= end]
+        c.line(strand, L * 2.1, BOARD, taper=0).line(strand, L * 1.2, GREEN, taper=0.15)
+        for i in range(2 + k % 4, len(strand) - 1, 5):
+            side = 1 if (i // 5 + k) % 2 else -1
+            leaf = curve([(0, 0), (0.10, 0.075), (0.21, 0), (0.10, -0.075)], True, steps=6)
+            c.shape(transform(leaf, -35 if side > 0 else 215, 1, strand[i]), D * 1.4, GREEN)
+    # Some run across and hold the rest together.
+    for j, y in enumerate(np.arange(0.7, top, 0.85)):
+        if y < low + 0.2:
+            continue
+        s = 1 if j % 2 else -1
+        rope = curve([(-0.82 * s, y + 0.28), (-0.3 * s, y - 0.02), (0.3 * s, y + 0.12), (0.84 * s, y - 0.08)])
+        c.line(rope, L * 2.1, BOARD, taper=0).line(rope, L * 1.2, GREEN)
+    # A tuft over the end of the ladder.
+    for x, y, a in ((-0.55, 0.18, 200), (-0.3, 0.36, 150), (0.0, 0.42, 95), (0.3, 0.36, 35), (0.55, 0.18, -20), (-0.15, 0.2, 120), (0.18, 0.2, 60)):
+        leaf = curve([(0, 0), (0.13, 0.1), (0.29, 0), (0.13, -0.1)], True, steps=6)
+        c.shape(transform(leaf, a, 1, (x, top + y - 0.12)), D * 1.6, GREEN)
     return c.image()
 
 

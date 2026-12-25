@@ -34,6 +34,7 @@ namespace ChalkEngine.Online
         }
 
         private readonly NetworkVariable<int> seed = new NetworkVariable<int>();
+        private readonly NetworkVariable<int> mode = new NetworkVariable<int>();
         private readonly NetworkVariable<ForceNetworkSerializeByMemcpy<RunSnapshot>> snapshot =
             new NetworkVariable<ForceNetworkSerializeByMemcpy<RunSnapshot>>();
         private NetworkList<Counter> taken;
@@ -50,6 +51,7 @@ namespace ChalkEngine.Online
         private float nextTidy;
 
         public int Seed => seed.Value;
+        public int Mode => mode.Value;
         public RunSnapshot Snapshot => snapshot.Value.Value;
 
         private void Awake()
@@ -122,6 +124,7 @@ namespace ChalkEngine.Online
         {
             session = coop.Run.Session;
             seed.Value = session.Seed;
+            mode.Value = coop.Run.Mode;
             snapshot.Value = session.Capture();
             foreach (var node in session.Nodes)
                 if (node.Taken > 0) OnNodeChanged(node);

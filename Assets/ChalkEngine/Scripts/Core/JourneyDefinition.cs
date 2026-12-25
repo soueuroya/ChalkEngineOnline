@@ -35,6 +35,12 @@ namespace ChalkEngine.Core
         public CartDefinition[] carts = Array.Empty<CartDefinition>();
         [Range(1, 2)] public int cartsPerStation = 2;
 
+        [Header("A faster engine, in place of a cart at every second station")]
+        [Tooltip("Varies like the price of a cart. 0 for none.")]
+        [Min(0)] public int speedGold = 20;
+        public ResourceAmount[] speedMaterials = Array.Empty<ResourceAmount>();
+        public Sprite speedPicture;
+
         [Header("Jobs and hired hands")]
         public QuestDefinition[] quests = Array.Empty<QuestDefinition>();
         [Range(1, 3)] public int questsPerStation = 2;

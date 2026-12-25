@@ -6,18 +6,31 @@ namespace ChalkEngine.Game
 {
     /// <summary>
     /// Plays a hired hand through the same controls a person has. Everybody sticks to their trade:
-    /// the Miner mines, mends and forges; the Lumberjack chops, saws and keeps the fire going; the Manager drives, and forages
-    /// when the train stands; the Hunter hunts, fights, forages and cooks. They get out whenever the train stands, whatever stopped it,
-    /// and while it rolls slowly they run ahead for whatever it has not reached yet.
-    /// Goods go into the storage cart meant for them, or on a pile on the engine if there is no room. What lies in a
-    /// kitchen, workshop or forge is worked on there.
+    /// the Miner mends track and train before anything else, then mines and forges; the Lumberjack keeps the fire going and the log
+    /// pile full, then saws; the Manager keeps the train moving, and forages while it stands; the Hunter hunts, fights,
+    /// forages and cooks. They get out whenever the train stands, whatever stopped it, and while it rolls slowly they run ahead
+    /// for whatever it has not reached yet. At full speed, only broken track and what the train is short of get anybody out.
+    /// Logs go on the pile in the engine, everything else into the storage cart meant for it, or on the floor of the engine if
+    /// there is no room. What lies in a kitchen, workshop or forge is worked on there.
     /// </summary>
     public sealed class HandBrain : IPlayerInput
     {
         /// <summary>How far from the train it goes.</summary>
         private const float Range = 15f;
+        /// <summary>For what the train cannot do without: as far as the world is drawn.</summary>
+        private const float FarRange = 26f;
         private const float EraserMargin = 9f;
-        private const float LowFuel = 0.5f;
+        /// <summary>The Lumberjack goes to the fire from here: aboard, and from out on the line. Then it is fed until no more logs fit.</summary>
+        private const float LowFuel = 0.75f, FarFuel = 0.45f, FullFuel = 0.8f;
+        /// <summary>From here anything that burns will do, and the Manager lends a hand if there is no Lumberjack.</summary>
+        private const float DyingFire = 0.25f;
+        /// <summary>Here the Manager does so in any case.</summary>
+        private const float ColdFire = 0.08f;
+        /// <summary>Logs there should be on the train before anything else is done, and how many are worth a walk back until then.</summary>
+        private const int WoodReserve = 6, FireWood = 3;
+        /// <summary>Seconds the train may stand for no reason before the Manager drives on: with everybody aboard, with the player
+        /// out on the line, and at a station.</summary>
+        private const float ShortStop = 15f, WorkStop = 30f, StationStop = 45f;
         private const float Patience = 7f;
         /// <summary>Animals have to be walked up to, along the whole train if need be.</summary>
         private const float HuntingPatience = 16f;
@@ -31,7 +44,7 @@ namespace ChalkEngine.Game
         /// <summary>The Manager stops the train this far before broken track.</summary>
         private const float SafeDistance = 2f;
         /// <summary>On foot, a little slower than it really is.</summary>
-        private const float SecondsPerMetre = 0.3f;
+        private const float SecondsPerMetre = 0.22f;
         /// <summary>What it takes to get off the train and to empty a tree or a rock.</summary>
         private const float WorkSeconds = 2.5f;
         /// <summary>Where goods are put down: on the upper floor of the engine, in front of the lever.</summary>
@@ -55,11 +68,19 @@ namespace ChalkEngine.Game
         /// <summary>The notch to go back to, and the one the Manager is moving the lever to, or -1.</summary>
         private int cruise = 1, wanted = -1;
         private bool hurrying;
-        private bool toldOfStop, toldOfHurry;
+        private bool toldOfStop, toldOfHurry, toldOfStart;
+        /// <summary>The broken track the Manager slowed down for, so that somebody can run ahead and mend it in time.</summary>
+        private TrackBreak slowedFor;
+        /// <summary>The Manager has slowed down so that the Miner can mend the train.</summary>
+        private bool slowedToMend;
+        /// <summary>When the train last moved.</summary>
+        private float movedAt;
         /// <summary>The train stands, and there is time to get out.</summary>
         private bool isHalted;
-        /// <summary>The train rolls slowly enough to run ahead of it.</summary>
-        private bool isSlow;
+        /// <summary>The train is on its way, so only what lies ahead of it can be reached.</summary>
+        private bool isRolling;
+        /// <summary>The Lumberjack is filling up the fire.</summary>
+        private bool isStoking;
 
         public HandBrain(RunController run, PlayerAgent agent)
         {
@@ -78,6 +99,7 @@ namespace ChalkEngine.Game
         public bool SecondaryHeld => false;
         public bool EatHeld => false;
         public bool AttackHeld => false;
+        public Vector2? Cursor => null;
         public bool EatPressed { get; private set; }
         public bool DropPressed => false;
         public bool AttackPressed { get; private set; }
@@ -108,18 +130,25 @@ namespace ChalkEngine.Game
             // It stands because of the lever, because the fire is out, or because of broken track.
             var train = Session.Train;
             bool stands = train.Speed <= 0.05f && (train.Notch == 0 || train.Fuel <= 0f || train.IsBlocked);
-            isSlow = !stands && train.Notch <= 1;
+            isRolling = !stands;
             isHalted = stands && X > Session.Eraser.X + EraserMargin;
+            if (!stands) movedAt = Time.time;
+            if (IsManager && !IsEraserClose && StokeFire()) return;
             if (IsManager && Drive(stands)) return;
-            if (isHalted && (StokeFire() || Mend() || Earn() || Gather())) return;
-            if (isSlow && (StokeFire() || Earn() || Gather())) return;
+            if ((isHalted || isRolling) && StokeFire()) return;
+            if (isRolling && train.Notch > 1 ? Hurry() : (isHalted || isRolling) && (Mend() || BringLogs() || Earn() || Gather())) return;
             // Once aboard, the carts are as safe as the engine.
-            if (agent.IsOnTrain && (StokeFire() || Prepare() || Refine() || Tidy() || Unload())) return;
+            if (agent.IsOnTrain && (StokeFire() || Prepare() || Tidy() || Unload() || Refine())) return;
             if (Board()) Rest();
         }
 
-        /// <summary>Animals come before anything else for the Hunter, and work on the carts for everybody else.</summary>
-        private bool Earn() => IsHunter ? Collect() || Hunt() || Refine() : Refine() || Collect();
+        /// <summary>At full speed there is only time for what keeps the train going. Anybody on foot is still twice as fast.</summary>
+        private bool Hurry() => MendTrack() || BringLogs()
+            || IsShort && (Collect() || (IsMiner ? Gather(IsScarce) : Gather(null)));
+
+        /// <summary>Animals come before anything else for the Hunter. Everybody else works on the carts, once there is enough
+        /// on the train to keep it going.</summary>
+        private bool Earn() => IsHunter ? Collect() || Hunt() || Refine() : IsShort && (Collect() || Gather()) || Refine() || Collect();
 
         // ---------------------------------------------------------------- jobs
 
@@ -184,31 +213,63 @@ namespace ChalkEngine.Game
             }
         }
 
+        /// <summary>Broken track first, however far ahead, then the train. What is missing for either is mined before anything else.</summary>
         private bool Mend()
         {
             if (!IsMiner) return false;
-            var gap = Session.NextBreak();
-            if (gap != null && gap.X < Session.FrontierX && gap.X - Session.Train.FrontX < Range)
-            {
-                if (Session.CanRepairTrack(agent.State, gap).Success)
-                    return Hold(gap.X + 1.9f, gap.X + 0.6f, target => target is BrokenTrack);
-                if (Prepare()) return true;
-            }
+            if (MendTrack()) return true;
             var train = Session.Train;
             if (train.Health >= train.MaxHealth || IsNeededForTrack()) return false;
             if (!Session.CanRepairTrain(agent.State).Success)
-                return Equip(Session.Balance.trainRepairCost, true) || Equip(Session.Balance.trainRepairUpgrade, true);
+                return Equip(Session.Balance.trainRepairCost, true) || Equip(Session.Balance.trainRepairUpgrade, true)
+                    || Mine(Session.Balance.trainRepairCost, true);
             float front = run.Train.Station(TrainStation.Kind.Repair).transform.position.x;
-            return Hold(front + 0.5f, front, target => target is TrainStation { StationKind: TrainStation.Kind.Repair });
+            return isRolling ? MendOnTheWay(front)
+                : Hold(front + 0.5f, front, IsCowcatcher);
         }
 
-        /// <summary>Gets together what a break takes. It only has to be carried if the train has stopped too far away from it.</summary>
-        private bool Prepare()
+        private bool MendTrack()
         {
             if (!IsMiner || !IsBreakNear) return false;
-            bool storesCount = !isHalted || Session.StoresReach(Session.NextBreak());
+            var gap = Session.NextBreak();
+            if (!Session.CanRepairTrack(agent.State, gap).Success)
+                return Prepare() || Mine(Session.Balance.trackRepairCost, Session.StoresReach(gap));
+            // The world ends right behind it at first. The train brings more of it.
+            return Hold(Mathf.Min(gap.X + 1.9f, Session.FrontierX - 0.4f), gap.X + 0.6f, target => target is BrokenTrack);
+        }
+
+        private static bool IsCowcatcher(Interactable target) => target is TrainStation { StationKind: TrainStation.Kind.Repair };
+
+        /// <summary>Runs ahead of the train, turns around, and is done by the time it has caught up.</summary>
+        private bool MendOnTheWay(float front)
+        {
+            const float nearest = 0.95f;
+            if (!StepDown()) return true;
+            float ahead = X - front;
+            bool ready = agent.Target != null && IsCowcatcher(agent.Target);
+            if (ready && agent.HoldProgress > 0f) InteractHeld = true;
+            else if (ahead < nearest) Move = 1f;
+            else if (agent.Facing > 0f) Face(-1f);
+            else if (ready) InteractHeld = true;
+            return true;
+        }
+
+        /// <summary>Swings the pick for what a repair still takes.</summary>
+        private bool Mine(ResourceAmount[] cost, bool storesCount)
+        {
+            bool IsMissing(ResourceDefinition resource) => System.Array.Exists(cost, item => item.resource == resource
+                && (storesCount ? Session.Available(agent.State, resource) : agent.State.Inventory.Count(resource)) < item.amount);
+            return Collect() || Gather(IsMissing);
+        }
+
+        /// <summary>Gets together what a break takes, even before there is one. It has to be carried there, unless the train is right
+        /// in front of it.</summary>
+        private bool Prepare()
+        {
+            if (!IsMiner) return false;
+            bool storesCount = IsBreakNear && Session.StoresReach(Session.NextBreak());
             return !Has(Session.Balance.trackRepairCost, storesCount) && !Has(Session.Balance.trackRepairUpgrade, storesCount)
-                && (Equip(Session.Balance.trackRepairCost, storesCount) || Equip(Session.Balance.trackRepairUpgrade, storesCount));
+                && (Equip(Session.Balance.trackRepairCost, storesCount) || IsBreakNear && Equip(Session.Balance.trackRepairUpgrade, storesCount));
         }
 
         private bool Has(ResourceAmount[] cost, bool storesCount) =>
@@ -230,7 +291,6 @@ namespace ChalkEngine.Game
         /// <param name="storesCount">What is stored on the train can be used from there.</param>
         private bool Equip(ResourceAmount[] cost, bool storesCount)
         {
-            if (IsAvoided(Kit)) return false;
             ResourceDefinition next = null;
             foreach (var item in cost)
             {
@@ -242,17 +302,18 @@ namespace ChalkEngine.Game
                 if (found < missing) return false;
                 next ??= item.resource;
             }
-            if (next == null || !Begin(Kit, HuntingPatience)) return false;
+            if (next == null || IsAvoided(Kit + Session.IndexOf(next)) || !Begin(Kit + Session.IndexOf(next), HuntingPatience)) return false;
             return !storesCount && TakeOut(next) || FindLoose(next) is { } pile && Fetch(pile);
         }
 
         /// <summary>One piece out of a store on the train.</summary>
-        private bool TakeOut(ResourceDefinition resource)
+        /// <param name="fromWork">Also what waits in a workshop.</param>
+        private bool TakeOut(ResourceDefinition resource, bool fromWork = false)
         {
             for (int stock = 0; stock < Session.StockCount; stock++)
             {
                 var cart = stock == 0 ? null : Session.CartKinds[stock - 1];
-                if (cart != null && !(Session.Train.HasCart(cart) && cart.Offers(resource))) continue;
+                if (cart != null && !(Session.Train.HasCart(cart) && (fromWork || cart.Offers(resource)))) continue;
                 if (!Session.CanTake(agent.State, resource, stock).Success) continue;
                 var place = cart == null ? run.Train.Station(TrainStation.Kind.LogPile).transform : run.Train.Find(cart).Station.transform;
                 if (GoAboard(place.position.x, 0.4f) && Ready())
@@ -263,7 +324,41 @@ namespace ChalkEngine.Game
         }
 
         private bool CanFetch(LooseItem item) => Session.CanPickUp(agent.State, item).Success
-            && (item.Aboard || isHalted && item.Y > RunSession.Underground && item.Y < 3f && IsNearTrain(item.X));
+            && (item.Aboard || (isHalted || isRolling && IsInTime(item.X, ~item.Id)) && item.Y > RunSession.Underground && item.Y < 3f && IsNearTrain(item.X));
+
+        /// <summary>Everything the crew has of it, piles on the floor of the train included.</summary>
+        private int OnTrain(ResourceDefinition resource)
+        {
+            int total = Session.Available(agent.State, resource);
+            foreach (var item in Session.Items)
+                if (item.Aboard && item.Resource == resource) total += item.Amount;
+            return total;
+        }
+
+        /// <summary>Whether the train could be left standing for want of what this one brings in: wood for the fire,
+        /// or iron and stone for the next broken track and for the train itself.</summary>
+        private bool IsShort
+        {
+            get
+            {
+                if (IsMiner) return System.Array.Exists(Session.Balance.trackRepairCost, item => IsScarce(item.resource));
+                if (!IsLumberjack) return false;
+                int wood = 0;
+                foreach (var resource in Session.Resources)
+                    if (resource.IsFuel) wood += OnTrain(resource);
+                return wood < WoodReserve;
+            }
+        }
+
+        private bool IsScarce(ResourceDefinition resource)
+        {
+            int wanted = 0;
+            foreach (var item in Session.Balance.trackRepairCost)
+                if (item.resource == resource) wanted += item.amount;
+            foreach (var item in Session.Balance.trainRepairCost)
+                if (item.resource == resource) wanted += item.amount * (Session.Train.MaxHealth - Session.Train.Health);
+            return OnTrain(resource) < wanted;
+        }
 
         /// <summary>The nearest pile of it, wherever somebody has put it down.</summary>
         private LooseItem FindLoose(ResourceDefinition resource)
@@ -328,11 +423,11 @@ namespace ChalkEngine.Game
         private bool Collect()
         {
             LooseItem best = null;
-            float nearest = isSlow ? Range : 6f;
+            float nearest = isRolling ? Range : 6f;
             foreach (var item in Session.Items)
             {
                 float away = Mathf.Abs(item.X - X);
-                if (isSlow && !IsInTime(item.X, ~item.Id)) continue;
+                if (isRolling && !IsInTime(item.X, ~item.Id)) continue;
                 if (item.Dropped || away >= nearest || item.Y < RunSession.Underground || item.Y > 3f || IsAvoided(~item.Id)
                     || !IsNearTrain(item.X) || !IsMine(item.Resource)
                     || !Session.CanPickUp(agent.State, item).Success) continue;
@@ -367,7 +462,11 @@ namespace ChalkEngine.Game
             return true;
         }
 
-        private bool Gather()
+        /// <summary>The Miner goes for what the train is short of first.</summary>
+        private bool Gather() => IsMiner && Gather(IsScarce) || Gather(null);
+
+        /// <param name="needed">Only what gives any of this, even if the bag is well filled. Null for anything there is use for.</param>
+        private bool Gather(System.Predicate<ResourceDefinition> needed)
         {
             NodeState best = null;
             float nearest = float.PositiveInfinity;
@@ -377,7 +476,7 @@ namespace ChalkEngine.Game
                 bool wanted = kind.action == ActionKind.Forage ? IsManager || IsHunter
                     : agent.State.Class.IsSpecialty(kind.action);
                 if (!wanted || node.IsDepleted || node.X > Session.FrontierX - 1f || !IsNearTrain(node.X) || IsAvoided(node.Id)) continue;
-                if (Session.IsBehindEngine(node.X) || !HasUseFor(kind.drops[0].resource) || isSlow && !IsInTime(node.X, node.Id)) continue;
+                if (Session.IsBehindEngine(node.X) || !IsWanted(kind, needed) || isRolling && !IsInTime(node.X, node.Id)) continue;
                 float away = Mathf.Abs(node.X - X);
                 if (away >= nearest) continue;
                 nearest = away;
@@ -395,10 +494,21 @@ namespace ChalkEngine.Game
             return true;
         }
 
+        private bool IsWanted(GatherNodeDefinition node, System.Predicate<ResourceDefinition> needed)
+        {
+            if (needed == null) return HasUseFor(node.drops[0].resource);
+            foreach (var drop in node.drops)
+                if (needed(drop.resource) && agent.State.Inventory.HasRoomFor(drop.resource)) return true;
+            return false;
+        }
+
         private bool HasUseFor(ResourceDefinition resource)
         {
             var bag = agent.State.Inventory;
             var cart = Session.StorageFor(resource);
+            if (resource.IsFuel)
+                return bag.HasRoomFor(resource) && bag.Count(resource) < Handful
+                    && OnTrain(resource) < Session.Storage.Capacity + (cart == null ? Handful : Session.StockOf(cart).Capacity);
             return bag.HasRoomFor(resource)
                 && bag.Count(resource) < (cart == null ? Handful : Mathf.Max(Handful, Session.StockOf(cart).Room(resource)));
         }
@@ -407,11 +517,31 @@ namespace ChalkEngine.Game
 
         private bool StokeFire()
         {
-            if (!IsLumberjack || Session.Train.FuelFraction > LowFuel) return false;
+            float fire = Session.Train.FuelFraction;
+            if (IsLumberjack)
+            {
+                isStoking = fire <= (isStoking ? FullFuel : agent.IsOnTrain ? LowFuel : FarFuel);
+                if (!isStoking) return false;
+            }
+            else if (!IsManager || fire > (HasLumberjack ? ColdFire : DyingFire)) return false;
             if (Session.FindFuel(agent.State) != null) return Tap(TrainStation.Kind.Furnace);
             foreach (var resource in Session.Resources)
                 if (resource.IsFuel && FindLoose(resource) is { } pile) return Fetch(pile);
+            // Better no planks than a train that stands.
+            if (fire <= DyingFire)
+                foreach (var resource in Session.Resources)
+                    if (resource.IsFuel && TakeOut(resource, true)) return true;
             return false;
+        }
+
+        private bool HasLumberjack
+        {
+            get
+            {
+                foreach (var player in Session.Players)
+                    if (player.Class.IsSpecialty(ActionKind.Chop)) return true;
+                return false;
+            }
         }
 
         /// <summary>Goods that were put down on the train move into a storage cart once there is one with room.</summary>
@@ -421,31 +551,72 @@ namespace ChalkEngine.Game
             {
                 if (!item.Aboard || !IsMine(item.Resource) || IsKept(item.Resource) || !Session.CanPickUp(agent.State, item).Success) continue;
                 var cart = Session.StorageFor(item.Resource);
-                if (cart != null && Session.StockOf(cart).Room(item.Resource) >= Mathf.Min(item.Amount, Handful)) return Fetch(item);
+                int room = (item.Resource.IsFuel ? Session.Storage.Room(item.Resource) : 0) + (cart == null ? 0 : Session.StockOf(cart).Room(item.Resource));
+                if (room >= Mathf.Min(item.Amount, Handful)) return Fetch(item);
             }
             return false;
         }
 
-        /// <summary>Lumberjack and Miner keep a bite to eat, and the Miner holds on to what the next repair takes.</summary>
-        private bool IsKept(ResourceDefinition resource) =>
-            resource.IsFood && !IsHunter && !IsManager
-            || IsMiner && IsBreakNear && System.Array.Exists(Session.TrackRepairPrice(agent.State, Session.NextBreak()), item => item.resource == resource);
+        /// <summary>How much of it stays in the bag. Lumberjack and Miner keep a bite to eat, and the Miner always has on them what the
+        /// next broken track takes, and a damaged train.</summary>
+        private int Kept(ResourceDefinition resource)
+        {
+            if (resource.IsFood) return IsHunter || IsManager ? 0 : int.MaxValue;
+            if (!IsMiner) return 0;
+            int kept = 0;
+            foreach (var item in Session.Balance.trackRepairCost)
+                if (item.resource == resource) kept += item.amount;
+            if (Session.Train.Health < Session.Train.MaxHealth)
+                foreach (var item in Session.TrainRepairPrice(agent.State))
+                    if (item.resource == resource) kept += item.amount;
+            if (IsBreakNear)
+                foreach (var item in Session.TrackRepairPrice(agent.State, Session.NextBreak()))
+                    if (item.resource == resource) kept = Mathf.Max(kept, item.amount);
+            return kept;
+        }
 
-        /// <summary>Everything goes into the storage cart meant for it, or else on a pile on the engine. Never into the engine's own store.</summary>
+        private bool IsKept(ResourceDefinition resource) => agent.State.Inventory.Count(resource) <= Kept(resource);
+
+        /// <summary>Logs belong on the pile in the engine, next to the fire. The Lumberjack takes them there before going on.</summary>
+        private bool BringLogs()
+        {
+            if (!IsLumberjack) return false;
+            var bag = agent.State.Inventory;
+            for (int i = 0; i < bag.SlotCount; i++)
+            {
+                if (bag[i].IsEmpty || !bag[i].Resource.IsFuel) continue;
+                int enough = agent.IsOnTrain ? 1 : Session.Stored(bag[i].Resource) < WoodReserve ? FireWood : Handful;
+                return bag.Count(bag[i].Resource) >= enough && Stow(i);
+            }
+            return false;
+        }
+
+        /// <summary>Puts away everything there is no need to carry.</summary>
         private bool Unload()
         {
             var bag = agent.State.Inventory;
             for (int i = 0; i < bag.SlotCount; i++)
-            {
-                if (bag[i].IsEmpty || IsKept(bag[i].Resource)) continue;
-                var cart = Session.StorageFor(bag[i].Resource);
-                int stock = cart == null ? 0 : Session.StockIndex(cart);
-                if (cart == null || !Session.CanStore(agent.State, bag[i].Resource, stock).Success) return PutDown(i);
-                if (GoAboard(run.Train.Find(cart).Station.transform.position.x, 0.4f) && Ready())
-                    run.Request(agent.State, new RunCommand(CommandKind.Store, Session.IndexOf(bag[i].Resource), stock));
-                return true;
-            }
+                if (!bag[i].IsEmpty && !IsKept(bag[i].Resource)) return Stow(i);
             return false;
+        }
+
+        /// <summary>Logs go on the pile in the engine and the rest into the storage cart meant for it. What does not fit lies on the floor of
+        /// the engine.</summary>
+        private bool Stow(int slot)
+        {
+            var resource = agent.State.Inventory[slot].Resource;
+            var cart = Session.StorageFor(resource);
+            int stock = 0;
+            Vector2 place = run.Train.Station(TrainStation.Kind.LogPile).transform.position;
+            if (!resource.IsFuel || !Session.CanStore(agent.State, resource).Success)
+            {
+                stock = cart == null ? 0 : Session.StockIndex(cart);
+                if (cart == null || !Session.CanStore(agent.State, resource, stock).Success) return PutDown(slot);
+                place = run.Train.Find(cart).Station.transform.position;
+            }
+            if (GoAboard(place.x, 0.4f) && Ready())
+                run.Request(agent.State, new RunCommand(CommandKind.Store, Session.IndexOf(resource), stock, agent.State.Inventory.Count(resource) - Kept(resource)));
+            return true;
         }
 
         /// <summary>Where the rest of it lies already, or else on a free spot.</summary>
@@ -464,13 +635,15 @@ namespace ChalkEngine.Game
             }
             if (spot < 0f) spot = FirstPile + Session.IndexOf(resource) % Piles * NextPile;
             if (GoAboard(Session.Train.EngineRearX + spot, 0.12f, true) && Ready())
-                run.Request(agent.State, new RunCommand(CommandKind.Drop, slot, X, agent.Position.y));
+                run.Request(agent.State, new RunCommand(CommandKind.Drop,
+                    RunSession.Address(Mathf.Min(agent.State.Inventory[slot].Amount, agent.State.Inventory.Count(resource) - Kept(resource)), slot), X, agent.Position.y));
             return true;
         }
 
         /// <summary>
-        /// Stands at the lever while the train rolls. Stops it before broken track and gets it going again once that is mended,
-        /// and hurries when the eraser comes close. When somebody else has stopped the train, only the eraser is a reason to go.
+        /// Stands at the lever while the train rolls. Slows down for broken track so that it can be mended before the train is there,
+        /// stops if it is not, and gets going again once it is. Hurries when the eraser comes close. When somebody else has stopped
+        /// the train, they get some time before it goes on.
         /// </summary>
         private bool Drive(bool stands)
         {
@@ -514,7 +687,7 @@ namespace ChalkEngine.Game
             {
                 wanted = -1;
                 if (train.Notch == 0) return 0;
-                if (heldBy != gap && !hurrying) cruise = train.Notch;
+                if (heldBy != gap && slowedFor != gap && !hurrying) cruise = train.Notch;
                 heldBy = gap;
                 return -1;
             }
@@ -531,15 +704,70 @@ namespace ChalkEngine.Game
                 hurrying = false;
                 if (train.Notch > cruise) wanted = cruise;
             }
+            else if (!hurrying && gap != null && gap.X < Session.FrontierX && slowedFor != gap && train.Notch > 1)
+            {
+                cruise = train.Notch;
+                slowedFor = gap;
+                wanted = 1;
+            }
+            else if (slowedFor != null && slowedFor.IsRepaired)
+            {
+                if (train.Notch == 1 && !hurrying) wanted = cruise;
+                slowedFor = null;
+            }
+            if (!CanMinerMend)
+            {
+                if (slowedToMend && slowedFor == null && train.Notch == 1 && !hurrying) wanted = cruise;
+                slowedToMend = false;
+            }
+            else if (!slowedToMend && !hurrying && wanted < 0 && train.Notch > 1
+                && !(Session.Eraser.IsActive && Session.EraserGap < Session.Balance.eraserWarningGap * 2f))
+            {
+                // Once for all of the damage. Whoever pushes the lever forward again has the last word.
+                cruise = train.Notch;
+                slowedToMend = true;
+                wanted = 1;
+            }
             if (heldBy != null && heldBy.IsRepaired && !IsEraserClose)
             {
                 if (train.Notch == 0) wanted = cruise;
                 if (train.Notch > 0 || wanted > 0) heldBy = null;
             }
+            if (train.Notch == 0 && heldBy == null && wanted < 0 && Time.time - movedAt > Patient)
+            {
+                // Right in front of broken track there is nowhere to go until it is mended.
+                if (ahead > SafeDistance + 3f) wanted = cruise;
+                else heldBy = gap;
+            }
             int step = wanted < 0 ? 0 : System.Math.Sign(wanted - train.Notch);
             if (step != 0 && Session.CanShift(step).Success) return step;
             wanted = -1;
             return 0;
+        }
+
+        /// <summary>Whether the train is damaged, and a hired Miner has what it takes to do something about it.</summary>
+        private bool CanMinerMend
+        {
+            get
+            {
+                if (Session.Train.Health >= Session.Train.MaxHealth) return false;
+                foreach (var hand in run.Agents)
+                    if (!hand.IsLocal && hand.State.Class.repairSpeed > 1f && Session.CanRepairTrain(hand.State).Success) return true;
+                return false;
+            }
+        }
+
+        /// <summary>How long the train may stand here.</summary>
+        private float Patient
+        {
+            get
+            {
+                var player = run.LocalPlayer;
+                if (player == null || player.IsOnTrain) return ShortStop;
+                foreach (var station in Session.Stations)
+                    if (player.Position.x > station.StartX && player.Position.x < station.EndX) return StationStop;
+                return WorkStop;
+            }
         }
 
         /// <summary>Said once, so that nobody wonders who touched the lever.</summary>
@@ -549,6 +777,11 @@ namespace ChalkEngine.Game
             {
                 toldOfStop = true;
                 run.Notify("The Manager stops the train: broken track ahead");
+            }
+            if (step > 0 && !hurrying && !toldOfStart && Session.Train.Notch == 1)
+            {
+                toldOfStart = true;
+                run.Notify("The Manager drives on. All aboard!");
             }
             if (step < 0 || !hurrying || toldOfHurry) return;
             toldOfHurry = true;
@@ -585,7 +818,8 @@ namespace ChalkEngine.Game
         {
             if (!agent.IsOnTrain)
             {
-                if (Walk(x, near) && agent.IsGrounded && Ready()) JumpPressed = true;
+                // It rolls on during the jump.
+                if (Walk(x + Session.Train.Speed * 0.5f, near) && agent.IsGrounded && Ready()) JumpPressed = true;
                 return false;
             }
             bool isUp = agent.Position.y > UpperDeck;
@@ -622,7 +856,7 @@ namespace ChalkEngine.Game
         }
 
         /// <summary>Along the train while it stands, and only in front of it while it rolls.</summary>
-        private bool IsNearTrain(float x) => x > (isSlow ? Session.Train.FrontX + 0.5f : Mathf.Max(Session.Train.RearX - Range, Session.Eraser.X + EraserMargin)) && x < Session.Train.FrontX + Range;
+        private bool IsNearTrain(float x) => x > (isRolling ? Session.Train.FrontX + 0.5f : Mathf.Max(Session.Train.RearX - Range, Session.Eraser.X + EraserMargin)) && x < Session.Train.FrontX + (IsShort || IsMiner && IsBreakNear ? FarRange : Range);
 
         /// <summary>Whether it gets there and finishes before the train comes by. What it has begun, it goes on with.</summary>
         private bool IsInTime(float x, int id) => job == id

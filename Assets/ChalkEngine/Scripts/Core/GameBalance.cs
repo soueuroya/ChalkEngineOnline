@@ -18,6 +18,9 @@ namespace ChalkEngine.Core
         [Tooltip("Fuel burned per world unit travelled at each notch.")]
         public float[] notchBurn = { 0f, 0.8333f, 1.0833f };
         [Min(0.1f)] public float trainAcceleration = 1.5f;
+        [Tooltip("What each upgrade adds, as a share of the speed the train starts with.")]
+        [Min(0)] public float speedUpgrade = 0.1f;
+        [Range(0, 9)] public int maxSpeedUpgrades = 2;
         [Tooltip("How much of each resource the train can store. The log pile draws up to 10.")]
         [Min(1)] public int storageCapacity = 10;
         [Tooltip("How much of each ingredient can wait in a kitchen, workshop or forge cart.")]

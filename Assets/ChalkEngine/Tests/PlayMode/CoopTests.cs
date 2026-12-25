@@ -295,8 +295,11 @@ namespace ChalkEngine.Tests
         public IEnumerator CoopLateGuestCatchesUpAndFollowsIntoTheNextRun()
         {
             yield return Open(2);
+            Host.Run.ChooseMode(2);
             Host.Pick("Lumberjack");
             yield return new WaitForSeconds(0.5f);
+            Host.Run.ChooseMode(0);
+            Assert.AreEqual(2, Host.Run.Mode, "Too late once somebody is aboard");
             // Played alone for a while first, then opened to friends.
             var tree = Host.Session.Nodes.First(n => n.Definition.displayName == "Tree" && n.X > 12f);
             while (!tree.IsDepleted) Host.Session.TryGather(Host.State, tree);
@@ -315,6 +318,8 @@ namespace ChalkEngine.Tests
             Assert.AreEqual(3, Guest.Session.Storage.Count(Log));
             Assert.IsTrue(Guest.Session.Items.Any(i => i.Dropped && i.Amount == 2));
             Assert.IsTrue(Guest.Player.IsOnTrain);
+            Assert.AreEqual(2, Guest.Run.Mode);
+            Assert.AreSame(Host.Session.Mode, Guest.Session.Mode);
 
             // The run ends for both, with the same explanation, and only the host can start over.
             Host.Session.Train.TakeDamage(10);
@@ -330,6 +335,11 @@ namespace ChalkEngine.Tests
             Assert.AreEqual(Host.Session.Seed, Guest.Session.Seed);
             Assert.IsFalse(Guest.Session.IsOver);
             Assert.AreEqual(0, Guest.Run.Crew.Count);
+            Host.Run.ChooseMode(0);
+            yield return WaitUntil(() => Guest.Run.Mode == 0 && Guest.Session.Seed == Host.Session.Seed, 3f, "the host's mode");
+            Assert.IsFalse(Guest.Session.Eraser.Exists);
+            Guest.Run.ChooseMode(1);
+            Assert.AreEqual(0, Guest.Run.Mode, "Not for a guest to choose");
             yield return null;
             Capture(Guest, "coop_3_guest_select");
             Host.Pick("Manager");

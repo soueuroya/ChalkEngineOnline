@@ -89,6 +89,8 @@ namespace ChalkEngine.Core
 
         public readonly GameBalance Balance;
         public readonly int Seed;
+        /// <summary>Null for the usual rules.</summary>
+        public readonly GameModeDefinition Mode;
         public readonly TrainState Train;
         public readonly EraserState Eraser;
         /// <summary>The store on the engine. Carts have their own, see <see cref="StockOf"/>.</summary>
@@ -110,18 +112,19 @@ namespace ChalkEngine.Core
         {
         }
 
-        public RunSession(GameBalance balance, JourneyDefinition journey, int seed)
+        public RunSession(GameBalance balance, JourneyDefinition journey, int seed, GameModeDefinition mode = null)
         {
             Balance = balance;
             Storage = new TrainStorage(balance.storageCapacity);
             this.journey = journey;
             Seed = seed;
+            Mode = mode;
             stocks = NewStocks();
-            generator = new WorldGenerator(journey, seed);
+            generator = new WorldGenerator(journey, seed, mode);
             lootRandom = new DeterministicRandom(seed, -1);
             wildRandom = new DeterministicRandom(seed, -2);
             Train = new TrainState(balance);
-            Eraser = new EraserState(balance, Train.RearX);
+            Eraser = new EraserState(balance, Train.RearX, mode == null || mode.hasEraser);
             ListResources();
             Train.Crashed += _ => FailQuests(plan => plan.Kind == QuestKind.Escort);
         }
@@ -143,7 +146,8 @@ namespace ChalkEngine.Core
                 return;
             }
             Train.Tick(deltaTime, NextBreak()?.X ?? float.PositiveInfinity);
-            Eraser.Tick(deltaTime, Train);
+            if (Eraser.Exists) Eraser.Tick(deltaTime, Train);
+            else Eraser.Trail(LastX());
             foreach (var player in players)
             {
                 player.Tick(deltaTime, Balance);
@@ -153,6 +157,15 @@ namespace ChalkEngine.Core
 
             if (Train.Health <= 0) End(RunEndReason.TrainDestroyed);
             else if (Eraser.X >= Train.RearX) End(RunEndReason.TrainErased);
+        }
+
+        /// <summary>Where the last of the crew is, or the end of the train.</summary>
+        private float LastX()
+        {
+            float last = Train.RearX;
+            foreach (var player in players)
+                if (player.IsPlaced && !player.IsErased) last = Math.Min(last, player.X);
+            return last;
         }
 
         /// <summary>The first unrepaired break still ahead of (or stopping) the train.</summary>
@@ -362,11 +375,13 @@ namespace ChalkEngine.Core
         }
 
         /// <summary>Puts as much as fits of one resource into a store on the train.</summary>
-        public ActionResult TryStore(PlayerState player, ResourceDefinition resource, int stock = 0)
+        /// <param name="most">No more than this, or 0 for everything.</param>
+        public ActionResult TryStore(PlayerState player, ResourceDefinition resource, int stock = 0, int most = 0)
         {
             var allowed = CanStore(player, resource, stock);
             if (!allowed.Success) return allowed;
-            int moved = StockAt(stock).Add(resource, Supply(player, resource, stock));
+            int supply = Supply(player, resource, stock);
+            int moved = StockAt(stock).Add(resource, most > 0 ? Math.Min(most, supply) : supply);
             Take(player, resource, moved);
             return ActionResult.Ok($"Stored {moved}");
         }

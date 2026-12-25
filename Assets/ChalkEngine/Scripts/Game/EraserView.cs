@@ -16,6 +16,8 @@ namespace ChalkEngine.Game
         {
             if (run.Session == null) return;
             var state = run.Session.Eraser;
+            foreach (Transform part in transform)
+                if (part.gameObject.activeSelf != state.Exists) part.gameObject.SetActive(state.Exists);
             transform.position = new Vector3(state.X, 0f, 0f);
             if (!state.IsActive) return;
             phase += Time.deltaTime * sweepSpeed * Mathf.Max(1f, state.Speed);

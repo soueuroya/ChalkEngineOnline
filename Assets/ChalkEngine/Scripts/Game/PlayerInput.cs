@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
@@ -23,6 +24,8 @@ namespace ChalkEngine.Game
         bool DropPressed { get; }
         bool AttackPressed { get; }
         bool AttackHeld { get; }
+        /// <summary>The spot in the world the cursor is on, or null for whoever has none. A bow then finds its own mark.</summary>
+        Vector2? Cursor { get; }
         /// <summary>Take over the next crew member, when travelling with hired hands.</summary>
         bool SwitchPressed { get; }
         /// <summary>Slot chosen directly this frame, or -1.</summary>
@@ -48,6 +51,7 @@ namespace ChalkEngine.Game
         public bool DropPressed => false;
         public bool AttackPressed => false;
         public bool AttackHeld => false;
+        public Vector2? Cursor => null;
         public bool SwitchPressed => false;
         public int SlotPressed => -1;
         public int SlotScroll => 0;
@@ -58,9 +62,13 @@ namespace ChalkEngine.Game
         private readonly InputActionMap map = new InputActionMap("Player");
         private readonly InputAction move, jump, down, interact, secondary, eat, drop, attack, next, previous, scroll, climb, change;
         private readonly InputAction[] slots = new InputAction[6];
+        private readonly Camera view;
+        /// <summary>Whoever attacks with a gamepad is not looking at the mouse.</summary>
+        private bool onPad;
 
-        public DevicePlayerInput()
+        public DevicePlayerInput(Camera view)
         {
+            this.view = view;
             move = map.AddAction("Move", InputActionType.Value);
             move.AddCompositeBinding("1DAxis").With("Negative", "<Keyboard>/a").With("Positive", "<Keyboard>/d");
             move.AddCompositeBinding("1DAxis")
@@ -99,9 +107,27 @@ namespace ChalkEngine.Game
         public bool EatHeld => eat.IsPressed();
         public bool DropPressed => drop.WasPressedThisFrame();
         /// <summary>A click on the inventory or a button is not a blow.</summary>
-        public bool AttackPressed => attack.WasPressedThisFrame()
-            && !(attack.activeControl?.device is Mouse && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
+        public bool AttackPressed
+        {
+            get
+            {
+                if (!attack.WasPressedThisFrame()) return false;
+                var device = attack.activeControl?.device;
+                onPad = device is Gamepad;
+                return !(device is Mouse && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
+            }
+        }
         public bool AttackHeld => attack.IsPressed();
+
+        public Vector2? Cursor
+        {
+            get
+            {
+                var mouse = Mouse.current;
+                if (mouse == null || view == null || onPad) return null;
+                return view.ScreenToWorldPoint(mouse.position.ReadValue());
+            }
+        }
 
         public int SlotPressed
         {

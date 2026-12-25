@@ -1,4 +1,5 @@
 using ChalkEngine.Game;
+using UnityEngine;
 
 namespace ChalkEngine.Tests
 {
@@ -11,6 +12,7 @@ namespace ChalkEngine.Tests
         public bool SecondaryHeld { get; set; }
         public bool EatHeld { get; set; }
         public bool AttackHeld { get; set; }
+        public Vector2? Cursor { get; set; }
         public bool Jump, Interact, Secondary, Eat, Down, Drop, Attack, Switch;
         /// <summary>Holds the key unless a test wants a short tap.</summary>
         public bool JumpHeld { get; set; } = true;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace ChalkEngine.Core
 {
@@ -121,6 +122,7 @@ namespace ChalkEngine.Core
         public ActionResult CanBuyCart(PlayerState player, StationPlan station, int offer)
         {
             if (IsOver || player.IsErased || station == null || offer < 0 || offer >= station.Carts.Length) return ActionResult.Fail(null);
+            if (OffersSpeed(station, offer)) return ActionResult.Fail(null);
             var wanted = station.Carts[offer];
             if (Train.HasCart(wanted.Cart)) return ActionResult.Fail("Already behind your train");
             var allowed = CanWork(player, ActionKind.Trade);
@@ -138,6 +140,36 @@ namespace ChalkEngine.Core
             Pay(player, ActionKind.Trade, CartPrice(bought));
             Couple(bought.Cart);
             return ActionResult.Ok($"{bought.Cart.displayName} added to the train!");
+        }
+
+        /// <summary>Whether a faster engine stands here in place of this cart. Once the train has all the upgrades it takes, it is the cart.</summary>
+        public bool OffersSpeed(StationPlan station, int offer) =>
+            station.SpeedGold > 0 && offer == station.Carts.Length - 1 && Train.CanSpeedUp;
+
+        public Sprite SpeedPicture => journey.speedPicture;
+
+        public ResourceAmount[] SpeedPrice(StationPlan station)
+        {
+            var price = new ResourceAmount[journey.speedMaterials.Length + 1];
+            price[0] = new ResourceAmount(Currency, station.SpeedGold);
+            journey.speedMaterials.CopyTo(price, 1);
+            return price;
+        }
+
+        public ActionResult CanBuySpeed(PlayerState player, StationPlan station)
+        {
+            if (IsOver || player.IsErased || station == null || !OffersSpeed(station, station.Carts.Length - 1)) return ActionResult.Fail(null);
+            var allowed = CanWork(player, ActionKind.Trade);
+            if (!allowed.Success) return allowed;
+            var price = SpeedPrice(station);
+            return CanAfford(player, price) ? ActionResult.Ok() : ActionResult.Fail("Needs " + Describe(price));
+        }
+
+        private ActionResult TryBuySpeed(PlayerState player, StationPlan station)
+        {
+            Pay(player, ActionKind.Trade, SpeedPrice(station));
+            Train.SpeedUp();
+            return ActionResult.Ok($"The train is {Math.Round(Train.ExtraSpeed * 100f)}% faster now!");
         }
 
         private void Couple(CartDefinition cart)

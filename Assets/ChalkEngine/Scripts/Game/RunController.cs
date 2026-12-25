@@ -13,6 +13,10 @@ namespace ChalkEngine.Game
         [SerializeField] private GameBalance balance;
         [SerializeField] private JourneyDefinition journey;
         [SerializeField] private CharacterClassDefinition[] classes;
+        [Tooltip("What can be chosen before a run.")]
+        [SerializeField] private GameModeDefinition[] modes = Array.Empty<GameModeDefinition>();
+        [Tooltip("The one that is chosen when the game starts.")]
+        [SerializeField, Min(0)] private int mode;
         [Tooltip("0 picks a new world every run.")]
         [SerializeField] private int fixedSeed;
 
@@ -43,6 +47,11 @@ namespace ChalkEngine.Game
         public IReadOnlyList<PlayerAgent> Agents => agents;
         public bool IsMenuOpen { get; private set; }
         public CharacterClassDefinition[] Classes => classes;
+        public GameModeDefinition[] Modes => modes;
+        /// <summary>The position of this run's mode. A guest plays the host's.</summary>
+        public int Mode { get; private set; }
+        /// <summary>Only before anybody has come aboard, and only the host.</summary>
+        public bool CanChooseMode => !IsGuest && crew.Count == 0;
         /// <summary>Everybody who can be seen, the local player included.</summary>
         public IReadOnlyList<ICrewMember> Crew => crew;
         /// <summary>Null while playing alone.</summary>
@@ -69,7 +78,7 @@ namespace ChalkEngine.Game
         private void Awake()
         {
             sounds.Bind(this);
-            Begin(new RunSession(balance, journey, NewSeed()));
+            Begin(NewRun());
         }
 
         private void OnDestroy() => deviceInput?.Dispose();
@@ -78,7 +87,7 @@ namespace ChalkEngine.Game
         public void StartRun(CharacterClassDefinition characterClass, IPlayerInput input = null)
         {
             if (LocalPlayer != null) return;
-            pendingInput = input ?? (deviceInput ??= new DevicePlayerInput());
+            pendingInput = input ?? (deviceInput ??= new DevicePlayerInput(cameraRig.GetComponent<Camera>()));
             if (Session.IsInCrew(characterClass)) RefusePlace($"This crew already has a {characterClass.displayName}. Pick somebody else");
             else if (IsGuest) Coop.RequestPlace(Array.IndexOf(classes, characterClass));
             else Enter(Session.AddPlayer(characterClass));
@@ -94,7 +103,7 @@ namespace ChalkEngine.Game
         public void Enter(PlayerState state)
         {
             LocalPlayer = Instantiate(playerPrefab, transform);
-            LocalPlayer.Setup(this, state, pendingInput ?? (deviceInput ??= new DevicePlayerInput()));
+            LocalPlayer.Setup(this, state, pendingInput ?? (deviceInput ??= new DevicePlayerInput(cameraRig.GetComponent<Camera>())));
             agents.Add(LocalPlayer);
             AddCrew(LocalPlayer);
             LocalPlayerEntered?.Invoke(LocalPlayer);
@@ -175,10 +184,30 @@ namespace ChalkEngine.Game
         /// <summary>A new world. In co-op only the host draws one, and the guests follow.</summary>
         public void Restart()
         {
-            if (!IsGuest) Begin(new RunSession(balance, journey, NewSeed()));
+            if (!IsGuest) Begin(NewRun());
         }
 
-        public void FollowHost(int seed, RunSnapshot start) => Begin(RunSession.Follow(balance, journey, seed, start));
+        /// <summary>The world depends on the mode, so this draws a new one. It stays chosen for the runs after this one.</summary>
+        public void ChooseMode(int index)
+        {
+            if (!CanChooseMode || index == Mode || index < 0 || index >= modes.Length) return;
+            mode = index;
+            Restart();
+        }
+
+        private RunSession NewRun()
+        {
+            Mode = mode;
+            return new RunSession(balance, journey, NewSeed(), ModeAt(mode));
+        }
+
+        private GameModeDefinition ModeAt(int index) => index >= 0 && index < modes.Length ? modes[index] : null;
+
+        public void FollowHost(int seed, int hostMode, RunSnapshot start)
+        {
+            Mode = hostMode;
+            Begin(RunSession.Follow(balance, journey, seed, start, ModeAt(hostMode)));
+        }
 
         /// <summary>
         /// Does what a crew member of this machine asks for. A guest sees the effect at once if it should work,
@@ -232,6 +261,7 @@ namespace ChalkEngine.Game
                     break;
                 case CommandKind.Buy:
                 case CommandKind.Sell:
+                case CommandKind.BuySpeed:
                 case CommandKind.BuyCart: sounds.Play(Sound.Coin, position); break;
                 case CommandKind.Craft: ShowCraft(command, position); break;
                 case CommandKind.OpenDoor: world.StrikeDoor(command.Target); break;

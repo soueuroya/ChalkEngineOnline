@@ -95,7 +95,7 @@ def jobs():
         single("OldMine", "old_mine", (), MINE_BOX),
         single("Grotto", "grotto", (), GROTTO_BOX),
         sheet("Relic", [("relic", (kind,)) for kind in RELICS], RELIC_BOX),
-        sheet("Vines", [("vines", (i,)) for i in range(3)], DOOR_BOX),
+        *[sheet("Vines" + tree, [("vines", (tree, i)) for i in range(3)], vines_box(tree)) for tree in VINES],
         sheet("Plug", [("plug", (i,)) for i in range(3)], DOOR_BOX),
         sheet("Chest", [("chest", (False,)), ("chest", (True,))], CHEST_BOX),
         sheet("Passenger", [("figure", ("Passenger", "Idle", i)) for i in range(12)], FRAME),
@@ -105,6 +105,7 @@ def jobs():
         single("Stand", "stand", (), STAND_BOX),
         single("Easel", "easel", (), EASEL_BOX),
         single("Notice", "notice", (), BOARD_BOX),
+        single("FasterEngine", "faster_engine", (), FASTER_BOX),
         *[single(kind + "Cart", "cart", (kind,), CART_BOX) for kind in ("Kitchen", "Workshop", "Forge", "Log", "Mineral", "Food")],
         sheet("LeaningPlank", [("leaning_plank", (i,)) for i in range(3)], PLANK_BOX),
     ]

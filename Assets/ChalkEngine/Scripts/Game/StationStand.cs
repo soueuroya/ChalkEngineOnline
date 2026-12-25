@@ -43,6 +43,7 @@ namespace ChalkEngine.Game
         private float nextLook;
         private Vector3? pictureRest;
         private int page;
+        private bool shown;
         private readonly System.Collections.Generic.List<Paper> papers = new System.Collections.Generic.List<Paper>();
 
         /// <summary>A job on offer, or one the crew has taken on that pays here.</summary>
@@ -66,10 +67,18 @@ namespace ChalkEngine.Game
             station = plan;
             page = 0;
             nextLook = 0f;
+            shown = false;
             if (priceTag != null) priceTag.enabled = false;
             if (picture == null || kind == Kind.Hand) return;
             pictureRest ??= picture.transform.localPosition;
-            picture.sprite = kind == Kind.Cart ? plan.Carts[offer].Cart.sprite : plan.Goods[offer].Resource.icon;
+            Show(kind != Kind.Cart ? plan.Goods[offer].Resource.icon : IsSpeed ? run.Session.SpeedPicture : plan.Carts[offer].Cart.sprite);
+        }
+
+        private void Show(Sprite sprite)
+        {
+            if (picture.sprite == sprite && shown) return;
+            shown = true;
+            picture.sprite = sprite;
             var bounds = picture.sprite.bounds;
             float scale = Mathf.Min(pictureSize.x / bounds.size.x, pictureSize.y / bounds.size.y);
             picture.transform.localScale = Vector3.one * scale;
@@ -88,6 +97,7 @@ namespace ChalkEngine.Game
             Kind.Hand => $"{Hand.displayName} looking for work",
             Kind.Keeper => station.Shop.displayName.ToLowerInvariant(),
             Kind.Goods => Good.Resource.displayName.ToLowerInvariant(),
+            _ when IsSpeed => $"faster engine - {Mathf.RoundToInt(Run.Session.Balance.speedUpgrade * 100f)}% more speed ({Run.Session.Train.SpeedUpgrades + 1} of {Run.Session.Balance.maxSpeedUpgrades})",
             _ => $"{Cart.Cart.displayName.ToLowerInvariant()} - {Cart.Cart.description}"
         };
 
@@ -101,7 +111,7 @@ namespace ChalkEngine.Game
                     return Keys(next, Key("E", papers[Page].Taken != null ? "hand in" : "take the job", CanInteract(player)));
                 case Kind.Hand: return Key("E", "hire", CanInteract(player));
                 case Kind.Goods: return Key("E", "buy", CanInteract(player));
-                case Kind.Cart: return Key("E", "buy this cart", CanInteract(player));
+                case Kind.Cart: return Key("E", IsSpeed ? "upgrade the engine" : "buy this cart", CanInteract(player));
                 default:
                     var wares = Wares(player);
                     if (wares == null) return Key("E", "sell", CanInteract(player));
@@ -125,7 +135,7 @@ namespace ChalkEngine.Game
                     return $"{number}pays {session.Reward(player, papers[Page].Plan)} gold";
                 case Kind.Hand: return $"{station.HandGold} gold";
                 case Kind.Goods: return $"{RunSession.BuyPrice(Good)} gold";
-                case Kind.Cart: return RunSession.Describe(session.CartPrice(Cart));
+                case Kind.Cart: return RunSession.Describe(CartCost);
                 default:
                     var wares = Wares(player);
                     return wares == null ? "" : $"{session.SellPrice(player, station, wares)} gold each";
@@ -137,6 +147,7 @@ namespace ChalkEngine.Game
             Kind.Notice => CheckPaper(player),
             Kind.Hand => Run.Session.CanHire(player, station),
             Kind.Goods => Run.Session.CanBuy(player, station, offer),
+            Kind.Cart when IsSpeed => Run.Session.CanBuySpeed(player, station),
             Kind.Cart => Run.Session.CanBuyCart(player, station, offer),
             _ => CanSell(player, 1)
         };
@@ -146,6 +157,7 @@ namespace ChalkEngine.Game
             Kind.Notice => UsePaper(player),
             Kind.Hand => Run.Request(player, new RunCommand(CommandKind.Hire, station.Number)),
             Kind.Goods => Run.Request(player, new RunCommand(CommandKind.Buy, RunSession.Address(station.Number, offer))),
+            Kind.Cart when IsSpeed => Run.Request(player, new RunCommand(CommandKind.BuySpeed, station.Number)),
             Kind.Cart => Run.Request(player, new RunCommand(CommandKind.BuyCart, RunSession.Address(station.Number, offer))),
             _ => Sell(player, 1)
         };
@@ -212,10 +224,12 @@ namespace ChalkEngine.Game
             if (Time.time < nextLook) return;
             nextLook = Time.time + 0.2f;
             var player = Run.LocalPlayer?.State;
-            bool sold = kind == Kind.Cart && Run.Session.Train.HasCart(Cart.Cart);
+            // Once the engine takes no more, a cart stands here instead.
+            if (kind == Kind.Cart && station.SpeedGold > 0) Show(IsSpeed ? Run.Session.SpeedPicture : Cart.Cart.sprite);
+            bool sold = kind == Kind.Cart && !IsSpeed && Run.Session.Train.HasCart(Cart.Cart);
             priceTag.enabled = player != null && !sold && transform.position.x < Run.Session.FrontierX;
             if (!priceTag.enabled) return;
-            var cost = kind == Kind.Cart ? Run.Session.CartPrice(Cart)
+            var cost = kind == Kind.Cart ? CartCost
                 : new[] { new ResourceAmount(Run.Session.Currency, RunSession.BuyPrice(Good)) };
             for (int i = 0; i < prices.Length; i++)
             {
@@ -232,6 +246,9 @@ namespace ChalkEngine.Game
 
         private StationPlan.Good Good => station.Goods[offer];
         private StationPlan.CartOffer Cart => station.Carts[offer];
+        /// <summary>A faster engine stands here in place of the cart.</summary>
+        public bool IsSpeed => kind == Kind.Cart && Run.Session.OffersSpeed(station, offer);
+        private ResourceAmount[] CartCost => IsSpeed ? Run.Session.SpeedPrice(station) : Run.Session.CartPrice(Cart);
 
         private ResourceDefinition Wares(PlayerState player) =>
             Run.Session.FindSellable(player, station, Run.SlotOf(player));

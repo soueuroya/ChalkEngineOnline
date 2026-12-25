@@ -558,6 +558,54 @@ namespace ChalkEngine.Tests
             Assert.IsFalse(Player.State.IsRecovering, "Stops with the key");
         }
 
+        [UnityTest, Timeout(60000)]
+        public IEnumerator NewHunterShootsWhereTheCursorIs()
+        {
+            yield return Begin("Hunter", _ => TestJourney.KeepEraserAway(run));
+            SendAnimalsAway();
+            yield return LeaveTrain();
+            // Clear of the train, which is in the way of nothing but the view.
+            Player.PlaceAt(new Vector2(run.Session.Train.FrontX + 5f, 0.8f));
+            foreach (var (spot, side) in new[] { (new Vector2(6f, 4f), 1f), (new Vector2(-5f, 2f), -1f), (new Vector2(3f, 0.1f), 1f), (new Vector2(-1f, 6f), -1f) })
+            {
+                yield return Face(-side);
+                Assert.AreEqual(-side, Player.Facing);
+                SendAnimalsAway();
+                // Something nearby must not draw the arrow away from the cursor.
+                var bow = Player.Position + new Vector2(0f, 0.32f);
+                bot.Cursor = bow + spot;
+                bot.Attack = true;
+                yield return WaitUntil(() => Object.FindFirstObjectByType<Arrow>() != null, 2f);
+                Assert.AreEqual(side, Player.Facing, "Turns to the cursor");
+                var body = Object.FindFirstObjectByType<Arrow>().GetComponent<Rigidbody2D>();
+                Assert.AreEqual(0f, Vector2.Angle(spot, body.linearVelocity), 3f);
+                float rise = body.linearVelocity.y;
+                yield return new WaitForSeconds(0.2f);
+                if (body != null && body.simulated && spot.y > 1f) Assert.Less(body.linearVelocity.y, rise - 0.8f, "And falls in a curve");
+                Capture($"28_aim_{spot.x:0}_{spot.y:0}");
+                yield return WaitUntil(() => Object.FindFirstObjectByType<Arrow>() == null, 8f);
+            }
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator NewFireIsInReachFurtherToTheRight()
+        {
+            yield return Begin("Manager");
+            SendAnimalsAway();
+            Player.State.Inventory.Add(Log, 3);
+            foreach (float place in new[] { 2.3f, 3.1f, 3.8f })
+            {
+                float fuel = run.Session.Train.Fuel;
+                Player.PlaceAt(new Vector2(run.Session.Train.EngineRearX + place, 1.75f));
+                yield return new WaitForSeconds(0.4f);
+                Capture($"29_fire_{place:0.0}");
+                Assert.AreSame(run.Train.Station(TrainStation.Kind.Furnace), Player.Target);
+                yield return Tap();
+                yield return WaitUntil(() => run.Session.Train.Fuel > fuel, 3f);
+                yield return new WaitForSeconds(1f);
+            }
+        }
+
         [UnityTest, Timeout(90000)]
         public IEnumerator NewHunterWalksUpToABirdAndWolvesComeAboard()
         {
@@ -640,11 +688,12 @@ namespace ChalkEngine.Tests
             yield return WaitUntil(() => workshop.Count(Of("Plank")) == 4 && minerals.Count(Of("Steel")) == 1 && food.Count(Of("Stew")) == 1, 60f);
             // The Lumberjack lights the fire next.
             yield return WaitUntil(() => session.Train.Fuel > 0f, 30f);
-            int fuelLogs = session.Storage.Count(log);
             Capture("21_hands");
-            // Then they go out, each to their own.
+            // Then they go out, each to their own. Logs go on the pile in the engine first, and into the cart once that is full.
+            yield return WaitUntil(() => session.Storage.Count(log) >= 6, 90f);
+            Assert.AreEqual(0, wood.Count(log), "The pile comes first");
+            session.Storage.Add(log, 10);
             yield return WaitUntil(() => wood.Count(log) > 0 && minerals.Count(Of("Stone")) > 0, 90f);
-            Assert.LessOrEqual(session.Storage.Count(log), fuelLogs, "No logs for the pile on the engine");
             Assert.AreEqual(0, hands[1].State.Inventory.Count(log));
             Assert.AreEqual(0, chopper.Inventory.Count(Of("Stone")));
 
@@ -840,7 +889,8 @@ namespace ChalkEngine.Tests
             Assert.Greater(ahead, 5);
             Assert.AreEqual(blows, ahead, "Only what is still to the right of the train");
 
-            // Everybody stays aboard at full speed.
+            // Everybody stays aboard at full speed, as long as the train is not short of anything.
+            foreach (var resource in session.Resources.Where(r => r.IsFuel || session.Balance.trackRepairCost.Any(c => c.resource == r))) session.Storage.Add(resource, 10);
             train.SetNotch(2);
             yield return WaitUntil(() =>
             {
@@ -881,15 +931,33 @@ namespace ChalkEngine.Tests
             Time.timeScale = 3f;
             yield return WaitUntil(() => train.FrontX > 2f, 10f);
             // Stopped on purpose: time to forage, until the eraser comes close.
+            // But not for long: the train has to get on.
             train.SetNotch(0);
+            float stopped = Time.time;
             yield return WaitUntil(() => !manager.IsOnTrain, 6f);
-            yield return WaitUntil(() => train.Notch == train.MaxNotch, 60f);
-            Assert.Less(session.EraserGap, session.Balance.eraserWarningGap + 0.5f);
+            yield return WaitUntil(() => train.Notch > 0, 40f);
+            Assert.Greater(Time.time - stopped, 12f);
+            Assert.AreEqual(1, train.Notch, "As fast as before");
+            Assert.Greater(session.EraserGap, session.Balance.eraserWarningGap);
+            // The eraser is a reason to hurry.
+            train.SetNotch(0);
+            yield return new WaitForSeconds(1f);
+            typeof(EraserState).GetProperty("X").SetValue(session.Eraser, train.RearX - session.Balance.eraserWarningGap + 1f);
+            yield return WaitUntil(() => train.Notch == train.MaxNotch, 12f);
             Assert.IsTrue(manager.IsOnTrain);
             yield return WaitUntil(() => train.Notch == 1, 60f);
             Assert.Greater(session.EraserGap, session.Balance.eraserWarningGap);
 
-            // Stops short of broken track, waits, and goes on once it is mended.
+            yield return new WaitForSeconds(1f);
+
+            // Slows down for broken track, stops short of it, waits, and goes on once it is mended.
+            train.SetNotch(2);
+            yield return WaitUntil(() =>
+            {
+                train.AddFuel(60f);
+                return train.Notch == 1;
+            }, 200f);
+            Assert.Greater(session.NextBreak().X - train.FrontX, 15f, "In time to run ahead and mend it");
             float deadline = Time.time + 200f;
             Creature wolf = null;
             while (train.Notch > 0 || train.Speed > 0f)
@@ -916,7 +984,202 @@ namespace ChalkEngine.Tests
             Assert.IsFalse(Player.IsOnTrain);
             MendNextBreak();
             yield return WaitUntil(() => train.Notch > 0 && train.Speed > 1f, 20f);
+            Assert.AreEqual(2, train.Notch, "As fast as before");
             Assert.IsFalse(Player.IsOnTrain);
+        }
+
+        [UnityTest, Timeout(170000)]
+        public IEnumerator NewCrewMinerMendsAheadOfTheTrain()
+        {
+            JourneyDefinition journey = null;
+            yield return Begin("Hunter", j =>
+            {
+                TestJourney.KeepEraserAway(run);
+                BreakEverything(j);
+                journey = j;
+            });
+            SendAnimalsAway();
+            var session = run.Session;
+            var train = session.Train;
+            var miner = Hire("Miner");
+            Hire("Manager");
+            Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
+            train.Repair();
+            foreach (var item in session.Balance.trackRepairCost) session.Storage.Add(item.resource, item.amount);
+            // Only the track is in need of what there is, for now.
+            Time.timeScale = 3f;
+            train.AddFuel(60f);
+            train.SetNotch(2);
+            yield return WaitUntil(() =>
+            {
+                SendAnimalsAway();
+                train.AddFuel(60f);
+                return session.NextBreak() != null;
+            }, 200f);
+            foreach (var item in session.Balance.trackRepairCost)
+                session.Storage.Add(item.resource, Mathf.Max(0, item.amount - session.Available(miner.State, item.resource)));
+            while (train.Repair()) { }
+            var gap = session.NextBreak();
+            bool blocked = false;
+            float distance = 0f;
+            yield return WaitUntil(() =>
+            {
+                SendAnimalsAway();
+                train.AddFuel(60f);
+                blocked |= train.IsBlocked || train.Speed == 0f;
+                distance = gap.X - train.FrontX;
+                return gap.IsRepaired;
+            }, 60f);
+            Debug.Log($"Mended {distance} m ahead, train at notch {train.Notch}, stood: {blocked}");
+            Assert.IsFalse(blocked, "The train never had to stop");
+            Assert.Greater(distance, 2f);
+            yield return WaitUntil(() => train.Notch == 2, 5f);
+
+            // Now the train itself, on the way. What it takes comes out of the ground.
+            foreach (var stock in Enumerable.Range(0, session.StockCount).Select(session.StockAt))
+                foreach (var resource in session.Resources) stock.Remove(resource, stock.Count(resource));
+            miner.State.Inventory.Clear();
+            train.TakeDamage(2);
+            int health = train.Health;
+            journey.biomes[0].brokenTrackChance = 0f;
+            yield return new WaitForSeconds(1f);
+            train.SetNotch(1);
+            yield return WaitUntil(() =>
+            {
+                SendAnimalsAway();
+                train.AddFuel(60f);
+                return train.Health > health;
+            }, 150f);
+            Debug.Log($"Train mended at speed {train.Speed}");
+            Assert.Greater(train.Speed, 1f, "On the way");
+
+            // At full speed there is no getting in front of it, so the Manager slows down as soon as there is something to mend it with.
+            while (train.Repair()) { }
+            yield return new WaitForSeconds(2f);
+            train.SetNotch(2);
+            yield return new WaitForSeconds(3f);
+            Assert.AreEqual(2, train.Notch);
+            session.Storage.Add(session.Balance.trainRepairCost[0].resource, session.Balance.trainRepairCost[0].amount);
+            train.TakeDamage(1);
+            yield return WaitUntil(() =>
+            {
+                SendAnimalsAway();
+                train.AddFuel(60f);
+                return train.Health == train.MaxHealth;
+            }, 40f);
+            yield return WaitUntil(() => train.Notch == 2, 5f);
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator NewCrewLumberjackKeepsTheFireGoing()
+        {
+            yield return Begin("Manager", _ => TestJourney.KeepEraserAway(run));
+            SendAnimalsAway();
+            var session = run.Session;
+            var train = session.Train;
+            var log = session.Resources.First(r => r.name == "Log");
+            var workshop = session.CartKinds.First(c => c.name == "WorkshopCart");
+            session.ApplyCart(session.CartKinds.ToList().IndexOf(workshop));
+            session.StockOf(workshop).Add(log, 2);
+            var jack = Hire("Lumberjack");
+            Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
+            Time.timeScale = 3f;
+            // A cold engine takes even the logs that were going to be planks.
+            yield return WaitUntil(() => train.Fuel > 0f, 20f);
+            int Logs() => jack.State.Inventory.Count(log) + session.Storage.Count(log) + session.Items.Where(i => i.Aboard && i.Resource == log).Sum(i => i.Amount);
+            yield return WaitUntil(() =>
+            {
+                SendAnimalsAway();
+                return train.FuelFraction > 0.7f && Logs() >= 3;
+            }, 80f);
+        }
+
+        /// <summary>Nobody at the keyboard. The crew has to manage on the ordinary road, with and without a Manager among them.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator SoakCrewKeepsTheTrainGoing([Values("Hunter", "Manager")] string className)
+        {
+            yield return Begin(className);
+            var session = run.Session;
+            var train = session.Train;
+            var log = Log;
+            foreach (string name in new[] { "Manager", "Miner", "Lumberjack", "Hunter" })
+                if (name != className) Hire(name);
+            Player.PlaceAt(new Vector2(train.EngineRearX + 4f, 1.9f));
+            bool drives = className == "Manager";
+            var trace = new System.Text.StringBuilder();
+            Time.timeScale = 4f;
+            float next = 0f, stood = 0f, cold = 0f, start = Time.time;
+            int most = 0;
+            while (Time.time - start < 300f && !session.IsOver)
+            {
+                Player.State.Restore(9, 9);
+                // Somebody at the lever who only knows one speed, and never leaves it.
+                if (drives && train.Notch < 2 && train.Fuel > 0f && !train.IsBlocked && Time.time - start > 25f) train.SetNotch(2);
+                if (train.Speed < 0.1f) stood += Time.deltaTime;
+                if (train.Fuel <= 0f) cold += Time.deltaTime;
+                most = Mathf.Max(most, session.Storage.Count(log));
+                if (Time.time > next)
+                {
+                    next = Time.time + 1f;
+                    string gap = session.NextBreak() is { } b ? $"{b.X - train.FrontX:0}" : "-";
+                    trace.AppendLine($"{Time.time - start:000} x{train.FrontX:0} v{train.Speed:0.0} n{train.Notch} hp{train.Health} fuel{train.Fuel:0} pile{session.Storage.Count(log)} gap{gap} er{session.EraserGap:0} crash{train.Crashes} | "
+                        + string.Join(" | ", run.Agents.Where(a => a != Player).Select(a => $"{a.State.Class.displayName.Substring(0, 2)} {a.Position.x - train.FrontX:0.0},{a.Position.y:0.0}{(a.IsOnTrain ? "T" : "g")} mv{a.WalkVelocity:0} {(a.Target != null ? a.Target.Title : "-")}{(a.HoldProgress > 0 ? "*" : "")} ["
+                            + string.Join(" ", Enumerable.Range(0, 6).Where(i => !a.State.Inventory[i].IsEmpty).Select(i => a.State.Inventory[i].Resource.displayName.Substring(0, 3) + a.State.Inventory[i].Amount)) + $"] h{a.State.Health}e{a.State.Energy}"))
+                        + " | near " + string.Join(",", session.Creatures.Where(c => Mathf.Abs(c.X - train.FrontX) < 20).Select(c => c.Definition.displayName.Substring(0, 2) + (c.X - train.FrontX).ToString("0")))
+                        + " | deck " + string.Join(",", session.Items.Where(i => i.Aboard).Select(i => i.Resource.displayName.Substring(0, 3) + i.Amount)));
+                }
+                yield return null;
+            }
+            string folder = Environment.GetEnvironmentVariable("CHALK_CAPTURE_DIR");
+            string result = $"{className}: {train.FrontX:0} m in {Time.time - start:0} s, stood {stood:0} s, cold {cold:0} s, {train.Crashes} crashes, health {train.Health}, pile at most {most}, over {session.IsOver} {session.EndCause}";
+            Debug.Log("SOAK " + result);
+            if (!string.IsNullOrEmpty(folder)) File.WriteAllText(Path.Combine(folder, $"soak_{className}_{Guid.NewGuid().ToString("N").Substring(0, 4)}.txt"), result + "\n" + trace);
+            Assert.IsFalse(session.IsOver, result);
+            Assert.GreaterOrEqual(most, 5, result);
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator NewModesAreChosenBeforeTheRun()
+        {
+            yield return SceneManager.LoadSceneAsync("Run");
+            run = Object.FindFirstObjectByType<RunController>();
+            screen = new RenderTexture(1600, 900, 24);
+            Camera.main.targetTexture = screen;
+            yield return null;
+            yield return null;
+            Assert.AreEqual("Standard", run.Modes[run.Mode].displayName);
+            Capture("27_modes_standard");
+            foreach (string name in new[] { "Chaos", "Chill" })
+            {
+                var old = run.Session;
+                GameObject.Find("Mode " + name).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                yield return null;
+                yield return null;
+                Assert.AreEqual(name, run.Modes[run.Mode].displayName);
+                Assert.AreSame(run.Modes[run.Mode], run.Session.Mode);
+                Assert.AreNotSame(old, run.Session);
+                Capture("27_modes_" + name);
+            }
+
+            bot = new BotInput();
+            run.StartRun(run.Classes.First(c => c.displayName == "Manager"), bot);
+            yield return new WaitForSeconds(1f);
+            SendAnimalsAway();
+            Assert.IsNull(GameObject.Find("Eraser Block"));
+            var session = run.Session;
+            session.Train.Repair();
+            session.Train.AddFuel(60f);
+            Player.PlaceAt(new Vector2(session.Train.RearX - 5f, 0.8f));
+            session.Train.SetNotch(2);
+            Time.timeScale = 4f;
+            yield return new WaitForSeconds(30f);
+            Capture("27_chill");
+            Assert.IsFalse(session.IsOver || session.Eraser.IsActive || Player.State.IsErased);
+            run.ChooseMode(1);
+            Assert.AreEqual(0, run.Mode, "Not in the middle of a run");
+            run.Restart();
+            yield return null;
+            Assert.AreEqual(0, run.Mode, "Stays for the next run");
         }
 
         [UnityTest, Timeout(170000)]
@@ -1299,7 +1562,12 @@ namespace ChalkEngine.Tests
             // The one left behind goes to work and comes home when the train leaves.
             Time.timeScale = 4f;
             int before = session.Nodes.Sum(n => n.Taken);
-            yield return WaitUntil(() => session.Nodes.Sum(n => n.Taken) > before || session.EraserGap < 14f, 60f);
+            yield return WaitUntil(() =>
+            {
+                // A wolf next to the train keeps everybody but the Hunter aboard.
+                SendAnimalsAway();
+                return session.Nodes.Sum(n => n.Taken) > before || session.EraserGap < 14f;
+            }, 60f);
             Capture("18_at_work");
             Assert.Greater(session.Nodes.Sum(n => n.Taken), before, "Picks bushes without being told");
             session.Train.AddFuel(60f);
@@ -1369,7 +1637,11 @@ namespace ChalkEngine.Tests
         [UnityTest, Timeout(170000)]
         public IEnumerator StationTradesAndCartsWork()
         {
-            yield return Begin("Manager", j => j.firstStretch = 2);
+            yield return Begin("Manager", j =>
+            {
+                TestJourney.KeepEraserAway(run);
+                j.firstStretch = 2;
+            });
             SendAnimalsAway();
             var session = run.Session;
             var train = session.Train;
@@ -1420,6 +1692,25 @@ namespace ChalkEngine.Tests
             Assert.AreEqual(rear - station.Carts[0].Cart.length, train.RearX, 0.01f);
             yield return null;
             Capture("13_station_cart_bought");
+
+            // Whatever this station had, it sells a faster engine now, twice.
+            station.SpeedGold = 20;
+            float before = train.SpeedAt(2);
+            for (int i = 1; i <= 2; i++)
+            {
+                foreach (var item in session.SpeedPrice(station))
+                    Player.State.Inventory.Add(item.resource, Mathf.Max(0, item.amount - Player.State.Inventory.Count(item.resource)));
+                yield return Visit(StationStand.Kind.Cart, 1);
+                StringAssert.StartsWith("faster engine", Player.Target.Title);
+                Capture("13_station_speed_" + i);
+                yield return Tap();
+                yield return WaitUntil(() => train.SpeedUpgrades == i, 2f);
+                yield return new WaitForSeconds(0.5f);
+            }
+            Assert.AreEqual(before * 1.2f, train.SpeedAt(2), 0.001f);
+            yield return Visit(StationStand.Kind.Cart, 1);
+            StringAssert.StartsWith(station.Carts[1].Cart.displayName.ToLowerInvariant(), Player.Target.Title.ToLowerInvariant());
+            Capture("13_station_speed_gone");
 
             // The others, to see and use them all.
             for (int i = 0; i < session.CartKinds.Count; i++) session.ApplyCart(i);

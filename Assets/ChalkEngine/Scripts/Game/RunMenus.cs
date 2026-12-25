@@ -13,6 +13,9 @@ namespace ChalkEngine.Game
         [SerializeField] private GameObject selectPanel;
         [SerializeField] private Button[] classButtons;
         [SerializeField] private Image[] classFigures;
+        [SerializeField] private Button[] modeButtons;
+        [SerializeField] private Text modeText;
+        [SerializeField] private Color chosenMode = Color.yellow;
         [SerializeField] private GameObject endPanel;
         [SerializeField] private Text endTitle;
         [SerializeField] private Text endReason;
@@ -26,6 +29,11 @@ namespace ChalkEngine.Game
             {
                 int index = i;
                 classButtons[i].onClick.AddListener(() => Choose(index));
+            }
+            for (int i = 0; i < modeButtons.Length; i++)
+            {
+                int index = i;
+                modeButtons[i].onClick.AddListener(() => ChooseMode(index));
             }
             restartButton.onClick.AddListener(run.Restart);
             run.RunStarted += ShowSelect;
@@ -46,13 +54,18 @@ namespace ChalkEngine.Game
         {
             if (run.LocalPlayer != null && selectPanel.activeSelf) selectPanel.SetActive(false);
             if (endPanel.activeSelf) ShowWhatNext();
-            if (selectPanel.activeSelf) AnimateFigures();
+            if (selectPanel.activeSelf)
+            {
+                AnimateFigures();
+                if (HasModes) ShowModes();
+            }
             var keyboard = Keyboard.current;
             if (keyboard == null || IsTyping) return;
             if (selectPanel.activeSelf)
             {
                 for (int i = 0; i < classButtons.Length; i++)
                     if (classButtons[i].interactable && keyboard[Key.Digit1 + i].wasPressedThisFrame) Choose(i);
+                if (HasModes && selectPanel.activeSelf && keyboard.mKey.wasPressedThisFrame) ChooseMode((run.Mode + 1) % modeButtons.Length);
             }
             else if (endPanel.activeSelf && keyboard.rKey.wasPressedThisFrame) run.Restart();
         }
@@ -81,6 +94,28 @@ namespace ChalkEngine.Game
             }
         }
 
+        /// <summary>Not in a scene from before there were any. The editor offers to rebuild that.</summary>
+        private bool HasModes => modeButtons.Length > 0 && run.Modes.Length > 0;
+
+        private void ShowModes()
+        {
+            modeText.text = run.Modes[run.Mode].description + (run.IsGuest ? "   (the host chooses)" : "");
+            for (int i = 0; i < modeButtons.Length; i++)
+            {
+                modeButtons[i].interactable = i == run.Mode || run.CanChooseMode;
+                modeButtons[i].targetGraphic.color = i == run.Mode ? chosenMode : Color.white;
+            }
+        }
+
+        private void ChooseMode(int index)
+        {
+            // A button that was clicked would take the next key press.
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            if (!run.CanChooseMode || index == run.Mode) return;
+            run.Audio.Play(Sound.Click);
+            run.ChooseMode(index);
+        }
+
         private void Choose(int index)
         {
             selectPanel.SetActive(false);
@@ -102,6 +137,7 @@ namespace ChalkEngine.Game
             restartButton.gameObject.SetActive(!run.IsGuest);
             int jobs = run.Session.QuestsDone;
             endDetails.text = $"You travelled {Mathf.FloorToInt(run.Session.Train.FrontX)} m   -   "
+                + (HasModes ? $"{run.Modes[run.Mode].displayName} mode   -   " : "")
                 + (jobs > 0 ? $"{jobs} job{(jobs > 1 ? "s" : "")} done   -   " : "")
                 + (run.IsGuest ? "the host can draw a new run" : "press [R] to draw a new run");
         }

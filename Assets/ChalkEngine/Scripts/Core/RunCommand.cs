@@ -27,7 +27,8 @@ namespace ChalkEngine.Core
         OpenChest,
         AcceptQuest,
         FinishQuest,
-        Hire
+        Hire,
+        BuySpeed
     }
 
     /// <summary>

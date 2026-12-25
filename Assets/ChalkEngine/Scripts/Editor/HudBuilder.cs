@@ -297,8 +297,15 @@ namespace ChalkEngine.EditorTools
             }
             Fill(so, "classButtons", buttons);
             Fill(so, "classFigures", figures);
-            Label("Hint", select, "Non-specialist work costs energy. Food brings it back.", 24, TextAnchor.MiddleCenter, Middle,
-                new Vector2(0, -330), new Vector2(1200, 40), new Color(1, 1, 1, 0.7f));
+            Label("Hint", select, "Non-specialist work costs energy. Food brings it back.", 22, TextAnchor.MiddleCenter, Middle,
+                new Vector2(0, 226), new Vector2(1200, 34), new Color(1, 1, 1, 0.7f));
+            var modes = new Object[run.Modes.Length];
+            Label("Mode Title", select, "GAME MODE  [M]", 24, TextAnchor.MiddleRight, Middle, new Vector2(-440, -290), new Vector2(260, 40), Yellow);
+            for (int i = 0; i < modes.Length; i++)
+                modes[i] = TextButton("Mode " + run.Modes[i].displayName, select, run.Modes[i].displayName, Middle, new Vector2(-175 + i * 250, -290), new Vector2(236, 66));
+            Fill(so, "modeButtons", modes);
+            Set(so, "modeText", Label("Mode Text", select, "", 23, TextAnchor.MiddleCenter, Middle, new Vector2(0, -348), new Vector2(1300, 34)));
+            ProjectBuilder.Property(so, "chosenMode").colorValue = Yellow;
 
             var end = Overlay("Run Over", root);
             Set(so, "endPanel", end.gameObject);

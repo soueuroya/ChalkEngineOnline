@@ -225,7 +225,7 @@ namespace ChalkEngine.Online
             link = hostRun;
             Status = CoopStatus.Visiting;
             Problem = "";
-            run.FollowHost(hostRun.Seed, hostRun.Snapshot);
+            run.FollowHost(hostRun.Seed, hostRun.Mode, hostRun.Snapshot);
             AskForPlace();
         }
 

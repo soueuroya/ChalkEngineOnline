@@ -8,7 +8,8 @@ namespace ChalkEngine.Core
     {
         /// <summary>Downward pull on an arrow, shared with the arrow that is drawn.</summary>
         public const float ArrowGravity = 5.9f;
-        private const float ArrowSeconds = 3f;
+        /// <summary>Longer than one that was shot straight up takes to come down.</summary>
+        private const float ArrowSeconds = 5f;
         private const float AimSeconds = 1.05f;
         private const float GoneHeight = 9f;
         /// <summary>From the ground to the middle of a crew member.</summary>
@@ -427,7 +428,7 @@ namespace ChalkEngine.Core
                 float ahead = (player.X - creature.X) * creature.Facing;
                 if (ahead < -0.3f || ahead > half + 0.3f) continue;
                 creature.HasBitten = true;
-                player.TakeDamage(creature.Definition.biteDamage, Balance);
+                player.TakeDamage((int)Math.Ceiling(creature.Definition.biteDamage * (Mode == null ? 1f : Mode.playerDamage)), Balance);
                 return;
             }
         }

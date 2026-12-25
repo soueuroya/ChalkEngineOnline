@@ -164,7 +164,8 @@ namespace ChalkEngine.Game
             for (int i = 0; i < trainBars.Length; i++) trainBars[i].color = i < train.Health ? Color.white : Faded;
             SetFill(fuelFill, train.FuelFraction);
             Set(speedLabel, train.Fuel <= 0f ? "NO FUEL"
-                : train.IsBlocked ? "BLOCKED" : TrainStation.SpeedName(train.Notch).ToUpperInvariant());
+                : train.IsBlocked ? "BLOCKED" : TrainStation.SpeedName(train.Notch).ToUpperInvariant()
+                + (train.SpeedUpgrades > 0 && train.Notch > 0 ? $"  +{Mathf.RoundToInt(train.ExtraSpeed * 100f)}%" : ""));
             Set(distanceLabel, $"{Mathf.FloorToInt(train.FrontX)} m");
             foreach (var counter in counters)
             {
@@ -179,6 +180,14 @@ namespace ChalkEngine.Game
 
         private void UpdateEraser(RunSession session)
         {
+            var pressure = eraserFill.transform.parent.parent.gameObject;
+            if (pressure.activeSelf != session.Eraser.Exists) pressure.SetActive(session.Eraser.Exists);
+            if (!session.Eraser.Exists)
+            {
+                Set(eraserLabel, "NO ERASER");
+                eraserLabel.color = Color.white;
+                return;
+            }
             float gap = Mathf.Max(0f, session.EraserGap);
             bool warning = session.Eraser.IsActive && gap < session.Balance.eraserWarningGap;
             SetFill(eraserFill, 1f - gap / session.Balance.eraserCatchUpGap);

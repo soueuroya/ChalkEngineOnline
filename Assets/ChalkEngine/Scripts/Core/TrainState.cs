@@ -36,6 +36,14 @@ namespace ChalkEngine.Core
         public int MaxNotch => balance.notchSpeeds.Length - 1;
         public float FuelFraction => Fuel / balance.fuelCapacity;
 
+        public int SpeedUpgrades { get; private set; }
+        public bool CanSpeedUp => SpeedUpgrades < balance.maxSpeedUpgrades;
+        /// <summary>What the upgrades have added to the speed it started with, as a share.</summary>
+        public float ExtraSpeed => balance.speedUpgrade * SpeedUpgrades;
+
+        /// <summary>How fast it goes at this notch.</summary>
+        public float SpeedAt(int notch) => balance.notchSpeeds[notch] * (1f + ExtraSpeed);
+
         public event Action<int> Crashed;
 
         public TrainState(GameBalance balance)
@@ -73,6 +81,13 @@ namespace ChalkEngine.Core
             return true;
         }
 
+        internal bool SpeedUp()
+        {
+            if (!CanSpeedUp) return false;
+            SpeedUpgrades++;
+            return true;
+        }
+
         public void TakeDamage(int amount) => Health = Math.Max(0, Health - amount);
 
         /// <param name="blockX">X of the next unrepaired track break, or infinity.</param>
@@ -85,7 +100,7 @@ namespace ChalkEngine.Core
                 return;
             }
 
-            float target = Fuel > 0f ? balance.notchSpeeds[Notch] : 0f;
+            float target = Fuel > 0f ? SpeedAt(Notch) : 0f;
             float step = balance.trainAcceleration * deltaTime;
             Speed = Speed < target ? Math.Min(target, Speed + step) : Math.Max(target, Speed - step);
             if (Speed <= 0f) return;
@@ -111,6 +126,7 @@ namespace ChalkEngine.Core
             Notch = host.Notch;
             IsBlocked = host.Blocked;
             HasDeparted = host.Departed;
+            SpeedUpgrades = host.SpeedUpgrades;
             if (snap || Math.Abs(hostX - FrontX) > snapDistance) FrontX = hostX;
             bool crashed = Crashes != host.Crashes;
             Crashes = host.Crashes;

@@ -95,7 +95,7 @@ namespace ChalkEngine.Game
             var state = session.Train;
             bool playing = !session.IsOver;
             float centre = (state.RearX + state.FrontX) * 0.5f;
-            float pace = state.Speed / session.Balance.notchSpeeds[state.MaxNotch];
+            float pace = state.Speed / state.SpeedAt(state.MaxNotch);
 
             Blend(train, Sound.TrainLoop, playing ? Mathf.Sqrt(pace) * Nearness(centre) : 0f, centre);
             train.pitch = Mathf.Lerp(0.75f, 1.2f, pace);

@@ -76,6 +76,7 @@ namespace ChalkEngine.EditorTools
             var data = new GameData();
             BuildScene(scene, data);
             ApplyProjectSettings();
+            RebuildReminder.Stamp();
             AssetDatabase.SaveAssets();
         }
 
@@ -118,6 +119,7 @@ namespace ChalkEngine.EditorTools
             public readonly GameBalance Balance;
             public readonly JourneyDefinition Journey;
             public readonly CharacterClassDefinition[] Classes;
+            public readonly GameModeDefinition[] Modes;
 
             private const string ManagerText = "Earns more with jobs and picks\nbushes clean. Deals cost no energy.";
             private const string MinerText = "Empties a rock with one swing.\nMends twice as fast, and for free.";
@@ -199,6 +201,44 @@ namespace ChalkEngine.EditorTools
                 if (Journey.staple == null) SimplifyPrices();
                 if (Array.Exists(Balance.trackRepairCost, cost => cost.resource == Log)) HardenTheTrack(forest, tree, rock);
                 if (!File.Exists(Root + "Data/TreeHouse.asset")) AddMoreSecrets();
+                CoverLadders();
+                if (Journey.speedPicture == null)
+                {
+                    Journey.speedPicture = ChalkArt.Get("FasterEngine");
+                    Journey.speedMaterials = new[] { new ResourceAmount(Iron, 3) };
+                    EditorUtility.SetDirty(Journey);
+                }
+                Modes = new[]
+                {
+                    Mode("Chill", "No eraser. Take all the time you want.", m => m.hasEraser = false),
+                    Mode("Standard", "The eraser wakes up when the train leaves, and never stops.", m => { }),
+                    Mode("Chaos", "Twice as many enemies, 15% less of everything, and every bite hurts twice as much.", m =>
+                    {
+                        m.resources = 0.85f;
+                        m.enemies = 2f;
+                        m.playerDamage = 2f;
+                    })
+                };
+            }
+
+            private static GameModeDefinition Mode(string name, string description, Action<GameModeDefinition> setup) =>
+                Data<GameModeDefinition>("Mode" + name, m =>
+                {
+                    m.displayName = name;
+                    m.description = description;
+                    setup(m);
+                });
+
+            /// <summary>The vines used to end above the door, so that the ladder behind them looked within reach from the train.</summary>
+            private static void CoverLadders()
+            {
+                foreach (string name in new[] { "GiantTree", "TreeHouse", "TwinTrees" })
+                {
+                    var tree = AssetDatabase.LoadAssetAtPath<SecretDefinition>(Root + $"Data/{name}.asset");
+                    if (tree.doorStages.Length > 0 && tree.doorStages[0] != null && tree.doorStages[0].texture.name != "Vines") continue;
+                    tree.doorStages = ChalkArt.Frames("Vines" + name);
+                    EditorUtility.SetDirty(tree);
+                }
             }
 
             /// <summary>Runs once, on a project from before broken track took iron. Fuel lasts a fifth longer since then.</summary>
@@ -518,7 +558,6 @@ namespace ChalkEngine.EditorTools
                     s.doorName = "thick vines";
                     s.doorVerb = "cut";
                     s.doorAction = ActionKind.Chop;
-                    s.doorStages = ChalkArt.Frames("Vines");
                     s.opened = "The way into the tree is free. Climb with [W]";
                     setup(s);
                 });
@@ -1036,7 +1075,7 @@ namespace ChalkEngine.EditorTools
             var door = new GameObject("Door").AddComponent<SecretDoor>();
             door.transform.SetParent(root.transform, false);
             door.transform.localPosition = new Vector3(0f, HalfPlayer, 0f);
-            Wire(door, ("art", Sprite("Art", door.transform, ChalkArt.Get("Vines"), 8, 0f, -HalfPlayer)));
+            Wire(door, ("art", Sprite("Art", door.transform, ChalkArt.Get("VinesGiantTree"), 8, 0f, -HalfPlayer)));
             SetReach(door, 1.5f, 2.2f);
             var view = root.AddComponent<SecretView>();
             Wire(view, ("art", art), ("door", door), ("chestPrefab", chestPrefab));
@@ -1119,7 +1158,7 @@ namespace ChalkEngine.EditorTools
             Platform(t, "Upper Floor", 0.05f, 6.25f, UpperFloor);
 
             var pile = Station(t, TrainStation.Kind.LogPile, 0.95f, LowerFloor, data.Log, 0.85f, 1.35f);
-            var furnace = Station(t, TrainStation.Kind.Furnace, 2.3f, LowerFloor, data.Log, 0.8f, 1.35f);
+            var furnace = Station(t, TrainStation.Kind.Furnace, 2.75f, LowerFloor, data.Log, 1.25f, 1.35f);
             var leverSpot = Station(t, TrainStation.Kind.Lever, 1.75f, UpperFloor, data.Log, 1.1f, 1.85f);
             var repair = Station(t, TrainStation.Kind.Repair, 7.1f, 0f, data.Log, 1.2f, 1.5f);
 
@@ -1395,6 +1434,10 @@ namespace ChalkEngine.EditorTools
             Wire(run, ("sounds", sounds), ("balance", data.Balance), ("journey", data.Journey), ("train", train), ("world", world),
                 ("cameraRig", rig), ("playerPrefab", playerPrefab.GetComponent<PlayerAgent>()));
             WireArray(run, "classes", data.Classes);
+            WireArray(run, "modes", data.Modes);
+            var controller = new SerializedObject(run);
+            Property(controller, "mode").intValue = 1;
+            controller.ApplyModifiedPropertiesWithoutUndo();
 
             var coop = new GameObject("Co-op").AddComponent<CoopSession>();
             Wire(coop, ("run", run), ("runPrefab", BuildRunLinkPrefab().GetComponent<RunLink>()),
