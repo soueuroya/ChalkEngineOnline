@@ -22,12 +22,12 @@ MonoBehaviour:
     weight: 4
     guaranteedEarly: 2
     guaranteedLate: 1
-    startingCount: 4
+    startingCount: 3
   - node: {fileID: 11400000, guid: 69dfb455e2d051046bf48987c1f06648, type: 2}
     weight: 2.5
     guaranteedEarly: 1
     guaranteedLate: 0
-    startingCount: 3
+    startingCount: 4
   - node: {fileID: 11400000, guid: cf40bd92c7a5ea140a7d57a2d4ed0119, type: 2}
     weight: 2
     guaranteedEarly: 1
@@ -51,11 +51,15 @@ MonoBehaviour:
     chance: 0.26
     upTo: 1
     firstSegment: 3
-  secret: {fileID: 11400000, guid: fa224b3a40ad9444c81abb9343916c89, type: 2}
+  secrets:
+  - {fileID: 11400000, guid: fa224b3a40ad9444c81abb9343916c89, type: 2}
+  - {fileID: 11400000, guid: 4ec69c6c257aaa34299b31213ce979d1, type: 2}
+  - {fileID: 11400000, guid: 26a2a7b5a00654e4ca65e22708a649dd, type: 2}
   secretChance: 0.8
   firstBrokenTrackSegment: 5
   brokenTrackChance: 0.35
   breakClearance: 8.5
+  rocksAtBreak: 3
   backdrops:
   - {fileID: 21300000, guid: cf1f72fb2478faf498e699a0e9373e42, type: 3}
   - {fileID: 21300000, guid: 4bd0bdfe83fe9a24fb7507224e93197a, type: 3}

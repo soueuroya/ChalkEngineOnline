@@ -21,6 +21,14 @@ namespace ChalkEngine.Core
         [Tooltip("The share of rocks, bushes and animals that is really there. Trees and the very first segment are left alone.")]
         [Range(0, 1)] public float abundance = 0.85f;
 
+        [Header("More enemies with every segment")]
+        [Tooltip("So many segments at the start have the usual number.")]
+        [Min(0)] public int calmSegments = 5;
+        [Tooltip("Added per segment after that, as a share of the usual number.")]
+        [Min(0)] public float enemyGrowth = 0.035f;
+        [Tooltip("Never more than this many times the usual number.")]
+        [Min(1)] public float mostEnemies = 2.5f;
+
         [Header("Stretches, counted in segments. The last segment of each is a station")]
         [Min(2)] public int firstStretch = 7;
         [Min(2)] public int minStretch = 6;

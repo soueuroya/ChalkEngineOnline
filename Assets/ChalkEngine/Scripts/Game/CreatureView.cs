@@ -7,6 +7,8 @@ namespace ChalkEngine.Game
     public sealed class CreatureView : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer spriteRenderer;
+        [Tooltip("Marks the spot that an eagle is about to hit.")]
+        [SerializeField] private SpriteRenderer shadow;
         [Tooltip("The chalk line of the rail that everybody stands on.")]
         [SerializeField] private float groundHeight = 0.05f;
         [SerializeField] private int shyOrder = 12;
@@ -20,6 +22,7 @@ namespace ChalkEngine.Game
         private bool loops = true;
         private float frame;
         private float flash;
+        private float shadowHeight;
 
         private Vector2 Middle => (Vector2)transform.position + Vector2.up * creature.Definition.size.y * 0.5f;
 
@@ -29,10 +32,11 @@ namespace ChalkEngine.Game
             creature = shown;
             shownMood = CreatureMood.Calm;
             flash = 0f;
+            shadow.enabled = false;
             name = creature.Definition.displayName;
             spriteRenderer.sortingOrder = creature.Definition.IsHostile ? hostileOrder : shyOrder;
             transform.position = Wanted;
-            Play(creature.Definition.idle, true);
+            Play(Resting, true);
             frame = creature.Id * 3 % clip.frames.Length; // Neighbours should not nod in step.
             Update();
         }
@@ -57,7 +61,7 @@ namespace ChalkEngine.Game
         private Vector3 Wanted => new Vector3(creature.X, creature.Y + groundHeight + Arc, 0f);
 
         /// <summary>A leap to another floor goes over its edge, not through it.</summary>
-        private float Arc => creature.Mood != CreatureMood.Leap || creature.VelocityY == 0f ? 0f
+        private float Arc => creature.Definition.Flies || creature.Mood != CreatureMood.Leap || creature.VelocityY == 0f ? 0f
             : Mathf.Sin(Mathf.Clamp01(creature.Age / creature.Definition.leapSeconds) * Mathf.PI) * 0.5f;
 
         private void Update()
@@ -67,6 +71,7 @@ namespace ChalkEngine.Game
             transform.position = Vector3.Lerp(transform.position, Wanted, 1f - Mathf.Exp(-30f * Time.deltaTime));
             transform.localScale = new Vector3(creature.Facing, 1f, 1f);
             spriteRenderer.enabled = creature.X < run.Session.FrontierX;
+            ShowShadow();
             flash -= Time.deltaTime;
             spriteRenderer.color = flash > 0f ? CharacterView.Pain : Color.white;
 
@@ -74,11 +79,41 @@ namespace ChalkEngine.Game
             frame += Time.deltaTime * clip.framesPerSecond;
             if (frame >= clip.frames.Length)
             {
-                if (loops) frame %= clip.frames.Length;
-                else if (creature.Mood == CreatureMood.Rest) Play(creature.Definition.idle, true);
+                if (loops || IsHovering) frame %= clip.frames.Length;
+                else if (creature.Mood == CreatureMood.Rest) Play(Resting, true);
                 else frame = clip.frames.Length - 1;
             }
             spriteRenderer.sprite = clip.frames[(int)frame];
+        }
+
+        private bool IsAirborne => creature.Definition.Flies && creature.Deck == 0 && creature.Y > 0.3f;
+        private bool IsHovering => creature.Definition.Flies && creature.Mood == CreatureMood.Crouch;
+        private CreatureDefinition.Clip Resting => IsAirborne ? creature.Definition.run : creature.Definition.idle;
+
+        /// <summary>On the floor of whoever stands closest to the spot. It tightens as the moment comes.</summary>
+        private void ShowShadow()
+        {
+            var kind = creature.Definition;
+            bool shows = kind.attack == AttackStyle.Dive && spriteRenderer.enabled
+                && (creature.Mood == CreatureMood.Crouch || creature.Mood == CreatureMood.Leap && creature.VelocityY < 0f);
+            if (shows)
+            {
+                float best = float.PositiveInfinity, floor = 0f;
+                foreach (var member in run.Crew)
+                {
+                    float away = Mathf.Abs(member.Position.x - creature.X);
+                    if (away >= best) continue;
+                    best = away;
+                    floor = Mathf.Max(0f, member.Position.y - 0.75f);
+                }
+                // Jumping does not lift it.
+                shadowHeight = shadow.enabled ? Mathf.Min(shadowHeight, floor) : floor;
+                float ready = creature.Mood == CreatureMood.Leap ? 1f : Mathf.Clamp01(creature.Age / kind.crouchSeconds);
+                shadow.transform.position = new Vector3(transform.position.x, shadowHeight + groundHeight + 0.05f, 0f);
+                shadow.transform.localScale = Vector3.one * Mathf.Lerp(1.5f, 0.85f, ready);
+                shadow.color = new Color(1f, 1f, 1f, Mathf.Lerp(0.35f, 1f, ready));
+            }
+            shadow.enabled = shows;
         }
 
         private void Change(CreatureMood mood)
@@ -89,11 +124,12 @@ namespace ChalkEngine.Game
             switch (mood)
             {
                 case CreatureMood.Stroll:
-                    Play(kind.walk, true);
+                    Play(IsAirborne ? kind.run : kind.walk, true);
                     break;
                 case CreatureMood.Flee:
                     Play(kind.run, true);
                     if (kind.Flies) run.Audio.Play(Sound.Flutter, Middle);
+                    if (kind.steals) run.World.CryThief(kind, Middle);
                     break;
                 case CreatureMood.Chase:
                     Play(kind.run, true);
@@ -102,16 +138,22 @@ namespace ChalkEngine.Game
                 case CreatureMood.Crouch:
                     Play(kind.crouch, false);
                     run.World.Warn(kind, Middle);
-                    run.Audio.Play(kind.hisses ? Sound.Hiss : Sound.Growl, Middle);
+                    run.Audio.Play(kind.attack switch
+                    {
+                        AttackStyle.Swoop => Sound.Caw,
+                        AttackStyle.Dive => Sound.Screech,
+                        AttackStyle.Ambush => Sound.Rattle,
+                        _ => kind.hisses ? Sound.Hiss : Sound.Growl
+                    }, Middle);
                     break;
                 case CreatureMood.Leap:
                     Play(kind.leap, false);
-                    run.Audio.Play(creature.VelocityY == 0f ? Sound.Bite : Sound.Jump, Middle);
+                    run.Audio.Play(kind.Flies ? Sound.Swing : creature.VelocityY == 0f ? Sound.Bite : Sound.Jump, Middle);
                     break;
-                case CreatureMood.Rest when before == CreatureMood.Leap:
+                case CreatureMood.Rest when before == CreatureMood.Leap && !kind.Flies:
                     break; // Lands first.
                 default:
-                    Play(kind.idle, true);
+                    Play(Resting, true);
                     break;
             }
         }

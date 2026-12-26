@@ -112,7 +112,9 @@ namespace ChalkEngine.Core
                 float ahead = (creature.X - command.X) * command.VelocityX;
                 float half = creature.Definition.size.x * 0.5f;
                 if (ahead < -half || ahead > Balance.swingReach + half || !CanBeHit(creature)) continue;
-                if (Math.Abs(creature.Y - (command.Y - HalfPlayer)) > creature.Definition.size.y + 0.3f) continue;
+                float above = creature.Y - (command.Y - HalfPlayer);
+                // What comes from above can be hit as high as an arm and a tool reach.
+                if (above < -creature.Definition.size.y - 0.3f || above > (creature.Definition.Flies ? 2f : creature.Definition.size.y + 0.3f)) continue;
                 if (Math.Abs(ahead) >= nearest) continue;
                 nearest = Math.Abs(ahead);
                 best = creature;
@@ -122,7 +124,8 @@ namespace ChalkEngine.Core
         }
 
         public static int HitsNeeded(CharacterClassDefinition attacker, CreatureDefinition target) =>
-            target.Flies ? 1 : target.IsHostile ? attacker.hitsPerEnemy : attacker.hitsPerAnimal;
+            target.maxHealth == 1 ? 1
+            : target.IsHostile ? Math.Max(1, (int)Math.Round(attacker.hitsPerEnemy * target.toughness, MidpointRounding.AwayFromZero)) : attacker.hitsPerAnimal;
 
         /// <summary>A share of its health, so that a crew can finish together what one of them started.</summary>
         public static int Damage(CharacterClassDefinition attacker, CreatureDefinition target)
@@ -142,6 +145,7 @@ namespace ChalkEngine.Core
                 var drop = creature.Definition.drop;
                 Remove(creature);
                 CountKill(creature.Definition);
+                if (creature.Loot != null) Toss(new ResourceAmount(creature.Loot, 1), creature.X, creature.Y, 0f, 1f, false);
                 // On the train it would fall between the wheels, so whoever is closest picks it up at once.
                 int kept = creature.Deck > 0 && drop.resource != null ? NearestAboard(creature.X)?.Inventory.Add(drop.resource, drop.amount) ?? 0 : 0;
                 for (int i = kept; drop.resource != null && i < drop.amount; i++)
@@ -159,7 +163,9 @@ namespace ChalkEngine.Core
             // The first hit throws it back. After that it strikes back, and further hits hurt but do not stop it.
             if (creature.IsBraced || creature.IsHopping) return;
             creature.IsBraced = true;
-            creature.RestFor = StaggerSeconds;
+            // A winded eagle does not get its breath back from being hit.
+            bool isDown = creature.Definition.Flies && creature.Mood == CreatureMood.Rest;
+            creature.RestFor = isDown ? Math.Max(StaggerSeconds, creature.RestFor - creature.Age) : StaggerSeconds;
             Become(creature, CreatureMood.Rest, away * 2.5f, 0f, -away);
         }
 
@@ -203,12 +209,15 @@ namespace ChalkEngine.Core
             foreach (var creature in herd)
             {
                 creature.Age += deltaTime;
+                creature.Turn -= deltaTime;
                 creature.X = Math.Max(creature.MinX, Math.Min(creature.MaxX, creature.X + (creature.VelocityX + Carried(creature)) * deltaTime));
                 creature.Y += creature.VelocityY * deltaTime;
                 if (creature.Deck > 0) StayAboard(creature);
                 if (creature.X < Eraser.X || creature.Y > GoneHeight || HasLeft(creature)) Remove(creature);
-                else if (creature.Definition.IsHostile) Hunt(creature);
-                else Graze(creature);
+                else if (!creature.Definition.IsHostile) Graze(creature);
+                else if (creature.Definition.attack == AttackStyle.Leap) Hunt(creature);
+                else if (creature.Definition.attack == AttackStyle.Ambush) Lurk(creature);
+                else Raid(creature);
             }
         }
 
@@ -428,7 +437,7 @@ namespace ChalkEngine.Core
                 float ahead = (player.X - creature.X) * creature.Facing;
                 if (ahead < -0.3f || ahead > half + 0.3f) continue;
                 creature.HasBitten = true;
-                player.TakeDamage((int)Math.Ceiling(creature.Definition.biteDamage * (Mode == null ? 1f : Mode.playerDamage)), Balance);
+                Wound(creature, player);
                 return;
             }
         }

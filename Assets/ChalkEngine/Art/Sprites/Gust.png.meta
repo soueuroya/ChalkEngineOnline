@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: ec724dc3ab376614eb55cc4c71673272
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5031117893947239
+    second: Gust_0
+  - first:
+      213: -8148659015474726350
+    second: Gust_1
+  - first:
+      213: -9144356789439299564
+    second: Gust_2
+  - first:
+      213: -3410096257973075949
+    second: Gust_3
+  - first:
+      213: -7975060070457784280
+    second: Gust_4
+  - first:
+      213: -252789280677096710
+    second: Gust_5
+  - first:
+      213: -544244553889983025
+    second: Gust_6
+  - first:
+      213: -2658526015478342637
+    second: Gust_7
+  - first:
+      213: 5917824007294804348
+    second: Gust_8
+  - first:
+      213: -1998090285705074851
+    second: Gust_9
+  - first:
+      213: 3136732450747541529
+    second: Gust_10
+  - first:
+      213: 3149347780680953942
+    second: Gust_11
+  - first:
+      213: 5681142243997376829
+    second: Gust_12
+  - first:
+      213: -3473657929643442248
+    second: Gust_13
+  - first:
+      213: 3740140209309913575
+    second: Gust_14
+  - first:
+      213: -7083341678042604151
+    second: Gust_15
+  - first:
+      213: -405521611315417697
+    second: Gust_16
+  - first:
+      213: -6319494199418411190
+    second: Gust_17
+  - first:
+      213: -4857246039701686443
+    second: Gust_18
+  - first:
+      213: 6340028392121120008
+    second: Gust_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gust_0
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 907
+        width: 94
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f44ea66cfd11000800000000000000
+      internalID: 5031117893947239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_1
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 864
+        width: 41
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23a38d28cc52aee80800000000000000
+      internalID: -8148659015474726350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_2
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 727
+        width: 196
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4100a0ae2f7b81180800000000000000
+      internalID: -9144356789439299564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_3
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 727
+        width: 297
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31040a55587eca0d0800000000000000
+      internalID: -3410096257973075949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_4
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 690
+        width: 93
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82846fd9e15e25190800000000000000
+      internalID: -7975060070457784280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_5
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 689
+        width: 143
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af217321d79ed7cf0800000000000000
+      internalID: -252789280677096710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_6
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 559
+        width: 400
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5527636747278f0800000000000000
+      internalID: -544244553889983025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_7
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 559
+        width: 392
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c5745aca40b1bd0800000000000000
+      internalID: -2658526015478342637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_8
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 521
+        width: 191
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c71e516a495502250800000000000000
+      internalID: 5917824007294804348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_9
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 521
+        width: 226
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d57e363b87b5544e0800000000000000
+      internalID: -1998090285705074851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_10
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 391
+        width: 291
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9186f3a7b89e78b20800000000000000
+      internalID: 3136732450747541529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_11
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 401
+        width: 179
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65037adde1bb4bb20800000000000000
+      internalID: 3149347780680953942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_12
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 353
+        width: 223
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31edeb55c877de40800000000000000
+      internalID: 5681142243997376829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_13
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 356
+        width: 196
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf326864861bcfc0800000000000000
+      internalID: -3473657929643442248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_14
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 233
+        width: 72
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1921a44b5a7e330800000000000000
+      internalID: 3740140209309913575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_15
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 259
+        width: 57
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d1d81e54ae2bd90800000000000000
+      internalID: -7083341678042604151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_16
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 194
+        width: 152
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9decc83e3c4f5af0800000000000000
+      internalID: -405521611315417697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_17
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 197
+        width: 102
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a47268bf185ac48a0800000000000000
+      internalID: -6319494199418411190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_18
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 92
+        width: 20
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55778e03678979cb0800000000000000
+      internalID: -4857246039701686443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust_19
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 29
+        width: 52
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80535425b3e4cf750800000000000000
+      internalID: 6340028392121120008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Gust_0: 5031117893947239
+      Gust_1: -8148659015474726350
+      Gust_10: 3136732450747541529
+      Gust_11: 3149347780680953942
+      Gust_12: 5681142243997376829
+      Gust_13: -3473657929643442248
+      Gust_14: 3740140209309913575
+      Gust_15: -7083341678042604151
+      Gust_16: -405521611315417697
+      Gust_17: -6319494199418411190
+      Gust_18: -4857246039701686443
+      Gust_19: 6340028392121120008
+      Gust_2: -9144356789439299564
+      Gust_3: -3410096257973075949
+      Gust_4: -7975060070457784280
+      Gust_5: -252789280677096710
+      Gust_6: -544244553889983025
+      Gust_7: -2658526015478342637
+      Gust_8: 5917824007294804348
+      Gust_9: -1998090285705074851
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

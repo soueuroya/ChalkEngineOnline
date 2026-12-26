@@ -23,7 +23,26 @@ namespace ChalkEngine.Game
         private RunController run;
         private AudioSource[] voices;
         private int next;
-        private AudioSource train, fire, eraser, wind, music;
+        private AudioSource train, fire, eraser, wind;
+
+        /// <summary>The music of one land in two layers that run in step.</summary>
+        private sealed class Tune
+        {
+            public AudioSource Calm, Combat;
+            public BiomeDefinition Land;
+            public float Level;
+        }
+
+        private const float FightRange = 13f;
+        private const float FightLasts = 3.5f;
+        private const float CrossfadeSeconds = 4f;
+        /// <summary>The one that plays, and the one that is on its way out.</summary>
+        private Tune tune = new Tune(), oldTune = new Tune();
+        private float fight, foughtAt = float.NegativeInfinity;
+
+        /// <summary>How much of the combat layer is heard.</summary>
+        public float Fight => fight;
+        public BiomeDefinition MusicOf => tune.Land;
         private TrackBreak warnedAbout;
         private StationPlan announced;
         private bool wasMoving;
@@ -38,7 +57,17 @@ namespace ChalkEngine.Game
             fire = Loop(Sound.FireLoop);
             eraser = Loop(Sound.EraserLoop);
             wind = Loop(Sound.WindLoop);
-            music = Loop(Sound.Music, true);
+            foreach (var layers in new[] { tune, oldTune })
+            {
+                layers.Calm = Source(true);
+                layers.Combat = Source(true);
+                foreach (var source in new[] { layers.Calm, layers.Combat })
+                {
+                    source.outputAudioMixerGroup = GroupOf(Sound.Music);
+                    source.loop = true;
+                    source.volume = 0f;
+                }
+            }
             run.RunStarted += OnRunStarted;
         }
 
@@ -135,8 +164,57 @@ namespace ChalkEngine.Game
         {
             var entry = bank.Find(Sound.Music);
             if (entry == null) return;
-            float wanted = amount * entry.volume * bank.masterVolume;
-            music.volume = Mathf.MoveTowards(music.volume, wanted, Time.unscaledDeltaTime * 0.3f);
+            var land = run.Session.BiomeAt(view.transform.position.x);
+            if (land != tune.Land && (tune.Land == null || oldTune.Level <= 0f)) ChangeTune(land);
+            // Once the old one is out, there is room for the next.
+            tune.Level = Mathf.MoveTowards(tune.Level, 1f, Time.unscaledDeltaTime / CrossfadeSeconds);
+            oldTune.Level = Mathf.MoveTowards(oldTune.Level, 0f, Time.unscaledDeltaTime / CrossfadeSeconds);
+
+            if (!run.Session.IsOver && IsFighting()) foughtAt = Time.time;
+            bool fights = !run.Session.IsOver && Time.time - foughtAt < FightLasts;
+            fight = Mathf.MoveTowards(fight, fights ? 1f : 0f, Time.unscaledDeltaTime / (fights ? 0.7f : 3f));
+            backing = Mathf.MoveTowards(backing, amount, Time.unscaledDeltaTime);
+            float loudness = backing * entry.volume * bank.masterVolume;
+            foreach (var layers in new[] { tune, oldTune })
+            {
+                layers.Calm.volume = loudness * layers.Level;
+                layers.Combat.volume = loudness * layers.Level * fight;
+                if (layers.Level <= 0f && layers.Calm.isPlaying)
+                {
+                    layers.Calm.Stop();
+                    layers.Combat.Stop();
+                }
+            }
+        }
+
+        private float backing;
+
+        private void ChangeTune(BiomeDefinition land)
+        {
+            (tune, oldTune) = (oldTune, tune);
+            tune.Land = land;
+            tune.Level = 0f;
+            var usual = bank.Find(Sound.Music);
+            tune.Calm.clip = land.music != null ? land.music : usual.clips.Length > 0 ? usual.clips[0] : null;
+            tune.Combat.clip = land.music != null ? land.combatMusic : null;
+            // On the same tick of the audio clock, so that the drums of the second layer fall on the beat of the first.
+            double start = AudioSettings.dspTime + 0.25;
+            foreach (var source in new[] { tune.Calm, tune.Combat })
+            {
+                source.Stop();
+                if (source.clip != null) source.PlayScheduled(start);
+            }
+        }
+
+        /// <summary>Something nearby is after the crew.</summary>
+        private bool IsFighting()
+        {
+            if (run.LocalPlayer == null) return false;
+            float x = run.LocalPlayer.transform.position.x;
+            foreach (var creature in run.Session.Creatures)
+                if (creature.Definition.IsHostile && creature.X < run.Session.FrontierX && Mathf.Abs(creature.X - x) < FightRange
+                    && (creature.Mood == CreatureMood.Chase || creature.Mood == CreatureMood.Crouch || creature.Mood == CreatureMood.Leap)) return true;
+            return false;
         }
 
         private void Blend(AudioSource source, Sound sound, float amount, float x)

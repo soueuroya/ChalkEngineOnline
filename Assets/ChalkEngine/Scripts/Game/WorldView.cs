@@ -241,7 +241,16 @@ namespace ChalkEngine.Game
             var player = run.LocalPlayer;
             if (warned.Contains(kind) || player == null || Vector2.Distance(player.Position, position) > 12f) return;
             warned.Add(kind);
-            run.Notify($"A {kind.displayName.ToLowerInvariant()}! Hit it with [left mouse], or jump over its leap");
+            string name = kind.displayName.ToLowerInvariant();
+            string advice = string.IsNullOrEmpty(kind.advice) ? "Hit it with [left mouse], or jump over its leap" : kind.advice;
+            run.Notify($"{(name[0] == 'e' ? "An" : "A")} {name}! {advice}");
+        }
+
+        /// <summary>A crow has got something.</summary>
+        public void CryThief(CreatureDefinition kind, Vector2 position)
+        {
+            if (run.LocalPlayer != null && Vector2.Distance(run.LocalPlayer.Position, position) < 6f)
+                run.Notify($"The {kind.displayName.ToLowerInvariant()} is off with something! Hit it and it falls down");
         }
 
         private float WorkerSide(float x)

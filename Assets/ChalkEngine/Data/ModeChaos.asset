@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 188a5f7fb007374458e4403e4c3da6ee, type: 3}
+  m_Name: ModeChaos
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.GameModeDefinition
+  displayName: Chaos
+  description: Twice as many enemies, 15% less of everything, and every bite hurts
+    twice as much.
+  hasEraser: 1
+  resources: 0.85
+  enemies: 2
+  playerDamage: 2

@@ -381,6 +381,7 @@ namespace ChalkEngine.Core
             var random = new DeterministicRandom(seed, WildStream + plan.Index);
             float share = plan.Index == 0 ? 1f : journey.abundance;
             var pack = new DeterministicRandom(seed, PackStream + plan.Index);
+            float enemies = this.enemies * Growth(plan.Index);
             foreach (var spawn in plan.Biome.creatures)
             {
                 bool hostile = spawn.creature.IsHostile;
@@ -391,12 +392,17 @@ namespace ChalkEngine.Core
             }
         }
 
+        /// <summary>How many times the usual number of enemies live this far down the line.</summary>
+        public float Growth(int index) =>
+            Math.Min(journey.mostEnemies, 1f + Math.Max(0, index - journey.calmSegments) * journey.enemyGrowth);
+
         private void Settle(SegmentPlan plan, BiomeDefinition.CreatureSpawn spawn, float chance, ref DeterministicRandom random)
         {
             float roll = random.Value(), place = random.Range(0.08f, 0.92f);
             if (plan.Index < spawn.firstSegment || roll >= chance || plan.Creatures.Count >= CreaturesPerSegment) return;
             plan.Creatures.Add(new CreaturePlacement(plan.Index * CreaturesPerSegment + plan.Creatures.Count,
-                creatures.IndexOf(spawn.creature), plan.StartX + place * SegmentLength));
+                creatures.IndexOf(spawn.creature), plan.StartX + place * SegmentLength,
+                spawn.creature.attack == AttackStyle.Dive ? spawn.creature.altitude : 0f));
         }
 
         public bool HasBrokenTrack(int index)

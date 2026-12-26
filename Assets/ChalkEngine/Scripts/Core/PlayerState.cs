@@ -81,13 +81,20 @@ namespace ChalkEngine.Core
             return true;
         }
 
-        public void TakeDamage(int amount, GameBalance balance)
+        /// <summary>False if it did not get through.</summary>
+        public bool TakeDamage(int amount, GameBalance balance)
         {
-            if (IsErased || amount <= 0 || hurtPause > 0f) return;
+            if (IsErased || amount <= 0 || hurtPause > 0f) return false;
             hurtPause = balance.hurtPause;
             Health = Math.Max(0, Health - amount);
             Hurt?.Invoke();
             if (Health == 0) Erase(balance);
+            return true;
+        }
+
+        public void Tire(int energy)
+        {
+            if (!IsErased) Energy = Math.Max(0, Energy - energy);
         }
 
         public void Erase(GameBalance balance)

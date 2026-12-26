@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6316fb4ee4327844baf86e7a1ac3124, type: 3}
+  m_Name: TwinTrees
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.SecretDefinition
+  displayName: Twin Trees
+  art: {fileID: 21300000, guid: dd52a74e125f03e4b80221469cebbe42, type: 3}
+  sortingOrder: 3
+  clue: Two giant trees, and a bridge between them. Vines cover the way up
+  doorName: thick vines
+  doorVerb: cut
+  doorAction: 1
+  doorHits: 3
+  doorStages:
+  - {fileID: 4086145634211055633, guid: 853b7131c0bc6ca4ba20692adf161814, type: 3}
+  - {fileID: 6764457760944084974, guid: 853b7131c0bc6ca4ba20692adf161814, type: 3}
+  - {fileID: 3316468790034556790, guid: 853b7131c0bc6ca4ba20692adf161814, type: 3}
+  opened: 'The way into the tree is free. Climb with [W]'
+  floors:
+  - left: -3
+    right: 6.6
+    y: 5.8
+  - left: 1.9
+    right: 7.4
+    y: 9
+  walls: []
+  ladders:
+  - x: 0
+    bottom: 0
+    top: 5.8
+  - x: 4.6
+    bottom: 5.8
+    top: 9
+  chests:
+  - x: -2.2
+    y: 5.8
+    minGold: 2
+    maxGold: 5
+    extras:
+    - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+      amount: 3
+    relic: 0
+  - x: 6
+    y: 5.8
+    minGold: 3
+    maxGold: 5
+    extras:
+    - resource: {fileID: 11400000, guid: abea7516599193d46b1506eab63a3c22, type: 2}
+      amount: 2
+    relic: 0
+  - x: 2.5
+    y: 9
+    minGold: 0
+    maxGold: 0
+    extras: []
+    relic: 1
+  guards: []
+  relicName: drop of amber
+  relicArt: {fileID: -2339755894066438802, guid: 7f031c934f6a8d34a9543ad27eda6c4b, type: 3}
+  relicGold: 18
+  clearance: 3.2

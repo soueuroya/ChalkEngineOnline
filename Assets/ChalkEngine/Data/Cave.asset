@@ -120,5 +120,6 @@ MonoBehaviour:
     left: -4.8
     right: 4.4
   relicName: crystal heart
+  relicArt: {fileID: 9021770732760019495, guid: 7f031c934f6a8d34a9543ad27eda6c4b, type: 3}
   relicGold: 24
   clearance: 3.2

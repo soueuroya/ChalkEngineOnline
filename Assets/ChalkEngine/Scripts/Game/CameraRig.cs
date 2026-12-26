@@ -60,6 +60,8 @@ namespace ChalkEngine.Game
         public float Left => transform.position.x - view.orthographicSize * view.aspect;
         public float Right => transform.position.x + view.orthographicSize * view.aspect;
 
+        public float Top => transform.position.y + view.orthographicSize;
+
         private void Awake() => view = GetComponent<Camera>();
 
         public void Shake() => shake = GameSettings.Shake ? 1f : 0f;

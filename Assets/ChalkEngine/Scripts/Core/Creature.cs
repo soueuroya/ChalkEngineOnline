@@ -59,6 +59,12 @@ namespace ChalkEngine.Core
         /// <summary>On its way to another floor. It does not bite on the way.</summary>
         internal bool IsHopping;
         internal int GoalDeck;
+        /// <summary>Where a dive ends.</summary>
+        internal float GoalY;
+        /// <summary>Seconds until a flier thinks about its course again.</summary>
+        internal float Turn;
+        /// <summary>What a crow has taken. It falls down with the crow.</summary>
+        internal ResourceDefinition Loot;
         /// <summary>It has been hit since its last leap: now it strikes back, and nothing stops it until it has.</summary>
         internal bool IsBraced;
         /// <summary>Somebody has had it on screen.</summary>

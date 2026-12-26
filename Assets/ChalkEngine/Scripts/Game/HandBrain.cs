@@ -22,12 +22,12 @@ namespace ChalkEngine.Game
         private const float EraserMargin = 9f;
         /// <summary>The Lumberjack goes to the fire from here: aboard, and from out on the line. Then it is fed until no more logs fit.</summary>
         private const float LowFuel = 0.75f, FarFuel = 0.45f, FullFuel = 0.8f;
-        /// <summary>From here anything that burns will do, and the Manager lends a hand if there is no Lumberjack.</summary>
+        /// <summary>From here anything that burns will do.</summary>
         private const float DyingFire = 0.25f;
-        /// <summary>Here the Manager does so in any case.</summary>
-        private const float ColdFire = 0.08f;
         /// <summary>Logs there should be on the train before anything else is done, and how many are worth a walk back until then.</summary>
         private const int WoodReserve = 6, FireWood = 3;
+        /// <summary>Broken tracks the Miner wants to have the iron and stone for.</summary>
+        private const int SpareRepairs = 2;
         /// <summary>Seconds the train may stand for no reason before the Manager drives on: with everybody aboard, with the player
         /// out on the line, and at a station.</summary>
         private const float ShortStop = 15f, WorkStop = 30f, StationStop = 45f;
@@ -39,6 +39,8 @@ namespace ChalkEngine.Game
         private const float HalfBody = 0.75f;
         /// <summary>Carried of one kind at a time when there is no storage cart to bring it to.</summary>
         private const int Handful = 5;
+        /// <summary>Logs the Lumberjack brings home at a time, as long as the fire can wait.</summary>
+        private const int Armful = 6;
         /// <summary>Between two floors of the engine.</summary>
         private const float UpperDeck = 2.6f;
         /// <summary>The Manager stops the train this far before broken track.</summary>
@@ -62,6 +64,10 @@ namespace ChalkEngine.Game
         private float nextPress;
         private int job = -1;
         private float jobSince;
+        /// <summary>When it last worked on that. After a while it counts as a new job.</summary>
+        private float jobSeen;
+        /// <summary>What it takes to get there.</summary>
+        private float jobWay;
         private float nextPull;
         /// <summary>What stopped the train, until it is on its way again.</summary>
         private TrackBreak heldBy;
@@ -86,6 +92,8 @@ namespace ChalkEngine.Game
         {
             this.run = run;
             this.agent = agent;
+            // Somebody may just have stopped the train and switched. That counts from now on.
+            movedAt = Time.time;
         }
 
         public float Move { get; private set; }
@@ -133,8 +141,9 @@ namespace ChalkEngine.Game
             isRolling = !stands;
             isHalted = stands && X > Session.Eraser.X + EraserMargin;
             if (!stands) movedAt = Time.time;
-            if (IsManager && !IsEraserClose && StokeFire()) return;
             if (IsManager && Drive(stands)) return;
+            // Not without the rest of the tree.
+            if (IsLumberjack && !agent.IsOnTrain && (isHalted || isRolling) && Collect()) return;
             if ((isHalted || isRolling) && StokeFire()) return;
             if (isRolling && train.Notch > 1 ? Hurry() : (isHalted || isRolling) && (Mend() || BringLogs() || Earn() || Gather())) return;
             // Once aboard, the carts are as safe as the engine.
@@ -166,17 +175,36 @@ namespace ChalkEngine.Game
             return true;
         }
 
+        /// <summary>The train depends on what this one is about to do, so a wolf is not going to stop them while they can take a bite.</summary>
+        private bool IsUrgent => agent.State.Health > 2 && (IsMiner ? IsBreakNear
+            : IsLumberjack ? Session.Train.FuelFraction <= DyingFire
+            : IsEraserClose || Session.Train.Notch == 0 && heldBy == null);
+
         /// <summary>Only the Hunter fights. The others run for the train, and on the train they get out of the way.</summary>
         private bool Defend()
         {
             foreach (var creature in Session.Creatures)
             {
-                if (!creature.Definition.IsHostile || Mathf.Abs(creature.Y - agent.Position.y + HalfBody) > 1.5f) continue;
+                var kind = creature.Definition;
+                if (!kind.IsHostile) continue;
                 float away = creature.X - X;
+                if (!IsHunter && kind.attack != AttackStyle.Leap)
+                {
+                    if (Evade(creature, away)) return true;
+                    continue;
+                }
+                bool isAbove = IsHunter && kind.Flies && creature.Y < 7f && !Session.IsSheltered(agent.State);
+                if (!isAbove && Mathf.Abs(creature.Y - agent.Position.y + HalfBody) > 1.5f) continue;
                 if (Mathf.Abs(away) > (IsHunter ? 8f : agent.IsOnTrain ? 3f : 5f)) continue;
+                if (!IsHunter && IsUrgent)
+                {
+                    if (creature.Mood == CreatureMood.Leap && Mathf.Abs(away) < 2.5f && agent.IsGrounded && agent.HoldProgress == 0f) JumpPressed = true;
+                    continue;
+                }
                 if (!IsHunter && agent.IsOnTrain)
                 {
-                    if (creature.Deck == 0) continue;
+                    // Work goes on around it, until it is about to jump.
+                    if (creature.Deck == 0 || creature.Mood != CreatureMood.Crouch && creature.Mood != CreatureMood.Leap && Mathf.Abs(away) > 1f) continue;
                     Dodge(creature, away);
                     return true;
                 }
@@ -192,6 +220,25 @@ namespace ChalkEngine.Game
             return false;
         }
 
+        /// <summary>Those that do not give chase only need a step aside, or a jump at the right moment. Work goes on otherwise.</summary>
+        private bool Evade(Creature creature, float away)
+        {
+            float distance = Mathf.Abs(away);
+            if (creature.Definition.attack == AttackStyle.Ambush)
+            {
+                if (agent.IsOnTrain || distance > 2.2f) return false;
+                if (creature.Mood == CreatureMood.Leap && agent.IsGrounded && agent.HoldProgress == 0f) JumpPressed = true;
+                if (creature.Mood != CreatureMood.Crouch) return false;
+                Move = away > 0f ? -1f : 1f;
+                return true;
+            }
+            if (creature.Definition.attack != AttackStyle.Dive || creature.Mood != CreatureMood.Crouch || distance > 1.6f || Session.IsSheltered(agent.State)) return false;
+            Move = away > 0f ? -1f : 1f;
+            float goal = X + Move;
+            if (agent.IsOnTrain && (goal < Session.Train.RearX + 0.5f || goal > Session.Train.EngineRearX + 5.8f)) Move = -Move;
+            return true;
+        }
+
         /// <summary>Backs away as far as the train goes, and jumps over a leap.</summary>
         private void Dodge(Creature creature, float away)
         {
@@ -203,10 +250,12 @@ namespace ChalkEngine.Game
         private void Eat()
         {
             var state = agent.State;
-            if (state.Health > 2 && state.Energy > 0 || !Ready()) return;
+            if (state.Health > 2 && state.Energy > 0) return;
             for (int i = 0; i < state.Inventory.SlotCount; i++)
             {
                 if (!Session.CanEat(state, i).Success) continue;
+                // Only with something to eat, or a hungry hand would never get to press anything else.
+                if (!Ready()) return;
                 if (agent.SelectedSlot == i) EatPressed = true;
                 else SlotPressed = i;
                 return;
@@ -249,6 +298,7 @@ namespace ChalkEngine.Game
             bool ready = agent.Target != null && IsCowcatcher(agent.Target);
             if (ready && agent.HoldProgress > 0f) InteractHeld = true;
             else if (ahead < nearest) Move = 1f;
+            else if (ahead > 4f) Move = -1f;
             else if (agent.Facing > 0f) Face(-1f);
             else if (ready) InteractHeld = true;
             return true;
@@ -354,7 +404,7 @@ namespace ChalkEngine.Game
         {
             int wanted = 0;
             foreach (var item in Session.Balance.trackRepairCost)
-                if (item.resource == resource) wanted += item.amount;
+                if (item.resource == resource) wanted += item.amount * SpareRepairs;
             foreach (var item in Session.Balance.trainRepairCost)
                 if (item.resource == resource) wanted += item.amount * (Session.Train.MaxHealth - Session.Train.Health);
             return OnTrain(resource) < wanted;
@@ -388,9 +438,13 @@ namespace ChalkEngine.Game
 
         private bool Hold(float stand, float work, System.Predicate<Interactable> right)
         {
-            if (!StepDown() || !Walk(stand, 0.25f)) return true;
+            if (!StepDown()) return true;
+            bool between = (X - work) * (X - stand) <= 0f;
             if (agent.Target != null && right(agent.Target)) InteractHeld = true;
-            else Face(work - X);
+            else if (!between) Walk(stand, 0f);
+            else if ((work - X) * agent.Facing < 0f) Face(work - X);
+            // Still out of reach.
+            else Walk(work, 0.1f);
             return true;
         }
 
@@ -434,7 +488,7 @@ namespace ChalkEngine.Game
                 nearest = away;
                 best = item;
             }
-            if (best == null || !Begin(~best.Id) || !StepDown()) return best != null;
+            if (best == null || !Begin(~best.Id, Patience, best.X) || !StepDown()) return best != null;
             // It may have rolled on a little, so walk across.
             float goal = best.X + Mathf.Sin(Time.time * 3f) * 0.8f;
             Walk(goal, 0.1f);
@@ -482,7 +536,7 @@ namespace ChalkEngine.Game
                 nearest = away;
                 best = node;
             }
-            if (best == null || !Begin(best.Id)) return false;
+            if (best == null || !Begin(best.Id, Patience, best.X)) return false;
             if (!StepDown()) return true;
             float side = X < best.X ? -1f : 1f;
             if (!Walk(best.X + side * best.Definition.reach * 0.7f, 0.2f)) return true;
@@ -507,7 +561,7 @@ namespace ChalkEngine.Game
             var bag = agent.State.Inventory;
             var cart = Session.StorageFor(resource);
             if (resource.IsFuel)
-                return bag.HasRoomFor(resource) && bag.Count(resource) < Handful
+                return bag.HasRoomFor(resource) && bag.Count(resource) < Armful
                     && OnTrain(resource) < Session.Storage.Capacity + (cart == null ? Handful : Session.StockOf(cart).Capacity);
             return bag.HasRoomFor(resource)
                 && bag.Count(resource) < (cart == null ? Handful : Mathf.Max(Handful, Session.StockOf(cart).Room(resource)));
@@ -515,15 +569,13 @@ namespace ChalkEngine.Game
 
         // ---------------------------------------------------------------- aboard
 
+        /// <summary>The Lumberjack's job alone. Without one, it is up to whoever plays.</summary>
         private bool StokeFire()
         {
+            if (!IsLumberjack) return false;
             float fire = Session.Train.FuelFraction;
-            if (IsLumberjack)
-            {
-                isStoking = fire <= (isStoking ? FullFuel : agent.IsOnTrain ? LowFuel : FarFuel);
-                if (!isStoking) return false;
-            }
-            else if (!IsManager || fire > (HasLumberjack ? ColdFire : DyingFire)) return false;
+            isStoking = agent.IsOnTrain ? fire <= (isStoking ? FullFuel : LowFuel) : fire <= FarFuel && IsWorthTheWay(fire);
+            if (!isStoking) return false;
             if (Session.FindFuel(agent.State) != null) return Tap(TrainStation.Kind.Furnace);
             foreach (var resource in Session.Resources)
                 if (resource.IsFuel && FindLoose(resource) is { } pile) return Fetch(pile);
@@ -534,14 +586,19 @@ namespace ChalkEngine.Game
             return false;
         }
 
-        private bool HasLumberjack
+        /// <summary>Whether to go back to the fire from out on the line: with an armful of logs, or as soon as it is about to go out.</summary>
+        private bool IsWorthTheWay(float fire)
         {
-            get
+            int carried = 0, aboard = 0;
+            foreach (var resource in Session.Resources)
             {
-                foreach (var player in Session.Players)
-                    if (player.Class.IsSpecialty(ActionKind.Chop)) return true;
-                return false;
+                if (!resource.IsFuel) continue;
+                carried += agent.State.Inventory.Count(resource);
+                aboard += OnTrain(resource);
             }
+            // Once it is out, two logs would only bring the next stop sooner.
+            bool waits = fire <= 0f && !IsEraserClose;
+            return carried >= Armful || fire <= DyingFire && (carried >= 2 && !waits || aboard > carried);
         }
 
         /// <summary>Goods that were put down on the train move into a storage cart once there is one with room.</summary>
@@ -585,7 +642,7 @@ namespace ChalkEngine.Game
             for (int i = 0; i < bag.SlotCount; i++)
             {
                 if (bag[i].IsEmpty || !bag[i].Resource.IsFuel) continue;
-                int enough = agent.IsOnTrain ? 1 : Session.Stored(bag[i].Resource) < WoodReserve ? FireWood : Handful;
+                int enough = agent.IsOnTrain ? 1 : Session.Stored(bag[i].Resource) < WoodReserve && Session.Train.Fuel > 0f ? FireWood : Armful;
                 return bag.Count(bag[i].Resource) >= enough && Stow(i);
             }
             return false;
@@ -819,7 +876,7 @@ namespace ChalkEngine.Game
             if (!agent.IsOnTrain)
             {
                 // It rolls on during the jump.
-                if (Walk(x + Session.Train.Speed * 0.5f, near) && agent.IsGrounded && Ready()) JumpPressed = true;
+                if (Walk(x + Session.Train.Speed * 0.5f, Mathf.Max(near, 0.6f)) && agent.IsGrounded && Ready()) JumpPressed = true;
                 return false;
             }
             bool isUp = agent.Position.y > UpperDeck;
@@ -871,14 +928,16 @@ namespace ChalkEngine.Game
         }
 
         /// <summary>False if it has tried this for too long; then it leaves it alone for a while.</summary>
-        private bool Begin(int id, float patience = Patience)
+        private bool Begin(int id, float patience = Patience, float x = float.NaN)
         {
-            if (job != id)
+            if (job != id || Time.time - jobSeen > 2f)
             {
                 job = id;
                 jobSince = Time.time;
+                jobWay = float.IsNaN(x) ? 0f : Mathf.Abs(x - X) * SecondsPerMetre;
             }
-            if (Time.time - jobSince < patience) return true;
+            jobSeen = Time.time;
+            if (Time.time - jobSince < patience + jobWay) return true;
             avoid[id] = Time.time + 30f;
             job = 0;
             return false;

@@ -10,11 +10,15 @@ from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image
 
+import atmosphere
 import backdrops
 import character
+import foes
 import props
 from backdrops import layer, sky
 from character import ANIMATIONS, CARRY, CLASSES, FRAME, draw
+from atmosphere import *
+from atmosphere import AURORA_BOX, AURORA_PPU, FLECK_BOX, FLECKS
 from creatures import SHEETS, creature
 from props import *
 from scenery import *
@@ -23,6 +27,7 @@ from secrets_art import *
 from secrets_art import SPIDER
 
 SHEETS["Spider"] = SPIDER
+SHEETS.update(foes.SHEETS)
 
 SWAY, RUSTLE, FLAMES = 16, 10, 10
 BREEZE = 12  # frames for the trees of the later biomes
@@ -99,6 +104,17 @@ def jobs():
         sheet("Plug", [("plug", (i,)) for i in range(3)], DOOR_BOX),
         sheet("Chest", [("chest", (False,)), ("chest", (True,))], CHEST_BOX),
         sheet("Passenger", [("figure", ("Passenger", "Idle", i)) for i in range(12)], FRAME),
+        # In the air
+        sheet("Weather", [("fleck", (kind,)) for kind in FLECKS], FLECK_BOX),
+        *[sheet(name, [(function, (i,)) for i in range(count)], getattr(atmosphere, box + "_BOX")) for name, function, count, box in (
+            ("Swift", "swift", 6, "SMALL"), ("Butterfly", "butterfly", 8, "SMALL"), ("Dragonfly", "dragonfly", 4, "SMALL"),
+            ("Bat", "bat", 6, "SMALL"), ("Goose", "goose", 8, "GOOSE"), ("Vulture", "vulture", 8, "VULTURE"),
+            ("Gust", "gust", 12, "GUST"), ("DustDevil", "dust_devil", 8, "DEVIL"))],
+        single("Tumbleweed", "tumbleweed", (), atmosphere.WEED_BOX),
+        single("PaperPlane", "paper_plane", (), atmosphere.PLANE_BOX),
+        single("Balloon", "balloon", (), atmosphere.BALLOON_BOX),
+        single("Aurora", "aurora", (), AURORA_BOX, AURORA_PPU),
+        single("Shadow", "shadow", (), atmosphere.SHADOW_BOX),
         # Station and carts
         single("House", "house", (), HOUSE_BOX),
         single("Stall", "stall", (), STALL_BOX),

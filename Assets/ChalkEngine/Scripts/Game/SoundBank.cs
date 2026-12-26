@@ -56,7 +56,10 @@ namespace ChalkEngine.Game
         JobDone,
         Join,
         Music,
-        Skid
+        Skid,
+        Caw,
+        Screech,
+        Rattle
     }
 
     /// <summary>Clips and mix. Volumes can be tuned here without code.</summary>
@@ -79,7 +82,7 @@ namespace ChalkEngine.Game
 
         public Entry Find(Sound sound) => Array.Find(entries, entry => entry.sound == sound);
 
-        public static bool VariesInPitch(Sound sound) => sound == Sound.Skid
+        public static bool VariesInPitch(Sound sound) => sound >= Sound.Skid
             || sound != Sound.Bell && sound < Sound.JobDone && (sound < Sound.Whistle || sound > Sound.WindLoop);
 
         /// <summary>The volume setting that a sound listens to.</summary>
@@ -139,6 +142,9 @@ namespace ChalkEngine.Game
             Sound.Join => 0.45f,
             Sound.Music => 0.3f,
             Sound.Skid => 0.3f,
+            Sound.Caw => 0.4f,
+            Sound.Screech => 0.5f,
+            Sound.Rattle => 0.5f,
             _ => 0.6f
         };
     }

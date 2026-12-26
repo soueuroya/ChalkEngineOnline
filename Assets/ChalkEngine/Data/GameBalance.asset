@@ -23,27 +23,30 @@ MonoBehaviour:
   - 2.6
   notchBurn:
   - 0
-  - 1
-  - 1.3
+  - 0.8333
+  - 1.0833
   trainAcceleration: 1.5
+  speedUpgrade: 0.1
+  maxSpeedUpgrades: 2
   storageCapacity: 10
+  cartStock: 10
   trainRepairCost:
-  - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
-    amount: 1
   - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
-    amount: 1
+    amount: 2
   trainRepairUpgrade:
   - resource: {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
     amount: 1
+  trainUpgradeHealth: 2
   cartBurn: 0.08
   trackRepairCost:
-  - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
-    amount: 1
+  - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+    amount: 2
   - resource: {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
-    amount: 1
+    amount: 3
   trackRepairUpgrade:
   - resource: {fileID: 11400000, guid: 344c91850049dc34abee771b07d4e9ed, type: 2}
     amount: 2
+  trackRepairReach: 6
   crashDamage: 1
   playerMaxHealth: 5
   playerMaxEnergy: 5
@@ -51,8 +54,6 @@ MonoBehaviour:
   inventorySlots: 6
   repairSeconds: 1.5
   workDelay: 0.75
-  arrowDamage: 4
-  swingDamage: 1
   attackDelay: 1
   swingReach: 1.3
   hurtPause: 1
@@ -61,8 +62,8 @@ MonoBehaviour:
   respawnEnergy: 2
   loseCarriedItems: 1
   eraserStartGap: 26
-  eraserBaseSpeed: 0.9
-  eraserSpeedPer100: 0.25
+  eraserStartSpeed: 0.5
+  eraserFullSpeedAt: 800
   eraserMaxSpeed: 2.4
   eraserCatchUpGap: 40
   eraserCatchUpMultiplier: 2.5

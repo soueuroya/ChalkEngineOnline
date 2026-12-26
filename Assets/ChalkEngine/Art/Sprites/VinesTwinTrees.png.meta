@@ -15,7 +15,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -43,7 +43,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 2
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -54,12 +54,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.4988532, y: 0.015243903}
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -78,10 +78,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -122,12 +122,12 @@ TextureImporter:
       name: VinesTwinTrees_0
       rect:
         serializedVersion: 2
-        x: 76
-        y: 988
-        width: 286
-        height: 973
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 984
+        width: 436
+        height: 984
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.015243903}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,12 +144,12 @@ TextureImporter:
       name: VinesTwinTrees_1
       rect:
         serializedVersion: 2
-        x: 512
-        y: 988
-        width: 286
-        height: 973
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 436
+        y: 984
+        width: 436
+        height: 984
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.015243903}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -166,12 +166,12 @@ TextureImporter:
       name: VinesTwinTrees_2
       rect:
         serializedVersion: 2
-        x: 76
-        y: 4
-        width: 286
-        height: 973
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 436
+        height: 984
+      alignment: 9
+      pivot: {x: 0.4988532, y: 0.015243903}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,6 +203,6 @@ TextureImporter:
       VinesTwinTrees_2: 3316468790034556790
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: 
+  userData: '{"name":"VinesTwinTrees","width":436,"height":984,"columns":2,"count":3,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4988532066345215,"pivotY":0.015243902802467347,"tiled":false}'
   assetBundleName: 
   assetBundleVariant: 

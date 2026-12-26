@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: Manager
   m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CharacterClassDefinition
   displayName: Manager
-  description: 'Trades well at stations and picks
+  description: 'Earns more with jobs and picks
 
-    bushes clean. Deals cost no
-    energy.'
+    bushes clean. Deals cost no energy.'
   specialties: 06000000
   specialtySpeed: 1.5
   repairSpeed: 1

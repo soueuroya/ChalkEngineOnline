@@ -45,6 +45,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
     - {fileID: 11400000, guid: b7126147bded87f42ac70c82898aab78, type: 2}
   goodsPerShop: 3
+  staple: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
   carts:
   - {fileID: 11400000, guid: 69e4d20cdc5b4004daba4a08d3bfa7eb, type: 2}
   - {fileID: 11400000, guid: 4b02cfee15711284296019408c1199a4, type: 2}
@@ -53,6 +54,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3c86c35ae2ea28347b393cc66e1bcee2, type: 2}
   - {fileID: 11400000, guid: 5278b840c48d03a42b2faff97a3882dc, type: 2}
   cartsPerStation: 2
+  speedGold: 20
+  speedMaterials:
+  - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
+    amount: 3
+  speedPicture: {fileID: 21300000, guid: 4d1026c2b9d51af4dba3819ecbb3c4e3, type: 3}
   quests:
   - {fileID: 11400000, guid: 7c0e9350866d61643a9cf96b548af48f, type: 2}
   - {fileID: 11400000, guid: ff635e112bc136a43bb9ec30cda07868, type: 2}
@@ -65,7 +71,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 20b7f3f30b68e144b981645755469b43, type: 2}
   handGold: {x: 9, y: 14}
   buyRate: {x: 1, y: 1.5}
-  sellRate: {x: 0.45, y: 0.8}
+  stapleRate: {x: 0.75, y: 2}
   cartPriceSpread: 0.15
-  haggledBuying: 0.75
   haggledSelling: 1.35
+  sellGold: 2
+  sellGoldWhereSold: 1

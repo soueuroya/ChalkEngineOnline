@@ -1,0 +1,1742 @@
+fileFormatVersion: 2
+guid: 1b02fae2731d75340826742c27b61996
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6762855442125684220
+    second: DustDevil_0
+  - first:
+      213: 6372172874635495827
+    second: DustDevil_1
+  - first:
+      213: 3784083189754760944
+    second: DustDevil_2
+  - first:
+      213: 5338431365664436335
+    second: DustDevil_3
+  - first:
+      213: 7529813322594008328
+    second: DustDevil_4
+  - first:
+      213: -6095127417761944948
+    second: DustDevil_5
+  - first:
+      213: 1435302126708626370
+    second: DustDevil_6
+  - first:
+      213: 6926997852451054903
+    second: DustDevil_7
+  - first:
+      213: -7879129072446394665
+    second: DustDevil_8
+  - first:
+      213: 980362550493470895
+    second: DustDevil_9
+  - first:
+      213: -2255324937202956376
+    second: DustDevil_10
+  - first:
+      213: -8211957010513036197
+    second: DustDevil_11
+  - first:
+      213: 8029292947825221633
+    second: DustDevil_12
+  - first:
+      213: -3027870335002067327
+    second: DustDevil_13
+  - first:
+      213: -2768974246426889929
+    second: DustDevil_14
+  - first:
+      213: 4113571759761128219
+    second: DustDevil_15
+  - first:
+      213: 4744342350736044051
+    second: DustDevil_16
+  - first:
+      213: 8163711001111438682
+    second: DustDevil_17
+  - first:
+      213: 1904823070338380489
+    second: DustDevil_18
+  - first:
+      213: -5430330443750187575
+    second: DustDevil_19
+  - first:
+      213: -21143079229196555
+    second: DustDevil_20
+  - first:
+      213: 1717939824762135578
+    second: DustDevil_21
+  - first:
+      213: 5529473908440004749
+    second: DustDevil_22
+  - first:
+      213: 7494466199144311105
+    second: DustDevil_23
+  - first:
+      213: 8040603069522880511
+    second: DustDevil_24
+  - first:
+      213: 5166535466654109361
+    second: DustDevil_25
+  - first:
+      213: 1844539297355684171
+    second: DustDevil_26
+  - first:
+      213: -7506311768126816414
+    second: DustDevil_27
+  - first:
+      213: -3334373391808748589
+    second: DustDevil_28
+  - first:
+      213: -1044445299857643117
+    second: DustDevil_29
+  - first:
+      213: 6285745614468950553
+    second: DustDevil_30
+  - first:
+      213: -6462152470680832702
+    second: DustDevil_31
+  - first:
+      213: 6156209530451026314
+    second: DustDevil_32
+  - first:
+      213: 1782543708813296533
+    second: DustDevil_33
+  - first:
+      213: 6530126164834624197
+    second: DustDevil_34
+  - first:
+      213: 7243948197886401883
+    second: DustDevil_35
+  - first:
+      213: -7475750225377590580
+    second: DustDevil_36
+  - first:
+      213: 8209963542605841463
+    second: DustDevil_37
+  - first:
+      213: 4022005310462083163
+    second: DustDevil_38
+  - first:
+      213: 2126746084422292451
+    second: DustDevil_39
+  - first:
+      213: 4647816660663384811
+    second: DustDevil_40
+  - first:
+      213: -6195957263584152611
+    second: DustDevil_41
+  - first:
+      213: 5609656438329119388
+    second: DustDevil_42
+  - first:
+      213: -8952036388753256431
+    second: DustDevil_43
+  - first:
+      213: -7195439136502202221
+    second: DustDevil_44
+  - first:
+      213: -7019934270770426650
+    second: DustDevil_45
+  - first:
+      213: 8683076682642391453
+    second: DustDevil_46
+  - first:
+      213: 7388502057770036009
+    second: DustDevil_47
+  - first:
+      213: -7022963265557795080
+    second: DustDevil_48
+  - first:
+      213: 482756759006235752
+    second: DustDevil_49
+  - first:
+      213: 4596820016662287594
+    second: DustDevil_50
+  - first:
+      213: -3839508532492501816
+    second: DustDevil_51
+  - first:
+      213: 6498235297743177538
+    second: DustDevil_52
+  - first:
+      213: 429828139586704827
+    second: DustDevil_53
+  - first:
+      213: -7839141318393406349
+    second: DustDevil_54
+  - first:
+      213: 9177141114604987632
+    second: DustDevil_55
+  - first:
+      213: -1265469136907042270
+    second: DustDevil_56
+  - first:
+      213: 1563775056949475187
+    second: DustDevil_57
+  - first:
+      213: -624966688078449974
+    second: DustDevil_58
+  - first:
+      213: 3394253263974734742
+    second: DustDevil_59
+  - first:
+      213: -8059609021406089426
+    second: DustDevil_60
+  - first:
+      213: 2890778088787919282
+    second: DustDevil_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DustDevil_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1146
+        width: 223
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40208c87ec28522a0800000000000000
+      internalID: -6762855442125684220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 1060
+        width: 188
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3994700e7718e6850800000000000000
+      internalID: 6372172874635495827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_2
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 1100
+        width: 208
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe0cd5bc93c38430800000000000000
+      internalID: 3784083189754760944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_3
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1105
+        width: 210
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f607b38fa0be51a40800000000000000
+      internalID: 5338431365664436335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1060
+        width: 163
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d383e72554f7860800000000000000
+      internalID: 7529813322594008328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_5
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 1060
+        width: 161
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a2e8b28e1c96ba0800000000000000
+      internalID: -6095127417761944948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_6
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 1025
+        width: 135
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c394dffda73be310800000000000000
+      internalID: 1435302126708626370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_7
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 1024
+        width: 135
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7352d3398d3a12060800000000000000
+      internalID: 6926997852451054903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_8
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 1019
+        width: 123
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de2161aad5b7a290800000000000000
+      internalID: -7879129072446394665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_9
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 979
+        width: 110
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa06245ab82fa9d00800000000000000
+      internalID: 980362550493470895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_10
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 979
+        width: 99
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a700f83be973b0e0800000000000000
+      internalID: -2255324937202956376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_11
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 979
+        width: 105
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c77959b94490e80800000000000000
+      internalID: -8211957010513036197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_12
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 938
+        width: 79
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100eba02567cd6f60800000000000000
+      internalID: 8029292947825221633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_13
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 938
+        width: 84
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18e324009f7daf5d0800000000000000
+      internalID: -3027870335002067327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_14
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 938
+        width: 88
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7313581f790a299d0800000000000000
+      internalID: -2768974246426889929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_15
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 899
+        width: 64
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1bf3aa88b7561930800000000000000
+      internalID: 4113571759761128219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_16
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 902
+        width: 67
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310b67c3b3a47d140800000000000000
+      internalID: 4744342350736044051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_17
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 900
+        width: 69
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55223ef6e35b4170800000000000000
+      internalID: 8163711001111438682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_18
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 856
+        width: 50
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2fc738d7a4f6a10800000000000000
+      internalID: 1904823070338380489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_19
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 856
+        width: 51
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdd7478b3793a4b0800000000000000
+      internalID: -5430330443750187575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_20
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 856
+        width: 45
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6f5114b72e4bff0800000000000000
+      internalID: -21143079229196555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_21
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 817
+        width: 42
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14a1782b2957d710800000000000000
+      internalID: 1717939824762135578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_22
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 815
+        width: 36
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d887b5b2933acbc40800000000000000
+      internalID: 5529473908440004749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_23
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 814
+        width: 41
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1492b2dfc41b10860800000000000000
+      internalID: 7494466199144311105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_24
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 705
+        width: 223
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7a3da04e5f59f60800000000000000
+      internalID: 8040603069522880511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_25
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 660
+        width: 222
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be006922a833b740800000000000000
+      internalID: 5166535466654109361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_26
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 665
+        width: 207
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b495229d7be199910800000000000000
+      internalID: 1844539297355684171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_27
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 660
+        width: 149
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f777f873934d790800000000000000
+      internalID: -7506311768126816414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_28
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 619
+        width: 127
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3a9b0011de9b1d0800000000000000
+      internalID: -3334373391808748589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_29
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 619
+        width: 136
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399a8a298826181f0800000000000000
+      internalID: -1044445299857643117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_30
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 619
+        width: 136
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a24e245547b3750800000000000000
+      internalID: 6285745614468950553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_31
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 584
+        width: 111
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245f7acd092d156a0800000000000000
+      internalID: -6462152470680832702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_32
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 583
+        width: 110
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81686173ff3f6550800000000000000
+      internalID: 6156209530451026314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_33
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 579
+        width: 99
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5938c601f0edcb810800000000000000
+      internalID: 1782543708813296533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_34
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 538
+        width: 88
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c2a379162baf9a50800000000000000
+      internalID: 6530126164834624197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_35
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 538
+        width: 79
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d9952818ca78460800000000000000
+      internalID: 7243948197886401883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_36
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 539
+        width: 84
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc282da37ccc04890800000000000000
+      internalID: -7475750225377590580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_37
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 497
+        width: 60
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734cdeff756afe170800000000000000
+      internalID: 8209963542605841463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_38
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 497
+        width: 67
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b50c3d6358801d730800000000000000
+      internalID: 4022005310462083163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_39
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 497
+        width: 67
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e39179bb48b38d10800000000000000
+      internalID: 2126746084422292451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_40
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 458
+        width: 50
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beabbffa0ac508040800000000000000
+      internalID: 4647816660663384811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_41
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 460
+        width: 50
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd3b09442b9830aa0800000000000000
+      internalID: -6195957263584152611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_42
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 459
+        width: 51
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9217963fc089dd40800000000000000
+      internalID: 5609656438329119388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_43
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 414
+        width: 40
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110ddf7955af3c380800000000000000
+      internalID: -8952036388753256431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_44
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 414
+        width: 41
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 390c7d97a3aa42c90800000000000000
+      internalID: -7195439136502202221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_45
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 414
+        width: 37
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec432459fe249e90800000000000000
+      internalID: -7019934270770426650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_46
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 339
+        width: 202
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d91806aec3c708870800000000000000
+      internalID: 8683076682642391453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_47
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 345
+        width: 223
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b20afb97b398660800000000000000
+      internalID: 7388502057770036009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_48
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 265
+        width: 192
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe6fc58e1c698e90800000000000000
+      internalID: -7022963265557795080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_49
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 260
+        width: 190
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86c4c7de6b813b600800000000000000
+      internalID: 482756759006235752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_50
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 219
+        width: 123
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae49f8d337f2bcf30800000000000000
+      internalID: 4596820016662287594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_51
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 219
+        width: 127
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ccf3b0155357bac0800000000000000
+      internalID: -3839508532492501816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_52
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 179
+        width: 106
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24703ecf29e5e2a50800000000000000
+      internalID: 6498235297743177538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_53
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 179
+        width: 110
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb558866a6e07f500800000000000000
+      internalID: 429828139586704827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_54
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 143
+        width: 87
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cd2152186c53390800000000000000
+      internalID: -7839141318393406349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_55
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 142
+        width: 88
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4a9ad9831cb5f70800000000000000
+      internalID: 9177141114604987632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_56
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 97
+        width: 68
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2228f645686207ee0800000000000000
+      internalID: -1265469136907042270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_57
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 97
+        width: 60
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377f61a0125a3b510800000000000000
+      internalID: 1563775056949475187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_58
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 56
+        width: 47
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac2b1a0cb1ca357f0800000000000000
+      internalID: -624966688078449974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_59
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 56
+        width: 49
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b9cec2c5fca1f20800000000000000
+      internalID: 3394253263974734742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_60
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 16
+        width: 41
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f6e82fb44862090800000000000000
+      internalID: -8059609021406089426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustDevil_61
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 18
+        width: 40
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1cfa21b5b1e1820800000000000000
+      internalID: 2890778088787919282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DustDevil_0: -6762855442125684220
+      DustDevil_1: 6372172874635495827
+      DustDevil_10: -2255324937202956376
+      DustDevil_11: -8211957010513036197
+      DustDevil_12: 8029292947825221633
+      DustDevil_13: -3027870335002067327
+      DustDevil_14: -2768974246426889929
+      DustDevil_15: 4113571759761128219
+      DustDevil_16: 4744342350736044051
+      DustDevil_17: 8163711001111438682
+      DustDevil_18: 1904823070338380489
+      DustDevil_19: -5430330443750187575
+      DustDevil_2: 3784083189754760944
+      DustDevil_20: -21143079229196555
+      DustDevil_21: 1717939824762135578
+      DustDevil_22: 5529473908440004749
+      DustDevil_23: 7494466199144311105
+      DustDevil_24: 8040603069522880511
+      DustDevil_25: 5166535466654109361
+      DustDevil_26: 1844539297355684171
+      DustDevil_27: -7506311768126816414
+      DustDevil_28: -3334373391808748589
+      DustDevil_29: -1044445299857643117
+      DustDevil_3: 5338431365664436335
+      DustDevil_30: 6285745614468950553
+      DustDevil_31: -6462152470680832702
+      DustDevil_32: 6156209530451026314
+      DustDevil_33: 1782543708813296533
+      DustDevil_34: 6530126164834624197
+      DustDevil_35: 7243948197886401883
+      DustDevil_36: -7475750225377590580
+      DustDevil_37: 8209963542605841463
+      DustDevil_38: 4022005310462083163
+      DustDevil_39: 2126746084422292451
+      DustDevil_4: 7529813322594008328
+      DustDevil_40: 4647816660663384811
+      DustDevil_41: -6195957263584152611
+      DustDevil_42: 5609656438329119388
+      DustDevil_43: -8952036388753256431
+      DustDevil_44: -7195439136502202221
+      DustDevil_45: -7019934270770426650
+      DustDevil_46: 8683076682642391453
+      DustDevil_47: 7388502057770036009
+      DustDevil_48: -7022963265557795080
+      DustDevil_49: 482756759006235752
+      DustDevil_5: -6095127417761944948
+      DustDevil_50: 4596820016662287594
+      DustDevil_51: -3839508532492501816
+      DustDevil_52: 6498235297743177538
+      DustDevil_53: 429828139586704827
+      DustDevil_54: -7839141318393406349
+      DustDevil_55: 9177141114604987632
+      DustDevil_56: -1265469136907042270
+      DustDevil_57: 1563775056949475187
+      DustDevil_58: -624966688078449974
+      DustDevil_59: 3394253263974734742
+      DustDevil_6: 1435302126708626370
+      DustDevil_60: -8059609021406089426
+      DustDevil_61: 2890778088787919282
+      DustDevil_7: 6926997852451054903
+      DustDevil_8: -7879129072446394665
+      DustDevil_9: 980362550493470895
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: 6e447c8ca1f75264a862f163e2ba2018
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9222638678284868780
+    second: Eagle_0
+  - first:
+      213: -5692803387557824594
+    second: Eagle_1
+  - first:
+      213: -7374141038444831013
+    second: Eagle_2
+  - first:
+      213: 8033361148107697921
+    second: Eagle_3
+  - first:
+      213: 7437404974628827247
+    second: Eagle_4
+  - first:
+      213: -5792995556361837503
+    second: Eagle_5
+  - first:
+      213: 3819914044579525715
+    second: Eagle_6
+  - first:
+      213: 3527492018539866193
+    second: Eagle_7
+  - first:
+      213: 6380681008046087243
+    second: Eagle_8
+  - first:
+      213: -5250458568909399916
+    second: Eagle_9
+  - first:
+      213: -3831071722857083926
+    second: Eagle_10
+  - first:
+      213: 1200748679633411258
+    second: Eagle_11
+  - first:
+      213: -4662580257392274622
+    second: Eagle_12
+  - first:
+      213: -5662238710643774370
+    second: Eagle_13
+  - first:
+      213: -4746555458455603245
+    second: Eagle_14
+  - first:
+      213: -1356215489803308791
+    second: Eagle_15
+  - first:
+      213: 5912973834778502894
+    second: Eagle_16
+  - first:
+      213: -5532384340641699787
+    second: Eagle_17
+  - first:
+      213: 7336967089037531540
+    second: Eagle_18
+  - first:
+      213: 763047326619267203
+    second: Eagle_19
+  - first:
+      213: 226194371453427056
+    second: Eagle_20
+  - first:
+      213: 2687428249085202256
+    second: Eagle_21
+  - first:
+      213: 1177199282300803258
+    second: Eagle_22
+  - first:
+      213: -3789564122613124707
+    second: Eagle_23
+  - first:
+      213: -8685273755867792363
+    second: Eagle_24
+  - first:
+      213: 6985422052612182953
+    second: Eagle_25
+  - first:
+      213: -3881479991870834815
+    second: Eagle_26
+  - first:
+      213: 1451122995507589014
+    second: Eagle_27
+  - first:
+      213: -549016375925005890
+    second: Eagle_28
+  - first:
+      213: 5990993500073199802
+    second: Eagle_29
+  - first:
+      213: 6380574171421543883
+    second: Eagle_30
+  - first:
+      213: -5615798047454642378
+    second: Eagle_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Eagle_0
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 2470
+        width: 301
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4536d095cfa920080800000000000000
+      internalID: -9222638678284868780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_1
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 2464
+        width: 294
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7b9741b791ff0b0800000000000000
+      internalID: -5692803387557824594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_2
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 2462
+        width: 289
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde9ddf9bc9c9a990800000000000000
+      internalID: -7374141038444831013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_3
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 2464
+        width: 294
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f2261d66b3c7f60800000000000000
+      internalID: 8033361148107697921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_4
+      rect:
+        serializedVersion: 2
+        x: 2188
+        y: 2470
+        width: 301
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60797b5b68f63760800000000000000
+      internalID: 7437404974628827247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_5
+      rect:
+        serializedVersion: 2
+        x: 2710
+        y: 2478
+        width: 308
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144e2adeb352b9fa0800000000000000
+      internalID: -5792995556361837503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_6
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 2002
+        width: 311
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35430b3b59f030530800000000000000
+      internalID: 3819914044579525715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_7
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 1998
+        width: 308
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15828192d4b24f030800000000000000
+      internalID: 3527492018539866193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_8
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 2050
+        width: 334
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4c1bad029bbc8850800000000000000
+      internalID: 6380681008046087243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_9
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 2055
+        width: 309
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498df3cefbf9227b0800000000000000
+      internalID: -5250458568909399916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_10
+      rect:
+        serializedVersion: 2
+        x: 2253
+        y: 2064
+        width: 240
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb4f02e09c45dac0800000000000000
+      internalID: -3831071722857083926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_11
+      rect:
+        serializedVersion: 2
+        x: 2781
+        y: 2069
+        width: 240
+        height: 278
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc9112ff8ae9a010800000000000000
+      internalID: 1200748679633411258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_12
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 1584
+        width: 240
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243526595ff2b4fb0800000000000000
+      internalID: -4662580257392274622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_13
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1575
+        width: 309
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5cac9a74efab61b0800000000000000
+      internalID: -5662238710643774370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_14
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 1570
+        width: 334
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7ff0875f8d02eb0800000000000000
+      internalID: -4746555458455603245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_15
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 1573
+        width: 323
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90134639231cd2de0800000000000000
+      internalID: -1356215489803308791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_16
+      rect:
+        serializedVersion: 2
+        x: 2182
+        y: 1575
+        width: 311
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6e62cdf5a1f0250800000000000000
+      internalID: 5912973834778502894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_17
+      rect:
+        serializedVersion: 2
+        x: 2716
+        y: 1575
+        width: 305
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5382e1701c50933b0800000000000000
+      internalID: -5532384340641699787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_18
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 1095
+        width: 311
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49950dec1b422d560800000000000000
+      internalID: 7336967089037531540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_19
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 1093
+        width: 323
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380f3f13083e69a00800000000000000
+      internalID: 763047326619267203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_20
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 1059
+        width: 333
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d9ca8159a932300800000000000000
+      internalID: 226194371453427056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_21
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 1062
+        width: 319
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05fc21201c9ab4520800000000000000
+      internalID: 2687428249085202256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_22
+      rect:
+        serializedVersion: 2
+        x: 2236
+        y: 1068
+        width: 251
+        height: 271
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab8526b9280465010800000000000000
+      internalID: 1177199282300803258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_23
+      rect:
+        serializedVersion: 2
+        x: 2781
+        y: 1074
+        width: 233
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d91741a2283c86bc0800000000000000
+      internalID: -3789564122613124707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_24
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 597
+        width: 233
+        height: 310
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c3a7c1985b77780800000000000000
+      internalID: -8685273755867792363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_25
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 594
+        width: 233
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a31124b85431f060800000000000000
+      internalID: 6985422052612182953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_26
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 588
+        width: 251
+        height: 271
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187b0c92386322ac0800000000000000
+      internalID: -3881479991870834815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_27
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 582
+        width: 319
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f61a01dac632410800000000000000
+      internalID: 1451122995507589014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_28
+      rect:
+        serializedVersion: 2
+        x: 2186
+        y: 562
+        width: 309
+        height: 268
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb12e11d3808168f0800000000000000
+      internalID: -549016375925005890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_29
+      rect:
+        serializedVersion: 2
+        x: 2788
+        y: 566
+        width: 212
+        height: 313
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab8898fb8d8442350800000000000000
+      internalID: 5990993500073199802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_30
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 92
+        width: 175
+        height: 317
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd0d96376a5c8850800000000000000
+      internalID: 6380574171421543883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eagle_31
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 94
+        width: 167
+        height: 318
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f322bfd6da012b0800000000000000
+      internalID: -5615798047454642378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Eagle_0: -9222638678284868780
+      Eagle_1: -5692803387557824594
+      Eagle_10: -3831071722857083926
+      Eagle_11: 1200748679633411258
+      Eagle_12: -4662580257392274622
+      Eagle_13: -5662238710643774370
+      Eagle_14: -4746555458455603245
+      Eagle_15: -1356215489803308791
+      Eagle_16: 5912973834778502894
+      Eagle_17: -5532384340641699787
+      Eagle_18: 7336967089037531540
+      Eagle_19: 763047326619267203
+      Eagle_2: -7374141038444831013
+      Eagle_20: 226194371453427056
+      Eagle_21: 2687428249085202256
+      Eagle_22: 1177199282300803258
+      Eagle_23: -3789564122613124707
+      Eagle_24: -8685273755867792363
+      Eagle_25: 6985422052612182953
+      Eagle_26: -3881479991870834815
+      Eagle_27: 1451122995507589014
+      Eagle_28: -549016375925005890
+      Eagle_29: 5990993500073199802
+      Eagle_3: 8033361148107697921
+      Eagle_30: 6380574171421543883
+      Eagle_31: -5615798047454642378
+      Eagle_4: 7437404974628827247
+      Eagle_5: -5792995556361837503
+      Eagle_6: 3819914044579525715
+      Eagle_7: 3527492018539866193
+      Eagle_8: 6380681008046087243
+      Eagle_9: -5250458568909399916
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

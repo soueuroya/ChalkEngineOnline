@@ -3,6 +3,18 @@ using UnityEngine;
 
 namespace ChalkEngine.Core
 {
+    public enum AttackStyle
+    {
+        /// <summary>Runs somebody down and leaps, also onto the train.</summary>
+        Leap,
+        /// <summary>Swoops from one side to the other. Hits only what is not under a roof.</summary>
+        Swoop,
+        /// <summary>Drops straight down on the spot it has been hanging over.</summary>
+        Dive,
+        /// <summary>Lies in wait and never follows.</summary>
+        Ambush
+    }
+
     /// <summary>An animal. Shy ones run or fly from anybody on foot; hostile ones hunt them.</summary>
     [CreateAssetMenu(menuName = "Chalk Engine/Creature")]
     public sealed class CreatureDefinition : ScriptableObject
@@ -34,6 +46,17 @@ namespace ChalkEngine.Core
         [Min(0)] public float climbSpeed;
 
         [Header("Hunting the crew")]
+        public AttackStyle attack;
+        [Tooltip("How high it flies while it looks for somebody.")]
+        [Min(0)] public float altitude;
+        [Tooltip("Multiplies the hits that every class needs.")]
+        [Min(0.1f)] public float toughness = 1f;
+        [Tooltip("Energy that a bite costs on top of the damage.")]
+        [Min(0)] public int venom;
+        [Tooltip("Takes something out of the bag instead of biting, and flies off with it.")]
+        public bool steals;
+        [Tooltip("Said when the first one of the run attacks. Empty for the usual text.")]
+        public string advice;
         [Tooltip("0 for shy animals.")]
         [Min(0)] public int biteDamage;
         [Tooltip("Crouches to leap from this distance.")]

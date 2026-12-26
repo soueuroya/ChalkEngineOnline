@@ -201,6 +201,16 @@ namespace ChalkEngine.EditorTools
                 if (Journey.staple == null) SimplifyPrices();
                 if (Array.Exists(Balance.trackRepairCost, cost => cost.resource == Log)) HardenTheTrack(forest, tree, rock);
                 if (!File.Exists(Root + "Data/TreeHouse.asset")) AddMoreSecrets();
+                if (!File.Exists(Root + "Data/Crow.asset")) LetMoreEnemiesIn();
+                foreach (var biome in Journey.biomes)
+                {
+                    if (biome.weather.Length == 0) FillTheAir(biome);
+                    if (biome.music != null) continue;
+                    // The forest keeps the tune the game started with.
+                    biome.music = LoadClip(Root + "Audio/Music_" + biome.name) ?? LoadClip(Root + "Audio/Music");
+                    biome.combatMusic = LoadClip(Root + "Audio/Combat_" + biome.name);
+                    EditorUtility.SetDirty(biome);
+                }
                 CoverLadders();
                 if (Journey.speedPicture == null)
                 {
@@ -239,6 +249,250 @@ namespace ChalkEngine.EditorTools
                     tree.doorStages = ChalkArt.Frames("Vines" + name);
                     EditorUtility.SetDirty(tree);
                 }
+            }
+
+            /// <summary>Runs once, on a project from before anything came from above. Fuel lasts a tenth longer since then.</summary>
+            private void LetMoreEnemiesIn()
+            {
+                for (int i = 0; i < Balance.notchBurn.Length; i++) Balance.notchBurn[i] = Mathf.Round(Balance.notchBurn[i] / 1.1f * 10000f) / 10000f;
+                EditorUtility.SetDirty(Balance);
+                var crow = Animal("Crow", 1, 1, new Vector2(0.8f, 0.5f), 0.5f, 5.6f, 8f, c =>
+                {
+                    c.attack = AttackStyle.Swoop;
+                    c.steals = true;
+                    c.biteDamage = 1;
+                    c.climbSpeed = 3f;
+                    c.altitude = 3.6f;
+                    c.roamRange = 2f;
+                    c.crouchSeconds = 0.7f;
+                    c.leapSpeed = 8.5f;
+                    c.restSeconds = 1.6f;
+                    c.giveUpRange = 15f;
+                    c.advice = "They swoop at where you stand and take what you carry. One hit is enough, and a roof keeps them off";
+                    c.idle = c.walk = Frames("Crow", 0, 12, 8f);
+                    c.run = Frames("Crow", 12, 8, 16f);
+                    c.crouch = Frames("Crow", 20, 8, 14f);
+                    c.leap = Frames("Crow", 28, 4, 12f);
+                });
+                var eagle = Animal("Eagle", 12, 2, new Vector2(1.5f, 1f), 2.2f, 6.2f, 11f, c =>
+                {
+                    c.attack = AttackStyle.Dive;
+                    c.toughness = 0.75f;
+                    c.huntWork = 4;
+                    c.biteDamage = 2;
+                    c.climbSpeed = 3f;
+                    c.altitude = 5f;
+                    c.roamRange = 6f;
+                    c.crouchSeconds = 1.1f;
+                    c.leapSpeed = 13f;
+                    c.restSeconds = 2.2f;
+                    c.giveUpRange = 16f;
+                    c.advice = "Get out from under it, then hit it while it sits there winded. A roof keeps it off";
+                    c.idle = Frames("Eagle", 0, 8, 9f);
+                    c.walk = Frames("Eagle", 8, 12, 9f);
+                    c.run = Frames("Eagle", 8, 12, 14f);
+                    c.crouch = Frames("Eagle", 20, 8, 14f);
+                    c.leap = Frames("Eagle", 28, 4, 16f);
+                });
+                var snake = Animal("Snake", 12, 1, new Vector2(1f, 0.55f), 0.7f, 0.7f, 3.2f, c =>
+                {
+                    c.attack = AttackStyle.Ambush;
+                    c.toughness = 0.5f;
+                    c.huntWork = 2;
+                    c.biteDamage = 1;
+                    c.venom = 1;
+                    c.roamRange = 1.5f;
+                    c.leapRange = 1.7f;
+                    c.crouchSeconds = 0.6f;
+                    c.leapSpeed = 3.4f;
+                    c.leapSeconds = 0.3f;
+                    c.restSeconds = 1.4f;
+                    c.advice = "It never follows. Step back when it rattles, or jump over it. Its venom costs energy too";
+                    c.idle = Frames("Snake", 0, 12, 8f);
+                    c.walk = c.run = Frames("Snake", 12, 10, 12f);
+                    c.crouch = Frames("Snake", 22, 8, 14f);
+                    c.leap = Frames("Snake", 30, 5, 16f);
+                });
+                // Every land has its own mix, on top of the wolves.
+                var mix = new Dictionary<string, BiomeDefinition.CreatureSpawn[]>
+                {
+                    ["Forest"] = new[] { Lives(snake, 0.18f, 1, 4), Lives(crow, 0.22f, 2, 5) },
+                    ["Desert"] = new[] { Lives(snake, 0.32f, 2, 0), Lives(eagle, 0.14f, 1, 0) },
+                    ["Swamp"] = new[] { Lives(snake, 0.28f, 1, 0), Lives(crow, 0.25f, 3, 0) },
+                    ["RockyMountains"] = new[] { Lives(eagle, 0.28f, 1, 0), Lives(snake, 0.14f, 1, 0) },
+                    ["IceMountains"] = new[] { Lives(eagle, 0.22f, 1, 0), Lives(crow, 0.2f, 2, 0) }
+                };
+                foreach (var biome in Journey.biomes)
+                {
+                    if (!mix.TryGetValue(biome.name, out var more)) continue;
+                    biome.creatures = biome.creatures.Concat(more).ToArray();
+                    EditorUtility.SetDirty(biome);
+                }
+                foreach (var quest in Journey.quests)
+                {
+                    if (quest.kind != QuestKind.Hunt) continue;
+                    quest.creatures = quest.creatures.Concat(new[] { crow, eagle, snake }).ToArray();
+                    EditorUtility.SetDirty(quest);
+                }
+            }
+
+            private static Sprite[] Flecks(params int[] which) => which.Select(i => ChalkArt.Frames("Weather")[i]).ToArray();
+
+            /// <summary>Weather and whatever passes by. Numbers of the flecks as in Tools/ChalkArt/atmosphere.py.</summary>
+            private static void FillTheAir(BiomeDefinition land)
+            {
+                var plane = new BiomeDefinition.Passer
+                {
+                    name = "Paper plane", frames = ChalkArt.Frames("PaperPlane"), every = new Vector2(70f, 150f), height = new Vector2(3.5f, 5.5f),
+                    speed = new Vector2(2.2f, 3f), scale = new Vector2(0.6f, 0.8f), depth = 0.3f, alpha = 0.7f, order = -44, bob = 0.5f, bobSpeed = 1.3f
+                };
+                BiomeDefinition.Passer Flock(string sheet, int least, int most, float every, float low, float high, float speed, float scale, float alpha) =>
+                    new BiomeDefinition.Passer
+                    {
+                        name = sheet, frames = ChalkArt.Frames(sheet), framesPerSecond = 11f, every = new Vector2(every, every * 2.2f),
+                        count = new Vector2Int(least, most), spread = new Vector2(0.9f, 0.5f), height = new Vector2(low, high),
+                        speed = new Vector2(speed * 0.8f, speed * 1.2f), scale = new Vector2(scale * 0.8f, scale * 1.2f), alpha = alpha, bob = 0.12f, bobSpeed = 2f
+                    };
+                switch (land.name)
+                {
+                    case "Forest":
+                        land.weather = new[]
+                        {
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Leaves", sprites = Flecks(3, 4, 5), perSecond = 2.2f, size = new Vector2(0.2f, 0.32f), fall = new Vector2(0.6f, 1.2f),
+                                wind = -0.8f, sway = 0.7f, spin = 110f, alpha = 0.75f, order = 1
+                            },
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Leaves far away", sprites = Flecks(3, 4), perSecond = 3f, size = new Vector2(0.1f, 0.17f), fall = new Vector2(0.4f, 0.8f),
+                                wind = -0.4f, sway = 0.5f, spin = 90f, alpha = 0.4f, order = -45
+                            }
+                        };
+                        var butterfly = Flock("Butterfly", 1, 2, 14f, 0.9f, 2.2f, 0.8f, 0.5f, 0.85f);
+                        butterfly.depth = 0f;
+                        butterfly.order = 1;
+                        butterfly.bob = 0.4f;
+                        land.passers = new[] { Flock("Swift", 4, 8, 11f, 4.2f, 6.2f, 1.9f, 0.55f, 0.5f), butterfly, plane };
+                        break;
+                    case "Desert":
+                        land.weather = new[]
+                        {
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Blowing sand", sprites = Flecks(6), perSecond = 16f, size = new Vector2(0.25f, 0.6f), fall = new Vector2(0f, 0.12f),
+                                wind = -4.5f, seconds = 2.2f, height = new Vector2(0.1f, 2.2f), alpha = 0.45f, order = -30
+                            },
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Dust", sprites = Flecks(9), perSecond = 5f, size = new Vector2(0.08f, 0.16f), fall = new Vector2(-0.1f, 0.1f),
+                                wind = -0.9f, sway = 0.3f, seconds = 6f, height = new Vector2(0.3f, 6f), alpha = 0.35f, order = -30
+                            }
+                        };
+                        land.passers = new[]
+                        {
+                            new BiomeDefinition.Passer
+                            {
+                                name = "Tumbleweed", frames = ChalkArt.Frames("Tumbleweed"), every = new Vector2(10f, 24f), height = new Vector2(0.38f, 0.45f),
+                                speed = new Vector2(2f, 3.2f), scale = new Vector2(0.7f, 1f), depth = 0f, alpha = 0.8f, order = 1, bob = 0.55f, bobSpeed = 3.2f,
+                                bounces = true, spin = 260f, followsWind = true
+                            },
+                            Flock("Vulture", 1, 3, 16f, 4.8f, 6.2f, 0.8f, 0.7f, 0.45f),
+                            new BiomeDefinition.Passer
+                            {
+                                name = "Dust devil", frames = ChalkArt.Frames("DustDevil"), framesPerSecond = 13f, every = new Vector2(18f, 40f),
+                                height = new Vector2(0.9f, 1.1f), speed = new Vector2(0.6f, 1.1f), scale = new Vector2(0.8f, 1.2f), depth = 0.5f, alpha = 0.4f,
+                                order = -45, followsWind = true
+                            },
+                            plane
+                        };
+                        break;
+                    case "Swamp":
+                        land.weather = new[]
+                        {
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Drizzle", sprites = Flecks(7), perSecond = 34f, size = new Vector2(0.3f, 0.45f), fall = new Vector2(6f, 7.5f),
+                                wind = -0.9f, alpha = 0.32f, order = -30
+                            },
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Fireflies", sprites = Flecks(8), perSecond = 3.5f, size = new Vector2(0.35f, 0.6f), fall = new Vector2(-0.12f, 0.12f),
+                                wind = -0.1f, sway = 0.6f, seconds = 4.5f, height = new Vector2(0.4f, 3.2f), alpha = 0.9f, order = 1
+                            },
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Mist", sprites = ChalkArt.Frames("Puff"), perSecond = 1.6f, size = new Vector2(2.6f, 4.4f), fall = new Vector2(0f, 0.02f),
+                                wind = -0.35f, seconds = 11f, height = new Vector2(0.4f, 1.6f), alpha = 0.10f, order = -44
+                            }
+                        };
+                        var dragonfly = Flock("Dragonfly", 1, 2, 9f, 0.9f, 2.4f, 2.4f, 0.5f, 0.8f);
+                        dragonfly.framesPerSecond = 24f;
+                        dragonfly.depth = 0f;
+                        dragonfly.order = 1;
+                        dragonfly.bob = 0.3f;
+                        dragonfly.bobSpeed = 4f;
+                        var bats = Flock("Bat", 3, 6, 14f, 3.8f, 6f, 2.6f, 0.6f, 0.5f);
+                        bats.bob = 0.35f;
+                        bats.bobSpeed = 5f;
+                        land.passers = new[] { dragonfly, bats, plane };
+                        break;
+                    case "RockyMountains":
+                        land.weather = new[]
+                        {
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Rock dust", sprites = Flecks(9, 9, 10), perSecond = 7f, size = new Vector2(0.08f, 0.2f), fall = new Vector2(0.2f, 0.7f),
+                                wind = -1.6f, sway = 0.3f, spin = 160f, seconds = 5f, height = new Vector2(0.8f, 7f), alpha = 0.4f, order = -30
+                            },
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Low clouds", sprites = ChalkArt.Frames("Puff"), perSecond = 0.9f, size = new Vector2(3f, 5f), fall = new Vector2(0f, 0.01f),
+                                wind = -0.7f, seconds = 14f, height = new Vector2(2.6f, 5f), alpha = 0.08f, order = -47
+                            }
+                        };
+                        land.passers = new[]
+                        {
+                            Flock("Swift", 5, 10, 13f, 4f, 6.4f, 2.4f, 0.5f, 0.45f),
+                            new BiomeDefinition.Passer
+                            {
+                                name = "Balloon", frames = ChalkArt.Frames("Balloon"), every = new Vector2(25f, 60f), height = new Vector2(4.6f, 5.4f),
+                                speed = new Vector2(0.35f, 0.6f), scale = new Vector2(0.55f, 0.8f), depth = 0.85f, alpha = 0.5f, order = -49, bob = 0.2f, bobSpeed = 0.5f
+                            },
+                            plane
+                        };
+                        break;
+                    case "IceMountains":
+                        land.weather = new[]
+                        {
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Snow", sprites = Flecks(0, 0, 1, 2), perSecond = 11f, size = new Vector2(0.14f, 0.3f), fall = new Vector2(0.8f, 1.5f),
+                                wind = -0.7f, sway = 0.35f, spin = 50f, alpha = 0.85f, order = 31
+                            },
+                            new BiomeDefinition.Weather
+                            {
+                                name = "Snow far away", sprites = Flecks(0), perSecond = 26f, size = new Vector2(0.07f, 0.14f), fall = new Vector2(0.5f, 0.9f),
+                                wind = -0.4f, sway = 0.25f, spin = 1f, alpha = 0.55f, order = -45
+                            }
+                        };
+                        var geese = Flock("Goose", 5, 9, 16f, 4.6f, 5.6f, 1.6f, 0.55f, 0.5f);
+                        geese.inFormation = true;
+                        geese.spread = new Vector2(0.7f, 0.28f);
+                        land.passers = new[]
+                        {
+                            geese,
+                            new BiomeDefinition.Passer
+                            {
+                                name = "Northern lights", frames = ChalkArt.Frames("Aurora"), every = new Vector2(20f, 40f), height = new Vector2(3f, 3.6f),
+                                speed = new Vector2(0.05f, 0.1f), scale = new Vector2(1.1f, 1.4f), depth = 1f, alpha = 0.42f, order = -58, bob = 0.1f,
+                                bobSpeed = 0.7f, seconds = 18f
+                            },
+                            plane
+                        };
+                        break;
+                }
+                EditorUtility.SetDirty(land);
             }
 
             /// <summary>Runs once, on a project from before broken track took iron. Fuel lasts a fifth longer since then.</summary>
@@ -960,9 +1214,11 @@ namespace ChalkEngine.EditorTools
         {
             var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path + ".wav");
             if (clip != null || !(AssetImporter.GetAtPath(path + ".ogg") is AudioImporter importer)) return clip;
-            // Long pieces are read from disk as they play.
+            // Kept in memory, so that the two layers of a tune start on the same tick.
             var settings = importer.defaultSampleSettings;
-            settings.loadType = AudioClipLoadType.Streaming;
+            settings.loadType = AudioClipLoadType.CompressedInMemory;
+            settings.preloadAudioData = true;
+            settings.quality = 0.7f;
             importer.defaultSampleSettings = settings;
             importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<AudioClip>(path + ".ogg");
@@ -1057,7 +1313,9 @@ namespace ChalkEngine.EditorTools
         private static GameObject BuildCreaturePrefab()
         {
             var art = Sprite("Creature", null, ChalkArt.Get("Rabbit"), 12);
-            Wire(art.gameObject.AddComponent<CreatureView>(), ("spriteRenderer", art));
+            var shadow = Sprite("Shadow", art.transform, ChalkArt.Get("Shadow"), 26);
+            shadow.enabled = false;
+            Wire(art.gameObject.AddComponent<CreatureView>(), ("spriteRenderer", art), ("shadow", shadow));
             return SavePrefab(art.gameObject);
         }
 
@@ -1425,6 +1683,10 @@ namespace ChalkEngine.EditorTools
             Strip(horizon.GetArrayElementAtIndex(1), "Middle", "ForestMid", -48, 0.76f);
             Strip(horizon.GetArrayElementAtIndex(2), "Near", "ForestNear", -46, 0.58f);
             view.ApplyModifiedPropertiesWithoutUndo();
+
+            var air = new GameObject("Atmosphere").AddComponent<Atmosphere>();
+            Wire(air, ("run", run), ("rig", rig), ("material", material));
+            WireArray(air, "gust", ChalkArt.Frames("Gust"));
 
             var sounds = new GameObject("Audio").AddComponent<GameAudio>();
             var mixer = MixerBuilder.LoadOrCreate(Root + "Audio/ChalkMixer.mixer");
