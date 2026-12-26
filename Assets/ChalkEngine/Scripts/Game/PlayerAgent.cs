@@ -173,8 +173,9 @@ namespace ChalkEngine.Game
                 below = false;
                 Collide();
             }
-            CheckFooting();
             UpdateDropThrough(delta);
+            if (!IsInSecret) PassSecretFloors(delta);
+            CheckFooting();
 
             float wanted = run.Session.IsOver ? 0f : WantedSpeed();
             bool turning = wanted * walkVelocity < 0f && Mathf.Abs(wanted) > 0.1f;
@@ -299,7 +300,7 @@ namespace ChalkEngine.Game
         private void CheckFooting()
         {
             var bounds = hull.bounds;
-            var filter = new ContactFilter2D { useLayerMask = true, layerMask = (below ? 0 : (int)groundMask) | platformMask | secretMask };
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = (below ? 0 : (int)groundMask) | platformMask | (IsInSecret ? (int)secretMask : 0) };
             footingCount = gameObject.scene.GetPhysicsScene2D().OverlapBox(
                 new Vector2(bounds.center.x, bounds.min.y), new Vector2(bounds.size.x * 0.9f, 0.1f), 0f, filter, footing);
             grounded = false;
@@ -318,7 +319,8 @@ namespace ChalkEngine.Game
             // Keep the train's momentum while airborne so jumping on a moving train feels natural.
             if (!grounded) return;
             IsOnTrain = onTrain;
-            IsInSecret = inSecret && (below || Feet.y > 1f);
+            bool stays = inSecret && (below || Feet.y > 1f);
+            IsInSecret = stays;
         }
 
         private void GoDown()
@@ -329,6 +331,22 @@ namespace ChalkEngine.Game
                 return;
             }
             if (IsOnTrain || IsInSecret) DropThrough();
+        }
+
+        /// <summary>Only a ladder leads in. Whoever jumps off a passing train does not end up inside a closed tree.</summary>
+        private void PassSecretFloors(float delta)
+        {
+            var bounds = hull.bounds;
+            float reach = 0.2f + Mathf.Abs(body.linearVelocity.y) * delta * 2f;
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = secretMask };
+            int count = gameObject.scene.GetPhysicsScene2D().OverlapBox(bounds.center, new Vector2(bounds.size.x + 0.4f, bounds.size.y + reach * 2f), 0f, filter, footing);
+            for (int i = 0; i < count; i++)
+            {
+                var floor = footing[i];
+                if (!floor.usedByEffector || floor.bounds.max.y < 1f || dropped.Contains(floor)) continue;
+                Physics2D.IgnoreCollision(hull, floor, true);
+                dropped.Add(floor);
+            }
         }
 
         private void DropThrough()

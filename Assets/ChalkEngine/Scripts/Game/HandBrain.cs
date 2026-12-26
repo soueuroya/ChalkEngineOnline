@@ -188,6 +188,8 @@ namespace ChalkEngine.Game
                 var kind = creature.Definition;
                 if (!kind.IsHostile) continue;
                 float away = creature.X - X;
+                // Nobody shoots straight up.
+                if (IsHunter && kind.attack == AttackStyle.Dive && Evade(creature, away)) return true;
                 if (!IsHunter && kind.attack != AttackStyle.Leap)
                 {
                     if (Evade(creature, away)) return true;

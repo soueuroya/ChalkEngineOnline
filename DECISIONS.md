@@ -15,7 +15,7 @@ Numbers live in `Assets/ChalkEngine/Data` and can be changed without code.
 - **Train health:** 4, shown as the 4 cowcatcher bars (replaces the 3 in the GDD). Driving into broken track costs one bar; stop short and fix it.
 - **Gathering:** one tap, one resource, no holding. Tree 2 logs, bush 2 berries, rock 1 stone + 1 iron. The Miner takes everything from a rock with one swing, the Manager everything from a bush with one search. The empty node is destroyed.
 - **Actions take time:** nobody can swing several times in a flash.
-- **Hits (2026-12-25):** enemies take 4 hits from the Lumberjack, 3 from the Miner and the Manager, 2 arrows from the Hunter. Birds always take 1. Other animals take 2, or 1 arrow.
+- **Hits (2026-12-25):** a wolf takes 4 hits from the Lumberjack, 3 from the Miner and the Manager, 2 arrows from the Hunter. Birds always take 1. Other animals take 2, or 1 arrow.
 - **Wolves strike back (2026-12-25):** the first hit throws an enemy back and stops its attack. Then it prepares its own, and further hits hurt but do not stop it. After its attack the first hit works again.
 - **Animals leave (2026-12-25):** an animal that somebody has seen is gone once it is out of everybody's picture.
 - **One of each (2026-12-25):** a crew never has the same class twice, so it is 4 at most. **One job** at a time.
@@ -25,6 +25,9 @@ Numbers live in `Assets/ChalkEngine/Data` and can be changed without code.
 - **Miner (2026-12-25):** mends the train and broken track twice as fast as anybody else.
 - **Held keys (2026-12-25):** a held key goes on with the same work, with the usual delay in between.
 - **Enemies come aboard (2026-12-25).**
+- **More enemies the farther it goes (2026-12-25)**, and more kinds, each with its own attack.
+- **The fire is the Lumberjack's (2026-12-25):** a hired Manager never feeds it.
+- **Every land has its own weather, background life and music with a combat layer (2026-12-25).**
 - **Prices (2026-12-25)** hang below everything for sale, for all to see.
 - **No food from trees, no coal for now (2026-12-25).** The coal assets are kept but not used.
 - **Fuel** is spent only while the train moves.
@@ -40,7 +43,7 @@ GDD section 18 numbers in brackets.
 
 | Rule | Current value |
 |---|---|
-| Fuel use [2] | Per distance. 1 log = 14.4 m, a full tank = 72 m. Fast burns 30% more. |
+| Fuel use [2] | Per distance. 1 log = 15.8 m, a full tank = 79 m (10% farther again since 2026-12-25). Fast burns 30% more. |
 | Eraser speed | 0.5 at the start, rising smoothly to 2.4 once the train has travelled 800 m |
 | Respawn penalty [4] | Instant, carried items lost, back with 3 health and 2 energy |
 | Revive [5] | None |
@@ -88,12 +91,17 @@ Chosen on the class screen (click or M), by the host in co-op. The choice stays 
 | Cooking | One piece per tap (Q) at the burning furnace. 1 energy, free for the Hunter. Stew from the kitchen cart is worth 5 health and energy. |
 | Attack | Left mouse or R. Free for everyone, so nobody is defenceless. The Hunter shoots; the others strike with their tool at arm's length, the Manager with a walking cane. |
 | Pace of attacks | One a second. A press up to 0.35 s early still counts. The host refuses anything faster. |
-| Bow | One arrow kills any animal, two any enemy. No ammunition. The Hunter turns to the cursor and shoots at its angle; gravity bends the way of the arrow, so aim higher for what is far away. With a gamepad there is no cursor, and arrows rise or dip by themselves to reach the nearest animal ahead. |
+| Bow | One arrow kills any animal, at most two any enemy. No ammunition. The Hunter turns to the cursor and shoots at its angle; gravity bends the way of the arrow, so aim higher for what is far away. With a gamepad there is no cursor, and arrows rise or dip by themselves to reach the nearest animal ahead. |
 | Shy animals | Rabbit, bird and deer run from any player on foot, faster than the crew, but ignore people on the train and hired hands. |
 | Wolf | First enemy, from the fourth segment on. It crouches and growls for 0.9 s, then leaps and bites for 1 health. |
 | A quick wolf | A wolf that was not hit leaps after 0.25 s instead of 0.9 s, 25% of the time. A hit in time stops that too. |
 | Escaping a wolf | Hit it once and back off, jump over the leap, or outrun it |
 | Enemies aboard | They jump on to the train after the crew, one floor at a time, and down again. The jump does not bite, and they wait half a second after it. They ride along, never damage the train, and what they drop goes to whoever is closest. Guards of a secret stay there. |
+| Crow | Forest from the sixth segment on, swamp, ice. Up to 3 together. Shouts for 0.7 s, then swoops at the spot where its prey stood. Takes one piece of gold, or of the last slot, and flees with it; bites for 1 if there is nothing. One hit, and it drops the loot. |
+| Eagle | Desert, both mountains. Hangs above its prey for 1.1 s with a red shadow on the ground, then drops for 2 health. Sits winded for 2.2 s afterwards. Three quarters of the hits of a wolf. |
+| Snake | Everywhere but the ice. Rattles for 0.6 s, strikes 1.7 m far for 1 health and 1 energy. Never follows and never comes aboard. Half the hits of a wolf. |
+| A roof | Whoever stands on the lower floor of the engine is safe from crows and eagles |
+| More with distance | From the seventh segment on 3.5% more enemies with each, up to 2.5 times (`calmSegments`, `enemyGrowth`, `mostEnemies` in `Data/Journey`). Shy animals stay the same. |
 | Being hurt | A red flash and a sound, 1 s without further harm. Never takes the controls away. |
 | At 0 health | The same as being erased |
 
@@ -108,11 +116,11 @@ Chosen on the class screen (click or M), by the host in co-op. The choice stays 
 ### Biomes
 | Biome | Resources | Animals | Broken track |
 |---|---|---|---|
-| Forest (start) | Tree, rock, bush | Rabbit, birds, deer, wolf | 35% |
-| Desert | Dead tree (1 log), sandstone (gold 35%), cactus fruit | Rabbit, bird, wolf | 35% |
-| Swamp | Willow, rock, mushrooms | Birds, deer, wolf | 50% |
-| Rocky mountains | Pine, iron vein (2 iron), rock, bush | Rabbit, bird, deer, wolf | 45% |
-| Ice mountains | Snowy pine, frozen rock, rock, bush | Rabbit, deer, more wolves | 40% |
+| Forest (start) | Tree, rock, bush | Rabbit, birds, deer, wolf, snake, crows | 35% |
+| Desert | Dead tree (1 log), sandstone (gold 35%), cactus fruit | Rabbit, bird, wolf, snakes, eagle | 35% |
+| Swamp | Willow, rock, mushrooms | Birds, deer, wolf, snake, crows | 50% |
+| Rocky mountains | Pine, iron vein (2 iron), rock, bush | Rabbit, bird, deer, wolf, eagle, snake | 45% |
+| Ice mountains | Snowy pine, frozen rock, rock, bush | Rabbit, deer, more wolves, eagle, crows | 40% |
 
 The biome changes behind every station, never to the same one twice in a row. Every segment outside stations has wood, and wherever track breaks there is wood and enough stone and iron to mend it.
 
@@ -123,6 +131,7 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Variety | Three kinds of giant tree in the forest, three kinds of cave in the mountains. All three turn up, in any order, before one comes back. |
 | Getting in | The Lumberjack cuts the vines of a tree, the Miner breaks the boulder of a cave, each with one free blow. Anybody else needs 3 blows and 1 energy for each. |
 | Vines | Hide the whole first ladder, so that nobody takes it for a way in from the roof of the train |
+| From the train | Jumping off a passing train never lands inside a tree. Only the ladder leads in. |
 | Climbing | Hold up or down at a ladder. A step to the side or a jump lets go. |
 | Giant tree | Two floors, a chest with gold, berries and logs, and the golden acorn (16 gold) |
 | Tree house | A hut on a branch, chests with gold, planks and berries, and the golden egg in a nest on the roof (16 gold) |
@@ -154,7 +163,7 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Goods on the floor | Ride along with the train, and the same goods make one pile. They have to be picked up before they can be used. |
 | Lumberjack | Cuts trees, up to 6 logs a trip or 3 while there are fewer than 6 aboard, and puts them on the log pile in the engine before doing anything else. Aboard, feeds the fire from three quarters down until it is four fifths full. Outside, comes back when the fire is below a quarter. Below a quarter even the logs in the workshop cart burn. With fewer than 6 logs aboard, wood comes before anything else, up to 26 m ahead and also at full speed. Then saws the logs that lie in the workshop cart. Never fights. |
 | Miner | Broken track comes first, up to 26 m ahead and at any speed, then the train, also on the way, and what is missing for either is mined next, enough for two broken tracks. Always carries the iron and stone for one. Only then come other rocks and the forge. Fetches what a repair takes from the piles and the stores, makes steel from the iron in the forge cart. Never feeds the fire or fights. |
-| Manager | Keeps the train moving. Slows down once for each broken track in sight, so that the Miner can mend it before the train is there, and for a damaged train if the Miner has what it takes. Stops before broken track that is not mended, goes on as soon as it is mended, whoever is still outside, and goes full speed while the eraser is within 12 m until it is 24 m away. If the player stops the train, it goes on after 15 s with the player aboard, 30 s with the player outside and 45 s with the player at a station. Feeds a dying fire if there is no Lumberjack, or if it is almost out. Forages while the train stands, stores gold. Never fights. |
+| Manager | Keeps the train moving. Slows down once for each broken track in sight, so that the Miner can mend it before the train is there, and for a damaged train if the Miner has what it takes. Stops before broken track that is not mended, goes on as soon as it is mended, whoever is still outside, and goes full speed while the eraser is within 12 m until it is 24 m away. If the player stops the train, it goes on after 15 s with the player aboard, 30 s with the player outside and 45 s with the player at a station. Never feeds the fire. Forages while the train stands, stores gold. Never fights. |
 | Danger | An enemy does not keep Miner, Lumberjack or Manager with more than 2 health from saving the train. |
 | Hunter | Walks up to animals and enemies along the train and shoots them before anything else, then cooks what lies in the kitchen cart and forages. |
 | Friends join | Hired hands leave when a run is opened for co-op. What they carried stays on the train. |
@@ -164,7 +173,7 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 |---|---|
 | Pause (Esc) | Stops the world when playing alone. In co-op it only opens the settings. |
 | Settings | Volume of everything, music, effects, train and surroundings, through an audio mixer. Camera shake, repairs with one tap instead of holding. Kept on the computer. |
-| Music | One quiet tune that steps back when the eraser gets close |
+| Music | One tune for every land, cross-fading over 4 s. Its combat layer joins on the same beat while an enemy within 13 m is on the attack, and leaves 3.5 s later. All of it steps back when the eraser gets close. |
 
 ### Stations and carts
 | Rule | Current value |
@@ -221,7 +230,10 @@ Run length [18], meta-progression [19], target platforms [20].
 - `JourneyDefinition` (`Data/Journey`) lists biomes, shops, carts and price ranges. What a station offers follows from the seed, so only bought carts travel over the network. `RunSession.Trade` holds the rules.
 - `RunSession.Secrets` and `RunSession.Quests` hold the rules for hidden places, jobs and hiring. Each secret is a `SecretDefinition`: picture, floors, ladders, chests and guards, so a new one needs no code. Where they are and what boards offer follows from the seed; doors, chests and jobs travel as one number each.
 - `RebuildReminder` offers to rebuild prefabs, data and scene when the code that builds them has changed, after compiling and before Play.
+- `RunSession.Raiders` holds the attacks from above and out of hiding. What an enemy does is its `AttackStyle`; numbers and advice are in its `CreatureDefinition`.
+- `Atmosphere` draws weather, gusts and whatever passes by, from the `weather` and `passers` of a biome. It is only for show and never travels over the network.
 - `HandBrain` plays a hired hand through the same input a person uses, so both follow the same rules.
 - `WorldView` reuses nodes, pickups, arrows, animals and decoration through `Pool<T>`. Stations and secrets are rare and built anew.
 - `GameAudio` plays sounds; clips, volumes and pitch variation are in `Data/SoundBank`.
 - `Tools/ChalkArt`: draws every sprite (Python). See its README.
+- `Tools/ChalkMusic`: composes the music and the voices of crow, eagle and snake (Python). Both layers of a tune must keep the same length.

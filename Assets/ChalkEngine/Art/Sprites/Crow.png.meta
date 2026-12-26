@@ -102,7 +102,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -130,7 +130,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 2
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -141,12 +141,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.49479166, y: 0.34375}
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -165,10 +165,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -209,12 +209,12 @@ TextureImporter:
       name: Crow_0
       rect:
         serializedVersion: 2
-        x: 74
-        y: 1278
-        width: 141
-        height: 89
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1200
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -231,12 +231,12 @@ TextureImporter:
       name: Crow_1
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1278
-        width: 141
-        height: 89
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 1200
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -253,12 +253,12 @@ TextureImporter:
       name: Crow_2
       rect:
         serializedVersion: 2
-        x: 650
-        y: 1278
-        width: 141
-        height: 89
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 1200
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -275,12 +275,12 @@ TextureImporter:
       name: Crow_3
       rect:
         serializedVersion: 2
-        x: 938
-        y: 1278
-        width: 144
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 864
+        y: 1200
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -297,12 +297,12 @@ TextureImporter:
       name: Crow_4
       rect:
         serializedVersion: 2
-        x: 1231
-        y: 1278
-        width: 143
-        height: 87
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1152
+        y: 1200
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -319,12 +319,12 @@ TextureImporter:
       name: Crow_5
       rect:
         serializedVersion: 2
-        x: 1515
-        y: 1278
-        width: 146
-        height: 76
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1440
+        y: 1200
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -341,12 +341,12 @@ TextureImporter:
       name: Crow_6
       rect:
         serializedVersion: 2
-        x: 74
-        y: 1038
-        width: 144
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 960
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -363,12 +363,12 @@ TextureImporter:
       name: Crow_7
       rect:
         serializedVersion: 2
-        x: 367
-        y: 1038
-        width: 143
-        height: 87
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 960
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -385,12 +385,12 @@ TextureImporter:
       name: Crow_8
       rect:
         serializedVersion: 2
-        x: 651
-        y: 1038
-        width: 146
-        height: 76
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 960
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -407,12 +407,12 @@ TextureImporter:
       name: Crow_9
       rect:
         serializedVersion: 2
-        x: 938
-        y: 1038
-        width: 141
-        height: 89
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 864
+        y: 960
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -429,12 +429,12 @@ TextureImporter:
       name: Crow_10
       rect:
         serializedVersion: 2
-        x: 1226
-        y: 1038
-        width: 139
-        height: 90
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1152
+        y: 960
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -451,12 +451,12 @@ TextureImporter:
       name: Crow_11
       rect:
         serializedVersion: 2
-        x: 1514
-        y: 1038
-        width: 139
-        height: 90
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1440
+        y: 960
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -473,12 +473,12 @@ TextureImporter:
       name: Crow_12
       rect:
         serializedVersion: 2
-        x: 40
-        y: 808
-        width: 180
-        height: 71
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 720
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -495,12 +495,12 @@ TextureImporter:
       name: Crow_13
       rect:
         serializedVersion: 2
-        x: 334
-        y: 811
-        width: 173
-        height: 89
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 720
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -517,12 +517,12 @@ TextureImporter:
       name: Crow_14
       rect:
         serializedVersion: 2
-        x: 651
-        y: 816
-        width: 145
-        height: 121
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 720
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -539,12 +539,12 @@ TextureImporter:
       name: Crow_15
       rect:
         serializedVersion: 2
-        x: 939
-        y: 821
-        width: 143
-        height: 134
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 864
+        y: 720
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -561,12 +561,12 @@ TextureImporter:
       name: Crow_16
       rect:
         serializedVersion: 2
-        x: 1226
-        y: 824
-        width: 145
-        height: 126
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1152
+        y: 720
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: Crow_17
       rect:
         serializedVersion: 2
-        x: 1515
-        y: 821
-        width: 143
-        height: 134
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1440
+        y: 720
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -605,12 +605,12 @@ TextureImporter:
       name: Crow_18
       rect:
         serializedVersion: 2
-        x: 75
-        y: 576
-        width: 145
-        height: 121
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 480
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -627,12 +627,12 @@ TextureImporter:
       name: Crow_19
       rect:
         serializedVersion: 2
-        x: 334
-        y: 571
-        width: 173
-        height: 89
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 480
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -649,12 +649,12 @@ TextureImporter:
       name: Crow_20
       rect:
         serializedVersion: 2
-        x: 615
-        y: 556
-        width: 168
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 480
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -671,12 +671,12 @@ TextureImporter:
       name: Crow_21
       rect:
         serializedVersion: 2
-        x: 939
-        y: 562
-        width: 132
-        height: 129
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 864
+        y: 480
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -693,12 +693,12 @@ TextureImporter:
       name: Crow_22
       rect:
         serializedVersion: 2
-        x: 1227
-        y: 568
-        width: 132
-        height: 145
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1152
+        y: 480
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -715,12 +715,12 @@ TextureImporter:
       name: Crow_23
       rect:
         serializedVersion: 2
-        x: 1515
-        y: 562
-        width: 132
-        height: 129
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1440
+        y: 480
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -737,12 +737,12 @@ TextureImporter:
       name: Crow_24
       rect:
         serializedVersion: 2
-        x: 39
-        y: 316
-        width: 168
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 240
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -759,12 +759,12 @@ TextureImporter:
       name: Crow_25
       rect:
         serializedVersion: 2
-        x: 363
-        y: 322
-        width: 132
-        height: 129
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 240
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -781,12 +781,12 @@ TextureImporter:
       name: Crow_26
       rect:
         serializedVersion: 2
-        x: 651
-        y: 328
-        width: 132
-        height: 145
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 240
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -803,12 +803,12 @@ TextureImporter:
       name: Crow_27
       rect:
         serializedVersion: 2
-        x: 939
-        y: 322
-        width: 132
-        height: 129
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 864
+        y: 240
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -825,12 +825,12 @@ TextureImporter:
       name: Crow_28
       rect:
         serializedVersion: 2
-        x: 1201
-        y: 297
-        width: 175
-        height: 135
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1152
+        y: 240
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -847,12 +847,12 @@ TextureImporter:
       name: Crow_29
       rect:
         serializedVersion: 2
-        x: 1485
-        y: 298
-        width: 179
-        height: 126
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1440
+        y: 240
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -869,12 +869,12 @@ TextureImporter:
       name: Crow_30
       rect:
         serializedVersion: 2
-        x: 41
-        y: 59
-        width: 182
-        height: 118
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -891,12 +891,12 @@ TextureImporter:
       name: Crow_31
       rect:
         serializedVersion: 2
-        x: 326
-        y: 60
-        width: 185
-        height: 109
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 0
+        width: 288
+        height: 240
+      alignment: 9
+      pivot: {x: 0.49479166, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -957,6 +957,6 @@ TextureImporter:
       Crow_9: -4181607477936302181
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: 
+  userData: '{"name":"Crow","width":288,"height":240,"columns":6,"count":32,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4947916567325592,"pivotY":0.34375,"tiled":false}'
   assetBundleName: 
   assetBundleVariant: 

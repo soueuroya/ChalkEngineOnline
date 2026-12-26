@@ -9,7 +9,7 @@ namespace ChalkEngine.Tests
     public sealed class WildlifeTests
     {
         private const float Step = 0.02f, Ground = 0.75f, Aboard = 1.67f;
-        private const int Rabbit = 0, Bird = 1, Deer = 2, Wolf = 3;
+        private const int Rabbit = 0, Bird = 1, Deer = 2, Wolf = 3, Snake = 4, Crow = 5, Eagle = 6;
 
         private GameBalance balance;
         private BiomeDefinition forest;
@@ -29,6 +29,9 @@ namespace ChalkEngine.Tests
             forest = UnityEngine.Object.Instantiate(Load<BiomeDefinition>("Forest"));
             shippedWolf = forest.creatures[Wolf].creature;
             SetWolf(0f);
+            // Eagles live elsewhere, but one land is enough for a test.
+            forest.creatures = forest.creatures.Append(new BiomeDefinition.CreatureSpawn
+                { creature = Load<CreatureDefinition>("Eagle"), chance = 0.2f, upTo = 1, firstSegment = 4 }).ToArray();
             log = Load<ResourceDefinition>("Log");
             meat = Load<ResourceDefinition>("Meat");
             roast = Load<ResourceDefinition>("Roast");
@@ -274,6 +277,177 @@ namespace ChalkEngine.Tests
                 Assert.AreEqual(wolf.Y, guest.FindCreature(wolf.Id).Y, 0.3f, wolf.Mood.ToString());
             }
             Assert.IsTrue(boarded);
+        }
+
+        [Test]
+        public void MoreEnemiesTheFartherItGoes()
+        {
+            var kinds = session.CreatureKinds;
+            var near = new int[2];
+            var far = new int[2];
+            for (int seed = 1; seed <= 300; seed++)
+            {
+                var world = new WorldGenerator(forest, seed);
+                for (int i = 6; i < 66; i++)
+                {
+                    var plan = world.Generate(i);
+                    var counts = i < 16 ? near : i >= 56 ? far : null;
+                    if (counts == null) continue;
+                    foreach (var creature in plan.Creatures) counts[kinds[creature.Kind].IsHostile ? 1 : 0]++;
+                }
+            }
+            TestContext.WriteLine($"Prey {near[0]} to {far[0]}, enemies {near[1]} to {far[1]}");
+            Assert.That((float)far[1] / near[1], Is.InRange(1.9f, 2.4f));
+            Assert.That((float)far[0] / near[0], Is.InRange(0.93f, 1.07f), "Prey stays as rare as it was");
+        }
+
+        [Test]
+        public void ACrowTakesOneThingAndDropsItWhenHit()
+        {
+            var player = Stand(miner, 10f);
+            player.Inventory.Add(log, 3);
+            var crow = Place(Crow, 15f);
+            Run(8f, () => crow.Mood == CreatureMood.Crouch);
+            Assert.AreEqual(CreatureMood.Crouch, crow.Mood, "It shouts first");
+            Assert.Greater(crow.Y, 2f, "Up in the air");
+            Run(3f, () => crow.Mood == CreatureMood.Flee);
+            Assert.AreEqual(CreatureMood.Flee, crow.Mood);
+            Assert.AreEqual((2, player.MaxHealth), (player.Inventory.Count(log), player.Health), "It costs a log, not blood");
+            int lying = session.Items.Count(i => i.Resource == log);
+            session.Hurt(crow, 1, 0f);
+            Assert.IsNull(session.FindCreature(crow.Id), "One hit is enough");
+            Assert.AreEqual(lying + 1, session.Items.Count(i => i.Resource == log), "It lets go");
+        }
+
+        [Test]
+        public void ACrowBitesEmptyPocketsAndMissesWhoeverMoves()
+        {
+            var player = Stand(miner, 10f);
+            var crow = Place(Crow, 15f);
+            Run(8f, () => crow.Mood == CreatureMood.Leap);
+            player.MoveTo(player.X - 2.5f, Ground, false);
+            Run(3f, () => crow.Mood == CreatureMood.Chase);
+            Assert.AreEqual(player.MaxHealth, player.Health, "Where it aimed there is nobody");
+            Run(8f, () => player.Health < player.MaxHealth);
+            Assert.AreEqual(player.MaxHealth - 1, player.Health);
+        }
+
+        [Test]
+        public void AnEagleHitsTheSpotItHangsOverAndIsWindedAfterwards()
+        {
+            var player = Stand(miner, 10f);
+            var eagle = Place(Eagle, 16f);
+            Run(10f, () => eagle.Mood == CreatureMood.Crouch);
+            Assert.AreEqual(CreatureMood.Crouch, eagle.Mood);
+            Assert.AreEqual(player.X, eagle.X, 0.6f, "Right above");
+            Run(0.9f);
+            Assert.AreEqual(CreatureMood.Crouch, eagle.Mood, "Time to leave");
+            player.MoveTo(player.X - 2f, Ground, false);
+            Run(2f, () => eagle.Mood == CreatureMood.Rest);
+            Assert.AreEqual((CreatureMood.Rest, 0f), (eagle.Mood, eagle.Y), "Down on the ground");
+            Assert.AreEqual(player.MaxHealth, player.Health);
+            float x = eagle.X;
+            Run(1.5f);
+            Assert.AreEqual((CreatureMood.Rest, x), (eagle.Mood, eagle.X), "Winded");
+            Run(12f, () => player.Health < player.MaxHealth);
+            Assert.AreEqual(player.MaxHealth - 2, player.Health, "Whoever stays gets the full weight");
+        }
+
+        [Test]
+        public void ARoofKeepsThemOff([Values(Crow, Eagle)] int kind)
+        {
+            float x = session.Train.EngineRearX + 3f;
+            var player = Stand(miner, x, RunSession.LowerDeck + 0.75f, true);
+            Place(kind, x + 5f);
+            Run(12f);
+            Assert.IsTrue(session.IsSheltered(player));
+            Assert.AreEqual(player.MaxHealth, player.Health);
+            player.MoveTo(x, RunSession.UpperDeck + 0.75f, true);
+            Run(12f, () => player.Health < player.MaxHealth);
+            Assert.Less(player.Health, player.MaxHealth, "On top there is none");
+        }
+
+        [Test]
+        public void ASnakeStrikesOnceAndNeverFollows()
+        {
+            var player = Stand(miner, 10f);
+            var snake = Place(Snake, 11.4f);
+            Run(2f, () => snake.Mood == CreatureMood.Crouch);
+            Assert.AreEqual(CreatureMood.Crouch, snake.Mood, "It rattles");
+            Run(2f, () => snake.Mood == CreatureMood.Rest);
+            Assert.AreEqual((player.MaxHealth - 1, player.MaxEnergy - 1), (player.Health, player.Energy), "Venom");
+            float x = snake.X;
+            player.MoveTo(5f, Ground, false);
+            Run(6f);
+            Assert.AreEqual(x, snake.X, snake.Definition.roamRange + 0.5f, "Stays where it lives");
+            Assert.AreEqual(player.MaxHealth - 1, player.Health);
+
+            player.MoveTo(snake.X - 1.2f, Ground, false);
+            Run(3f, () => snake.Mood == CreatureMood.Leap);
+            player.MoveTo(player.X, Ground + 1f, false);
+            Run(1f, () => snake.Mood == CreatureMood.Rest);
+            Assert.AreEqual(player.MaxHealth - 1, player.Health, "Jumped over it");
+        }
+
+        [Test]
+        public void EveryClassKnowsHowManyHitsItTakes()
+        {
+            var kinds = session.CreatureKinds;
+            foreach (var (kind, sharp, blunt) in new[] { (Crow, 1, 1), (Snake, 1, (int)System.Math.Round(miner.hitsPerEnemy * 0.5, System.MidpointRounding.AwayFromZero)) })
+                Assert.AreEqual((sharp, blunt), (RunSession.HitsNeeded(hunter, kinds[kind]), RunSession.HitsNeeded(miner, kinds[kind])), kinds[kind].name);
+            var eagle = Place(Eagle, 11f);
+            Stand(miner, 40f);
+            int hits = RunSession.HitsNeeded(hunter, eagle.Definition);
+            for (int i = 0; i < hits; i++) session.Hurt(eagle, RunSession.Damage(hunter, eagle.Definition), 0f);
+            Assert.IsNull(session.FindCreature(eagle.Id));
+        }
+
+        [Test]
+        public void ACopySeesTheSameAttackFromAbove([Values(Crow, Eagle)] int kind)
+        {
+            session.Train.Repair();
+            session.Train.AddFuel(60f);
+            session.Train.SetNotch(1);
+            var guest = RunSession.Follow(balance, forest, 1234, session.Capture());
+            foreach (int id in session.GoneCreatures) guest.ApplyCreatureGone(id);
+            int messages = 0;
+            session.CreatureChanged += c =>
+            {
+                messages++;
+                guest.ApplyCreature(c.Capture());
+            };
+            session.CreatureGone += c => guest.ApplyCreatureGone(c.Id);
+            var player = Stand(miner, session.Train.EngineRearX + 3f, RunSession.UpperDeck + 0.75f, true);
+            var foe = Place(kind, player.X + 6f);
+            int struck = 0;
+            var before = foe.Mood;
+            for (float t = 0; t < 14f && session.FindCreature(foe.Id) != null; t += Step)
+            {
+                session.Tick(Step);
+                guest.Apply(session.Capture());
+                guest.Tick(Step);
+                player.MoveTo(session.Train.EngineRearX + 3f, RunSession.UpperDeck + 0.75f, true);
+                if (foe.Mood == CreatureMood.Leap && before != CreatureMood.Leap) struck++;
+                before = foe.Mood;
+                if (guest.FindCreature(foe.Id) is not { } copy) continue;
+                Assert.AreEqual(foe.X, copy.X, 0.5f, foe.Mood.ToString());
+                Assert.AreEqual(foe.Y, copy.Y, 0.5f, foe.Mood.ToString());
+            }
+            Assert.Greater(struck, 0);
+            Assert.Less(player.Health, player.MaxHealth, "The train does not carry anybody out of reach");
+            Assert.Less(messages, 80, "A message now and then, not every step");
+        }
+
+        [Test]
+        public void ArrowsReachWhatFlies([Values(Crow, Eagle)] int kind)
+        {
+            var player = Stand(hunter, 6f);
+            var foe = Place(kind, 12f);
+            Run(4f, () => foe.Y > 2.5f);
+            int health = foe.Health;
+            Shoot(player, foe.X < player.X ? -1 : 1);
+            Run(1f, () => foe.Health < health);
+            Assert.Less(foe.Health, health);
         }
 
         [Test]

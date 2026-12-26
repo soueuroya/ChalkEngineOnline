@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b2fb76b11f54042a82cdb4f6b974a8, type: 3}
+  m_Name: Snake
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
+  displayName: Snake
+  maxHealth: 12
+  huntWork: 2
+  drop:
+    resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
+    amount: 1
+  size: {x: 1, y: 0.55}
+  walkSpeed: 0.7
+  runSpeed: 0.7
+  roamRange: 1.5
+  noticeRange: 3.2
+  climbSpeed: 0
+  attack: 3
+  altitude: 0
+  toughness: 0.5
+  venom: 1
+  steals: 0
+  advice: It never follows. Step back when it rattles, or jump over it. Its venom
+    costs energy too
+  biteDamage: 1
+  leapRange: 1.7
+  leapSpeed: 3.4
+  crouchSeconds: 0.6
+  firstStrikeChance: 0.25
+  quickCrouchSeconds: 0.25
+  leapSeconds: 0.3
+  restSeconds: 1.4
+  giveUpRange: 14
+  hisses: 0
+  idle:
+    frames:
+    - {fileID: -7766637424382265647, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 4149926256698089342, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 2808559760237250731, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -4538063122725819375, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -2636964912942924883, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -3134699034832272974, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 6399331963451676913, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 6032570337874119228, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 947445684813171307, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -7651582872812898948, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -3292946999294238328, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -336086199481993170, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    framesPerSecond: 8
+  walk:
+    frames:
+    - {fileID: -2354273539815467924, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 8956071965056261681, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -8456478427777090964, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -1995264254628278533, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 2555580190723849552, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 6169601833554923250, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 8417544052253738287, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 2773255209773601913, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 7090944001959623942, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 2500696142353463899, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    framesPerSecond: 12
+  run:
+    frames:
+    - {fileID: -2354273539815467924, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 8956071965056261681, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -8456478427777090964, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -1995264254628278533, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 2555580190723849552, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 6169601833554923250, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 8417544052253738287, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 2773255209773601913, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 7090944001959623942, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 2500696142353463899, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    framesPerSecond: 12
+  crouch:
+    frames:
+    - {fileID: -3966303187228159042, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 1515115431280002928, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -477816285014773587, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 595951266643766092, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -5877112338777024221, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -3094226975944916720, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 5430404510834292789, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 1492023595485173903, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    framesPerSecond: 14
+  leap:
+    frames:
+    - {fileID: -5168427188763797534, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -845458305270703889, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 8097543157637923191, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: -9062810610242496021, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    - {fileID: 5492618339564949956, guid: 7231cb63a2c5108458fbc75cf9db6b9e, type: 3}
+    framesPerSecond: 16

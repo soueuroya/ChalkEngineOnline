@@ -111,7 +111,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -139,7 +139,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 2
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -150,12 +150,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.40948275, y: 0.05625}
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -174,10 +174,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -218,12 +218,12 @@ TextureImporter:
       name: Snake_0
       rect:
         serializedVersion: 2
-        x: 54
-        y: 1287
-        width: 154
-        height: 85
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1280
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -240,12 +240,12 @@ TextureImporter:
       name: Snake_1
       rect:
         serializedVersion: 2
-        x: 402
-        y: 1287
-        width: 154
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 1280
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -262,12 +262,12 @@ TextureImporter:
       name: Snake_2
       rect:
         serializedVersion: 2
-        x: 750
-        y: 1287
-        width: 154
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 1280
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -284,12 +284,12 @@ TextureImporter:
       name: Snake_3
       rect:
         serializedVersion: 2
-        x: 1098
-        y: 1287
-        width: 164
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1044
+        y: 1280
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -306,12 +306,12 @@ TextureImporter:
       name: Snake_4
       rect:
         serializedVersion: 2
-        x: 54
-        y: 1127
-        width: 164
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1120
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -328,12 +328,12 @@ TextureImporter:
       name: Snake_5
       rect:
         serializedVersion: 2
-        x: 402
-        y: 1127
-        width: 154
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 1120
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -350,12 +350,12 @@ TextureImporter:
       name: Snake_6
       rect:
         serializedVersion: 2
-        x: 750
-        y: 1127
-        width: 154
-        height: 85
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 1120
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -372,12 +372,12 @@ TextureImporter:
       name: Snake_7
       rect:
         serializedVersion: 2
-        x: 1098
-        y: 1127
-        width: 164
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1044
+        y: 1120
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: Snake_8
       rect:
         serializedVersion: 2
-        x: 54
-        y: 967
-        width: 164
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 960
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -416,12 +416,12 @@ TextureImporter:
       name: Snake_9
       rect:
         serializedVersion: 2
-        x: 402
-        y: 967
-        width: 154
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 960
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -438,12 +438,12 @@ TextureImporter:
       name: Snake_10
       rect:
         serializedVersion: 2
-        x: 750
-        y: 967
-        width: 154
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 960
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -460,12 +460,12 @@ TextureImporter:
       name: Snake_11
       rect:
         serializedVersion: 2
-        x: 1098
-        y: 967
-        width: 154
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1044
+        y: 960
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -482,12 +482,12 @@ TextureImporter:
       name: Snake_12
       rect:
         serializedVersion: 2
-        x: 25
-        y: 807
-        width: 254
-        height: 68
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 800
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -504,12 +504,12 @@ TextureImporter:
       name: Snake_13
       rect:
         serializedVersion: 2
-        x: 373
-        y: 807
-        width: 254
-        height: 66
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 800
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -526,12 +526,12 @@ TextureImporter:
       name: Snake_14
       rect:
         serializedVersion: 2
-        x: 721
-        y: 807
-        width: 237
-        height: 66
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 800
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -548,12 +548,12 @@ TextureImporter:
       name: Snake_15
       rect:
         serializedVersion: 2
-        x: 1069
-        y: 807
-        width: 237
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1044
+        y: 800
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -570,12 +570,12 @@ TextureImporter:
       name: Snake_16
       rect:
         serializedVersion: 2
-        x: 25
-        y: 647
-        width: 237
-        height: 70
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 640
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -592,12 +592,12 @@ TextureImporter:
       name: Snake_17
       rect:
         serializedVersion: 2
-        x: 373
-        y: 647
-        width: 254
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 640
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -614,12 +614,12 @@ TextureImporter:
       name: Snake_18
       rect:
         serializedVersion: 2
-        x: 721
-        y: 647
-        width: 254
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 640
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -636,12 +636,12 @@ TextureImporter:
       name: Snake_19
       rect:
         serializedVersion: 2
-        x: 1069
-        y: 647
-        width: 237
-        height: 75
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1044
+        y: 640
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -658,12 +658,12 @@ TextureImporter:
       name: Snake_20
       rect:
         serializedVersion: 2
-        x: 25
-        y: 487
-        width: 237
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 480
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -680,12 +680,12 @@ TextureImporter:
       name: Snake_21
       rect:
         serializedVersion: 2
-        x: 373
-        y: 487
-        width: 237
-        height: 71
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 480
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -702,12 +702,12 @@ TextureImporter:
       name: Snake_22
       rect:
         serializedVersion: 2
-        x: 750
-        y: 487
-        width: 163
-        height: 94
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 480
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -724,12 +724,12 @@ TextureImporter:
       name: Snake_23
       rect:
         serializedVersion: 2
-        x: 1082
-        y: 487
-        width: 170
-        height: 102
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1044
+        y: 480
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -746,12 +746,12 @@ TextureImporter:
       name: Snake_24
       rect:
         serializedVersion: 2
-        x: 54
-        y: 327
-        width: 154
-        height: 117
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 320
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -768,12 +768,12 @@ TextureImporter:
       name: Snake_25
       rect:
         serializedVersion: 2
-        x: 386
-        y: 327
-        width: 170
-        height: 129
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 320
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -790,12 +790,12 @@ TextureImporter:
       name: Snake_26
       rect:
         serializedVersion: 2
-        x: 750
-        y: 327
-        width: 154
-        height: 131
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 320
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -812,12 +812,12 @@ TextureImporter:
       name: Snake_27
       rect:
         serializedVersion: 2
-        x: 1082
-        y: 327
-        width: 170
-        height: 130
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1044
+        y: 320
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -834,12 +834,12 @@ TextureImporter:
       name: Snake_28
       rect:
         serializedVersion: 2
-        x: 54
-        y: 167
-        width: 154
-        height: 131
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 160
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -856,12 +856,12 @@ TextureImporter:
       name: Snake_29
       rect:
         serializedVersion: 2
-        x: 386
-        y: 167
-        width: 170
-        height: 130
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 160
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -878,12 +878,12 @@ TextureImporter:
       name: Snake_30
       rect:
         serializedVersion: 2
-        x: 746
-        y: 167
-        width: 244
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 160
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -900,12 +900,12 @@ TextureImporter:
       name: Snake_31
       rect:
         serializedVersion: 2
-        x: 1094
-        y: 167
-        width: 279
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1044
+        y: 160
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -922,12 +922,12 @@ TextureImporter:
       name: Snake_32
       rect:
         serializedVersion: 2
-        x: 50
-        y: 7
-        width: 280
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -944,12 +944,12 @@ TextureImporter:
       name: Snake_33
       rect:
         serializedVersion: 2
-        x: 398
-        y: 7
-        width: 260
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 348
+        y: 0
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -966,12 +966,12 @@ TextureImporter:
       name: Snake_34
       rect:
         serializedVersion: 2
-        x: 746
-        y: 7
-        width: 223
-        height: 84
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 696
+        y: 0
+        width: 348
+        height: 160
+      alignment: 9
+      pivot: {x: 0.40948275, y: 0.05625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1035,6 +1035,6 @@ TextureImporter:
       Snake_9: -7651582872812898948
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: 
+  userData: '{"name":"Snake","width":348,"height":160,"columns":4,"count":35,"border":0,"pixelsPerUnit":150.0,"pivotX":0.4094827473163605,"pivotY":0.05624999850988388,"tiled":false}'
   assetBundleName: 
   assetBundleVariant: 

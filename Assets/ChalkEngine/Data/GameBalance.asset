@@ -23,8 +23,8 @@ MonoBehaviour:
   - 2.6
   notchBurn:
   - 0
-  - 0.8333
-  - 1.0833
+  - 0.7575
+  - 0.9848
   trainAcceleration: 1.5
   speedUpgrade: 0.1
   maxSpeedUpgrades: 2

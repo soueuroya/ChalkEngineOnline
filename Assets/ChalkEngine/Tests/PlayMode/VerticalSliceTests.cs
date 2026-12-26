@@ -1324,6 +1324,13 @@ namespace ChalkEngine.Tests
             StringAssert.Contains(secret.Definition.clue, said);
             Assert.Less(Camera.main.WorldToViewportPoint(new Vector3(secret.X, 9.6f + 1.2f)).y, 0.91f, "The acorn can be seen from the ground, below the bar");
             Capture("16_tree_closed_" + className);
+            // Jumping off a passing train does not lead into it, whatever is up there.
+            float outside = X;
+            Player.PlaceAt(new Vector2(secret.X, 9f));
+            yield return new WaitForSeconds(2f);
+            Assert.AreEqual((true, false), (Player.transform.position.y < 1.2f, Player.IsInSecret), $"Down to the ground, not at {Player.transform.position}, train to {run.Session.Train.FrontX}, grounded {Player.IsGrounded}");
+            Player.PlaceAt(new Vector2(outside, 0.8f));
+            yield return new WaitForSeconds(0.5f);
             Assert.IsInstanceOf<SecretDoor>(Player.Target);
             bot.Climb = 1f;
             yield return new WaitForSeconds(0.5f);
@@ -1567,7 +1574,7 @@ namespace ChalkEngine.Tests
             yield return Station(TrainStation.Kind.Furnace, false);
             session.Train.AddFuel(60f);
             session.Train.SetNotch(2);
-            yield return WaitUntil(() => hand.IsOnTrain, 9f);
+            yield return WaitUntil(() => hand.IsOnTrain || hand.Position.x > session.Train.FrontX, 9f);
             Time.timeScale = 3f;
             float left = session.Train.FrontX;
             yield return WaitUntil(() =>
@@ -1828,6 +1835,79 @@ namespace ChalkEngine.Tests
             Assert.AreEqual(0, Object.FindObjectsByType<CartView>(FindObjectsSortMode.None).Length);
         }
 
+        [UnityTest, Timeout(120000)]
+        public IEnumerator NewEnemiesAttackInTheirOwnWay()
+        {
+            yield return Begin("Miner", _ => TestJourney.KeepEraserAway(run));
+            SendAnimalsAway();
+            string said = "";
+            run.Message += message => said += message;
+            yield return LeaveTrain();
+            yield return GoTo(() => run.Session.Train.FrontX + 3f);
+            yield return Face(1f);
+            yield return new WaitForSeconds(4f);
+            Assert.AreEqual(0f, run.Audio.Fight, "Quiet");
+
+            var snake = Bring("Snake", X + 1.5f);
+            yield return WaitUntil(() => snake.Mood == CreatureMood.Crouch, 2f);
+            yield return new WaitForSeconds(0.45f);
+            Capture("30_snake_rattles");
+            yield return WaitUntil(() => snake.Mood == CreatureMood.Leap, 2f);
+            yield return new WaitForSeconds(0.12f);
+            Capture("30_snake_strikes");
+            StringAssert.Contains("snake", said);
+            yield return WaitUntil(() => Player.State.Health == 4 && Player.State.Energy == 4, 1f);
+            SendAnimalsAway();
+
+            var eagle = Bring("Eagle", X + 6f);
+            yield return WaitUntil(() => eagle.Mood == CreatureMood.Crouch, 8f);
+            yield return new WaitForSeconds(0.7f);
+            Capture("30_eagle_hangs");
+            Assert.Greater(run.Audio.Fight, 0.5f, "The drums are in");
+            bot.Move = -1f;
+            yield return WaitUntil(() => eagle.Mood == CreatureMood.Leap, 2f);
+            yield return new WaitForSeconds(0.2f);
+            Capture("30_eagle_dives");
+            yield return WaitUntil(() => eagle.Mood == CreatureMood.Rest, 2f);
+            bot.Move = 0f;
+            yield return new WaitForSeconds(0.4f);
+            Capture("30_eagle_winded");
+            Assert.AreEqual(4, Player.State.Health, "Got out from under it");
+            yield return GoTo(() => eagle.X - 1f);
+            yield return Face(1f);
+            int health = eagle.Health;
+            bot.Attack = true;
+            yield return WaitUntil(() => eagle.Health < health, 1.5f);
+            SendAnimalsAway();
+
+            Player.State.Inventory.Add(Log, 2);
+            var first = Bring("Crow", X + 6f);
+            var second = Bring("Crow", X + 7f);
+            yield return WaitUntil(() => first.Mood == CreatureMood.Crouch || second.Mood == CreatureMood.Crouch, 6f);
+            yield return new WaitForSeconds(0.4f);
+            Capture("30_crows_shout");
+            yield return WaitUntil(() => first.Mood == CreatureMood.Leap || second.Mood == CreatureMood.Leap, 3f);
+            yield return new WaitForSeconds(0.25f);
+            Capture("30_crow_swoops");
+            yield return WaitUntil(() => Player.State.Inventory.Count(Log) < 2, 6f);
+            StringAssert.Contains("off with something", said);
+            SendAnimalsAway();
+            yield return new WaitForSeconds(7f);
+            Assert.AreEqual(0f, run.Audio.Fight, "And quiet again");
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator NewManagerLeavesTheFireAlone()
+        {
+            yield return Begin("Miner", _ => TestJourney.KeepEraserAway(run));
+            SendAnimalsAway();
+            var manager = Hire("Manager");
+            manager.State.Inventory.Add(Log, 4);
+            run.Session.Storage.Add(Log, 4);
+            yield return new WaitForSeconds(12f);
+            Assert.AreEqual(0f, run.Session.Train.Fuel, "That is somebody else's job");
+        }
+
         [UnityTest, Timeout(170000)]
         public IEnumerator EveryBiomeLooksItsPart()
         {
@@ -1850,7 +1930,27 @@ namespace ChalkEngine.Tests
                 yield return LeaveTrain();
                 Player.PlaceAt(new Vector2(13f, 0.8f));
                 yield return new WaitForSeconds(3f);
+                var air = Object.FindFirstObjectByType<Atmosphere>();
+                Assert.Greater(air.FleckCount, 10, "Something is in the air");
+                Assert.AreEqual(run.Session.BiomeAt(X), run.Audio.MusicOf);
                 Capture("15_biome_" + name);
+                float gust = 0f;
+                int visitors = 0;
+                Time.timeScale = 5f;
+                for (int shot = 0; shot < 4; shot++)
+                {
+                    SendAnimalsAway();
+                    for (float end = Time.time + 9f; Time.time < end;)
+                    {
+                        yield return null;
+                        gust = Mathf.Max(gust, air.Gust);
+                        visitors = Mathf.Max(visitors, air.VisitorCount);
+                    }
+                    Capture($"15_biome_{name}_{shot}");
+                }
+                Time.timeScale = 1f;
+                Assert.Greater(gust, 0.5f, "Wind comes in gusts");
+                Assert.Greater(visitors, 0, "Somebody passes by");
                 if (i > 1) continue;
                 // Over the border, past the station.
                 yield return Station(TrainStation.Kind.Lever);

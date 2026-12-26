@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b2fb76b11f54042a82cdb4f6b974a8, type: 3}
+  m_Name: Eagle
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
+  displayName: Eagle
+  maxHealth: 12
+  huntWork: 4
+  drop:
+    resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
+    amount: 2
+  size: {x: 1.5, y: 1}
+  walkSpeed: 2.2
+  runSpeed: 6.2
+  roamRange: 6
+  noticeRange: 11
+  climbSpeed: 3
+  attack: 2
+  altitude: 5
+  toughness: 0.75
+  venom: 0
+  steals: 0
+  advice: Get out from under it, then hit it while it sits there winded. A roof keeps
+    it off
+  biteDamage: 2
+  leapRange: 2
+  leapSpeed: 13
+  crouchSeconds: 1.1
+  firstStrikeChance: 0.25
+  quickCrouchSeconds: 0.25
+  leapSeconds: 0.35
+  restSeconds: 2.2
+  giveUpRange: 16
+  hisses: 0
+  idle:
+    frames:
+    - {fileID: -9222638678284868780, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5692803387557824594, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -7374141038444831013, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 8033361148107697921, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 7437404974628827247, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5792995556361837503, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 3819914044579525715, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 3527492018539866193, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    framesPerSecond: 9
+  walk:
+    frames:
+    - {fileID: 6380681008046087243, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5250458568909399916, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -3831071722857083926, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 1200748679633411258, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -4662580257392274622, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5662238710643774370, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -4746555458455603245, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -1356215489803308791, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 5912973834778502894, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5532384340641699787, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 7336967089037531540, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 763047326619267203, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    framesPerSecond: 9
+  run:
+    frames:
+    - {fileID: 6380681008046087243, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5250458568909399916, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -3831071722857083926, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 1200748679633411258, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -4662580257392274622, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5662238710643774370, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -4746555458455603245, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -1356215489803308791, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 5912973834778502894, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5532384340641699787, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 7336967089037531540, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 763047326619267203, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    framesPerSecond: 14
+  crouch:
+    frames:
+    - {fileID: 226194371453427056, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 2687428249085202256, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 1177199282300803258, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -3789564122613124707, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -8685273755867792363, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 6985422052612182953, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -3881479991870834815, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 1451122995507589014, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    framesPerSecond: 14
+  leap:
+    frames:
+    - {fileID: -549016375925005890, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 5990993500073199802, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: 6380574171421543883, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    - {fileID: -5615798047454642378, guid: 6e447c8ca1f75264a862f163e2ba2018, type: 3}
+    framesPerSecond: 16

@@ -66,7 +66,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -94,7 +94,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 2
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -105,12 +105,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.4017857}
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -129,10 +129,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -173,12 +173,12 @@ TextureImporter:
       name: Gust_0
       rect:
         serializedVersion: 2
-        x: 554
-        y: 907
-        width: 94
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 840
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -195,12 +195,12 @@ TextureImporter:
       name: Gust_1
       rect:
         serializedVersion: 2
-        x: 629
-        y: 864
-        width: 41
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 540
+        y: 840
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -217,12 +217,12 @@ TextureImporter:
       name: Gust_2
       rect:
         serializedVersion: 2
-        x: 14
-        y: 727
-        width: 196
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 672
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -239,12 +239,12 @@ TextureImporter:
       name: Gust_3
       rect:
         serializedVersion: 2
-        x: 554
-        y: 727
-        width: 297
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 540
+        y: 672
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -261,12 +261,12 @@ TextureImporter:
       name: Gust_4
       rect:
         serializedVersion: 2
-        x: 89
-        y: 690
-        width: 93
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 504
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -283,12 +283,12 @@ TextureImporter:
       name: Gust_5
       rect:
         serializedVersion: 2
-        x: 629
-        y: 689
-        width: 143
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 540
+        y: 504
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -305,12 +305,12 @@ TextureImporter:
       name: Gust_6
       rect:
         serializedVersion: 2
-        x: 14
-        y: 559
-        width: 400
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 336
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -327,12 +327,12 @@ TextureImporter:
       name: Gust_7
       rect:
         serializedVersion: 2
-        x: 595
-        y: 559
-        width: 392
-        height: 68
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 540
+        y: 336
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -349,12 +349,12 @@ TextureImporter:
       name: Gust_8
       rect:
         serializedVersion: 2
-        x: 89
-        y: 521
-        width: 191
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 168
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -371,12 +371,12 @@ TextureImporter:
       name: Gust_9
       rect:
         serializedVersion: 2
-        x: 645
-        y: 521
-        width: 226
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 540
+        y: 168
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -393,12 +393,12 @@ TextureImporter:
       name: Gust_10
       rect:
         serializedVersion: 2
-        x: 156
-        y: 391
-        width: 291
-        height: 80
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: Gust_11
       rect:
         serializedVersion: 2
-        x: 808
-        y: 401
-        width: 179
-        height: 70
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 540
+        y: 0
+        width: 540
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -429,182 +429,6 @@ TextureImporter:
       bones: []
       spriteID: 65037adde1bb4bb20800000000000000
       internalID: 3149347780680953942
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gust_12
-      rect:
-        serializedVersion: 2
-        x: 166
-        y: 353
-        width: 223
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d31edeb55c877de40800000000000000
-      internalID: 5681142243997376829
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gust_13
-      rect:
-        serializedVersion: 2
-        x: 758
-        y: 356
-        width: 196
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8bf326864861bcfc0800000000000000
-      internalID: -3473657929643442248
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gust_14
-      rect:
-        serializedVersion: 2
-        x: 375
-        y: 233
-        width: 72
-        height: 70
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7e1921a44b5a7e330800000000000000
-      internalID: 3740140209309913575
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gust_15
-      rect:
-        serializedVersion: 2
-        x: 929
-        y: 259
-        width: 57
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 98d1d81e54ae2bd90800000000000000
-      internalID: -7083341678042604151
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gust_16
-      rect:
-        serializedVersion: 2
-        x: 262
-        y: 194
-        width: 152
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f9decc83e3c4f5af0800000000000000
-      internalID: -405521611315417697
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gust_17
-      rect:
-        serializedVersion: 2
-        x: 852
-        y: 197
-        width: 102
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a47268bf185ac48a0800000000000000
-      internalID: -6319494199418411190
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gust_18
-      rect:
-        serializedVersion: 2
-        x: 388
-        y: 92
-        width: 20
-        height: 38
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 55778e03678979cb0800000000000000
-      internalID: -4857246039701686443
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gust_19
-      rect:
-        serializedVersion: 2
-        x: 362
-        y: 29
-        width: 52
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 80535425b3e4cf750800000000000000
-      internalID: 6340028392121120008
       vertices: []
       indices: 
       edges: []
@@ -645,6 +469,6 @@ TextureImporter:
       Gust_9: -1998090285705074851
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData: 
+  userData: '{"name":"Gust","width":540,"height":168,"columns":2,"count":12,"border":0,"pixelsPerUnit":150.0,"pivotX":0.5,"pivotY":0.4017857015132904,"tiled":false}'
   assetBundleName: 
   assetBundleVariant: 

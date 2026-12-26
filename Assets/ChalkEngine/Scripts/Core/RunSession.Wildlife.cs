@@ -80,20 +80,21 @@ namespace ChalkEngine.Core
 
         /// <summary>
         /// Upward speed that carries an arrow to the nearest animal in front of the archer, or the usual arc if there is none.
-        /// It aims where the animal is, not where it will be.
+        /// It aims where the animal is, not where it will be. Only what flies is led, or it would never be hit.
         /// </summary>
         public float Aim(float x, float y, float velocityX, float usual)
         {
             float best = AimSeconds, rise = usual;
             foreach (var creature in creatures.Values)
             {
-                float time = (creature.X - x) / velocityX;
+                bool flies = creature.Definition.Flies && creature.Y > 1f;
+                float time = (creature.X - x) / (velocityX - (flies ? creature.VelocityX : 0f));
                 if (time <= 0.02f || time >= best || !CanBeHit(creature)) continue;
                 bool below = y < Underground;
                 if (below != creature.Y < Underground || below && Math.Abs(creature.Y - y) > OtherFloor) continue;
                 best = time;
-                float height = creature.Y + creature.Definition.size.y * 0.5f - y;
-                rise = Math.Max(-18f, Math.Min(7f, height / time + 0.5f * ArrowGravity * time));
+                float height = creature.Y + creature.Definition.size.y * 0.5f - y + (flies ? creature.VelocityY * time : 0f);
+                rise = Math.Max(-18f, Math.Min(creature.Definition.Flies ? 15f : 7f, height / time + 0.5f * ArrowGravity * time));
             }
             return rise;
         }

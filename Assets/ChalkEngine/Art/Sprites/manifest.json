@@ -1511,6 +1511,18 @@
    "pivotY": 0.05625,
    "border": 0,
    "tiled": false
+  },
+  {
+   "name": "Mist",
+   "width": 384,
+   "height": 104,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 64,
+   "pivotX": 0.0,
+   "pivotY": 0.0,
+   "border": 0,
+   "tiled": false
   }
  ],
  "clips": [

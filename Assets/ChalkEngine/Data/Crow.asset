@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b2fb76b11f54042a82cdb4f6b974a8, type: 3}
+  m_Name: Crow
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.CreatureDefinition
+  displayName: Crow
+  maxHealth: 1
+  huntWork: 1
+  drop:
+    resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
+    amount: 1
+  size: {x: 0.8, y: 0.5}
+  walkSpeed: 0.5
+  runSpeed: 5.6
+  roamRange: 2
+  noticeRange: 8
+  climbSpeed: 3
+  attack: 1
+  altitude: 3.6
+  toughness: 1
+  venom: 0
+  steals: 1
+  advice: They swoop at where you stand and take what you carry. One hit is enough,
+    and a roof keeps them off
+  biteDamage: 1
+  leapRange: 2
+  leapSpeed: 8.5
+  crouchSeconds: 0.7
+  firstStrikeChance: 0.25
+  quickCrouchSeconds: 0.25
+  leapSeconds: 0.35
+  restSeconds: 1.6
+  giveUpRange: 15
+  hisses: 0
+  idle:
+    frames:
+    - {fileID: -4285408029963660783, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -6052174583201933441, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -188679330444342605, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 9127496231339804771, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 1059959780965062314, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -3250978405257363402, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 3317570708084372008, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -239155516704932448, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 3342775206281480357, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -4181607477936302181, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -3231368211140347427, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 6302667545220448967, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    framesPerSecond: 8
+  walk:
+    frames:
+    - {fileID: -4285408029963660783, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -6052174583201933441, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -188679330444342605, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 9127496231339804771, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 1059959780965062314, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -3250978405257363402, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 3317570708084372008, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -239155516704932448, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 3342775206281480357, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -4181607477936302181, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -3231368211140347427, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 6302667545220448967, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    framesPerSecond: 8
+  run:
+    frames:
+    - {fileID: 444831126033401323, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -777372206165633574, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -3263708613173284125, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 5357964777667097832, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -841593568432717538, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -1590336115293565737, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -7757773780256804357, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 8072498090033391213, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    framesPerSecond: 16
+  crouch:
+    frames:
+    - {fileID: 1423995506824976535, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -4503963100562443241, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 8601664206329234367, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -3148142512610881067, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 3726088868839869047, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -4800844651440882824, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -1538085678487538786, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -4370812756531857928, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    framesPerSecond: 14
+  leap:
+    frames:
+    - {fileID: -8203140101821534874, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 5023467764089840014, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: -4481564700089619439, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    - {fileID: 4200378157745399549, guid: 4ed7071869be88a4283983ecc14c33ee, type: 3}
+    framesPerSecond: 12

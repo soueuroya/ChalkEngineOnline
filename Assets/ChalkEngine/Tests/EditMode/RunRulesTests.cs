@@ -358,7 +358,7 @@ namespace ChalkEngine.Tests
             Run(20f);
             Assert.AreEqual(0f, session.Train.Speed);
             float rollsOut = balance.notchSpeeds[1] * balance.notchSpeeds[1] / (2f * balance.trainAcceleration);
-            Assert.AreEqual(14.4f + rollsOut, session.Train.FrontX, 0.1f, "A fifth more than 12 m");
+            Assert.AreEqual(12f * 1.2f * 1.1f + rollsOut, session.Train.FrontX, 0.1f, "A fifth and then a tenth more than 12 m");
             Assert.IsTrue(session.Eraser.IsActive);
         }
 

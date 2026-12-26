@@ -245,3 +245,19 @@ def shadow():
     c.shade(ellipse(0, 0, 0.72, 0.10), 0.8, RED, 4)
     c.line(ellipse(0, 0, 0.80, 0.12), 0.030, RED, closed=True)
     return c.image()
+
+
+MIST_BOX, MIST_PPU = (0, 0, 6, 1.6), 64
+
+
+def mist():
+    """A long bank of haze: chalk rubbed flat with the side of the hand, without an outline."""
+    c = Canvas(*MIST_BOX, ppu=MIST_PPU, seed=143)
+    X, Y = c.grid((0, c.h, 0, c.w))
+    haze = np.zeros_like(X)
+    for x, y, wide, high, much in ((3.0, 0.75, 2.0, 0.34, 0.8), (1.9, 0.60, 1.2, 0.24, 0.6), (4.2, 0.95, 1.1, 0.22, 0.6), (3.4, 1.10, 0.9, 0.16, 0.4)):
+        haze = np.maximum(haze, much * np.exp(-((X - x) / wide) ** 2 * 1.6 - ((Y - y) / high) ** 2))
+    edge = smoothstep(0, 1.0, np.minimum(X, 6 - X)) * smoothstep(0, 0.25, np.minimum(Y, 1.6 - Y))
+    streaks = 0.75 + 0.25 * np.sin(Y * 34 + 1.4 * np.sin(X * 1.3))
+    c.over((0, c.h, 0, c.w), CHALK, np.clip(haze * edge * streaks * (0.65 + 0.35 * _wrap(_TOOTH, c.h, c.w)), 0, 1))
+    return c.image()

@@ -114,6 +114,7 @@ def jobs():
         single("PaperPlane", "paper_plane", (), atmosphere.PLANE_BOX),
         single("Balloon", "balloon", (), atmosphere.BALLOON_BOX),
         single("Aurora", "aurora", (), AURORA_BOX, AURORA_PPU),
+        single("Mist", "mist", (), MIST_BOX, MIST_PPU),
         single("Shadow", "shadow", (), atmosphere.SHADOW_BOX),
         # Station and carts
         single("House", "house", (), HOUSE_BOX),

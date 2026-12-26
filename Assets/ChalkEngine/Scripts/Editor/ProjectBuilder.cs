@@ -205,6 +205,7 @@ namespace ChalkEngine.EditorTools
                 foreach (var biome in Journey.biomes)
                 {
                     if (biome.weather.Length == 0) FillTheAir(biome);
+                    SoftenTheMist(biome);
                     if (biome.music != null) continue;
                     // The forest keeps the tune the game started with.
                     biome.music = LoadClip(Root + "Audio/Music_" + biome.name) ?? LoadClip(Root + "Audio/Music");
@@ -339,6 +340,25 @@ namespace ChalkEngine.EditorTools
             private static Sprite[] Flecks(params int[] which) => which.Select(i => ChalkArt.Frames("Weather")[i]).ToArray();
 
             /// <summary>Weather and whatever passes by. Numbers of the flecks as in Tools/ChalkArt/atmosphere.py.</summary>
+            /// <summary>The first mist was made of outlined puffs of smoke, and the fireflies sank into the ground.</summary>
+            private static void SoftenTheMist(BiomeDefinition land)
+            {
+                var puff = ChalkArt.Get("Puff");
+                foreach (var weather in land.weather)
+                {
+                    if (weather.name == "Fireflies" && weather.height.x < 1f) weather.height.x = 1.3f;
+                    if (weather.sprites.Length != 1 || weather.sprites[0] != puff) continue;
+                    bool isLow = weather.name == "Mist";
+                    weather.sprites = ChalkArt.Frames("Mist");
+                    weather.perSecond = isLow ? 1.3f : 0.7f;
+                    weather.size = isLow ? new Vector2(6f, 11f) : new Vector2(7f, 13f);
+                    weather.height.x = isLow ? 0.6f : 2.6f;
+                    weather.height.y = isLow ? 2f : 5f;
+                    weather.alpha = isLow ? 0.21f : 0.17f;
+                }
+                EditorUtility.SetDirty(land);
+            }
+
             private static void FillTheAir(BiomeDefinition land)
             {
                 var plane = new BiomeDefinition.Passer
@@ -418,12 +438,12 @@ namespace ChalkEngine.EditorTools
                             new BiomeDefinition.Weather
                             {
                                 name = "Fireflies", sprites = Flecks(8), perSecond = 3.5f, size = new Vector2(0.35f, 0.6f), fall = new Vector2(-0.12f, 0.12f),
-                                wind = -0.1f, sway = 0.6f, seconds = 4.5f, height = new Vector2(0.4f, 3.2f), alpha = 0.9f, order = 1
+                                wind = -0.1f, sway = 0.6f, seconds = 4.5f, height = new Vector2(1.3f, 3.2f), alpha = 0.9f, order = 1
                             },
                             new BiomeDefinition.Weather
                             {
-                                name = "Mist", sprites = ChalkArt.Frames("Puff"), perSecond = 1.6f, size = new Vector2(2.6f, 4.4f), fall = new Vector2(0f, 0.02f),
-                                wind = -0.35f, seconds = 11f, height = new Vector2(0.4f, 1.6f), alpha = 0.10f, order = -44
+                                name = "Mist", sprites = ChalkArt.Frames("Mist"), perSecond = 1.3f, size = new Vector2(6f, 11f), fall = new Vector2(0f, 0.02f),
+                                wind = -0.35f, seconds = 11f, height = new Vector2(0.6f, 2f), alpha = 0.21f, order = -44
                             }
                         };
                         var dragonfly = Flock("Dragonfly", 1, 2, 9f, 0.9f, 2.4f, 2.4f, 0.5f, 0.8f);
@@ -447,8 +467,8 @@ namespace ChalkEngine.EditorTools
                             },
                             new BiomeDefinition.Weather
                             {
-                                name = "Low clouds", sprites = ChalkArt.Frames("Puff"), perSecond = 0.9f, size = new Vector2(3f, 5f), fall = new Vector2(0f, 0.01f),
-                                wind = -0.7f, seconds = 14f, height = new Vector2(2.6f, 5f), alpha = 0.08f, order = -47
+                                name = "Low clouds", sprites = ChalkArt.Frames("Mist"), perSecond = 0.7f, size = new Vector2(7f, 13f), fall = new Vector2(0f, 0.01f),
+                                wind = -0.7f, seconds = 14f, height = new Vector2(2.6f, 5f), alpha = 0.17f, order = -47
                             }
                         };
                         land.passers = new[]

@@ -15,14 +15,18 @@
 - [x] **10 - Fourth feedback round (2026-12-25):** track repairs out of the stores beside a break, 2 iron + 3 stone, longer lasting logs, four rocks at the start, a crew that runs ahead of a slow train, treasures in the open, six secrets instead of two
 - [x] **11 - Fifth feedback round (2026-12-25):** crew priorities (track and train, moving on, fire and wood), vines over the whole first ladder, speed upgrades at stations, Chill, Standard and Chaos
 - [x] **12 - Sixth feedback round (2026-12-25):** rebuild reminder, wider reach at the fire, bow follows the cursor, crew that puts logs on the engine pile, keeps the fire going, carries the track kit and works on when hurt
-- [ ] **Next
+- [x] **13 - Seventh feedback round (2026-12-25):** 10% more from each log, weather and background life in every land, music per land with a combat layer, crows, eagles and snakes, more enemies with distance, a Manager who leaves the fire alone, GDD 1.0
+- [ ] **14 - Play it (proposed next):** see step 1 in [GDD.md](GDD.md), section 14. Runs with real people, two computers, volumes by ear, a log of each run
+- [ ] **15 - Give a run a shape (proposed):** milestones, track hazards, one large enemy per land, secrets for desert, swamp and ice
+- [ ] **16 - A reason to come back (proposed):** best runs, looks to unlock, daily seed
+- [ ] **17 - Ready for strangers (proposed):** guided first run, changeable keys, gamepad, title screen, store build
 
-## Known gaps after Milestone 6
+## Known gaps
 - Co-op was tested with up to four copies on one computer, and with simulated delay and packet loss, but not yet between two computers.
 - Join codes were tested against the real Unity Relay, but with both players on one computer.
-- Prices, incomes, job rewards, spiders and the pace of the eraser are balanced on paper and by bots only. Play a few runs and tell what feels off.
+- Prices, incomes, job rewards, all enemies and the pace of the eraser are balanced on paper and by bots only. Play a few runs and tell what feels off.
 - Hired hands do not enter secrets.
-- The sound mix and the music were levelled by measurement, not by ear.
+- The sound mix and the music were levelled by measurement, not by ear. The music of four lands and all combat layers are composed by a program, and nobody has listened to them yet.
 - Keys cannot be changed in the game yet.
 - Balance has only been exercised by automated tests, not by people.
 

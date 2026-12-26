@@ -52,11 +52,20 @@ MonoBehaviour:
     chance: 0.4
     upTo: 1
     firstSegment: 0
-  secret: {fileID: 0}
+  - creature: {fileID: 11400000, guid: de0138fc383064a4ba7454bc988eaac9, type: 2}
+    chance: 0.22
+    upTo: 1
+    firstSegment: 0
+  - creature: {fileID: 11400000, guid: 56e0638247225f84ca3814d18079e190, type: 2}
+    chance: 0.2
+    upTo: 2
+    firstSegment: 0
+  secrets: []
   secretChance: 0.8
   firstBrokenTrackSegment: 5
   brokenTrackChance: 0.4
   breakClearance: 8.5
+  rocksAtBreak: 3
   backdrops:
   - {fileID: 21300000, guid: 4c5e79d4a373ba349a22f69c39c2db46, type: 3}
   - {fileID: 21300000, guid: 79b34c304b4c3bb4e9d67f076ad636fe, type: 3}
@@ -65,3 +74,106 @@ MonoBehaviour:
   - {fileID: 8256346033249159134, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
   - {fileID: 8594767893849879177, guid: a82000eb9e7458b4aa4377c84e2514a1, type: 3}
   arrival: frozen rocks, and hungry wolves
+  weather:
+  - name: Snow
+    sprites:
+    - {fileID: 8954761877062467811, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
+    - {fileID: 8954761877062467811, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
+    - {fileID: 2350297968332200908, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
+    - {fileID: -8492871650574785124, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
+    perSecond: 11
+    size: {x: 0.14, y: 0.3}
+    fall: {x: 0.8, y: 1.5}
+    wind: -0.7
+    sway: 0.35
+    spin: 50
+    seconds: 0
+    height: {x: 0.3, y: 5}
+    alpha: 0.85
+    order: 31
+  - name: Snow far away
+    sprites:
+    - {fileID: 8954761877062467811, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
+    perSecond: 26
+    size: {x: 0.07, y: 0.14}
+    fall: {x: 0.5, y: 0.9}
+    wind: -0.4
+    sway: 0.25
+    spin: 1
+    seconds: 0
+    height: {x: 0.3, y: 5}
+    alpha: 0.55
+    order: -45
+  passers:
+  - name: Goose
+    frames:
+    - {fileID: -199876445757598851, guid: ddafb6354c4a9334593a2a2fa2c3e1e7, type: 3}
+    - {fileID: -2191090790097538321, guid: ddafb6354c4a9334593a2a2fa2c3e1e7, type: 3}
+    - {fileID: -2413984133982811267, guid: ddafb6354c4a9334593a2a2fa2c3e1e7, type: 3}
+    - {fileID: 4779680055895995067, guid: ddafb6354c4a9334593a2a2fa2c3e1e7, type: 3}
+    - {fileID: 42278660372429156, guid: ddafb6354c4a9334593a2a2fa2c3e1e7, type: 3}
+    - {fileID: 9194360532647930779, guid: ddafb6354c4a9334593a2a2fa2c3e1e7, type: 3}
+    - {fileID: -5052282665860064908, guid: ddafb6354c4a9334593a2a2fa2c3e1e7, type: 3}
+    - {fileID: -3644110214155398820, guid: ddafb6354c4a9334593a2a2fa2c3e1e7, type: 3}
+    framesPerSecond: 11
+    every: {x: 16, y: 35.2}
+    count: {x: 5, y: 9}
+    inFormation: 1
+    spread: {x: 0.7, y: 0.28}
+    height: {x: 4.6, y: 5.6}
+    speed: {x: 1.2800001, y: 1.9200001}
+    scale: {x: 0.44000003, y: 0.66}
+    depth: 0.7
+    alpha: 0.5
+    order: -47
+    bob: 0.12
+    bobSpeed: 2
+    bounces: 0
+    spin: 0
+    followsWind: 0
+    seconds: 0
+    once: 0
+  - name: Northern lights
+    frames:
+    - {fileID: 21300000, guid: 6e44bc4f60f90ea4fa50877708a8f4b0, type: 3}
+    framesPerSecond: 10
+    every: {x: 20, y: 40}
+    count: {x: 1, y: 1}
+    inFormation: 0
+    spread: {x: 1, y: 1}
+    height: {x: 3, y: 3.6}
+    speed: {x: 0.05, y: 0.1}
+    scale: {x: 1.1, y: 1.4}
+    depth: 1
+    alpha: 0.42
+    order: -58
+    bob: 0.1
+    bobSpeed: 0.7
+    bounces: 0
+    spin: 0
+    followsWind: 0
+    seconds: 18
+    once: 0
+  - name: Paper plane
+    frames:
+    - {fileID: 21300000, guid: 2898ab450ba592d4997cbf2b24cf4f60, type: 3}
+    framesPerSecond: 10
+    every: {x: 70, y: 150}
+    count: {x: 1, y: 1}
+    inFormation: 0
+    spread: {x: 1, y: 1}
+    height: {x: 3.5, y: 5.5}
+    speed: {x: 2.2, y: 3}
+    scale: {x: 0.6, y: 0.8}
+    depth: 0.3
+    alpha: 0.7
+    order: -44
+    bob: 0.5
+    bobSpeed: 1.3
+    bounces: 0
+    spin: 0
+    followsWind: 0
+    seconds: 0
+    once: 0
+  music: {fileID: 8300000, guid: 4a8595a652ec58841b4fa0fb4c390d03, type: 3}
+  combatMusic: {fileID: 8300000, guid: e21d2a85aca590a4fa3f9a517c75287a, type: 3}
