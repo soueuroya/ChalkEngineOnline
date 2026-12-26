@@ -99,16 +99,16 @@ MonoBehaviour:
     order: -30
   - name: Low clouds
     sprites:
-    - {fileID: 21300000, guid: 094366833cadefc44b6ed6912a3f5820, type: 3}
-    perSecond: 0.9
-    size: {x: 3, y: 5}
+    - {fileID: 21300000, guid: dd4b1ee38f063054f824a4ac51f17955, type: 3}
+    perSecond: 0.7
+    size: {x: 7, y: 13}
     fall: {x: 0, y: 0.01}
     wind: -0.7
     sway: 0
     spin: 0
     seconds: 14
     height: {x: 2.6, y: 5}
-    alpha: 0.08
+    alpha: 0.17
     order: -47
   passers:
   - name: Swift
@@ -179,5 +179,6 @@ MonoBehaviour:
     followsWind: 0
     seconds: 0
     once: 0
+  gusts: 1
   music: {fileID: 8300000, guid: 34af73f7a9f7ee943bb19a53f8b406be, type: 3}
   combatMusic: {fileID: 8300000, guid: 23b8b5ffdeb0f1143a99afa4d06a6eec, type: 3}

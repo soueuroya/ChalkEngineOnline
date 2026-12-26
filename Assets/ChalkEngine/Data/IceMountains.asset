@@ -175,5 +175,6 @@ MonoBehaviour:
     followsWind: 0
     seconds: 0
     once: 0
+  gusts: 1
   music: {fileID: 8300000, guid: 4a8595a652ec58841b4fa0fb4c390d03, type: 3}
   combatMusic: {fileID: 8300000, guid: e21d2a85aca590a4fa3f9a517c75287a, type: 3}

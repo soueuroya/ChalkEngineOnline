@@ -45,6 +45,7 @@ namespace ChalkEngine.Online
         private NetworkList<Beast> beasts;
         private NetworkList<Counter> secrets;
         private NetworkList<Counter> quests;
+        private NetworkList<Counter> places;
 
         private CoopSession coop;
         private RunSession session;
@@ -64,6 +65,7 @@ namespace ChalkEngine.Online
             beasts = new NetworkList<Beast>();
             secrets = new NetworkList<Counter>();
             quests = new NetworkList<Counter>();
+            places = new NetworkList<Counter>();
         }
 
         public override void OnNetworkSpawn()
@@ -82,6 +84,8 @@ namespace ChalkEngine.Online
                 session.ItemAppeared -= OnItemAppeared;
                 session.ItemChanged -= OnItemChanged;
                 session.CartAdded -= OnCartAdded;
+                session.CartLost -= OnCartLost;
+                session.PlaceChanged -= OnPlaceChanged;
                 session.SecretChanged -= OnSecretChanged;
                 session.QuestChanged -= OnQuestChanged;
                 session.CreatureChanged -= OnCreatureChanged;
@@ -134,6 +138,10 @@ namespace ChalkEngine.Online
             for (int i = 0; i < session.StockCount * session.Resources.Count; i++) stored.Add(StoredAt(i));
             foreach (var cart in session.Train.Carts) OnCartAdded(cart);
             session.CartAdded += OnCartAdded;
+            session.CartLost += OnCartLost;
+            foreach (var place in session.Places)
+                if (place.Stage != PlaceStage.New) OnPlaceChanged(place);
+            session.PlaceChanged += OnPlaceChanged;
             foreach (var secret in session.Secrets)
                 if (secret.Code != 0) OnSecretChanged(secret);
             foreach (var quest in session.Quests) OnQuestChanged(quest);
@@ -170,6 +178,7 @@ namespace ChalkEngine.Online
 
         private void OnNodeChanged(NodeState node) => Put(taken, node.Id, node.Taken);
         private void OnSecretChanged(SecretState secret) => Put(secrets, secret.Id, secret.Code);
+        private void OnPlaceChanged(PlaceState place) => Put(places, place.Id, (int)place.Stage);
         private void OnQuestChanged(QuestState quest) => Put(quests, quest.Id, quest.Code);
 
         private static void Put(NetworkList<Counter> list, int id, int amount)
@@ -187,6 +196,9 @@ namespace ChalkEngine.Online
         private void OnTrackRepaired(TrackBreak trackBreak) => repaired.Add(trackBreak.Id);
 
         private void OnCartAdded(CartDefinition cart) => carts.Add(session.IndexOf(cart));
+
+        /// <summary>It is always the last one.</summary>
+        private void OnCartLost(CartDefinition cart) => carts.RemoveAt(carts.Count - 1);
 
         private void OnItemAppeared(LooseItem item) => items.Add(new Item
         {
@@ -242,8 +254,10 @@ namespace ChalkEngine.Online
             foreach (var beast in beasts) Apply(beast);
             foreach (var secret in secrets) session.ApplySecret(secret.Id, secret.Amount);
             foreach (var quest in quests) session.ApplyQuest(quest.Id, quest.Amount);
+            foreach (var place in places) session.ApplyPlace(place.Id, place.Amount);
             ApplyStored();
             Listen(secrets, (id, code) => session?.ApplySecret(id, code));
+            Listen(places, (id, stage) => session?.ApplyPlace(id, stage));
             Listen(quests, (id, code) => session?.ApplyQuest(id, code));
             Listen(taken, (id, amount) => session?.ApplyTaken(id, amount));
             snapshot.OnValueChanged += (_, now) => session?.Apply(now);
@@ -251,6 +265,7 @@ namespace ChalkEngine.Online
             carts.OnListChanged += change =>
             {
                 if (change.Type == NetworkListEvent<int>.EventType.Add) session?.ApplyCart(change.Value);
+                if (change.Type == NetworkListEvent<int>.EventType.RemoveAt) session?.ApplyCartLost();
             };
             repaired.OnListChanged += change =>
             {

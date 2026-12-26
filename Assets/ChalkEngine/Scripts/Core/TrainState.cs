@@ -81,6 +81,17 @@ namespace ChalkEngine.Core
             return true;
         }
 
+        /// <summary>The last one comes off. Null if there is none.</summary>
+        internal CartDefinition DropCart()
+        {
+            if (carts.Count == 0) return null;
+            var cart = carts[carts.Count - 1];
+            carts.RemoveAt(carts.Count - 1);
+            cartsLength -= cart.length;
+            if (carts.Count == 0) cartsLength = 0f;
+            return cart;
+        }
+
         internal bool SpeedUp()
         {
             if (!CanSpeedUp) return false;

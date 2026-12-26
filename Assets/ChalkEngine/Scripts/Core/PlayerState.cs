@@ -14,6 +14,8 @@ namespace ChalkEngine.Core
         public int Health { get; private set; }
         public int Energy { get; private set; }
         public bool IsErased { get; private set; }
+        /// <summary>From the weapons cart. It is theirs for the rest of the run, whatever becomes of the cart.</summary>
+        public bool HasBetterWeapon { get; set; }
         /// <summary>How often the eraser got them.</summary>
         public int Erasures { get; private set; }
         public float RespawnRemaining { get; private set; }

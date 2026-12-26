@@ -28,6 +28,14 @@ Numbers live in `Assets/ChalkEngine/Data` and can be changed without code.
 - **More enemies the farther it goes (2026-12-25)**, and more kinds, each with its own attack.
 - **The fire is the Lumberjack's (2026-12-25):** a hired Manager never feeds it.
 - **Every land has its own weather, background life and music with a combat layer (2026-12-25).**
+- **Carts before the train (2026-12-25):** when the eraser reaches a cart, the train loses that cart and what is in it. The run ends when it reaches the engine.
+- **Stations usually lack something (2026-12-25):** notice board with passengers, shop, or yard with carts and faster engines. Very rarely one has all three.
+- **Steel is rare in shops, and a faster engine always takes steel and planks (2026-12-25).**
+- **Better weapons (2026-12-25):** a weapons cart, and one hit less for whoever used it.
+- **Snakes bite for 2, crows bite and steal (2026-12-25).** What a crow took can be seen below it.
+- **Gusts only in the mountains, fewer leaves (2026-12-25).**
+- **The Manager tidies up (2026-12-25)** what lies on the train, after everything else, and never into carts that work on goods.
+- **Tumbleweeds can be hit (2026-12-25)** for a random basic resource.
 - **Prices (2026-12-25)** hang below everything for sale, for all to see.
 - **No food from trees, no coal for now (2026-12-25).** The coal assets are kept but not used.
 - **Fuel** is spent only while the train moves.
@@ -97,9 +105,11 @@ Chosen on the class screen (click or M), by the host in co-op. The choice stays 
 | A quick wolf | A wolf that was not hit leaps after 0.25 s instead of 0.9 s, 25% of the time. A hit in time stops that too. |
 | Escaping a wolf | Hit it once and back off, jump over the leap, or outrun it |
 | Enemies aboard | They jump on to the train after the crew, one floor at a time, and down again. The jump does not bite, and they wait half a second after it. They ride along, never damage the train, and what they drop goes to whoever is closest. Guards of a secret stay there. |
-| Crow | Forest from the sixth segment on, swamp, ice. Up to 3 together. Shouts for 0.7 s, then swoops at the spot where its prey stood. Takes one piece of gold, or of the last slot, and flees with it; bites for 1 if there is nothing. One hit, and it drops the loot. |
+| Crow | Forest from the sixth segment on, swamp, ice. Up to 3 together. Shouts for 0.7 s, then swoops at the spot where its prey stood. Bites for 1, takes one piece of gold, or of the last slot, and flees with it hanging from its feet. One hit, and it drops the loot. |
 | Eagle | Desert, both mountains. Hangs above its prey for 1.1 s with a red shadow on the ground, then drops for 2 health. Sits winded for 2.2 s afterwards. Three quarters of the hits of a wolf. |
-| Snake | Everywhere but the ice. Rattles for 0.6 s, strikes 1.7 m far for 1 health and 1 energy. Never follows and never comes aboard. Half the hits of a wolf. |
+| Snake | Everywhere but the ice. Rattles for 0.6 s, strikes 1.7 m far for 2 health and 1 energy. Never follows and never comes aboard. Half the hits of a wolf. |
+| Tumbleweed | Desert. Lies still until somebody comes within 13 m, then rolls towards the train at 2 to 3 m/s. One hit: a log, stone, iron or berries. It harms nobody, and hired hands leave it alone. |
+| Better weapon | One hit less for every enemy and animal, at least one. Stays with the crew member for the run, also after losing everything. All numbers are in [GDD.md](GDD.md), section 10. |
 | A roof | Whoever stands on the lower floor of the engine is safe from crows and eagles |
 | More with distance | From the seventh segment on 3.5% more enemies with each, up to 2.5 times (`calmSegments`, `enemyGrowth`, `mostEnemies` in `Data/Journey`). Shy animals stay the same. |
 | Being hurt | A red flash and a sound, 1 s without further harm. Never takes the controls away. |
@@ -159,11 +169,11 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 | Who | One at each station, never a class the crew already has. Only when playing alone, up to a crew of 4. |
 | Price | 9 to 14 gold, once |
 | Tab | Switches between them. The others look after themselves. |
-| Everybody, on their own | Works within 15 m of the train whenever it stands: stopped, out of fuel or held by broken track. While it rolls at the first notch, they run ahead for what is in front of the engine and never for what lies behind; at full speed only the Miner and the Lumberjack do, for broken track and for what is running out. Eats. Goods go into the storage cart for them. If there is none or it is full, they go on a pile on top of the engine, and into the cart once there is room. Logs always go on the log pile in the engine first, and into the log cart once that is full. Backs away from an enemy on the train. |
+| Everybody, on their own | Works within 15 m of the train whenever it stands: stopped, out of fuel or held by broken track. While it rolls at the first notch, they run ahead for what is in front of the engine and never for what lies behind; at full speed only the Miner and the Lumberjack do, for broken track and for what is running out. Eats. Goods go into the storage cart for them. If there is none or it is full, they go on a pile on top of the engine, and into the cart once there is room. Miner and Lumberjack keep only two pieces of food on them, so that a bag full of food never stops their work. Logs always go on the log pile in the engine first, and into the log cart once that is full. Backs away from an enemy on the train. |
 | Goods on the floor | Ride along with the train, and the same goods make one pile. They have to be picked up before they can be used. |
 | Lumberjack | Cuts trees, up to 6 logs a trip or 3 while there are fewer than 6 aboard, and puts them on the log pile in the engine before doing anything else. Aboard, feeds the fire from three quarters down until it is four fifths full. Outside, comes back when the fire is below a quarter. Below a quarter even the logs in the workshop cart burn. With fewer than 6 logs aboard, wood comes before anything else, up to 26 m ahead and also at full speed. Then saws the logs that lie in the workshop cart. Never fights. |
 | Miner | Broken track comes first, up to 26 m ahead and at any speed, then the train, also on the way, and what is missing for either is mined next, enough for two broken tracks. Always carries the iron and stone for one. Only then come other rocks and the forge. Fetches what a repair takes from the piles and the stores, makes steel from the iron in the forge cart. Never feeds the fire or fights. |
-| Manager | Keeps the train moving. Slows down once for each broken track in sight, so that the Miner can mend it before the train is there, and for a damaged train if the Miner has what it takes. Stops before broken track that is not mended, goes on as soon as it is mended, whoever is still outside, and goes full speed while the eraser is within 12 m until it is 24 m away. If the player stops the train, it goes on after 15 s with the player aboard, 30 s with the player outside and 45 s with the player at a station. Never feeds the fire. Forages while the train stands, stores gold. Never fights. |
+| Manager | Keeps the train moving. Slows down once for each broken track in sight, so that the Miner can mend it before the train is there, and for a damaged train if the Miner has what it takes. Stops before broken track that is not mended, goes on as soon as it is mended, whoever is still outside, and goes full speed while the eraser is within 12 m until it is 24 m away. If the player stops the train, it goes on after 15 s with the player aboard, 30 s with the player outside and 45 s with the player at a station. Never feeds the fire. Forages while the train stands, stores gold. After all that, picks up whatever lies on the train and stores it where it belongs, but not in kitchen, workshop or forge. Never fights. |
 | Danger | An enemy does not keep Miner, Lumberjack or Manager with more than 2 health from saving the train. |
 | Hunter | Walks up to animals and enemies along the train and shoots them before anything else, then cooks what lies in the kitchen cart and forages. |
 | Friends join | Hired hands leave when a run is opened for co-op. What they carried stays on the train. |
@@ -180,23 +190,36 @@ The biome changes behind every station, never to the same one twice in a row. Ev
 |---|---|
 | Where | First at the end of the 7th segment, then every 6 to 9. No track breaks right in front of one. |
 | The eraser | Does not wait at stations. How long to shop is the crew's own risk. |
+| Parts | One of board, shop and yard is missing, never the same twice in a row. 8% of the stations have all of them (`completeStation` in `Data/Journey`). Hired hands are at every station. |
 | Shops | Lumber yard, quarry, food stall, smithy. All four turn up before one repeats. |
+| Steel | One in four of the shops that deal in it has some (`rareGoodChance`) |
 | Logs | For sale at every shop, 2 to 4 gold |
 | Prices | Other goods cost 100-150% of their worth. Every shop takes anything for 2 gold, or for 1 if it sells the same. A shop that sells what something is made of counts as selling it, so planks bring 1: bought logs sawn into planks would make gold out of nothing. |
 | Manager | Gets a third more for jobs. Buys, hires and sells at the same prices as anybody else. |
-| Cart choice | Two of the six at each station, or one and a faster engine. All six within four stations. One of each kind. |
-| Faster engine | At one of every two stations, in place of the second cart. About 20 gold + 3 iron. 10% of the initial speed, twice at most; after that the cart stands there instead. |
+| Cart choice | Two of the seven at each yard, or one and a faster engine. All seven within five yards. One of each kind. |
+| Faster engine | At one of every two yards, in place of the second cart. About 20 gold + 2 steel + 4 planks. 10% of the initial speed, twice at most; after that the cart stands there instead. |
 | Energy | 1 for each purchase, sale, cart, and job taken or handed in. A whole stack sold is one sale. Hiring is free, and so is everything for the Manager. |
 | Log cart | About 8 gold + 3 logs. Logs and planks, 20 of each. |
 | Mineral cart | About 8 gold + 2 logs + 2 stone. Stone, iron and steel, 20 of each, and any amount of gold. |
 | Food cart | About 8 gold + 3 logs. Everything to eat, 20 of each. |
 | Goods in a cart | Are drawn in it, and shown with their number above it to whoever stands there. A click or Q takes one, E stores all of the selected slot. |
 | Kitchen cart | About 18 gold + 2 iron. Raw meat + berry, mushroom or fruit = stew. |
-| Workshop cart | About 18 gold + 2 iron. 1 log = 2 planks, which stay in the cart (up to 10) and can be used from there. |
+| Workshop cart | About 18 gold + 2 iron. 1 log = 2 planks, which stay in the cart (up to 10) and can be used from there. The logs that wait to be sawn lie in it for all to see. |
 | Forge cart | About 24 gold + 4 stone. 2 iron = steel. |
+| Weapons cart | About 20 gold + 4 planks. E at the grindstone: 2 steel + 2 planks make the weapon of that crew member better, once. |
 | Work on carts | 1 energy. Free: Hunter cooks, Lumberjack saws, Miner forges. E works, Q puts ingredients into the cart, up to 10 of each. Hired hands use only those. |
 | Selling | Out of the selected slot only. Q sells the whole stack in that slot, E sells one. Other slots are never touched. |
 | A longer train | Each cart burns 8% more fuel and brings the tail closer to the eraser |
+
+### Places along the line
+| Rule | Current value |
+|---|---|
+| Where | One or two per stretch between stations, never next to a secret, a station or broken track; in the first stretch from the fourth segment on. All kinds turn up before one repeats. |
+| Weak bridge | 9 m long. Crossing it faster than the first notch, with any part of the train, costs a bar once. 3 planks brace it. A banner says how far it is. |
+| Abandoned cart | A kitchen, workshop, forge or weapons cart. 5 planks + 3 iron hang it on the train, wherever the train is, unless the crew has one or the eraser is too close. Or it is taken apart (Q): 2 planks + 2 iron. |
+| Barricade | 4 planks, only once the whole train is through. Stops the eraser for 20 s, once. Not in Chill. |
+| Work | Held like a repair, 1 energy, free and twice as fast for the Miner |
+| Hired hands | The Manager crosses weak bridges slowly and goes back to the old speed. The Miner braces a bridge if there are planks. The other places are left to the player. |
 
 ### Co-op
 | Rule | Current value |
@@ -231,6 +254,7 @@ Run length [18], meta-progression [19], target platforms [20].
 - `RunSession.Secrets` and `RunSession.Quests` hold the rules for hidden places, jobs and hiring. Each secret is a `SecretDefinition`: picture, floors, ladders, chests and guards, so a new one needs no code. Where they are and what boards offer follows from the seed; doors, chests and jobs travel as one number each.
 - `RebuildReminder` offers to rebuild prefabs, data and scene when the code that builds them has changed, after compiling and before Play.
 - `RunSession.Raiders` holds the attacks from above and out of hiding. What an enemy does is its `AttackStyle`; numbers and advice are in its `CreatureDefinition`.
+- `RunSession.Places` holds the rules for bridges, abandoned carts and barricades. Each is a `PlaceDefinition`; where they are follows from the seed, and what happened to them travels as one number each.
 - `Atmosphere` draws weather, gusts and whatever passes by, from the `weather` and `passers` of a biome. It is only for show and never travels over the network.
 - `HandBrain` plays a hired hand through the same input a person uses, so both follow the same rules.
 - `WorldView` reuses nodes, pickups, arrows, animals and decoration through `Pool<T>`. Stations and secrets are rare and built anew.

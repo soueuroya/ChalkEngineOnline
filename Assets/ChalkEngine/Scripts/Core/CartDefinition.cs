@@ -55,6 +55,10 @@ namespace ChalkEngine.Core
         [Tooltip("What is made stays in the cart until somebody takes it, instead of going into the bag of whoever made it.")]
         public bool keepsOutput;
 
+        [Header("Weapons")]
+        [Tooltip("What it costs here to improve the weapon of one crew member: one hit less for everything. Empty for any other cart.")]
+        public ResourceAmount[] weaponCost = Array.Empty<ResourceAmount>();
+
         [Header("Storage")]
         [Tooltip("Room for each of the resources it stores. 0 for a cart that is not for storage.")]
         [Min(0)] public int extraStorage;
@@ -64,6 +68,7 @@ namespace ChalkEngine.Core
         public GoodsDisplay[] displays = Array.Empty<GoodsDisplay>();
 
         public bool IsStorage => extraStorage > 0;
+        public bool ImprovesWeapons => weaponCost.Length > 0;
         public bool Stores(ResourceDefinition resource) => IsStorage && Array.IndexOf(stores, resource) >= 0;
 
         /// <summary>What lies in here is free to use anywhere, as opposed to waiting to be worked on.</summary>

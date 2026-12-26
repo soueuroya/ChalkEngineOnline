@@ -28,7 +28,10 @@ namespace ChalkEngine.Core
         AcceptQuest,
         FinishQuest,
         Hire,
-        BuySpeed
+        BuySpeed,
+        /// <summary>Brace a bridge, repair or strip a wreck, build a barricade.</summary>
+        UsePlace,
+        UpgradeWeapon
     }
 
     /// <summary>

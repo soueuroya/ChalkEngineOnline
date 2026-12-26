@@ -269,6 +269,14 @@ namespace ChalkEngine.Game
                     sounds.Play(Sound.Chest, position);
                     world.Dust(position, 8);
                     break;
+                case CommandKind.UsePlace:
+                    sounds.Play(command.Target % RunSession.Address(1, 0) == 1 ? Sound.RockCrumble : Sound.Repaired, position);
+                    world.Dust(position, 10);
+                    break;
+                case CommandKind.UpgradeWeapon:
+                    sounds.Play(Sound.Anvil, position);
+                    world.Dust(position, 8);
+                    break;
                 case CommandKind.Hire: sounds.Play(Sound.Coin, position); break;
                 case CommandKind.Erase:
                     world.Dust(position, 14);

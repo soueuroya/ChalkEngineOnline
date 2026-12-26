@@ -25,6 +25,7 @@ MonoBehaviour:
   takesAll: 
   haggles: 0
   attackMotion: 0
+  weapon: bow
   hitsPerEnemy: 2
   hitsPerAnimal: 1
   animations: {fileID: 11400000, guid: a72741defb9d6d14cbb0e0e892c780ee, type: 2}

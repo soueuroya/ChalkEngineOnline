@@ -18,7 +18,8 @@ namespace ChalkEngine.Core
         StuckAtBrokenTrack,
         OutOfFuel,
         StoodStill,
-        TooSlow
+        TooSlow,
+        BridgeGaveWay
     }
 
     public sealed class NodeState
@@ -153,10 +154,11 @@ namespace ChalkEngine.Core
                 player.Tick(deltaTime, Balance);
                 FindDeck(player, deltaTime);
             }
+            TickPlaces();
             TickWildlife(deltaTime);
 
             if (Train.Health <= 0) End(RunEndReason.TrainDestroyed);
-            else if (Eraser.X >= Train.RearX) End(RunEndReason.TrainErased);
+            else if (Eraser.X >= Train.RearX && !LoseCart()) End(RunEndReason.TrainErased);
         }
 
         /// <summary>Where the last of the crew is, or the end of the train.</summary>
@@ -471,6 +473,7 @@ namespace ChalkEngine.Core
                 }
                 if (plan.Station != null) stations.Add(plan.Station);
                 AddSecret(plan);
+                AddPlace(plan);
                 SegmentGenerated?.Invoke(plan, planned, trackBreak);
                 Populate(plan);
             }
@@ -491,13 +494,14 @@ namespace ChalkEngine.Core
             {
                 for (int slot = 0; slot < generator.SlotsPerSegment; slot++) nodes.Remove(firstSegment * generator.SlotsPerSegment + slot);
                 secrets.Remove(firstSegment);
+                places.Remove(firstSegment);
                 firstSegment++;
             }
         }
 
         private RunEndCause FindCause(RunEndReason reason)
         {
-            if (reason == RunEndReason.TrainDestroyed) return RunEndCause.DroveIntoBrokenTrack;
+            if (reason == RunEndReason.TrainDestroyed) return Train.IsBlocked ? RunEndCause.DroveIntoBrokenTrack : RunEndCause.BridgeGaveWay;
             var trackBreak = NextBreak();
             bool held = trackBreak != null && trackBreak.X - Train.FrontX < 6f;
             if (held && Train.Notch == 0) return RunEndCause.StuckAtBrokenTrack;

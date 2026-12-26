@@ -1523,6 +1523,54 @@
    "pivotY": 0.0,
    "border": 0,
    "tiled": false
+  },
+  {
+   "name": "WeaponsCart",
+   "width": 780,
+   "height": 592,
+   "columns": 1,
+   "count": 1,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.038461538461538464,
+   "pivotY": -0.0633445945945946,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "Bridge",
+   "width": 1560,
+   "height": 540,
+   "columns": 1,
+   "count": 3,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.5,
+   "pivotY": 0.8888888888888888,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "Wreck",
+   "width": 900,
+   "height": 300,
+   "columns": 1,
+   "count": 3,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.5,
+   "pivotY": 0.04,
+   "border": 0,
+   "tiled": false
+  },
+  {
+   "name": "Barricade",
+   "width": 512,
+   "height": 508,
+   "columns": 2,
+   "count": 3,
+   "pixelsPerUnit": 150,
+   "pivotX": 0.439453125,
+   "pivotY": 0.023622047244094488,
+   "border": 0,
+   "tiled": false
   }
  ],
  "clips": [

@@ -60,7 +60,8 @@ namespace ChalkEngine.Game
 
         public void Setup(RunController run, StationPlan plan)
         {
-            bool empty = kind == Kind.Goods && offer >= plan.Goods.Length || kind == Kind.Cart && offer >= plan.Carts.Length;
+            bool empty = kind == Kind.Goods && offer >= plan.Goods.Length || kind == Kind.Cart && offer >= plan.Carts.Length
+                || kind == Kind.Notice && !plan.HasBoard || kind == Kind.Keeper && !plan.HasShop;
             gameObject.SetActive(!empty);
             if (empty) return;
             Bind(run);

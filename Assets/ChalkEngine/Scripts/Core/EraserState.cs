@@ -19,6 +19,9 @@ namespace ChalkEngine.Core
         public float X { get; private set; }
         public float Speed { get; private set; }
         public bool IsActive { get; private set; }
+        /// <summary>A barricade is in its way.</summary>
+        public bool IsHeld => IsActive && Speed <= 0f;
+        private float heldFor;
 
         public EraserState(GameBalance balance, float trainRearX, bool exists = true)
         {
@@ -29,6 +32,13 @@ namespace ChalkEngine.Core
 
         /// <summary>In place of Tick when there is no eraser: whatever lies far behind the train and the whole crew is forgotten.</summary>
         internal void Trail(float last) => X = Math.Max(X, last - balance.eraserStartGap - OutOfSight);
+
+        internal void Hold(float x, float seconds)
+        {
+            X = x;
+            Speed = 0f;
+            heldFor = seconds;
+        }
 
         internal void Apply(RunSnapshot host, bool snap, float snapDistance)
         {
@@ -50,6 +60,12 @@ namespace ChalkEngine.Core
             if (!Exists) return;
             if (!IsActive && train.HasDeparted) IsActive = true;
             if (!IsActive) return;
+            if (heldFor > 0f)
+            {
+                heldFor -= deltaTime;
+                Speed = 0f;
+                return;
+            }
 
             // Slow at first, gently rising to full speed: time to get warmed up.
             float t = Math.Max(0f, Math.Min(1f, train.FrontX / balance.eraserFullSpeedAt));

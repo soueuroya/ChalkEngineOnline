@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255f29cdb5090db4f800ad945f5454cc, type: 3}
+  m_Name: Barricade
+  m_EditorClassIdentifier: ChalkEngine.Core::ChalkEngine.Core.PlaceDefinition
+  displayName: Barricade
+  kind: 2
+  stages:
+  - {fileID: 7877840947907775127, guid: 67de3167c63015a4fbf4c8354c7f2e66, type: 3}
+  - {fileID: 4890213120060851332, guid: 67de3167c63015a4fbf4c8354c7f2e66, type: 3}
+  - {fileID: 8533849991168237106, guid: 67de3167c63015a4fbf4c8354c7f2e66, type: 3}
+  sortingOrder: 4
+  clue: A gate! Board it up once the train is through, and it stops the eraser for
+    a while
+  verb: board it up
+  price:
+  - resource: {fileID: 11400000, guid: 344c91850049dc34abee771b07d4e9ed, type: 2}
+    amount: 4
+  spoils: []
+  holdSeconds: 20
+  halfLength: 4.5
+  clearance: 2.6

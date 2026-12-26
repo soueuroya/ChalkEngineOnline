@@ -32,6 +32,10 @@ namespace ChalkEngine.Core
         [Min(1)] public int huntWork = 1;
         [Tooltip("Left behind when it is caught.")]
         public ResourceAmount drop;
+        [Tooltip("One of these is left behind as well.")]
+        public ResourceDefinition[] randomDrops = Array.Empty<ResourceDefinition>();
+        [Tooltip("Not an animal at all: the wind rolls it past as soon as somebody is near.")]
+        public bool rolls;
         [Tooltip("Width and height of the part that can be hit, standing on the ground.")]
         public Vector2 size = Vector2.one;
 
@@ -53,7 +57,7 @@ namespace ChalkEngine.Core
         [Min(0.1f)] public float toughness = 1f;
         [Tooltip("Energy that a bite costs on top of the damage.")]
         [Min(0)] public int venom;
-        [Tooltip("Takes something out of the bag instead of biting, and flies off with it.")]
+        [Tooltip("Takes something out of the bag as it bites, and flies off with it.")]
         public bool steals;
         [Tooltip("Said when the first one of the run attacks. Empty for the usual text.")]
         public string advice;

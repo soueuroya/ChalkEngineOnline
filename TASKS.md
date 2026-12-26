@@ -16,16 +16,17 @@
 - [x] **11 - Fifth feedback round (2026-12-25):** crew priorities (track and train, moving on, fire and wood), vines over the whole first ladder, speed upgrades at stations, Chill, Standard and Chaos
 - [x] **12 - Sixth feedback round (2026-12-25):** rebuild reminder, wider reach at the fire, bow follows the cursor, crew that puts logs on the engine pile, keeps the fire going, carries the track kit and works on when hurt
 - [x] **13 - Seventh feedback round (2026-12-25):** 10% more from each log, weather and background life in every land, music per land with a combat layer, crows, eagles and snakes, more enemies with distance, a Manager who leaves the fire alone, GDD 1.0
-- [ ] **14 - Play it (proposed next):** see step 1 in [GDD.md](GDD.md), section 14. Runs with real people, two computers, volumes by ear, a log of each run
-- [ ] **15 - Give a run a shape (proposed):** milestones, track hazards, one large enemy per land, secrets for desert, swamp and ice
-- [ ] **16 - A reason to come back (proposed):** best runs, looks to unlock, daily seed
-- [ ] **17 - Ready for strangers (proposed):** guided first run, changeable keys, gamepad, title screen, store build
+- [x] **14 - Eighth feedback round (2026-12-25):** weak bridges, abandoned carts and barricades, stations that lack a part, carts lost before the train, weapons cart, steel and planks for a faster engine, tumbleweeds to hit, crows that bite and show their loot, the voices of the snake, a Manager who tidies up
+- [ ] **15 - Play it (proposed next):** see step 1 in [GDD.md](GDD.md), section 14. Runs with real people, two computers, volumes by ear, a log of each run
+- [ ] **16 - Give a run a shape (proposed):** milestones, track hazards, one large enemy per land, secrets for desert, swamp and ice
+- [ ] **17 - A reason to come back (proposed):** best runs, looks to unlock, daily seed
+- [ ] **18 - Ready for strangers (proposed):** guided first run, changeable keys, gamepad, title screen, store build
 
 ## Known gaps
 - Co-op was tested with up to four copies on one computer, and with simulated delay and packet loss, but not yet between two computers.
 - Join codes were tested against the real Unity Relay, but with both players on one computer.
 - Prices, incomes, job rewards, all enemies and the pace of the eraser are balanced on paper and by bots only. Play a few runs and tell what feels off.
-- Hired hands do not enter secrets.
+- Hired hands do not enter secrets, repair abandoned carts, board up barricades or improve their weapons by themselves.
 - The sound mix and the music were levelled by measurement, not by ear. The music of four lands and all combat layers are composed by a program, and nobody has listened to them yet.
 - Keys cannot be changed in the game yet.
 - Balance has only been exercised by automated tests, not by people.

@@ -72,6 +72,7 @@ namespace ChalkEngine.Game
             carts.Clear();
             foreach (var cart in state.Carts) HangOn(cart);
             run.Session.CartAdded += OnCartAdded;
+            run.Session.CartLost += OnCartLost;
             rodRest ??= rod.localPosition;
             needleAngle = needleSwing;
             leverAngle = leverSwing;
@@ -91,6 +92,20 @@ namespace ChalkEngine.Game
             var middle = view.transform.position + Vector3.right * cart.length * 0.5f;
             for (int i = 0; i < 6; i++) run.World.Dust(middle + new Vector3((i - 2.5f) * 0.8f, 0.3f + i % 2 * 1.6f, 0f), 6);
             run.Audio.Play(Sound.Couple, middle);
+        }
+
+        private void OnCartLost(CartDefinition cart)
+        {
+            var view = Find(cart);
+            if (view == null) return;
+            carts.Remove(view);
+            for (int i = 0; i < 8; i++) run.World.Dust(view.transform.position + new Vector3((i + 0.5f) / 8f * cart.length, 0.5f + i % 3, 0f), 7);
+            run.Audio.Play(Sound.Erased, view.transform.position + Vector3.right * cart.length * 0.5f);
+            run.View.Shake();
+            string warning = carts.Count > 0 ? "The next cart is in danger!" : "The engine is next!";
+            run.Notify($"The eraser took the {cart.displayName.ToLowerInvariant()} and all that was in it! {warning}");
+            view.gameObject.SetActive(false);
+            Destroy(view.gameObject);
         }
 
         private CartView HangOn(CartDefinition cart)

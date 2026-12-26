@@ -24,10 +24,12 @@ namespace ChalkEngine.Core
         public CreatureMood Mood;
         public sbyte Facing;
         public byte Deck;
+        /// <summary>What it is carrying off: position in the run's list of resources + 1, or 0.</summary>
+        public byte Loot;
         public float X, Y, VelocityX, VelocityY;
 
         public bool Equals(CreatureSnapshot other) => Id == other.Id && Kind == other.Kind && Health == other.Health && Mood == other.Mood
-            && Facing == other.Facing && Deck == other.Deck && X == other.X && Y == other.Y && VelocityX == other.VelocityX && VelocityY == other.VelocityY;
+            && Facing == other.Facing && Deck == other.Deck && Loot == other.Loot && X == other.X && Y == other.Y && VelocityX == other.VelocityX && VelocityY == other.VelocityY;
         public override bool Equals(object other) => other is CreatureSnapshot snapshot && Equals(snapshot);
         public override int GetHashCode() => (Id, Health, Mood, X).GetHashCode();
     }
@@ -64,7 +66,8 @@ namespace ChalkEngine.Core
         /// <summary>Seconds until a flier thinks about its course again.</summary>
         internal float Turn;
         /// <summary>What a crow has taken. It falls down with the crow.</summary>
-        internal ResourceDefinition Loot;
+        public ResourceDefinition Loot { get; internal set; }
+        internal int LootIndex;
         /// <summary>It has been hit since its last leap: now it strikes back, and nothing stops it until it has.</summary>
         internal bool IsBraced;
         /// <summary>Somebody has had it on screen.</summary>
@@ -84,7 +87,7 @@ namespace ChalkEngine.Core
         public CreatureSnapshot Capture() => new CreatureSnapshot
         {
             Id = Id, Kind = (byte)Kind, Health = (byte)Math.Max(0, Health), Mood = Mood, Facing = (sbyte)Facing, Deck = (byte)Deck,
-            X = X, Y = Y, VelocityX = VelocityX, VelocityY = VelocityY
+            Loot = (byte)LootIndex, X = X, Y = Y, VelocityX = VelocityX, VelocityY = VelocityY
         };
     }
 }

@@ -20,6 +20,8 @@ namespace ChalkEngine.Core
 
         /// <summary>A cart was hung on behind the train.</summary>
         public event Action<CartDefinition> CartAdded;
+        /// <summary>The eraser got the last cart, and everything in it.</summary>
+        public event Action<CartDefinition> CartLost;
 
         public static int Address(int owner, int position) => owner * Block + position;
 
@@ -86,7 +88,7 @@ namespace ChalkEngine.Core
         /// <param name="slot">Sells out of this slot only. -1 for all slots.</param>
         public ActionResult CanSell(PlayerState player, StationPlan station, ResourceDefinition resource, int amount, int slot = -1)
         {
-            if (IsOver || player.IsErased || station == null) return ActionResult.Fail(null);
+            if (IsOver || player.IsErased || station == null || !station.HasShop) return ActionResult.Fail(null);
             if (resource == null) return ActionResult.Fail(HasWares(player, station)
                 ? "Select something they buy here" : "You carry nothing they buy here");
             int price = SellPrice(player, station, resource);
@@ -177,6 +179,56 @@ namespace ChalkEngine.Core
             if (!Train.AddCart(cart)) return;
             MoveInto(cart);
             CartAdded?.Invoke(cart);
+        }
+
+        /// <summary>The cart takes the blow for the rest of the train. False if there is none left.</summary>
+        private bool LoseCart()
+        {
+            var cart = Train.DropCart();
+            if (cart == null) return false;
+            foreach (var resource in resources) StockOf(cart).Remove(resource, StockOf(cart).Count(resource));
+            float rear = Train.RearX - Train.EngineRearX;
+            foreach (var item in new List<LooseItem>(items.Values))
+                if (item.Aboard && item.X < rear) SetAmount(item, 0);
+            foreach (var creature in creatures.Values)
+            {
+                if (creature.Deck == 0 || creature.X >= Train.RearX) continue;
+                creature.Deck = 0;
+                creature.Y = 0f;
+            }
+            CartLost?.Invoke(cart);
+            return true;
+        }
+
+        /// <summary>The host's word that the last cart is gone. What lay in it is news of its own.</summary>
+        public void ApplyCartLost()
+        {
+            if (IsReplica && Train.DropCart() is { } cart) CartLost?.Invoke(cart);
+        }
+
+        // ---------------------------------------------------------------- weapons
+
+        private CartDefinition Armoury()
+        {
+            foreach (var cart in Train.Carts)
+                if (cart.ImprovesWeapons) return cart;
+            return null;
+        }
+
+        /// <summary>Once for every crew member, and it stays with them.</summary>
+        public ActionResult CanUpgradeWeapon(PlayerState player)
+        {
+            var cart = Armoury();
+            if (IsOver || player.IsErased || cart == null) return ActionResult.Fail(null);
+            if (player.HasBetterWeapon) return ActionResult.Fail($"Your {player.Class.weapon} is as good as it gets");
+            return CanAfford(player, cart.weaponCost) ? ActionResult.Ok() : ActionResult.Fail("Needs " + Describe(cart.weaponCost));
+        }
+
+        private ActionResult TryUpgradeWeapon(PlayerState player)
+        {
+            foreach (var item in Armoury().weaponCost) Take(player, item.resource, item.amount);
+            player.HasBetterWeapon = true;
+            return ActionResult.Ok($"Better {player.Class.weapon}! Everything takes one hit less");
         }
 
         public int IndexOf(CartDefinition cart) => Array.IndexOf(journey.carts, cart);

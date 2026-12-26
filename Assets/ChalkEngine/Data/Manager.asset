@@ -25,6 +25,7 @@ MonoBehaviour:
   takesAll: 00000000
   haggles: 1
   attackMotion: 12
+  weapon: cane
   hitsPerEnemy: 3
   hitsPerAnimal: 2
   animations: {fileID: 11400000, guid: 6633bc7985d138545a4f3049c2a6c9cf, type: 2}

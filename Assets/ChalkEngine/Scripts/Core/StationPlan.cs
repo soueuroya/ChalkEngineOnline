@@ -34,6 +34,12 @@ namespace ChalkEngine.Core
         public int Number;
         public float StartX, EndX;
         public JourneyDefinition.Shop Shop;
+        /// <summary>The three things a station can have: a notice board with jobs and passengers, a shop that sells and buys,
+        /// and a yard with carts and faster engines. Usually one of them is missing.</summary>
+        public bool HasBoard = true, HasShop = true, HasYard = true;
+        public string Name => HasShop ? Shop.displayName : "Train yard";
+        /// <summary>What is missing, for the sign ahead of it. Empty if nothing is.</summary>
+        public string Lacks => !HasBoard ? "no jobs" : !HasShop ? "no shop" : !HasYard ? "no carts" : "";
         public Good[] Goods = Array.Empty<Good>();
         public CartOffer[] Carts = Array.Empty<CartOffer>();
         /// <summary>A faster engine is on offer for this much gold, in place of the last cart. 0 if there is none.</summary>

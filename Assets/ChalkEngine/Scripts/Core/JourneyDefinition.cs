@@ -43,6 +43,17 @@ namespace ChalkEngine.Core
         public CartDefinition[] carts = Array.Empty<CartDefinition>();
         [Range(1, 2)] public int cartsPerStation = 2;
 
+        [Tooltip("Chance that a station has all of it: jobs, shop and carts. Otherwise one of the three is missing.")]
+        [Range(0, 1)] public float completeStation = 0.08f;
+        [Tooltip("Hardly ever for sale, even in a shop that has them on its list.")]
+        public ResourceDefinition[] rareGoods = Array.Empty<ResourceDefinition>();
+        [Range(0, 1)] public float rareGoodChance = 0.25f;
+
+        [Header("Places along the line")]
+        [Tooltip("Dealt like cards. One in every stretch, sometimes two.")]
+        public PlaceDefinition[] places = Array.Empty<PlaceDefinition>();
+        [Range(0, 1)] public float secondPlaceChance = 0.35f;
+
         [Header("A faster engine, in place of a cart at every second station")]
         [Tooltip("Varies like the price of a cart. 0 for none.")]
         [Min(0)] public int speedGold = 20;

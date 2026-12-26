@@ -194,7 +194,7 @@ namespace ChalkEngine.Game
             bool blink = warning && Mathf.Repeat(Time.time, 0.5f) < 0.2f;
             eraserFill.color = blink ? Color.white : Danger;
             eraserLabel.color = warning ? Danger : Color.white;
-            Set(eraserLabel, session.Eraser.IsActive ? $"ERASER  {Mathf.CeilToInt(gap)} m behind" : "ERASER  asleep");
+            Set(eraserLabel, session.Eraser.IsHeld ? "ERASER  held up" : session.Eraser.IsActive ? $"ERASER  {Mathf.CeilToInt(gap)} m behind" : "ERASER  asleep");
         }
 
         private void UpdatePlayer(PlayerAgent player)
@@ -297,14 +297,20 @@ namespace ChalkEngine.Game
             {
                 var trackBreak = session.NextBreak();
                 var station = session.NextStation();
+                var bridge = session.NextWeakBridge();
+                if (bridge != null && bridge.Start >= session.FrontierX) bridge = null;
                 if (player.State.IsErased)
                     text = $"ERASED - redrawn in {Mathf.CeilToInt(player.State.RespawnRemaining)}";
                 else if (IsFirst(session, trackBreak) && trackBreak.X < session.FrontierX)
                     text = session.Train.IsBlocked
                         ? "TRACK BROKEN - repair it to move on"
                         : $"BROKEN TRACK in {Mathf.CeilToInt(trackBreak.X - session.Train.FrontX)} m - stop before it!";
+                else if (bridge != null)
+                    text = bridge.Start > session.Train.FrontX
+                        ? $"WEAK BRIDGE in {Mathf.CeilToInt(bridge.Start - session.Train.FrontX)} m - go slow, or brace it with {RunSession.Describe(bridge.Definition.price)}"
+                        : "WEAK BRIDGE - stay slow until the last cart is across";
                 else if (station != null && station.StartX < session.FrontierX)
-                    text = $"<color=#FFD96B>{station.Shop.displayName.ToUpperInvariant()} in {Mathf.CeilToInt(station.StartX - session.Train.FrontX)} m</color>";
+                    text = $"<color=#FFD96B>{station.Name.ToUpperInvariant()} in {Mathf.CeilToInt(station.StartX - session.Train.FrontX)} m{(station.Lacks.Length > 0 ? " - " + station.Lacks : "")}</color>";
             }
             Set(banner, text);
         }

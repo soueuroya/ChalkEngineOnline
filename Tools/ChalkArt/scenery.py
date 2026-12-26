@@ -457,6 +457,21 @@ def cart(kind, seed=80):
         for x in (0.68, 1.0, 1.32):  # tongs and hammers on the wall
             c.line([(x, 2.55), (x, 2.0)], D * 1.8, taper=0)
         c.shape(box(0.57, 1.88, 0.79, 2.02, 0.02), L * 0.75).shape(box(1.20, 1.90, 1.44, 2.02, 0.02), L * 0.75).line(ellipse(1.0, 1.93, 0.07), D * 1.5, closed=True)
+    elif kind == "Weapons":  # A grindstone, and a rack with a bow, an axe and a pick
+        for x in (2.65, 3.55):
+            c.line([(3.1, 1.62), (x, FLOOR)], 0.06, taper=0)
+        c.shape(ellipse(3.1, 1.66, 0.50), L * 1.1).line(ellipse(3.1, 1.66, 0.36), D, strength=0.6, closed=True).shape(ellipse(3.1, 1.66, 0.08), L * 0.9)
+        c.shade(ellipse(3.1, 1.66, 0.47), 0.35, angle=40)
+        c.line([(3.1, 1.66), (3.72, 1.50), (3.72, 1.34)], 0.045, taper=0)
+        for a, b in (((3.52, 2.02), (3.78, 2.24)), ((3.58, 1.94), (3.90, 2.04)), ((3.44, 2.10), (3.56, 2.38))):
+            c.line([a, b], D * 1.4, ORANGE, taper=0.5)
+        for y in (1.35, 2.55):
+            c.shape(box(0.35, y, 2.25, y + 0.10, 0.02), L * 0.8)
+        bow = curve([(0.62, 1.12), (0.98, 1.50), (1.02, 1.95), (0.98, 2.40), (0.62, 2.78)])
+        c.line(bow, 0.055, YELLOW, taper=0.2).line([(0.62, 1.12), (0.62, 2.78)], D, taper=0)
+        c.line([(1.42, 1.10), (1.42, 2.72)], 0.055, taper=0)
+        c.shape([(1.38, 2.72), (1.38, 2.36), (1.12, 2.26), (1.10, 2.80), (1.38, 2.72)], L * 0.9).shade([(1.25, 2.68), (1.12, 2.74), (1.13, 2.32), (1.25, 2.38)], 0.6, angle=70)
+        c.line([(1.95, 1.10), (1.95, 2.72)], 0.055, taper=0).line(curve([(1.62, 2.46), (1.80, 2.66), (1.95, 2.72), (2.10, 2.66), (2.28, 2.46)]), 0.07, taper=0.5)
     elif kind == "Log":  # Stakes hold the pile on the left, planks lean on the right
         for y in (1.45, 2.05):
             c.line([(left, y), (right, y)], D * 1.4, strength=0.6, taper=0)
@@ -493,6 +508,101 @@ def leaning_plank(k):
     h = (1.62, 1.50, 1.56)[k]
     c.shape([(0.0, 0.02), (0.17, 0.02), (0.30, h - 0.03), (0.13, h), (0.0, 0.02)], L * 0.85)
     c.line([(0.09, 0.2), (0.18, h - 0.35 - 0.2 * k)], D, strength=0.6)
+    return c.image()
+
+
+BRIDGE_BOX = (-5.2, -3.2, 5.2, 0.4)
+
+
+def bridge(stage, seed=91):
+    """A gorge, and a trestle across it: cracked, braced or broken."""
+    c = Canvas(*BRIDGE_BOX, seed=seed)
+    left = curve([(-4.6, -0.03), (-4.35, -0.5), (-4.42, -1.0), (-3.95, -1.6), (-3.85, -2.3), (-3.4, -3.1)])
+    right = curve([(4.6, -0.03), (4.3, -0.6), (4.36, -1.1), (3.9, -1.7), (3.95, -2.4), (3.5, -3.1)])
+    c.fill(np.vstack([left, right[::-1]]))
+    c.line(left, L).line(right, L)
+    for x, y, w in ((-4.3, -0.75, -0.35), (-4.05, -1.45, -0.4), (-3.8, -2.2, -0.35), (4.3, -0.85, 0.35), (4.0, -1.5, 0.4), (3.95, -2.2, 0.35)):
+        c.line([(x, y), (x + w, y - 0.06)], D, strength=0.6)
+    legs = (-2.7, -0.9, 0.9, 2.7)
+    for i, x in enumerate(legs):
+        gone = stage == 0 and i == 2 or stage == 2 and i in (1, 2)
+        for lean in (-0.28, 0.28):
+            end = -1.0 - 0.25 * (lean > 0) if gone else -3.0
+            foot = x + lean * (-end) / 3.0
+            c.shape([(x - 0.05, -0.18), (x + 0.05, -0.18), (foot + 0.05, end), (foot - 0.05, end), (x - 0.05, -0.18)], L * 0.8)
+            if gone:
+                c.line([(foot - 0.09, end - 0.02), (foot - 0.02, end - 0.13), (foot + 0.03, end + 0.02), (foot + 0.09, end - 0.10)], D * 1.4, RED)
+        if not gone:
+            c.line([(x - 0.18, -1.7), (x + 0.18, -1.7)], L * 0.8, taper=0)
+    if stage == 0:
+        c.line([(-2.7, -0.35), (-0.9, -1.6)], L * 0.8, strength=0.8, taper=0).line([(2.7, -0.4), (2.0, -0.95)], L * 0.8, strength=0.8)
+    if stage == 1:  # New planks across the legs
+        for a, b in zip(legs, legs[1:]):
+            for y0, y1 in ((-0.35, -1.65), (-1.65, -0.35)):
+                d = np.array([b - a, y1 - y0]); n = np.array([-d[1], d[0]]) / np.hypot(*d) * 0.075
+                p, q = np.array([a, y0]), np.array([b, y1])
+                c.shape([p + n, q + n, q - n, p - n, p + n], L * 0.8, YELLOW)
+    c.shape(box(-4.75, -0.22, 4.75, -0.08, 0.02), L * 0.9)
+    for i in range(11):
+        x = -4.3 + i * 0.86
+        c.line([(x, -0.20), (x, -0.10)], D, strength=0.6, taper=0)
+    if stage != 1:
+        for x, k in ((0.75, 1), (1.05, -1), (-1.4, 1)):
+            c.line([(x, -0.06), (x + 0.07 * k, -0.13), (x - 0.03 * k, -0.18), (x + 0.05 * k, -0.27)], D * 1.6, RED)
+    c.line([(-5.4, 0.045), (5.4, 0.045)], 0.058, taper=0)
+    return c.image()
+
+
+WRECK_BOX = (-3.0, -0.08, 3.0, 1.9)
+
+
+def wreck(stage, seed=92):
+    """What lies around an abandoned cart, and what is left of it once it has been taken apart."""
+    c = Canvas(*WRECK_BOX, seed=seed)
+    def wheel(x, y, r, tilt):
+        ring = transform(ellipse(0, 0, r, r * 0.96), tilt, 1, (x, y))
+        c.shape(ring, L).line(transform(ellipse(0, 0, r * 0.78), tilt, 1, (x, y)), D, strength=0.7, closed=True).shape(ellipse(x, y, r * 0.18), L * 0.8)
+        for a in range(0, 360, 60):
+            c.line(transform([(r * 0.2, 0), (r * 0.76, 0)], a + tilt, 1, (x, y)), D * 1.4, taper=0)
+    wheel(-1.3, 0.46, 0.44, 10)
+    wheel(2.25, 0.42, 0.40, 24)
+    for x, a, n in ((-2.4, 14, 1.0), (0.5, -9, 1.3)):
+        c.shape(transform(box(-n * 0.6, -0.07, n * 0.6, 0.07, 0.01), a, 1, (x, 0.16)), L * 0.85)
+    for x in (-2.75, -0.35, 1.35, 2.75):
+        for k in range(4):
+            c.line(curve([(x + 0.05 * k, 0.02), (x + 0.03 * k - 0.04, 0.2), (x + 0.13 * (k - 1.5), 0.32 + 0.05 * (k % 2))]), D * 1.3, strength=0.8, taper=0.7)
+    if stage == 2:
+        for x, y, a in ((-0.2, 0.42, 4), (0.15, 0.62, -13), (0.0, 0.25, -3)):
+            c.shape(transform(box(-0.95, -0.08, 0.95, 0.08, 0.01), a, 1, (x, y)), L * 0.85)
+    return c.image()
+
+
+BARRICADE_BOX = (-1.5, -0.08, 1.9, 3.3)
+
+
+def barricade(stage, seed=93):
+    """A gate across the track: open with its boards beside it, boarded up, or cracked."""
+    c = Canvas(*BARRICADE_BOX, seed=seed)
+    for x in (-0.95, 0.95):
+        c.shape(box(x - 0.10, 0.0, x + 0.10, 2.7, 0.03), L).shape(box(x - 0.15, 2.68, x + 0.15, 2.8, 0.02), L * 0.8)
+        c.line([(x - 0.02, 0.4), (x, 2.3)], D, strength=0.45)
+    c.shape(box(-1.2, 2.32, 1.2, 2.5, 0.03), L * 0.95)
+    if stage == 0:
+        for k, x in enumerate((1.18, 1.34, 1.50)):
+            c.shape([(x, 0.02), (x + 0.15, 0.02), (x + 0.05, 1.5 - 0.1 * k), (x - 0.10, 1.5 - 0.1 * k), (x, 0.02)], L * 0.8)
+        sign = transform(box(-0.52, -0.2, 0.52, 0.2, 0.03), -5, 1, (0, 1.95))
+        c.line([(-0.4, 2.32), (-0.4, 2.12)], D * 1.3, taper=0).line([(0.4, 2.32), (0.4, 2.06)], D * 1.3, taper=0)
+        c.shape(sign, L * 0.9, YELLOW).line([(-0.3, 1.99), (0.3, 1.93)], 0.05, YELLOW, taper=0)
+        c.line([(-0.3, 1.99), (-0.15, 2.08)], 0.045, YELLOW).line([(-0.3, 1.99), (-0.17, 1.88)], 0.045, YELLOW)
+    else:
+        for i, (y, a) in enumerate(((0.28, 2), (0.72, -3), (1.16, 3), (1.60, -2), (2.02, 2))):
+            c.shape(transform(box(-1.18, -0.16, 1.18, 0.16, 0.02), a, 1, (0, y)), L * 0.95)
+            for x in (-0.95, 0.95):
+                c.shape(ellipse(x, y + np.radians(a) * x, 0.03), D)
+        c.shape(transform(box(-1.42, -0.12, 1.42, 0.12, 0.02), 52, 1, (0, 1.15)), L * 0.95)
+    if stage == 2:
+        for x, y in ((-0.45, 0.72), (0.42, 1.55), (-0.2, 1.98), (0.5, 0.3)):
+            c.line([(x - 0.05, y + 0.18), (x + 0.06, y + 0.05), (x - 0.05, y - 0.04), (x + 0.05, y - 0.17)], D * 1.7, RED)
     return c.image()
 
 

@@ -341,3 +341,15 @@ MonoBehaviour:
     - {fileID: 8300000, guid: a18f266bc23d9304b84464fa5d3a1e5d, type: 3}
     volume: 0.5
     pitchVariation: 0.07
+  - name: SnakeStrike
+    sound: 51
+    clips:
+    - {fileID: 8300000, guid: 19666b72db62bec48ba3fa066e2630a2, type: 3}
+    volume: 0.55
+    pitchVariation: 0.07
+  - name: SnakeDeath
+    sound: 52
+    clips:
+    - {fileID: 8300000, guid: 7034a8057b622994a8afcc79b14b9f7e, type: 3}
+    volume: 0.5
+    pitchVariation: 0.07

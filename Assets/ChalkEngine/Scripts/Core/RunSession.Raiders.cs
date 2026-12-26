@@ -165,24 +165,26 @@ namespace ChalkEngine.Core
                 if (player.IsErased || !player.IsPlaced || IsSheltered(player)) continue;
                 if (Math.Abs(player.Y - middle) > HalfPlayer + size.y * 0.3f || Math.Abs(player.X - creature.X) > size.x * 0.5f + 0.2f) continue;
                 creature.HasBitten = true;
-                if (!creature.Definition.steals || !Snatch(creature, player)) Wound(creature, player);
+                // The bag first: a bite that is one too many empties it.
+                if (creature.Definition.steals) Snatch(creature, player);
+                Wound(creature, player);
                 return creature.Loot != null;
             }
             return false;
         }
 
         /// <summary>One gold if there is any, else one of whatever was picked up last.</summary>
-        private bool Snatch(Creature creature, PlayerState player)
+        private void Snatch(Creature creature, PlayerState player)
         {
             var bag = player.Inventory;
             ResourceDefinition loot = null;
             for (int i = 0; i < bag.SlotCount; i++)
                 if (!bag[i].IsEmpty && (loot == null || loot != Currency)) loot = bag[i].Resource;
-            if (loot == null) return false;
+            if (loot == null) return;
             bag.Remove(loot, 1);
             creature.Loot = loot;
+            creature.LootIndex = IndexOf(loot) + 1;
             Flee(creature, creature.Facing);
-            return true;
         }
 
         private void Wound(Creature creature, PlayerState player)

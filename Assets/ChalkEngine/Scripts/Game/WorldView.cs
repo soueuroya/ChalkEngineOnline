@@ -15,6 +15,7 @@ namespace ChalkEngine.Game
         [SerializeField] private StationView stationPrefab;
         [SerializeField] private SpriteRenderer decorPrefab;
         [SerializeField] private SecretView secretPrefab;
+        [SerializeField] private PlaceView placePrefab;
         [SerializeField] private ParticleSystem dust;
         [SerializeField] private SpriteRenderer track;
         [SerializeField] private Transform chalkTip;
@@ -28,12 +29,14 @@ namespace ChalkEngine.Game
             public readonly List<int> Nodes = new List<int>();
             public readonly List<SpriteRenderer> Decor = new List<SpriteRenderer>();
             public BrokenTrack Break;
-            /// <summary>A station or a secret. Rare enough to be made anew.</summary>
+            /// <summary>A station, a secret or a place. Rare enough to be made anew.</summary>
             public GameObject Place;
         }
 
         private readonly Queue<Segment> segments = new Queue<Segment>();
         private readonly List<SecretView> secrets = new List<SecretView>();
+        private readonly List<PlaceView> places = new List<PlaceView>();
+        private readonly HashSet<PlaceDefinition> hinted = new HashSet<PlaceDefinition>();
         private readonly HashSet<CreatureDefinition> warned = new HashSet<CreatureDefinition>();
         private Pool<GatherNode> nodes;
         private Pool<Pickup> pickups;
@@ -63,7 +66,9 @@ namespace ChalkEngine.Game
             run.Session.CreatureHurt += OnCreatureHurt;
             run.Session.CreatureGone += OnCreatureGone;
             run.Session.SecretChanged += OnSecretChanged;
+            run.Session.PlaceChanged += OnPlaceChanged;
             warned.Clear();
+            hinted.Clear();
             visited = null;
         }
 
@@ -146,6 +151,13 @@ namespace ChalkEngine.Game
                 secrets.Add(view);
                 segment.Place = view.gameObject;
             }
+            if (run.Session.FindPlace(plan.Index) is { } place)
+            {
+                var view = Instantiate(placePrefab, new Vector3(place.X, 0.75f, 0f), Quaternion.identity, transform);
+                view.Setup(run, place);
+                places.Add(view);
+                segment.Place = view.gameObject;
+            }
             Decorate(plan, segment);
         }
 
@@ -157,6 +169,18 @@ namespace ChalkEngine.Game
             foreach (var chest in view.Chests) chest.Show();
         }
 
+        private void OnPlaceChanged(PlaceState state)
+        {
+            var view = places.Find(place => place.State == state);
+            if (view != null) view.Change();
+        }
+
+        /// <summary>Said once a run for each kind of place.</summary>
+        public void Hint(PlaceDefinition kind)
+        {
+            if (hinted.Add(kind)) run.Notify(kind.clue);
+        }
+
         private void Discard(Segment segment)
         {
             foreach (int id in segment.Nodes)
@@ -165,6 +189,7 @@ namespace ChalkEngine.Game
             if (segment.Break != null) breaks.Give(segment.Break);
             if (segment.Place == null) return;
             secrets.RemoveAll(view => view.gameObject == segment.Place);
+            places.RemoveAll(view => view.gameObject == segment.Place);
             segment.Place.SetActive(false);
             Destroy(segment.Place);
         }
@@ -247,10 +272,10 @@ namespace ChalkEngine.Game
         }
 
         /// <summary>A crow has got something.</summary>
-        public void CryThief(CreatureDefinition kind, Vector2 position)
+        public void CryThief(Creature thief, Vector2 position)
         {
             if (run.LocalPlayer != null && Vector2.Distance(run.LocalPlayer.Position, position) < 6f)
-                run.Notify($"The {kind.displayName.ToLowerInvariant()} is off with something! Hit it and it falls down");
+                run.Notify($"The {thief.Definition.displayName.ToLowerInvariant()} is off with 1 {thief.Loot.displayName.ToLowerInvariant()}! Hit it and it falls down");
         }
 
         private float WorkerSide(float x)

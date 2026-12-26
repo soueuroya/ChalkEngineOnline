@@ -312,7 +312,9 @@ namespace ChalkEngine.Tests
             Assert.Greater(crow.Y, 2f, "Up in the air");
             Run(3f, () => crow.Mood == CreatureMood.Flee);
             Assert.AreEqual(CreatureMood.Flee, crow.Mood);
-            Assert.AreEqual((2, player.MaxHealth), (player.Inventory.Count(log), player.Health), "It costs a log, not blood");
+            Assert.AreEqual((2, player.MaxHealth - 1), (player.Inventory.Count(log), player.Health), "It costs a log, and it hurts");
+            Assert.AreSame(log, crow.Loot, "Everybody can see what it has");
+            Assert.AreEqual(session.IndexOf(log) + 1, crow.Capture().Loot);
             int lying = session.Items.Count(i => i.Resource == log);
             session.Hurt(crow, 1, 0f);
             Assert.IsNull(session.FindCreature(crow.Id), "One hit is enough");
@@ -375,18 +377,18 @@ namespace ChalkEngine.Tests
             Run(2f, () => snake.Mood == CreatureMood.Crouch);
             Assert.AreEqual(CreatureMood.Crouch, snake.Mood, "It rattles");
             Run(2f, () => snake.Mood == CreatureMood.Rest);
-            Assert.AreEqual((player.MaxHealth - 1, player.MaxEnergy - 1), (player.Health, player.Energy), "Venom");
+            Assert.AreEqual((player.MaxHealth - 2, player.MaxEnergy - 1), (player.Health, player.Energy), "Venom");
             float x = snake.X;
             player.MoveTo(5f, Ground, false);
             Run(6f);
             Assert.AreEqual(x, snake.X, snake.Definition.roamRange + 0.5f, "Stays where it lives");
-            Assert.AreEqual(player.MaxHealth - 1, player.Health);
+            Assert.AreEqual(player.MaxHealth - 2, player.Health);
 
             player.MoveTo(snake.X - 1.2f, Ground, false);
             Run(3f, () => snake.Mood == CreatureMood.Leap);
             player.MoveTo(player.X, Ground + 1f, false);
             Run(1f, () => snake.Mood == CreatureMood.Rest);
-            Assert.AreEqual(player.MaxHealth - 1, player.Health, "Jumped over it");
+            Assert.AreEqual(player.MaxHealth - 2, player.Health, "Jumped over it");
         }
 
         [Test]

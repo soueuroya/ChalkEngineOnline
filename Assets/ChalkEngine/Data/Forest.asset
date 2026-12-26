@@ -82,7 +82,7 @@ MonoBehaviour:
     - {fileID: 7009026677108656503, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
     - {fileID: 2271092827223171726, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
     - {fileID: 3156546096733170595, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
-    perSecond: 2.2
+    perSecond: 0.6
     size: {x: 0.2, y: 0.32}
     fall: {x: 0.6, y: 1.2}
     wind: -0.8
@@ -96,7 +96,7 @@ MonoBehaviour:
     sprites:
     - {fileID: 7009026677108656503, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
     - {fileID: 2271092827223171726, guid: b3d6b830610f792449fee685120b7ffa, type: 3}
-    perSecond: 3
+    perSecond: 0.8
     size: {x: 0.1, y: 0.17}
     fall: {x: 0.4, y: 0.8}
     wind: -0.4
@@ -182,5 +182,6 @@ MonoBehaviour:
     followsWind: 0
     seconds: 0
     once: 0
+  gusts: 0
   music: {fileID: 8300000, guid: 779acd5d5f2cf424f9278c822a059778, type: 3}
   combatMusic: {fileID: 8300000, guid: 7433d85b347e2034ba4c8a1cfa1ac6dc, type: 3}

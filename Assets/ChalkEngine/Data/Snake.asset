@@ -18,6 +18,8 @@ MonoBehaviour:
   drop:
     resource: {fileID: 11400000, guid: dc92a7b7e45988d43821e14a637b4fb5, type: 2}
     amount: 1
+  randomDrops: []
+  rolls: 0
   size: {x: 1, y: 0.55}
   walkSpeed: 0.7
   runSpeed: 0.7
@@ -31,7 +33,7 @@ MonoBehaviour:
   steals: 0
   advice: It never follows. Step back when it rattles, or jump over it. Its venom
     costs energy too
-  biteDamage: 1
+  biteDamage: 2
   leapRange: 1.7
   leapSpeed: 3.4
   crouchSeconds: 0.6

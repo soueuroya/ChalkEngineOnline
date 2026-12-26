@@ -219,6 +219,7 @@ namespace ChalkEngine.EditorTools
                     Journey.speedMaterials = new[] { new ResourceAmount(Iron, 3) };
                     EditorUtility.SetDirty(Journey);
                 }
+                if (!File.Exists(Root + "Data/WeaponsCart.asset")) AddPlacesAndWeapons();
                 Modes = new[]
                 {
                     Mode("Chill", "No eraser. Take all the time you want.", m => m.hasEraser = false),
@@ -239,6 +240,97 @@ namespace ChalkEngine.EditorTools
                     m.description = description;
                     setup(m);
                 });
+
+            /// <summary>Runs once, on a project from before the places along the line, the weapons cart and tumbleweeds that can be hit.</summary>
+            private void AddPlacesAndWeapons()
+            {
+                foreach (var (crew, weapon) in new[] { ("Lumberjack", "axe"), ("Manager", "cane"), ("Miner", "pick"), ("Hunter", "bow") })
+                {
+                    var who = Array.Find(Classes, c => c.name == crew);
+                    who.weapon = weapon;
+                    EditorUtility.SetDirty(who);
+                }
+                Journey.carts = Journey.carts.Append(Cart("WeaponsCart", "Weapons cart", "makes your weapon better", 20,
+                    new[] { new ResourceAmount(Plank, 4) }, c =>
+                    {
+                        c.workplace = "grindstone";
+                        c.workplaceX = 3.1f;
+                        c.action = ActionKind.RepairTrain;
+                        c.motion = CharacterMotion.Hammer;
+                        c.weaponCost = new[] { new ResourceAmount(Steel, 2), new ResourceAmount(Plank, 2) };
+                    })).ToArray();
+                Journey.speedMaterials = new[] { new ResourceAmount(Steel, 2), new ResourceAmount(Plank, 4) };
+                Journey.rareGoods = new[] { Steel };
+                Journey.places = new[]
+                {
+                    Place("WeakBridge", "Weak bridge", PlaceKind.Bridge, "Bridge", "brace it",
+                        "That bridge is weak. Go slow until the last cart is across, or brace it with planks", p =>
+                        {
+                            p.price = new[] { new ResourceAmount(Plank, 3) };
+                            p.halfLength = 4.6f;
+                            p.clearance = 5.4f;
+                            p.sortingOrder = 2;
+                        }),
+                    Place("Wreck", "Abandoned cart", PlaceKind.Wreck, "Wreck", "repair it",
+                        "Somebody left a cart behind! Repair it and it is yours, or take it apart", p =>
+                        {
+                            p.price = new[] { new ResourceAmount(Plank, 5), new ResourceAmount(Iron, 3) };
+                            p.spoils = new[] { new ResourceAmount(Plank, 2), new ResourceAmount(Iron, 2) };
+                            p.clearance = 3.8f;
+                        }),
+                    Place("Barricade", "Barricade", PlaceKind.Barricade, "Barricade", "board it up",
+                        "A gate! Board it up once the train is through, and it stops the eraser for a while", p =>
+                        {
+                            p.price = new[] { new ResourceAmount(Plank, 4) };
+                            p.clearance = 2.6f;
+                        })
+                };
+                EditorUtility.SetDirty(Journey);
+
+                var workshop = Array.Find(Journey.carts, cart => cart.name == "WorkshopCart");
+                KeepPlanks(workshop);
+                EditorUtility.SetDirty(workshop);
+                var snake = AssetDatabase.LoadAssetAtPath<CreatureDefinition>(Root + "Data/Snake.asset");
+                snake.biteDamage = 2;
+                EditorUtility.SetDirty(snake);
+                var crow = AssetDatabase.LoadAssetAtPath<CreatureDefinition>(Root + "Data/Crow.asset");
+                crow.advice = "They swoop at where you stand, hurt you and take what you carry. One hit is enough, and a roof keeps them off";
+                EditorUtility.SetDirty(crow);
+
+                var weed = Animal("Tumbleweed", 1, 0, new Vector2(0.85f, 0.85f), 0f, 2.6f, 13f, c =>
+                {
+                    c.drop = default;
+                    c.randomDrops = new[] { Log, Stone, Iron, Berry };
+                    c.rolls = true;
+                    c.idle = new CreatureDefinition.Clip { frames = ChalkArt.Frames("Tumbleweed"), framesPerSecond = 1f };
+                });
+                foreach (var land in Journey.biomes)
+                {
+                    land.gusts = land.name.EndsWith("Mountains");
+                    if (land.name == "Desert")
+                    {
+                        land.passers = land.passers.Where(passer => passer.name != "Tumbleweed").ToArray();
+                        land.creatures = land.creatures.Append(Lives(weed, 0.4f, 2, 0)).ToArray();
+                    }
+                    foreach (var weather in land.weather)
+                    {
+                        if (weather.name == "Leaves") weather.perSecond = 0.6f;
+                        if (weather.name == "Leaves far away") weather.perSecond = 0.8f;
+                    }
+                    EditorUtility.SetDirty(land);
+                }
+            }
+
+            private static PlaceDefinition Place(string asset, string name, PlaceKind kind, string art, string verb, string clue,
+                Action<PlaceDefinition> setup) => Data<PlaceDefinition>(asset, p =>
+            {
+                p.displayName = name;
+                p.kind = kind;
+                p.stages = ChalkArt.Frames(art);
+                p.verb = verb;
+                p.clue = clue;
+                setup(p);
+            });
 
             /// <summary>The vines used to end above the door, so that the ladder behind them looked within reach from the train.</summary>
             private static void CoverLadders()
@@ -638,11 +730,17 @@ namespace ChalkEngine.EditorTools
                 setup(c);
             });
 
-            /// <summary>Planks lean against the wall of the workshop until somebody needs them.</summary>
+            /// <summary>Planks lean against the wall of the workshop until somebody needs them. Logs lie in front of them until they are sawn.</summary>
             private void KeepPlanks(CartDefinition workshop)
             {
                 workshop.keepsOutput = true;
-                workshop.displays = new[] { Shows(Plank, 1, 1f, ChalkArt.Frames("LeaningPlank"), Row(10, 0.3f, 0.19f, LowerFloor)) };
+                workshop.displays = new[]
+                {
+                    Shows(Plank, 1, 1f, ChalkArt.Frames("LeaningPlank"), Row(10, 0.3f, 0.19f, LowerFloor)),
+                    // Ten of them: four, three, two and one.
+                    Shows(Log, 1, 0.8f, ChalkArt.Frames("LogEnd"), Enumerable.Range(0, 4).SelectMany(row =>
+                        Row(4 - row, 0.45f + 0.16f * row, 0.32f, LowerFloor + 0.17f + row * 0.276f)).ToArray())
+                };
             }
 
             private static GoodsDisplay Shows(ResourceDefinition resource, int each, float scale, Sprite[] sprites, Vector2[] spots) =>
@@ -1334,8 +1432,10 @@ namespace ChalkEngine.EditorTools
         {
             var art = Sprite("Creature", null, ChalkArt.Get("Rabbit"), 12);
             var shadow = Sprite("Shadow", art.transform, ChalkArt.Get("Shadow"), 26);
-            shadow.enabled = false;
-            Wire(art.gameObject.AddComponent<CreatureView>(), ("spriteRenderer", art), ("shadow", shadow));
+            var loot = Sprite("Loot", art.transform, ChalkArt.Get("Log"), 28, 0f, -0.2f);
+            loot.transform.localScale = Vector3.one * 0.75f;
+            shadow.enabled = loot.enabled = false;
+            Wire(art.gameObject.AddComponent<CreatureView>(), ("spriteRenderer", art), ("shadow", shadow), ("loot", loot));
             return SavePrefab(art.gameObject);
         }
 
@@ -1360,6 +1460,18 @@ namespace ChalkEngine.EditorTools
             var serialized = new SerializedObject(view);
             Property(serialized, "layer").intValue = SecretLayer;
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            return SavePrefab(root);
+        }
+
+        private static GameObject BuildPlacePrefab()
+        {
+            // Pictures and size follow the definition.
+            var root = new GameObject("Place");
+            var art = Sprite("Art", root.transform, ChalkArt.Get("Bridge"), 4, 0f, -HalfPlayer);
+            var wreck = Sprite("Wreck", root.transform, ChalkArt.Get("LogCart"), 3, 0f, -HalfPlayer);
+            var view = root.AddComponent<PlaceView>();
+            Wire(view, ("art", art), ("wreck", wreck));
+            SetReach(view, 1.5f, 1.9f);
             return SavePrefab(root);
         }
 
@@ -1674,6 +1786,7 @@ namespace ChalkEngine.EditorTools
                 ("creaturePrefab", creaturePrefab.GetComponent<CreatureView>()),
                 ("stationPrefab", BuildStationPrefab(data).GetComponent<StationView>()), ("decorPrefab", BuildDecorPrefab()),
                 ("secretPrefab", BuildSecretPrefab().GetComponent<SecretView>()),
+                ("placePrefab", BuildPlacePrefab().GetComponent<PlaceView>()),
                 ("dust", BuildDust(world.transform)), ("track", track),
                 ("chalkTip", tip.transform), ("ground", ground.transform));
 

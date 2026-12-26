@@ -26,6 +26,7 @@ MonoBehaviour:
   takesAll: 02000000
   haggles: 0
   attackMotion: 0
+  weapon: pick
   hitsPerEnemy: 3
   hitsPerAnimal: 2
   animations: {fileID: 11400000, guid: 47ed8d53424b0e64aa9dd62492da13b6, type: 2}

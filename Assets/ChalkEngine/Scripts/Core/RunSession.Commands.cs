@@ -73,6 +73,8 @@ namespace ChalkEngine.Core
                 case CommandKind.FinishQuest: return CanFinish(player, FindStation((int)command.X), FindQuest(target));
                 case CommandKind.Hire: return CanHire(player, FindStation(target));
                 case CommandKind.BuySpeed: return CanBuySpeed(player, FindStation(target));
+                case CommandKind.UsePlace: return target < 0 ? ActionResult.Fail(null) : CanUse(player, FindPlace(target / Block), target % Block);
+                case CommandKind.UpgradeWeapon: return CanUpgradeWeapon(player);
                 case CommandKind.Erase: return IsOver || player.IsErased ? ActionResult.Fail(null) : ActionResult.Ok();
                 default: return ActionResult.Fail(null);
             }
@@ -112,6 +114,8 @@ namespace ChalkEngine.Core
                 case CommandKind.FinishQuest: return TryFinish(player, FindQuest(target));
                 case CommandKind.Hire: return TryHire(player, FindStation(target));
                 case CommandKind.BuySpeed: return TryBuySpeed(player, FindStation(target));
+                case CommandKind.UsePlace: return TryUse(player, FindPlace(target / Block), target % Block);
+                case CommandKind.UpgradeWeapon: return TryUpgradeWeapon(player);
                 case CommandKind.Erase: player.Erase(Balance); return allowed;
                 default: return allowed;
             }
@@ -227,7 +231,11 @@ namespace ChalkEngine.Core
                     AddAll(spawn.node.drops);
                     Add(spawn.node.rareDrop);
                 }
-                foreach (var spawn in biome.creatures) Add(spawn.creature.drop.resource);
+                foreach (var spawn in biome.creatures)
+                {
+                    Add(spawn.creature.drop.resource);
+                    foreach (var lucky in spawn.creature.randomDrops) Add(lucky);
+                }
                 foreach (var secret in biome.secrets)
                 {
                     foreach (var chest in secret.chests) AddAll(chest.extras);
@@ -246,11 +254,17 @@ namespace ChalkEngine.Core
             foreach (var cart in journey.carts)
             {
                 AddAll(cart.materials);
+                AddAll(cart.weaponCost);
                 foreach (var recipe in cart.recipes)
                 {
                     AddAll(recipe.inputs);
                     Add(recipe.output.resource);
                 }
+            }
+            foreach (var place in journey.places)
+            {
+                AddAll(place.price);
+                AddAll(place.spoils);
             }
             for (int i = 0; i < resources.Count; i++) Add(resources[i].cooksInto);
         }

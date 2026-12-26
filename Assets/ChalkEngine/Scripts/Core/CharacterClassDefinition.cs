@@ -30,6 +30,8 @@ namespace ChalkEngine.Core
         public CharacterMotion attackMotion;
 
         [Header("Fighting")]
+        [Tooltip("What it fights with, as said at the weapons cart.")]
+        public string weapon = "tool";
         [Tooltip("Hits this class needs to beat a wolf or any other enemy.")]
         [Min(1)] public int hitsPerEnemy = 3;
         [Tooltip("Hits this class needs to catch an animal. Birds always take one.")]

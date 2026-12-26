@@ -22,7 +22,10 @@ namespace ChalkEngine.Tests
         public void SetUp()
         {
             balance = Load<GameBalance>("GameBalance");
-            journey = Load<JourneyDefinition>("Journey");
+            // Boards at every station, and nothing in the way.
+            journey = UnityEngine.Object.Instantiate(Load<JourneyDefinition>("Journey"));
+            journey.completeStation = 1f;
+            journey.places = new PlaceDefinition[0];
             miner = Load<CharacterClassDefinition>("Miner");
             manager = Load<CharacterClassDefinition>("Manager");
             lumberjack = Load<CharacterClassDefinition>("Lumberjack");

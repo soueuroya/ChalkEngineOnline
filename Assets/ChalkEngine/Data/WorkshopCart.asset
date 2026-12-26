@@ -34,6 +34,7 @@ MonoBehaviour:
       resource: {fileID: 11400000, guid: 344c91850049dc34abee771b07d4e9ed, type: 2}
       amount: 2
   keepsOutput: 1
+  weaponCost: []
   extraStorage: 0
   stores: []
   displays:
@@ -55,3 +56,21 @@ MonoBehaviour:
     - {x: 2.01, y: 0.92}
     each: 1
     scale: 1
+  - resource: {fileID: 11400000, guid: b0cea73fd8d5ba844a214d0875b8b37e, type: 2}
+    sprites:
+    - {fileID: 7519285005521075818, guid: ba1f636094b26e44581aceb8ba4e6209, type: 3}
+    - {fileID: -2454574964035001761, guid: ba1f636094b26e44581aceb8ba4e6209, type: 3}
+    - {fileID: -7808263111553977619, guid: ba1f636094b26e44581aceb8ba4e6209, type: 3}
+    spots:
+    - {x: 0.45, y: 1.09}
+    - {x: 0.77, y: 1.09}
+    - {x: 1.0899999, y: 1.09}
+    - {x: 1.41, y: 1.09}
+    - {x: 0.61, y: 1.366}
+    - {x: 0.93, y: 1.366}
+    - {x: 1.25, y: 1.366}
+    - {x: 0.77, y: 1.642}
+    - {x: 1.0899999, y: 1.642}
+    - {x: 0.92999995, y: 1.918}
+    each: 1
+    scale: 0.8

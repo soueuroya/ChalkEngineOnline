@@ -440,7 +440,7 @@ namespace ChalkEngine.Tests
         public IEnumerator CoopBuysAndUsesCartsTogether()
         {
             yield return Open(3);
-            foreach (var seat in seats) TestJourney.Use(seat.Run, j => j.firstStretch = 2);
+            foreach (var seat in seats) TestJourney.Use(seat.Run, TestJourney.Complete);
             Assert.IsTrue(Host.Coop.Host(port, Localhost));
             Host.Pick("Miner");
             yield return JoinHost(Guest, "Manager");
@@ -492,6 +492,26 @@ namespace ChalkEngine.Tests
             Capture(Host, "coop_8_host_cart");
             yield return Tap(Guest);
             yield return WaitUntil(() => Guest.Session.StockOf(workshop).Count(workshop.recipes[0].output.resource) == 2, 3f, "planks");
+
+            // A better cane for the guest, and everybody knows.
+            var armoury = Host.Session.CartKinds.First(c => c.ImprovesWeapons);
+            if (!Host.Session.Train.HasCart(armoury)) Host.Session.ApplyCart(Host.Session.IndexOf(armoury));
+            yield return WaitUntil(() => Guest.Session.Train.HasCart(armoury), 1f, "the weapons cart");
+            foreach (var item in armoury.weaponCost) me.Inventory.Add(item.resource, item.amount);
+            var stone = Guest.Run.Train.Find(armoury).Station;
+            Guest.Player.PlaceAt((Vector2)stone.transform.position + new Vector2(0f, 0.2f));
+            yield return new WaitForSeconds(0.6f);
+            Assert.AreSame(stone, Guest.Player.Target);
+            yield return Tap(Guest);
+            yield return WaitUntil(() => Host.Other.State.HasBetterWeapon && Guest.State.HasBetterWeapon, 2f, "a better cane");
+            Assert.IsFalse(Host.State.HasBetterWeapon);
+
+            // The eraser takes a cart from everybody.
+            int before = Host.Session.Train.Carts.Count;
+            typeof(RunSession).GetMethod("LoseCart", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(Host.Session, null);
+            yield return WaitUntil(() => Guest.Session.Train.Carts.Count == before - 1, 1f, "lost for the guest too");
+            CollectionAssert.AreEqual(Host.Session.Train.Carts, Guest.Session.Train.Carts);
+            Host.Session.ApplyPlace(7, (int)PlaceStage.Used);
 
             // Whoever comes later finds the same train.
             yield return JoinHost(seats[2], "Lumberjack");

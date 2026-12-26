@@ -12,7 +12,9 @@ namespace ChalkEngine.Tests
         private const float Step = 0.02f;
 
         private GameBalance balance;
+        /// <summary>Every station has everything, and nothing else lies along the line. PlacesTests look at those.</summary>
         private JourneyDefinition journey;
+        private JourneyDefinition shipped;
         private ResourceDefinition log, iron, stone, gold, plank, steel, meat, berry, stew;
         private CharacterClassDefinition miner, manager, hunter;
 
@@ -23,7 +25,10 @@ namespace ChalkEngine.Tests
         public void SetUp()
         {
             balance = Load<GameBalance>("GameBalance");
-            journey = Load<JourneyDefinition>("Journey");
+            shipped = Load<JourneyDefinition>("Journey");
+            journey = UnityEngine.Object.Instantiate(shipped);
+            journey.completeStation = 1f;
+            journey.places = new PlaceDefinition[0];
             log = Load<ResourceDefinition>("Log");
             iron = Load<ResourceDefinition>("Iron");
             stone = Load<ResourceDefinition>("Stone");
@@ -71,6 +76,7 @@ namespace ChalkEngine.Tests
         public void TheRouteIsTheSameForASeedAndAlwaysSurvivable([Values("ModeStandard", "ModeChaos")] string modeName)
         {
             var mode = Load<GameModeDefinition>(modeName);
+            var journey = shipped;
             float trainLength = balance.trainLength;
             for (int seed = 1; seed <= 150; seed++)
             {
@@ -139,17 +145,17 @@ namespace ChalkEngine.Tests
             for (int seed = 1; seed <= 100; seed++)
             {
                 var world = new WorldGenerator(journey, seed);
-                var stations = Enumerable.Range(0, 60).Select(i => world.Generate(i).Station).Where(s => s != null).Take(4).ToArray();
-                Assert.AreEqual(4, stations.Length);
-                CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 }, stations.Select(s => s.Number));
-                CollectionAssert.AreEquivalent(journey.carts, stations.SelectMany(CartsForSale), "All six within four stations");
-                Assert.AreEqual(2, stations.Count(s => s.SpeedGold > 0), "And two faster engines");
+                var stations = Enumerable.Range(0, 60).Select(i => world.Generate(i).Station).Where(s => s != null).Take(5).ToArray();
+                Assert.AreEqual(5, stations.Length);
+                CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4 }, stations.Select(s => s.Number));
+                CollectionAssert.AreEquivalent(journey.carts, stations.SelectMany(CartsForSale).Distinct(), "All seven within five stations");
+                Assert.AreEqual(2, stations.Take(4).Count(s => s.SpeedGold > 0), "And two faster engines");
                 foreach (var station in stations)
                 {
                     Assert.GreaterOrEqual(CartsForSale(station).Count(), 1);
                     CollectionAssert.AllItemsAreUnique(station.Carts.Select(c => c.Cart));
                 }
-                CollectionAssert.AreEquivalent(journey.shops.Select(s => s.displayName), stations.Select(s => s.Shop.displayName));
+                CollectionAssert.AreEquivalent(journey.shops.Select(s => s.displayName), stations.Take(4).Select(s => s.Shop.displayName));
                 foreach (var station in stations)
                 {
                     CollectionAssert.IsSubsetOf(station.Goods.Select(g => g.Resource), station.Shop.goods.Append(log));
@@ -285,7 +291,7 @@ namespace ChalkEngine.Tests
         public void NoStationIsAGoldMachine()
         {
             var logPrices = new HashSet<int>();
-            for (int seed = 1; seed <= 12; seed++)
+            for (int seed = 1; seed <= 40; seed++)
             {
                 var session = AtStation(seed);
                 var station = session.Stations[0];

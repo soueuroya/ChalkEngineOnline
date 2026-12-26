@@ -56,7 +56,7 @@ namespace ChalkEngine.Core
 
         public ActionResult CanFinish(PlayerState player, StationPlan station, QuestState quest)
         {
-            if (IsOver || player.IsErased || station == null || quest == null || !IsFor(quest, station)) return ActionResult.Fail(null);
+            if (IsOver || player.IsErased || station == null || !station.HasBoard || quest == null || !IsFor(quest, station)) return ActionResult.Fail(null);
             var plan = quest.Plan;
             var price = new ResourceAmount(plan.Resource, plan.Amount);
             if (plan.Kind == QuestKind.Bring && Available(player, plan.Resource) < plan.Amount)

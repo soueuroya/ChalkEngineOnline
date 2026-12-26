@@ -21,6 +21,7 @@ namespace ChalkEngine.Game
         /// <summary>For somebody on the ground, a tree or rock beside the cart goes first.</summary>
         protected override float Farness(PlayerState player) => player.IsAboard ? 1f : 10f;
 
+        public override bool Repeats => !cart.ImprovesWeapons;
         public override CharacterMotion Motion => cart.motion;
         public override float MotionSpeed(PlayerState player) => IsStore ? 1.5f : Run.Session.WorkSpeed(player, cart.action);
         public override string Title
@@ -34,6 +35,7 @@ namespace ChalkEngine.Game
 
         public override string Prompt(PlayerState player)
         {
+            if (cart.ImprovesWeapons) return Key("E", $"improve your {player.Class.weapon}", CanInteract(player));
             if (!IsStore)
             {
                 var ingredient = Ingredient(player);
@@ -51,6 +53,7 @@ namespace ChalkEngine.Game
         public override string Details(PlayerState player)
         {
             var session = Run.Session;
+            if (cart.ImprovesWeapons) return $"{RunSession.Describe(cart.weaponCost)} = one hit less for every enemy";
             if (IsStore)
             {
                 var shown = Fitting(player) ?? Stored(player);
@@ -75,6 +78,7 @@ namespace ChalkEngine.Game
         public override ActionResult CanInteract(PlayerState player)
         {
             var session = Run.Session;
+            if (cart.ImprovesWeapons) return session.CanUpgradeWeapon(player);
             if (!IsStore) return session.CanCraft(player, cart, session.FindRecipe(player, cart));
             var held = Fitting(player);
             if (held != null) return session.CanStore(player, held, Stock);
@@ -84,6 +88,7 @@ namespace ChalkEngine.Game
         public override ActionResult Interact(PlayerState player)
         {
             var session = Run.Session;
+            if (cart.ImprovesWeapons) return Run.Request(player, new RunCommand(CommandKind.UpgradeWeapon));
             if (IsStore)
             {
                 var held = Fitting(player);
@@ -96,6 +101,7 @@ namespace ChalkEngine.Game
 
         public override ActionResult InteractSecondary(PlayerState player)
         {
+            if (cart.ImprovesWeapons) return ActionResult.Fail(null);
             var what = IsStore ? Stored(player) : Ingredient(player);
             return what == null ? ActionResult.Fail(null)
                 : Run.Request(player, new RunCommand(IsStore ? CommandKind.Take : CommandKind.Store, Run.Session.IndexOf(what), Stock));

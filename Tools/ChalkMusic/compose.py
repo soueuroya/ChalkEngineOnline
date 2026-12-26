@@ -376,6 +376,32 @@ def rattle():
     return y * swell(len(y), 0.12, 0.2)
 
 
+def snake_strike():
+    """A sharp hiss that shoots forward, and the snap of the jaws."""
+    t = times(0.42)
+    air = band(RNG.standard_normal(len(t)), 3200, 9500) * np.minimum(1, t / 0.05) ** 2 * np.exp(-np.maximum(0, t - 0.09) * 13)
+    snap = np.zeros(len(t))
+    i = int(0.10 * SR)
+    n = np.arange(900)
+    snap[i:i + 900] = (np.sin(2 * np.pi * 1500 * n / SR) + 0.8 * RNG.standard_normal(900)) * np.exp(-n / 110)
+    return air / abs(air).max() + 0.9 * snap / abs(snap).max()
+
+
+def snake_death():
+    """The hiss runs out of breath, while the rattle slows down and stops."""
+    t = times(1.25)
+    air = band(RNG.standard_normal(len(t)), 2200, 7000) * (0.75 + 0.25 * np.sin(2 * np.pi * (15 * t - 5 * t ** 2)))
+    y = air / abs(air).max() * np.minimum(1, t / 0.03) * np.exp(-2.6 * t)
+    at, gap = 0.08, 0.022
+    while at < 1.15:
+        tick = high(RNG.standard_normal(420), 3500) * np.exp(-np.arange(420) / 75)
+        i = int(at * SR)
+        y[i:i + 420] += 0.6 * tick / abs(tick).max() * (1 - at / 1.4)
+        at += gap
+        gap *= 1.17
+    return y * swell(len(y), 0.005, 0.15)
+
+
 def write(path, sound, codec):
     data = np.asarray(sound, np.float32)
     channels = 1 if data.ndim == 1 else 2
@@ -397,6 +423,7 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(5) as pool:
         print(*pool.map(produce, [folder] * len(names), names), sep="\n")
     if not only:
-        for name, voice in (("Caw", caw), ("Screech", screech), ("Rattle", rattle)):
+        for name, voice in (("Caw", caw), ("Screech", screech), ("Rattle", rattle),
+                            ("SnakeStrike", snake_strike), ("SnakeDeath", snake_death)):
             y = voice()
             write(f"{folder}/{name}.wav", y / abs(y).max() * 0.8, ["-c:a", "pcm_s16le"])

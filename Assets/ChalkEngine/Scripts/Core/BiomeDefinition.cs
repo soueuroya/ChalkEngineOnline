@@ -126,6 +126,8 @@ namespace ChalkEngine.Core
         public string arrival;
         public Weather[] weather = Array.Empty<Weather>();
         public Passer[] passers = Array.Empty<Passer>();
+        [Tooltip("The wind comes in gusts here.")]
+        public bool gusts;
 
         [Header("Music. Both start together, are equally long and loop")]
         public AudioClip music;

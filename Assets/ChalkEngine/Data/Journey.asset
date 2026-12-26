@@ -19,6 +19,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 761bf20f644b9b44ca16dc3488ed70ec, type: 2}
   - {fileID: 11400000, guid: dc2f27ee5c345dc4cb0c6d75b0b1844d, type: 2}
   abundance: 0.85
+  calmSegments: 5
+  enemyGrowth: 0.035
+  mostEnemies: 2.5
   firstStretch: 7
   minStretch: 6
   maxStretch: 9
@@ -53,11 +56,23 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b42942a8680d6e94a9c1160294d2a7aa, type: 2}
   - {fileID: 11400000, guid: 3c86c35ae2ea28347b393cc66e1bcee2, type: 2}
   - {fileID: 11400000, guid: 5278b840c48d03a42b2faff97a3882dc, type: 2}
+  - {fileID: 11400000, guid: 456f884052e384148a1dbc918164dc8b, type: 2}
   cartsPerStation: 2
+  completeStation: 0.08
+  rareGoods:
+  - {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
+  rareGoodChance: 0.25
+  places:
+  - {fileID: 11400000, guid: e375ab9cbdc5f09498af98e05b8293d4, type: 2}
+  - {fileID: 11400000, guid: 0d04e63404ff2c8479fe9bd1d87c20c6, type: 2}
+  - {fileID: 11400000, guid: 4c7f323f4de04c34590dfc44df933b57, type: 2}
+  secondPlaceChance: 0.35
   speedGold: 20
   speedMaterials:
-  - resource: {fileID: 11400000, guid: b9eeff28a5625d649a141dad905cbccf, type: 2}
-    amount: 3
+  - resource: {fileID: 11400000, guid: 69b144f0adbe85f49bd6de88969c2ffe, type: 2}
+    amount: 2
+  - resource: {fileID: 11400000, guid: 344c91850049dc34abee771b07d4e9ed, type: 2}
+    amount: 4
   speedPicture: {fileID: 21300000, guid: 4d1026c2b9d51af4dba3819ecbb3c4e3, type: 3}
   quests:
   - {fileID: 11400000, guid: 7c0e9350866d61643a9cf96b548af48f, type: 2}

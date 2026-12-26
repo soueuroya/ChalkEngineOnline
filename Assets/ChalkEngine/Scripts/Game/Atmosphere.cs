@@ -89,6 +89,7 @@ namespace ChalkEngine.Game
         {
             bool isFirst = here == null;
             here = land;
+            gustDue = gustEvery.x * 0.5f;
             if (known.Add(land))
                 foreach (var kind in land.weather) showers.Add(new Shower { Land = land, Kind = kind, Particles = Build(kind) });
             due = new float[land.passers.Length];
@@ -96,7 +97,6 @@ namespace ChalkEngine.Game
             if (isFirst)
             {
                 lastX = Middle;
-                gustDue = gustEvery.x;
                 foreach (var shower in showers)
                 {
                     shower.Level = 1f;
@@ -207,9 +207,11 @@ namespace ChalkEngine.Game
             velocity.x = Wind(kind, 1f + gustStrength * Gust);
         }
 
+        /// <summary>Only up in the mountains.</summary>
         private void Blow()
         {
             gustAge += Time.deltaTime;
+            if (!here.gusts) return;
             gustDue -= Time.deltaTime;
             if (gustDue > 0f) return;
             gustDue = Random.Range(gustEvery.x, gustEvery.y);

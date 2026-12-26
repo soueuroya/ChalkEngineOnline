@@ -43,13 +43,17 @@ namespace ChalkEngine.Core
         public int Gold;
         /// <summary>Only good at this station. -1 for any.</summary>
         public int Station = -1;
+        /// <summary>The next station has no notice board, so it is the one after that.</summary>
+        public bool SkipsOne;
+
+        private string Goal => SkipsOne ? "the station after next" : "the next station";
 
         public string Text => Kind switch
         {
-            QuestKind.Bring => $"Bring {Amount} {Resource.displayName} to the next station",
+            QuestKind.Bring => $"Bring {Amount} {Resource.displayName} to {Goal}",
             QuestKind.Hunt => $"Hunt {Amount} {Creature.displayName.ToLowerInvariant()}{(Amount > 1 && Creature.displayName != "Deer" ? "s" : "")}",
-            QuestKind.Escort => "Take a passenger to the next station without a crash",
-            _ => $"Bring the {Title} to a station"
+            QuestKind.Escort => $"Take a passenger to {Goal} without a crash",
+            _ => $"Bring the {Title} to a notice board"
         };
     }
 

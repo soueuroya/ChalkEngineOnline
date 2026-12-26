@@ -50,6 +50,11 @@ namespace ChalkEngine.Core
         /// <summary>Usually null.</summary>
         public SecretDefinition Secret;
         public float SecretX;
+        /// <summary>Usually null.</summary>
+        public PlaceDefinition Place;
+        public float PlaceX;
+        /// <summary>The cart that lies there, if it is a wreck.</summary>
+        public CartDefinition PlaceCart;
     }
 
     /// <summary>Pure function of (seed, segment index), so host and clients can build the same world.</summary>
@@ -60,6 +65,7 @@ namespace ChalkEngine.Core
         private const int CartStream = 5 << 24, ShopStream = 6 << 24, SpeedStream = 13 << 24, PackStream = 14 << 24;
         private const int SecretStream = 8 << 24, QuestStream = 9 << 24, HandStream = 10 << 24, ThinStream = 11 << 24,
             VariantStream = 12 << 24;
+        private const int PlaceStream = 15 << 24, PlaceKindStream = 16 << 24, PartStream = 17 << 24, RareStream = 18 << 24;
         /// <summary>How far into an endless land its secret may lie, in segments.</summary>
         private const int SecretWithin = 12;
         private const float BreakMargin = 2f;
@@ -81,6 +87,10 @@ namespace ChalkEngine.Core
         private readonly List<Stretch> route = new List<Stretch>();
         private readonly List<CreatureDefinition> creatures = new List<CreatureDefinition>();
         private readonly Dictionary<int, int> secretSegments = new Dictionary<int, int>();
+        private readonly Dictionary<int, int[]> placeSegments = new Dictionary<int, int[]>();
+        private readonly List<int> missingParts = new List<int>();
+        private readonly PlaceDefinition[] placeKinds;
+        private readonly CartDefinition[] wrecks;
         private readonly int seed;
         /// <summary>What the game mode leaves of everything, and how many enemies it adds.</summary>
         private readonly float resources, enemies;
@@ -110,6 +120,10 @@ namespace ChalkEngine.Core
                 foreach (var secret in biome.secrets)
                     foreach (var guard in secret.guards)
                         if (!creatures.Contains(guard.creature)) creatures.Add(guard.creature);
+            // Nothing to hold up without an eraser. Storage carts are too cheap to be worth a repair.
+            wrecks = Array.FindAll(journey.carts, cart => !cart.IsStorage);
+            placeKinds = Array.FindAll(journey.places, place => place.kind == PlaceKind.Barricade ? mode == null || mode.hasEraser
+                : place.kind != PlaceKind.Wreck || wrecks.Length > 0);
             route.Add(new Stretch(0, journey.HasStations ? journey.firstStretch : int.MaxValue, journey.biomes[0]));
         }
 
@@ -192,6 +206,7 @@ namespace ChalkEngine.Core
             Thin(plan, rocks);
             Settle(plan);
             Hide(plan);
+            Build(plan);
             return plan;
         }
 
@@ -220,12 +235,65 @@ namespace ChalkEngine.Core
         {
             var random = new DeterministicRandom(seed, StationStream + number);
             // Shops and carts are dealt like cards, so that everything turns up before anything comes back.
-            var shop = journey.shops[Deal(ShopStream, number / journey.shops.Length, journey.shops.Length)[number % journey.shops.Length]];
-            var station = new StationPlan { Number = number, StartX = segment.StartX, EndX = segment.EndX, Shop = shop };
+            // Only stations that have a shop, or a yard, draw from its cards.
+            int shops = CountBefore(number, HasShop), yards = CountBefore(number, HasYard);
+            var shop = journey.shops[Deal(ShopStream, shops / journey.shops.Length, journey.shops.Length)[shops % journey.shops.Length]];
+            var station = new StationPlan
+            {
+                Number = number, StartX = segment.StartX, EndX = segment.EndX, Shop = shop,
+                HasBoard = HasBoard(number), HasShop = HasShop(number), HasYard = HasYard(number)
+            };
+            if (station.HasShop) Stock(station, shop, ref random);
+            if (station.HasYard) Park(station, yards, ref random);
+            station.Quests = QuestsAt(number);
+            if (journey.hands.Length > 0)
+            {
+                random = new DeterministicRandom(seed, HandStream + number);
+                station.HandGold = journey.handGold.x + random.Index(journey.handGold.y - journey.handGold.x + 1);
+                station.Hands = Shuffled(journey.hands.Length, ref random);
+            }
+            return station;
+        }
 
+        private const int BoardPart = 0, ShopPart = 1, YardPart = 2;
+
+        private bool HasBoard(int station) => MissingAt(station) != BoardPart;
+        private bool HasShop(int station) => MissingAt(station) != ShopPart;
+        private bool HasYard(int station) => MissingAt(station) != YardPart;
+
+        /// <summary>What this station does not have, or -1. Never the same thing twice in a row, so whatever one station lacks,
+        /// the next one has.</summary>
+        private int MissingAt(int station)
+        {
+            while (missingParts.Count <= station)
+            {
+                int count = missingParts.Count;
+                var random = new DeterministicRandom(seed, PartStream + count);
+                missingParts.Add(count == 0 ? random.Index(3) : (missingParts[count - 1] + 1 + random.Index(2)) % 3);
+            }
+            return new DeterministicRandom(seed, PartStream + (1 << 20) + station).Value() < journey.completeStation ? -1 : missingParts[station];
+        }
+
+        private static int CountBefore(int number, Func<int, bool> has)
+        {
+            int count = 0;
+            for (int i = 0; i < number; i++)
+                if (has(i)) count++;
+            return count;
+        }
+
+        private void Stock(StationPlan station, JourneyDefinition.Shop shop, ref DeterministicRandom random)
+        {
             var staple = journey.staple;
-            var goods = shop.goods.Where(good => good != staple).ToList();
+            var goods = shop.goods.Where(good => good != staple && Array.IndexOf(journey.rareGoods, good) < 0).ToList();
             while (goods.Count > journey.goodsPerShop - (staple != null ? 1 : 0)) goods.RemoveAt(random.Index(goods.Count));
+            var rare = shop.goods.Where(good => Array.IndexOf(journey.rareGoods, good) >= 0).ToArray();
+            var luck = new DeterministicRandom(seed, RareStream + station.Number);
+            if (rare.Length > 0 && luck.Value() < journey.rareGoodChance)
+            {
+                if (goods.Count >= journey.goodsPerShop - (staple != null ? 1 : 0)) goods.RemoveAt(goods.Count - 1);
+                goods.Add(rare[luck.Index(rare.Length)]);
+            }
             if (staple != null) goods.Insert(0, staple);
             station.Goods = new StationPlan.Good[goods.Count];
             for (int i = 0; i < goods.Count; i++)
@@ -233,7 +301,11 @@ namespace ChalkEngine.Core
                 var rate = goods[i] == staple ? journey.stapleRate : journey.buyRate;
                 station.Goods[i] = new StationPlan.Good(goods[i], random.Range(rate.x, rate.y));
             }
+        }
 
+        /// <param name="number">Counts the stations that have a yard.</param>
+        private void Park(StationPlan station, int number, ref DeterministicRandom random)
+        {
             int carts = journey.carts.Length, each = Math.Min(journey.cartsPerStation, carts);
             // One of every two stations has a faster engine in place of its last cart, and that cart comes up at the next one.
             bool hasSpeed = SellsSpeed(number);
@@ -252,14 +324,6 @@ namespace ChalkEngine.Core
                 var price = new DeterministicRandom(seed, SpeedStream + number);
                 station.SpeedGold = Math.Max(1, (int)Math.Round(journey.speedGold * price.Range(1f - journey.cartPriceSpread, 1f + journey.cartPriceSpread)));
             }
-            station.Quests = QuestsAt(number);
-            if (journey.hands.Length > 0)
-            {
-                random = new DeterministicRandom(seed, HandStream + number);
-                station.HandGold = journey.handGold.x + random.Index(journey.handGold.y - journey.handGold.x + 1);
-                station.Hands = Shuffled(journey.hands.Length, ref random);
-            }
-            return station;
         }
 
         private int IndexOfCart(CartDefinition cart) => Array.IndexOf(journey.carts, cart);
@@ -307,18 +371,60 @@ namespace ChalkEngine.Core
             var secret = SecretAt(plan.Index);
             if (secret == null) return;
             plan.Secret = secret;
-            float middle = plan.SecretX = (plan.StartX + plan.EndX) * 0.5f, half = SegmentLength * 0.5f;
-            for (int i = 0; i < plan.Nodes.Count; i++)
-            {
-                var node = plan.Nodes[i];
-                float away = node.X - middle, side = away < 0f ? -1f : 1f;
-                float x = middle + side * (secret.clearance + Math.Abs(away) * (half - secret.clearance) / half);
-                plan.Nodes[i] = new NodePlacement(node.Id, node.Definition, x);
-            }
+            float middle = plan.SecretX = (plan.StartX + plan.EndX) * 0.5f;
+            MakeRoom(plan, middle, secret.clearance);
             foreach (var guard in secret.guards)
                 if (plan.Creatures.Count < CreaturesPerSegment)
                     plan.Creatures.Add(new CreaturePlacement(plan.Index * CreaturesPerSegment + plan.Creatures.Count,
                         creatures.IndexOf(guard.creature), middle + guard.x, guard.y, middle + guard.left, middle + guard.right));
+        }
+
+        private void MakeRoom(SegmentPlan plan, float middle, float clearance)
+        {
+            float half = SegmentLength * 0.5f;
+            for (int i = 0; i < plan.Nodes.Count; i++)
+            {
+                var node = plan.Nodes[i];
+                float away = node.X - middle, side = away < 0f ? -1f : 1f;
+                float x = middle + side * (clearance + Math.Abs(away) * (half - clearance) / half);
+                plan.Nodes[i] = new NodePlacement(node.Id, node.Definition, x);
+            }
+        }
+
+        // ---------------------------------------------------------------- places
+
+        /// <summary>The segments of a stretch that have a place, away from its secret, its station and broken track.</summary>
+        private int[] PlacesIn(int stretch)
+        {
+            if (placeSegments.TryGetValue(stretch, out var known)) return known;
+            var land = route[stretch];
+            var random = new DeterministicRandom(seed, PlaceStream + stretch);
+            int count = random.Value() < journey.secondPlaceChance ? 2 : 1, secret = SecretSegment(stretch);
+            var free = new List<int>();
+            // Whoever starts out has enough to learn at first.
+            for (int i = land.Start + (stretch == 0 ? 3 : 1); i < Math.Min(land.End, land.Start + SecretWithin) - 1; i++)
+                if (i != secret && !HasBrokenTrack(i)) free.Add(i);
+            var chosen = new List<int>();
+            while (chosen.Count < count && free.Count > 0)
+            {
+                int index = free[random.Index(free.Count)];
+                chosen.Add(index);
+                free.RemoveAll(i => Math.Abs(i - index) < 2);
+            }
+            return placeSegments[stretch] = chosen.ToArray();
+        }
+
+        private void Build(SegmentPlan plan)
+        {
+            if (placeKinds.Length == 0) return;
+            int stretch = StretchOf(plan.Index), which = Array.IndexOf(PlacesIn(stretch), plan.Index);
+            if (which < 0) return;
+            int card = stretch * 2 + which, kinds = placeKinds.Length;
+            plan.Place = placeKinds[Deal(PlaceKindStream, card / kinds, kinds)[card % kinds]];
+            plan.PlaceX = (plan.StartX + plan.EndX) * 0.5f;
+            if (plan.Place.kind == PlaceKind.Wreck)
+                plan.PlaceCart = wrecks[new DeterministicRandom(seed, PlaceKindStream + (1 << 20) + plan.Index).Index(wrecks.Length)];
+            MakeRoom(plan, plan.PlaceX, plan.Place.clearance);
         }
 
         // ---------------------------------------------------------------- jobs
@@ -326,7 +432,7 @@ namespace ChalkEngine.Core
         /// <summary>What hangs on the notice board of a station. Never two of a kind.</summary>
         public QuestPlan[] QuestsAt(int station)
         {
-            if (station < 0 || journey.quests.Length == 0) return Array.Empty<QuestPlan>();
+            if (station < 0 || journey.quests.Length == 0 || !HasBoard(station)) return Array.Empty<QuestPlan>();
             while (route.Count <= station + 1) Extend();
             var ahead = route[station + 1].Biome;
             var random = new DeterministicRandom(seed, QuestStream + station);
@@ -337,7 +443,8 @@ namespace ChalkEngine.Core
                 var plan = PlanQuest(journey.quests[card], ahead, ref random);
                 if (plan == null) continue;
                 plan.Id = RunSession.Address(station, plans.Count);
-                if (plan.Kind != QuestKind.Hunt) plan.Station = station + 1;
+                plan.SkipsOne = plan.Kind != QuestKind.Hunt && !HasBoard(station + 1);
+                if (plan.Kind != QuestKind.Hunt) plan.Station = station + (plan.SkipsOne ? 2 : 1);
                 plans.Add(plan);
             }
             return plans.ToArray();

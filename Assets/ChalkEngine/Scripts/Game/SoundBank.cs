@@ -59,7 +59,9 @@ namespace ChalkEngine.Game
         Skid,
         Caw,
         Screech,
-        Rattle
+        Rattle,
+        SnakeStrike,
+        SnakeDeath
     }
 
     /// <summary>Clips and mix. Volumes can be tuned here without code.</summary>
@@ -145,6 +147,8 @@ namespace ChalkEngine.Game
             Sound.Caw => 0.4f,
             Sound.Screech => 0.5f,
             Sound.Rattle => 0.5f,
+            Sound.SnakeStrike => 0.55f,
+            Sound.SnakeDeath => 0.5f,
             _ => 0.6f
         };
     }

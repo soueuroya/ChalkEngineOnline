@@ -57,7 +57,7 @@ namespace ChalkEngine.Core
             SecretChanged?.Invoke(secret);
             if (!chest.relic) return ActionResult.Ok();
             Begin(RelicPlan(secret.Id, secret.Definition));
-            return ActionResult.Ok($"The {secret.Definition.relicName}! A station will pay {secret.Definition.relicGold} gold for it");
+            return ActionResult.Ok($"The {secret.Definition.relicName}! A notice board will pay {secret.Definition.relicGold} gold for it");
         }
 
         /// <summary>The host's word on a door and its chests.</summary>

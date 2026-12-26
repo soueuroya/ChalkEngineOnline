@@ -123,7 +123,10 @@ def jobs():
         single("Easel", "easel", (), EASEL_BOX),
         single("Notice", "notice", (), BOARD_BOX),
         single("FasterEngine", "faster_engine", (), FASTER_BOX),
-        *[single(kind + "Cart", "cart", (kind,), CART_BOX) for kind in ("Kitchen", "Workshop", "Forge", "Log", "Mineral", "Food")],
+        *[single(kind + "Cart", "cart", (kind,), CART_BOX) for kind in ("Kitchen", "Workshop", "Forge", "Log", "Mineral", "Food", "Weapons")],
+        sheet("Bridge", [("bridge", (i,)) for i in range(3)], BRIDGE_BOX),
+        sheet("Wreck", [("wreck", (i,)) for i in range(3)], WRECK_BOX),
+        sheet("Barricade", [("barricade", (i,)) for i in range(3)], BARRICADE_BOX),
         sheet("LeaningPlank", [("leaning_plank", (i,)) for i in range(3)], PLANK_BOX),
     ]
     out += [single(name, "icon", (name,), (-0.32, -0.32, 0.32, 0.32), ICON) for name in (*ICONS, *ICONS2)]

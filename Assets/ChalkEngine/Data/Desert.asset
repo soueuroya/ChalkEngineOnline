@@ -55,6 +55,10 @@ MonoBehaviour:
     chance: 0.14
     upTo: 1
     firstSegment: 0
+  - creature: {fileID: 11400000, guid: b80cf9bc40c23854daf1edf3fd48b0c9, type: 2}
+    chance: 0.4
+    upTo: 2
+    firstSegment: 0
   secrets: []
   secretChance: 0.8
   firstBrokenTrackSegment: 5
@@ -97,27 +101,6 @@ MonoBehaviour:
     alpha: 0.35
     order: -30
   passers:
-  - name: Tumbleweed
-    frames:
-    - {fileID: 21300000, guid: 4b7c9c22064d89f468d7cdb00f37916c, type: 3}
-    framesPerSecond: 10
-    every: {x: 10, y: 24}
-    count: {x: 1, y: 1}
-    inFormation: 0
-    spread: {x: 1, y: 1}
-    height: {x: 0.38, y: 0.45}
-    speed: {x: 2, y: 3.2}
-    scale: {x: 0.7, y: 1}
-    depth: 0
-    alpha: 0.8
-    order: 1
-    bob: 0.55
-    bobSpeed: 3.2
-    bounces: 1
-    spin: 260
-    followsWind: 1
-    seconds: 0
-    once: 0
   - name: Vulture
     frames:
     - {fileID: 2708881489621747757, guid: 1d4ac5c117c9a164887140f5867249d1, type: 3}
@@ -195,5 +178,6 @@ MonoBehaviour:
     followsWind: 0
     seconds: 0
     once: 0
+  gusts: 0
   music: {fileID: 8300000, guid: 0558749581c23dd4b9e311aeb2664943, type: 3}
   combatMusic: {fileID: 8300000, guid: ebcc429372a05ad4aa3a15303b96fcce, type: 3}

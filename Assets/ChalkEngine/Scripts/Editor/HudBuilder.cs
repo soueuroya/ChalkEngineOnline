@@ -46,10 +46,11 @@ namespace ChalkEngine.EditorTools
             Shade(strip, 0.72f);
             Picture("Train", strip, ChalkArt.Get("Train"), Color.white, TopLeft, new Vector2(22, -10), new Vector2(118, 74));
             Fill(so, "trainBars", Icons(strip, "Slat", 4, TopLeft, new Vector2(140, -14), 62, 32));
-            Label("Empty", strip, "E", 22, TextAnchor.MiddleCenter, TopLeft, new Vector2(312, -16), new Vector2(24, 28), Red);
-            Set(so, "fuelFill", Bar("Fuel Bar", strip, TopLeft, new Vector2(340, -16), new Vector2(200, 28), Orange));
-            Label("Full", strip, "F", 22, TextAnchor.MiddleCenter, TopLeft, new Vector2(544, -16), new Vector2(24, 28));
-            Set(so, "speedLabel", Label("Speed", strip, "", 20, TextAnchor.MiddleCenter, TopLeft, new Vector2(340, -50), new Vector2(200, 28), Soft));
+            Label("Empty", strip, "E", 22, TextAnchor.MiddleCenter, TopLeft, new Vector2(312, -44), new Vector2(24, 28), Red);
+            // Label and bar as on the right, so that both sides line up.
+            Set(so, "fuelFill", Bar("Fuel Bar", strip, TopLeft, new Vector2(340, -44), new Vector2(200, 28), Orange));
+            Label("Full", strip, "F", 22, TextAnchor.MiddleCenter, TopLeft, new Vector2(544, -44), new Vector2(24, 28));
+            Set(so, "speedLabel", Label("Speed", strip, "", 20, TextAnchor.MiddleCenter, TopLeft, new Vector2(340, -12), new Vector2(200, 28), Soft));
 
             const float step = 92f, centre = 36f;
             var counterArray = ProjectBuilder.Property(so, "counters");

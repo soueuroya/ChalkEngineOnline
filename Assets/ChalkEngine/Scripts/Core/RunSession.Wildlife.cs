@@ -35,6 +35,7 @@ namespace ChalkEngine.Core
         {
             public float X, Y, VelocityX, VelocityY, Age, Floor;
             public CharacterClassDefinition Archer;
+            public bool IsUpgraded;
         }
 
         private readonly Dictionary<int, Creature> creatures = new Dictionary<int, Creature>();
@@ -88,7 +89,7 @@ namespace ChalkEngine.Core
             foreach (var creature in creatures.Values)
             {
                 bool flies = creature.Definition.Flies && creature.Y > 1f;
-                float time = (creature.X - x) / (velocityX - (flies ? creature.VelocityX : 0f));
+                float time = (creature.X - x) / (velocityX - (flies || creature.Definition.rolls ? creature.VelocityX : 0f));
                 if (time <= 0.02f || time >= best || !CanBeHit(creature)) continue;
                 bool below = y < Underground;
                 if (below != creature.Y < Underground || below && Math.Abs(creature.Y - y) > OtherFloor) continue;
@@ -120,18 +121,22 @@ namespace ChalkEngine.Core
                 nearest = Math.Abs(ahead);
                 best = creature;
             }
-            if (best != null) Hurt(best, Damage(player.Class, best.Definition), command.X);
+            if (best != null) Hurt(best, Damage(player.Class, best.Definition, player.HasBetterWeapon), command.X);
             return ActionResult.Ok();
         }
 
-        public static int HitsNeeded(CharacterClassDefinition attacker, CreatureDefinition target) =>
-            target.maxHealth == 1 ? 1
-            : target.IsHostile ? Math.Max(1, (int)Math.Round(attacker.hitsPerEnemy * target.toughness, MidpointRounding.AwayFromZero)) : attacker.hitsPerAnimal;
+        /// <param name="upgraded">With a weapon from the weapons cart it takes one hit less.</param>
+        public static int HitsNeeded(CharacterClassDefinition attacker, CreatureDefinition target, bool upgraded = false)
+        {
+            int hits = target.maxHealth == 1 ? 1
+                : target.IsHostile ? (int)Math.Round(attacker.hitsPerEnemy * target.toughness, MidpointRounding.AwayFromZero) : attacker.hitsPerAnimal;
+            return Math.Max(1, upgraded ? hits - 1 : hits);
+        }
 
         /// <summary>A share of its health, so that a crew can finish together what one of them started.</summary>
-        public static int Damage(CharacterClassDefinition attacker, CreatureDefinition target)
+        public static int Damage(CharacterClassDefinition attacker, CreatureDefinition target, bool upgraded = false)
         {
-            int hits = HitsNeeded(attacker, target);
+            int hits = HitsNeeded(attacker, target, upgraded);
             return (target.maxHealth + hits - 1) / hits;
         }
 
@@ -152,6 +157,9 @@ namespace ChalkEngine.Core
                 for (int i = kept; drop.resource != null && i < drop.amount; i++)
                     Toss(new ResourceAmount(drop.resource, 1), creature.X, creature.Y + 0.5f,
                         wildRandom.Range(-0.9f, 0.9f), wildRandom.Range(2.6f, 3.4f), false);
+                var lucky = creature.Definition.randomDrops;
+                if (lucky.Length > 0)
+                    Toss(new ResourceAmount(lucky[wildRandom.Index(lucky.Length)], 1), creature.X, creature.Y + 0.5f, 0f, 3f, false);
                 return;
             }
             int away = creature.X < fromX ? -1 : 1;
@@ -174,7 +182,7 @@ namespace ChalkEngine.Core
 
         private void Shoot(PlayerState player, RunCommand command) => arrows.Add(new Arrow
         {
-            Archer = player.Class,
+            Archer = player.Class, IsUpgraded = player.HasBetterWeapon,
             X = command.X, Y = command.Y, VelocityX = command.VelocityX, VelocityY = command.VelocityY,
             Floor = command.Y < Underground ? command.Y - 2f : 0f
         });
@@ -215,6 +223,7 @@ namespace ChalkEngine.Core
                 creature.Y += creature.VelocityY * deltaTime;
                 if (creature.Deck > 0) StayAboard(creature);
                 if (creature.X < Eraser.X || creature.Y > GoneHeight || HasLeft(creature)) Remove(creature);
+                else if (creature.Definition.rolls) Roll(creature);
                 else if (!creature.Definition.IsHostile) Graze(creature);
                 else if (creature.Definition.attack == AttackStyle.Leap) Hunt(creature);
                 else if (creature.Definition.attack == AttackStyle.Ambush) Lurk(creature);
@@ -249,8 +258,20 @@ namespace ChalkEngine.Core
                 arrow.VelocityY -= ArrowGravity * deltaTime;
                 arrows[i] = arrow;
                 var hit = CreatureAt(arrow.X, arrow.Y);
-                if (hit != null) Hurt(hit, Damage(arrow.Archer, hit.Definition), arrow.X - Math.Sign(arrow.VelocityX) * 2f);
+                if (hit != null) Hurt(hit, Damage(arrow.Archer, hit.Definition, arrow.IsUpgraded), arrow.X - Math.Sign(arrow.VelocityX) * 2f);
                 if (hit != null || arrow.Y < arrow.Floor || arrow.Age > ArrowSeconds) arrows.RemoveAt(i);
+            }
+        }
+
+        /// <summary>Lies still until somebody comes near. Then the wind takes it past them, always to the left.</summary>
+        private void Roll(Creature creature)
+        {
+            if (creature.Mood != CreatureMood.Calm) return;
+            foreach (var player in players)
+            {
+                if (player.IsErased || !player.IsPlaced || Math.Abs(player.X - creature.X) > creature.Definition.noticeRange) continue;
+                Become(creature, CreatureMood.Stroll, -creature.Definition.runSpeed * wildRandom.Range(0.8f, 1.25f), 0f, -1);
+                return;
             }
         }
 
@@ -515,6 +536,8 @@ namespace ChalkEngine.Core
             creature.Mood = host.Mood;
             creature.Facing = host.Facing;
             creature.Deck = host.Deck;
+            creature.LootIndex = host.Loot;
+            creature.Loot = FindResource(host.Loot - 1);
             creature.VelocityX = host.VelocityX;
             creature.VelocityY = host.VelocityY;
             creature.HostX = creature.Goal = host.X;

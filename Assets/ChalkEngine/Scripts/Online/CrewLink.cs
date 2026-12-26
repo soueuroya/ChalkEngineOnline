@@ -17,9 +17,9 @@ namespace ChalkEngine.Online
         private struct Stats : INetworkSerializeByMemcpy, IEquatable<Stats>
         {
             public int Id, Class, Health, Energy, Erasures;
-            public bool Erased;
+            public bool Erased, BetterWeapon;
             public bool Equals(Stats other) => Id == other.Id && Class == other.Class && Health == other.Health
-                && Energy == other.Energy && Erasures == other.Erasures && Erased == other.Erased;
+                && Energy == other.Energy && Erasures == other.Erasures && Erased == other.Erased && BetterWeapon == other.BetterWeapon;
         }
 
         /// <summary>Aboard, the position is relative to the train, so that riders stand still on a moving floor.</summary>
@@ -180,7 +180,8 @@ namespace ChalkEngine.Online
                 Health = State.Health,
                 Energy = State.Energy,
                 Erasures = State.Erasures,
-                Erased = State.IsErased
+                Erased = State.IsErased,
+                BetterWeapon = State.HasBetterWeapon
             };
             for (int i = 0; i < slots.Count; i++)
             {
@@ -199,6 +200,7 @@ namespace ChalkEngine.Online
                 if (item.Amount != slots[i].Amount || item.Resource != resource) State.Inventory.Apply(i, resource, slots[i].Amount);
             }
             var now = stats.Value;
+            State.HasBetterWeapon = now.BetterWeapon;
             State.Apply(now.Health, now.Energy, now.Erasures, now.Erased);
         }
 

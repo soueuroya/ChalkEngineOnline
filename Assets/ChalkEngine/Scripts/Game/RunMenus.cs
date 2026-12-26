@@ -153,6 +153,10 @@ namespace ChalkEngine.Game
                     return ("You drove into broken track with only one cowcatcher bar left.",
                         $"Pull the lever back to stop before the red gap, then fix it with {track}. "
                         + $"Every crash costs a bar; new bars cost {bar}.");
+                case RunEndCause.BridgeGaveWay:
+                    return ("A weak bridge gave way below the train, with only one cowcatcher bar left.",
+                        "Cross weak bridges slowly, or brace them with planks first. "
+                        + $"New bars cost {bar}.");
                 case RunEndCause.StuckAtBrokenTrack:
                     return ("The eraser caught up while the train was held by broken track.",
                         $"Keep {track} on the train, so that you can fix a gap as soon as you reach it.");

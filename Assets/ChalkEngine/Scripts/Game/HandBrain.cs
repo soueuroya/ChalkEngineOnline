@@ -41,6 +41,10 @@ namespace ChalkEngine.Game
         private const int Handful = 5;
         /// <summary>Logs the Lumberjack brings home at a time, as long as the fire can wait.</summary>
         private const int Armful = 6;
+        /// <summary>On the floor of the train, on top of what the stores hold, before the Lumberjack stops cutting.</summary>
+        private const int Overflow = 20;
+        /// <summary>Lumberjack and Miner keep this much of one kind of food on them.</summary>
+        private const int Snacks = 2;
         /// <summary>Between two floors of the engine.</summary>
         private const float UpperDeck = 2.6f;
         /// <summary>The Manager stops the train this far before broken track.</summary>
@@ -79,6 +83,8 @@ namespace ChalkEngine.Game
         private TrackBreak slowedFor;
         /// <summary>The Manager has slowed down so that the Miner can mend the train.</summary>
         private bool slowedToMend;
+        /// <summary>The Manager has slowed down for a weak bridge.</summary>
+        private bool slowedToCross;
         /// <summary>When the train last moved.</summary>
         private float movedAt;
         /// <summary>The train stands, and there is time to get out.</summary>
@@ -131,7 +137,7 @@ namespace ChalkEngine.Game
             if (Session.IsOver || agent.State.IsErased) return;
             if (agent.IsInSecret && LeaveSecret()) return;
             // Nothing keeps the Manager from the lever when the train is about to run into broken track, not even a wolf.
-            if (IsManager && Session.Train.Notch > 0 && MustBrake(Session.NextBreak()) && Drive(false)) return;
+            if (IsManager && Session.Train.Notch > 0 && (MustBrake(Session.NextBreak()) || Session.Train.Notch > 1 && IsBridgeNear) && Drive(false)) return;
             if (Defend()) return;
             Eat();
 
@@ -268,7 +274,7 @@ namespace ChalkEngine.Game
         private bool Mend()
         {
             if (!IsMiner) return false;
-            if (MendTrack()) return true;
+            if (MendTrack() || BraceBridge()) return true;
             var train = Session.Train;
             if (train.Health >= train.MaxHealth || IsNeededForTrack()) return false;
             if (!Session.CanRepairTrain(agent.State).Success)
@@ -287,6 +293,15 @@ namespace ChalkEngine.Game
                 return Prepare() || Mine(Session.Balance.trackRepairCost, Session.StoresReach(gap));
             // The world ends right behind it at first. The train brings more of it.
             return Hold(Mathf.Min(gap.X + 1.9f, Session.FrontierX - 0.4f), gap.X + 0.6f, target => target is BrokenTrack);
+        }
+
+        /// <summary>With planks to spare, the train need not slow down for it.</summary>
+        private bool BraceBridge()
+        {
+            var bridge = Session.NextWeakBridge();
+            if (bridge == null || bridge.X > Session.FrontierX - 1f || bridge.Start < Session.Train.FrontX + 1f || IsBreakNear
+                || !Session.CanUse(agent.State, bridge, 0).Success || IsAvoided(bridge.Id) || !Begin(bridge.Id, HuntingPatience, bridge.X)) return false;
+            return Hold(bridge.X + 0.8f, bridge.X - 0.8f, target => target is PlaceView place && place.State == bridge);
         }
 
         private static bool IsCowcatcher(Interactable target) => target is TrainStation { StationKind: TrainStation.Kind.Repair };
@@ -506,7 +521,7 @@ namespace ChalkEngine.Game
             foreach (var creature in Session.Creatures)
             {
                 float away = Mathf.Abs(creature.X - X);
-                if (away >= nearest || creature.Y < 0f || creature.Y > 2f || !IsNearTrain(creature.X)
+                if (creature.Definition.rolls || away >= nearest || creature.Y < 0f || creature.Y > 2f || !IsNearTrain(creature.X)
                     || IsAvoided(Prey + creature.Id) || !Session.CanBeHit(creature)) continue;
                 nearest = away;
                 best = creature;
@@ -564,7 +579,7 @@ namespace ChalkEngine.Game
             var cart = Session.StorageFor(resource);
             if (resource.IsFuel)
                 return bag.HasRoomFor(resource) && bag.Count(resource) < Armful
-                    && OnTrain(resource) < Session.Storage.Capacity + (cart == null ? Handful : Session.StockOf(cart).Capacity);
+                    && OnTrain(resource) < Session.Storage.Capacity + Overflow + (cart == null ? 0 : Session.StockOf(cart).Capacity);
             return bag.HasRoomFor(resource)
                 && bag.Count(resource) < (cart == null ? Handful : Mathf.Max(Handful, Session.StockOf(cart).Room(resource)));
         }
@@ -603,15 +618,18 @@ namespace ChalkEngine.Game
             return carried >= Armful || fire <= DyingFire && (carried >= 2 && !waits || aboard > carried);
         }
 
-        /// <summary>Goods that were put down on the train move into a storage cart once there is one with room.</summary>
+        /// <summary>Goods that were put down on the train move into the store meant for them once there is one with room. Everybody
+        /// sees to those of their trade, and the Manager to all of them.</summary>
         private bool Tidy()
         {
             foreach (var item in Session.Items)
             {
-                if (!item.Aboard || !IsMine(item.Resource) || IsKept(item.Resource) || !Session.CanPickUp(agent.State, item).Success) continue;
+                if (!item.Aboard || !IsManager && !IsMine(item.Resource) || IsAvoided(~item.Id)
+                    || agent.State.Inventory.Count(item.Resource) + item.Amount <= Kept(item.Resource) || !Session.CanPickUp(agent.State, item).Success) continue;
                 var cart = Session.StorageFor(item.Resource);
                 int room = (item.Resource.IsFuel ? Session.Storage.Room(item.Resource) : 0) + (cart == null ? 0 : Session.StockOf(cart).Room(item.Resource));
-                if (room >= Mathf.Min(item.Amount, Handful)) return Fetch(item);
+                // No use in picking up more than there is room for.
+                if (room - agent.State.Inventory.Count(item.Resource) >= Mathf.Min(item.Amount, Handful) && Begin(~item.Id, HuntingPatience)) return Fetch(item);
             }
             return false;
         }
@@ -620,7 +638,7 @@ namespace ChalkEngine.Game
         /// next broken track takes, and a damaged train.</summary>
         private int Kept(ResourceDefinition resource)
         {
-            if (resource.IsFood) return IsHunter || IsManager ? 0 : int.MaxValue;
+            if (resource.IsFood) return IsHunter || IsManager || resource != Snack ? 0 : Snacks;
             if (!IsMiner) return 0;
             int kept = 0;
             foreach (var item in Session.Balance.trackRepairCost)
@@ -632,6 +650,18 @@ namespace ChalkEngine.Game
                 foreach (var item in Session.TrackRepairPrice(agent.State, Session.NextBreak()))
                     if (item.resource == resource) kept = Mathf.Max(kept, item.amount);
             return kept;
+        }
+
+        /// <summary>The first food in the bag. More than that would only take the place of what they are out for.</summary>
+        private ResourceDefinition Snack
+        {
+            get
+            {
+                var bag = agent.State.Inventory;
+                for (int i = 0; i < bag.SlotCount; i++)
+                    if (!bag[i].IsEmpty && bag[i].Resource.IsFood) return bag[i].Resource;
+                return null;
+            }
         }
 
         private bool IsKept(ResourceDefinition resource) => agent.State.Inventory.Count(resource) <= Kept(resource);
@@ -713,7 +743,7 @@ namespace ChalkEngine.Game
                 Board();
                 return true;
             }
-            if (step == 0 && !IsBreakNear && !IsEraserClose && Unload()) return true;
+            if (step == 0 && !IsBreakNear && !IsBridgeNear && !IsEraserClose && (Unload() || Tidy())) return true;
             var lever = run.Train.Station(TrainStation.Kind.Lever);
             if (Walk(lever.transform.position.x + 0.5f, 0.3f) && agent.Position.y < UpperDeck && agent.IsGrounded && Ready()) JumpPressed = true;
             if (step == 0 || Vector2.Distance(agent.Position, lever.transform.position) > 1.6f || Time.time < nextPull) return true;
@@ -733,6 +763,18 @@ namespace ChalkEngine.Game
             float braking = train.Speed * train.Speed / (2f * Session.Balance.trainAcceleration);
             float way = Mathf.Abs(run.Train.Station(TrainStation.Kind.Lever).transform.position.x - X);
             return gap.X - train.FrontX <= braking + train.Speed * (0.4f + way * SecondsPerMetre) + SafeDistance;
+        }
+
+        /// <summary>A bridge that needs a slow train, close enough that it is time to walk to the lever, or below the train.</summary>
+        private bool IsBridgeNear
+        {
+            get
+            {
+                var bridge = Session.NextWeakBridge();
+                if (bridge == null) return false;
+                float way = Mathf.Abs(run.Train.Station(TrainStation.Kind.Lever).transform.position.x - X);
+                return bridge.Start - Session.Train.FrontX <= Session.Train.Speed * (1.5f + way * SecondsPerMetre) + SafeDistance;
+            }
         }
 
         /// <summary>One notch up or down, or 0 to leave the lever alone.</summary>
@@ -797,6 +839,20 @@ namespace ChalkEngine.Game
                 // Right in front of broken track there is nowhere to go until it is mended.
                 if (ahead > SafeDistance + 3f) wanted = cruise;
                 else heldBy = gap;
+            }
+            if (IsBridgeNear)
+            {
+                if (train.Notch > 1)
+                {
+                    if (!hurrying && !slowedToCross) cruise = train.Notch;
+                    slowedToCross = true;
+                }
+                if (train.Notch > 1 || wanted > 1) wanted = 1;
+            }
+            else if (slowedToCross)
+            {
+                slowedToCross = false;
+                if (train.Notch == 1 && slowedFor == null && !slowedToMend) wanted = cruise;
             }
             int step = wanted < 0 ? 0 : System.Math.Sign(wanted - train.Notch);
             if (step != 0 && Session.CanShift(step).Success) return step;

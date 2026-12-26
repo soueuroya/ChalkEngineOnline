@@ -663,8 +663,12 @@ namespace ChalkEngine.Tests
         [UnityTest, Timeout(170000)]
         public IEnumerator HandsStickToTheirTrade()
         {
-            // All six carts reach back to where the eraser usually starts.
-            yield return Begin("Manager", _ => TestJourney.KeepEraserAway(run));
+            // All seven carts reach back to where the eraser usually starts. No weak bridges: this test keeps pushing the lever.
+            yield return Begin("Manager", j =>
+            {
+                TestJourney.KeepEraserAway(run);
+                j.places = new PlaceDefinition[0];
+            });
             SendAnimalsAway();
             var session = run.Session;
             for (int i = 0; i < session.CartKinds.Count; i++) session.ApplyCart(i);
@@ -1261,6 +1265,232 @@ namespace ChalkEngine.Tests
             yield return WaitUntil(() => session.StockOf(cart).Count(stone) >= amount, 60f);
         }
 
+        /// <summary>Stops the train with its first place in reach, and puts the player next to it.</summary>
+        private IEnumerator ReachPlace(PlaceKind kind, string className)
+        {
+            yield return Begin(className, j =>
+            {
+                TestJourney.KeepEraserAway(run);
+                TestJourney.Only(j, kind);
+            });
+            SendAnimalsAway();
+            var session = run.Session;
+            var train = session.Train;
+            train.Repair();
+            Time.timeScale = 4f;
+            yield return WaitUntil(() =>
+            {
+                train.AddFuel(60f);
+                train.SetNotch(2);
+                return session.Places.Any() && train.FrontX > session.Places.First().Start - 14f;
+            }, 200f);
+            train.SetNotch(0);
+            yield return WaitUntil(() => train.Speed == 0f, 10f);
+            Time.timeScale = 1f;
+            SendAnimalsAway();
+            Player.PlaceAt(new Vector2(session.Places.First().X, 0.8f));
+            yield return new WaitForSeconds(1.5f);
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator NewPlacesAreUsed([Values] PlaceKind kind)
+        {
+            string said = "";
+            yield return ReachPlace(kind, "Miner");
+            run.Message += message => said += message;
+            var session = run.Session;
+            var train = session.Train;
+            var place = session.Places.First();
+            if (kind == PlaceKind.Barricade)
+            {
+                Capture("31_Barricade_too_early");
+                Time.timeScale = 4f;
+                yield return Drive(place.X + session.Balance.trainLength + 2f);
+                Time.timeScale = 1f;
+                SendAnimalsAway();
+                Player.PlaceAt(new Vector2(place.X, 0.8f));
+                yield return new WaitForSeconds(1f);
+            }
+            Assert.IsInstanceOf<PlaceView>(Player.Target);
+            Capture($"31_{kind}_new");
+            foreach (var item in place.Definition.price) Player.State.Inventory.Add(item.resource, item.amount);
+            yield return new WaitForSeconds(0.3f);
+            Capture($"31_{kind}_prompt");
+            yield return HoldUntil(() => place.Stage == PlaceStage.Used);
+            yield return new WaitForSeconds(0.9f);
+            Capture($"31_{kind}_used");
+            Assert.AreEqual(0, place.Definition.price.Sum(p => Player.State.Inventory.Count(p.resource)));
+            if (kind == PlaceKind.Wreck)
+            {
+                CollectionAssert.AreEqual(new[] { place.Cart }, train.Carts);
+                Assert.IsNotNull(run.Train.Find(place.Cart));
+            }
+            if (kind == PlaceKind.Bridge)
+            {
+                Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
+                int health = train.Health;
+                Time.timeScale = 3f;
+                yield return Drive(place.X + 2f);
+                Capture("31_Bridge_crossing");
+                Assert.GreaterOrEqual(train.Health, health);
+                Assert.AreEqual(PlaceStage.Used, place.Stage);
+            }
+            if (kind != PlaceKind.Barricade) yield break;
+            typeof(EraserState).GetProperty("X").SetValue(session.Eraser, place.X - 1f);
+            Player.PlaceAt(new Vector2(place.X + 5f, 0.8f));
+            yield return WaitUntil(() => session.Eraser.IsHeld && place.Stage == PlaceStage.Spent, 10f);
+            yield return new WaitForSeconds(0.5f);
+            Capture("31_Barricade_holds");
+            StringAssert.Contains("stops the eraser", said);
+            yield return WaitUntil(() => !session.Eraser.IsHeld, place.Definition.holdSeconds + 1f);
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator NewPlacesBridgeBreaksUnderAFastTrain()
+        {
+            yield return ReachPlace(PlaceKind.Bridge, "Miner");
+            var train = run.Session.Train;
+            var bridge = run.Session.Places.First();
+            Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
+            yield return new WaitForSeconds(0.5f);
+            Capture("32_bridge_ahead");
+            int health = train.Health;
+            train.SetNotch(2);
+            yield return WaitUntil(() => bridge.Stage == PlaceStage.Spent, 20f);
+            yield return new WaitForSeconds(0.4f);
+            Capture("32_bridge_broken");
+            Assert.AreEqual(health - 1, train.Health);
+            Assert.IsFalse(run.Session.IsOver);
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator NewPlacesCartsAreLostBeforeTheTrain()
+        {
+            yield return Begin("Miner");
+            SendAnimalsAway();
+            string said = "";
+            run.Message += message => said += message;
+            var session = run.Session;
+            session.Train.AddFuel(2f);
+            session.Train.SetNotch(1);
+            yield return WaitUntil(() => session.Eraser.IsActive, 10f);
+            foreach (string name in new[] { "KitchenCart", "LogCart" }) session.ApplyCart(session.CartKinds.ToList().FindIndex(c => c.name == name));
+            var last = session.Train.Carts.Last();
+            Player.PlaceAt(new Vector2(session.Train.RearX + 6.5f, 1.9f));
+            typeof(EraserState).GetProperty("X").SetValue(session.Eraser, session.Train.RearX - 1f);
+            Time.timeScale = 2f;
+            yield return WaitUntil(() => session.Train.Carts.Count == 1, 30f);
+            yield return null;
+            Capture("33_cart_lost");
+            Assert.IsNull(run.Train.Find(last));
+            Assert.IsFalse(session.IsOver);
+            StringAssert.Contains("took the log cart", said);
+            yield return WaitUntil(() => session.Train.Carts.Count == 0, 60f);
+            Assert.IsFalse(session.IsOver);
+            yield return WaitUntil(() => session.IsOver, 60f);
+        }
+
+        [UnityTest, Timeout(170000)]
+        public IEnumerator NewTidyLumberjackWithAFullBagStillCuts()
+        {
+            yield return Begin("Manager", _ => TestJourney.KeepEraserAway(run));
+            SendAnimalsAway();
+            var session = run.Session;
+            var train = session.Train;
+            var jack = Hire("Lumberjack");
+            // Food in every slot, nowhere to store it, and a full log pile.
+            foreach (var food in session.Resources.Where(r => r.IsFood)) jack.State.Inventory.Add(food, food.maxStack);
+            Assert.AreEqual(0, jack.State.Inventory.Add(Log, 1), "Not a hand free");
+            session.Storage.Add(Log, 99);
+            int stored = session.Storage.Count(Log);
+            Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
+            train.AddFuel(60f);
+            train.SetNotch(1);
+            Time.timeScale = 3f;
+            int Lying() => session.Items.Where(i => i.Aboard && i.Resource == Log).Sum(i => i.Amount);
+            yield return WaitUntil(() =>
+            {
+                SendAnimalsAway();
+                train.AddFuel(60f);
+                if (session.NextBreak() != null) MendNextBreak();
+                return Lying() >= 4;
+            }, 140f);
+            Assert.AreEqual(stored, session.Storage.Count(Log));
+            Assert.IsTrue(session.Items.Any(i => i.Aboard && i.Resource.IsFood), "What was in the way lies on the train");
+            Assert.Greater(train.Speed, 0f);
+            Time.timeScale = 1f;
+            Capture("34_logs_on_the_deck");
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator NewTidyManagerPutsThingsWhereTheyBelong([Values(0, 1)] int notch)
+        {
+            yield return Begin("Miner", j =>
+            {
+                TestJourney.KeepEraserAway(run);
+                j.places = new PlaceDefinition[0];
+            });
+            SendAnimalsAway();
+            var session = run.Session;
+            var train = session.Train;
+            foreach (string name in new[] { "WorkshopCart", "FoodCart", "MineralCart" }) session.ApplyCart(session.CartKinds.ToList().FindIndex(c => c.name == name));
+            Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
+            yield return new WaitForSeconds(0.5f);
+            var goods = new[] { "Log", "Stone", "Berry" }.Select(name => session.Resources.First(r => r.name == name)).ToArray();
+            foreach (var resource in goods)
+            {
+                Player.State.Inventory.Clear();
+                Player.State.Inventory.Add(resource, 3);
+                bot.Drop = true;
+                yield return new WaitForSeconds(0.4f);
+            }
+            Player.State.Inventory.Clear();
+            Assert.AreEqual(3, session.Items.Count(i => i.Aboard));
+            var manager = Hire("Manager");
+            train.AddFuel(60f);
+            train.SetNotch(notch);
+            Time.timeScale = 3f;
+            yield return WaitUntil(() =>
+            {
+                SendAnimalsAway();
+                train.AddFuel(60f);
+                if (session.NextBreak() != null) MendNextBreak();
+                return goods.All(r => session.Stored(r) >= 3);
+            }, 90f);
+            Assert.AreEqual(0, session.Items.Count(i => i.Aboard && goods.Contains(i.Resource)));
+            Assert.AreEqual(0, session.StockOf(session.CartKinds.First(c => c.name == "WorkshopCart")).Count(Log), "Not where they are sawn");
+        }
+
+        [UnityTest, Timeout(170000)]
+        public IEnumerator NewTidyManagerCrossesWeakBridgesSlowly()
+        {
+            yield return Begin("Hunter", j =>
+            {
+                TestJourney.KeepEraserAway(run);
+                TestJourney.Only(j, PlaceKind.Bridge);
+            });
+            SendAnimalsAway();
+            var session = run.Session;
+            var train = session.Train;
+            Hire("Manager");
+            Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
+            while (train.Repair()) { }
+            train.AddFuel(60f);
+            train.SetNotch(2);
+            Time.timeScale = 3f;
+            PlaceState bridge = null;
+            yield return WaitUntil(() =>
+            {
+                SendAnimalsAway();
+                train.AddFuel(60f);
+                bridge = bridge ?? session.NextWeakBridge();
+                return bridge != null && train.RearX > bridge.End;
+            }, 200f);
+            Assert.AreEqual(PlaceStage.New, bridge.Stage);
+            Assert.AreEqual(train.MaxHealth, train.Health);
+            yield return WaitUntil(() => train.Notch == 2, 8f);
+        }
+
         [UnityTest, Timeout(120000)]
         public IEnumerator NewDeckCartsLeaveTreesInReach()
         {
@@ -1676,7 +1906,7 @@ namespace ChalkEngine.Tests
             yield return Begin("Manager", j =>
             {
                 TestJourney.KeepEraserAway(run);
-                j.firstStretch = 2;
+                TestJourney.Complete(j);
             });
             SendAnimalsAway();
             var session = run.Session;
@@ -1750,7 +1980,7 @@ namespace ChalkEngine.Tests
 
             // The others, to see and use them all.
             for (int i = 0; i < session.CartKinds.Count; i++) session.ApplyCart(i);
-            Assert.AreEqual(6, train.Carts.Count);
+            Assert.AreEqual(7, train.Carts.Count);
             Player.PlaceAt(new Vector2(train.EngineRearX + 1.5f, 1.9f));
             yield return new WaitForSeconds(0.6f);
             Assert.IsTrue(Player.IsOnTrain);
@@ -1796,6 +2026,17 @@ namespace ChalkEngine.Tests
                     foreach (var resource in cart.stores) stock.Remove(resource, 9999);
                     continue;
                 }
+                if (cart.ImprovesWeapons)
+                {
+                    foreach (var item in cart.weaponCost) bag.Add(item.resource, item.amount);
+                    yield return new WaitForSeconds(0.5f);
+                    Capture("14_" + cart.name);
+                    yield return Tap();
+                    yield return WaitUntil(() => Player.State.HasBetterWeapon, 3f);
+                    yield return new WaitForSeconds(0.5f);
+                    Capture("14_" + cart.name + "_done");
+                    continue;
+                }
                 var recipe = cart.recipes[0];
                 foreach (var input in recipe.inputs) bag.Add(input.resource, input.amount);
                 yield return new WaitForSeconds(0.5f);
@@ -1810,6 +2051,9 @@ namespace ChalkEngine.Tests
                     session.StockOf(cart).Add(recipe.output.resource, 1);
                     yield return null;
                     Assert.AreEqual(3, Planks(cart));
+                    session.StockOf(cart).Add(Log, 5);
+                    yield return null;
+                    Assert.AreEqual(5, run.Train.Find(cart).GetComponentsInChildren<SpriteRenderer>().Count(r => r.enabled && r.name == "Log"), "And the logs that wait");
                     Capture("14_" + cart.name + "_planks");
                     int Planks(CartDefinition here) => run.Train.Find(here).GetComponentsInChildren<SpriteRenderer>().Count(r => r.enabled && r.name == "Plank");
                 }
@@ -1856,7 +2100,8 @@ namespace ChalkEngine.Tests
             yield return new WaitForSeconds(0.12f);
             Capture("30_snake_strikes");
             StringAssert.Contains("snake", said);
-            yield return WaitUntil(() => Player.State.Health == 4 && Player.State.Energy == 4, 1f);
+            yield return WaitUntil(() => Player.State.Health == 3 && Player.State.Energy == 4, 1f);
+            int kept = Player.State.Health;
             SendAnimalsAway();
 
             var eagle = Bring("Eagle", X + 6f);
@@ -1872,7 +2117,7 @@ namespace ChalkEngine.Tests
             bot.Move = 0f;
             yield return new WaitForSeconds(0.4f);
             Capture("30_eagle_winded");
-            Assert.AreEqual(4, Player.State.Health, "Got out from under it");
+            Assert.AreEqual(kept, Player.State.Health, "Got out from under it");
             yield return GoTo(() => eagle.X - 1f);
             yield return Face(1f);
             int health = eagle.Health;
@@ -1890,7 +2135,24 @@ namespace ChalkEngine.Tests
             yield return new WaitForSeconds(0.25f);
             Capture("30_crow_swoops");
             yield return WaitUntil(() => Player.State.Inventory.Count(Log) < 2, 6f);
-            StringAssert.Contains("off with something", said);
+            Assert.Less(Player.State.Health, kept, "It hurts, too");
+            StringAssert.Contains("off with 1 log", said);
+            var thief = Object.FindObjectsByType<CreatureView>(FindObjectsSortMode.None).First(v => v.GetComponentsInChildren<SpriteRenderer>().Any(r => r.enabled && r.name == "Loot"));
+            yield return new WaitForSeconds(0.35f);
+            Capture("30_crow_with_loot");
+            Assert.IsTrue(thief.GetComponentsInChildren<SpriteRenderer>().Any(r => r.enabled && r.sprite == Log.icon), "In plain sight");
+            SendAnimalsAway();
+
+            // The wind brings one, and a blow stops it.
+            Player.State.Inventory.Clear();
+            var weed = Bring("Tumbleweed", X + 7f);
+            yield return Face(1f);
+            yield return WaitUntil(() => weed.X < X + 3f, 8f);
+            Capture("30_tumbleweed");
+            yield return WaitUntil(() => weed.X < X + 1.1f, 4f);
+            bot.Attack = true;
+            yield return WaitUntil(() => weed.Health <= 0, 1.5f);
+            Capture("30_tumbleweed_hit");
             SendAnimalsAway();
             yield return new WaitForSeconds(7f);
             Assert.AreEqual(0f, run.Audio.Fight, "And quiet again");
@@ -1921,6 +2183,7 @@ namespace ChalkEngine.Tests
                     name = here.displayName;
                     j.biomes = new[] { here, j.biomes[i % 4 + 1] };
                     j.firstStretch = 3;
+                    j.places = new PlaceDefinition[0];
                 });
                 Assert.AreNotEqual(before, name);
                 before = name;
@@ -1949,7 +2212,7 @@ namespace ChalkEngine.Tests
                     Capture($"15_biome_{name}_{shot}");
                 }
                 Time.timeScale = 1f;
-                Assert.Greater(gust, 0.5f, "Wind comes in gusts");
+                Assert.AreEqual(run.Session.BiomeAt(X).gusts, gust > 0.5f, "Gusts belong to the mountains");
                 Assert.Greater(visitors, 0, "Somebody passes by");
                 if (i > 1) continue;
                 // Over the border, past the station.
@@ -1984,6 +2247,7 @@ namespace ChalkEngine.Tests
                     Player.State.Restore(9, 9);
                     session.TryRepairTrack(Player.State, gap);
                 }
+                if (session.NextWeakBridge() is { } bridge) session.ApplyPlace(bridge.Id, (int)PlaceStage.Used);
                 if (train.Notch < 2) train.SetNotch(2);
                 yield return null;
             }
